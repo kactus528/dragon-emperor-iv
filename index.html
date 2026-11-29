@@ -740,7 +740,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 203';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 204';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -1653,7 +1653,7 @@ const REL_ROWS=[
  ['crown_of_winter',"Crown of Winter",'A','R',"For 20 s neither army can take any crystal. Countdowns keep running; crystals that form meanwhile wait, frozen, and all become available when the effect ends."],
  ['doppelganger_mask',"Doppelgänger Mask",'A','R',"For 15 s an invulnerable decoy of your general draws enemy attacks while your real general is hidden from enemies (area spells still hurt). Attacking, casting and giving orders don't reveal you."],
  /* ---- Legendary Active ---- */
- ['necromancers_bell',"Necromancer's Bell",'A','L',"Raise up to 25 of your fallen soldiers as undead allies until the battle ends."],
+ ['necromancers_bell',"Necromancer's Bell",'A','L',"Raise up to 25 of your fallen soldiers as undead allies until the round ends."],
  ['shatterstone',"Shatterstone",'A','L',"Destroy a chosen crystal before anyone takes it, denying its spell to both armies."],
  ['titans_horn',"Titan's Horn",'A','L',"Summon a giant spectral warrior for 30 s whose sweeping blows hit an area and knock enemy troops back."],
  ['treason_stone',"Treason Stone",'A','L',"After the first 20 s of battle, 20% of surviving enemy troops switch to your side where they stand."],
@@ -1669,7 +1669,7 @@ const REL_ROWS=[
  ['hourglass_of_reversal',"Hourglass of Reversal",'A','L',"Troops killed on both sides in the last 10 s rise where they fell at full health. Generals, MP, charges and crystals unchanged. Not during duels."],
  ['pandoras_box',"Pandora's Box",'A','L',"Three random effects at once from: meteor shower on the enemy, +50% troop damage for 15 s, freeze enemy troops 5 s, 30 undead allies, swap general positions, your general loses 20 HP."],
  ['labyrinth_stone',"Labyrinth Stone",'A','L',"Raise an impassable magic wall at a chosen spot for 15 s. It blocks movement for both armies but not arrows or spells. Can't be placed on generals, troops or crystals."],
- ['dragonlords_sigil',"Dragonlord's Sigil",'A','L',"30% of your surviving non-dragon troops become Dragons until the battle ends, keeping their health. Survivors change back afterwards."],
+ ['dragonlords_sigil',"Dragonlord's Sigil",'A','L',"30% of your surviving non-dragon troops become Dragons until the round ends, keeping their health. Survivors change back afterwards."],
  ['astral_gate',"Astral Gate",'A','L',"Teleport half of your surviving troops to a chosen spot, keeping health and morale. Your general stays put; they wait for new orders."],
  ['chalice_of_discord',"Chalice of Discord",'A','L',"30% of surviving enemy troops attack their own side, general included, for 15 s. They ignore orders and crystals, and both armies can hit them."],
  ['mirror_of_transmutation',"Mirror of Transmutation",'A','L',"Every surviving enemy troop of their strongest type becomes basic infantry for 20 s, losing its abilities but keeping its health. Generals unaffected."],
@@ -2732,11 +2732,55 @@ const LABT=[
    return[queued&&others===pend0&&TAC.sq[0][k].ord==='hold','temporary squad '+(k+1)+': order queued '+!!queued+', now '+(k>=0?TAC.sq[0][k].ord:'none')+'; other squads given it too: '+(others-pend0)];}],
  ['Safeguards','The computer commands its temporary squad like any other',async()=>{await lbBattle({},{});const L=relSpawnTemp(1,active[1].d.troop,30,fg[1].x-4,fg[1].z,5,40,true);const q=TAC.sq[1].find(x=>x.temp),o0=q.ord;
    const got=await lw(()=>q.ai||q.pend||q.ord!==o0,25);const what=q.pend?q.pend.o:q.ord;await lw(()=>!q.pend,6);const x0=q.cx,z0=q.cz;await lsec(4);const tg=L.filter(u=>u.state==='alive'&&u.target).length,mv=Math.hypot(q.cx-x0,q.cz-z0);
-   const same=!got&&q.ord===orders[1]&&TAC.sq[1].filter(x=>!x.temp&&!x.dead&&!x.ai).every(x=>x.ord===q.ord);return[(got&&(mv>1.5||q.ord==='hold')||same)&&tg>0,got?'the computer gave its temporary squad an order: '+what+' ('+(q.ai?'a squad task':'the army order')+'); it moved '+mv.toFixed(1)+', '+tg+' soldiers have targets':'no new orders in 25 s; the temporary squad keeps the army order ('+q.ord+') like the rest, '+tg+' soldiers have targets'];}],
+   /* with no squad task of its own it must follow the army order and be among the squads the computer commands (tacAI's list) */const same=!got&&q.ord===orders[1]&&TAC.sq[1].filter(x=>!x.dead&&x.na>0&&x.st!=='rout').includes(q);return[(got&&(mv>1.5||q.ord==='hold')||same)&&tg>0,got?'the computer gave its temporary squad an order: '+what+' ('+(q.ai?'a squad task':'the army order')+'); it moved '+mv.toFixed(1)+', '+tg+' soldiers have targets':'no new orders in 25 s; the temporary squad keeps the army order ('+q.ord+') like the rest, '+tg+' soldiers have targets'];}],
+ /* ---- Legendary relics (Stage 4a) ---- */
+ ['Legendary','Kills by temporary troops give no XP, charges, berserk meter or kill streaks',async()=>{await lbBattle({},{});const L=relSpawnTemp(0,'inf',10,fg[0].x,fg[0].z,3,30,false);const E=alive[1].filter(u=>!u.temp).slice(0,10);const m0=mp[0],x0=active[0].xp,b0=berserk[0],s0=streak[0],k0=killTally[0];
+   E.forEach((T,i)=>hit(T,999,L[i],false));const dead=E.filter(u=>u.state!=='alive').length;return[dead===10&&mp[0]===m0&&active[0].xp===x0&&berserk[0]===b0&&streak[0]===s0,dead+' killed by summoned troops; charges '+m0.toFixed(2)+'→'+mp[0].toFixed(2)+', XP '+x0+'→'+active[0].xp+', berserk '+b0+'→'+berserk[0]+', streak '+s0+'→'+streak[0]];}],
+ ['Legendary',"Black Sun: enemy troop attacks miss about half the time, your troops are 25% faster",async()=>{await lbBattle({a:'black_sun'},{});const u={side:0,type:'inf'},sp0=relSpd(u);useRelic(0);const sp1=relSpd(u);const T=alive[0].find(x=>!x.temp),A=alive[1][0];let hitN=0;
+   for(let i=0;i<400;i++){T.hp=50;hit(T,0.01,A,false);if(T.hp<50)hitN++;}T.hp=STATS[T.type].hp;const f=hitN/400;return[Math.abs(f-0.5)<0.09&&Math.abs(sp1/sp0-1.25)<0.01,Math.round(f*100)+'% of 400 enemy blows landed; speed ×'+(sp1/sp0).toFixed(2)];}],
+ ['Legendary','Shatterstone destroys the crystal you point at; with nothing there it refuses and is not spent',async()=>{await lbBattle({a:'shatterstone'},{});const sv=SIM;SIM=false;let a,b,spentA;try{aim.valid=true;aim.x=0;aim.z=0;
+   const P=lbCrystal('meteor',6,4,0);aim.x=-6;aim.z=-6;a=RACT.shatterstone(0);spentA=active[0].relSpent;aim.x=6.5;aim.z=4.5;useRelic(0);b=!pups.includes(P);}finally{SIM=sv;}return[!a.ok&&!spentA&&b&&active[0].relSpent,'pointing away: '+a.why+'; on the crystal: destroyed '+b];}],
+ ['Legendary','Shatterstone for the computer: it destroys the crystal the enemy is closer to',async()=>{await lbBattle({},{a:'shatterstone'});const g=fg[0];const near=lbCrystal('meteor',g.x+1,g.z+1,0),far=lbCrystal('heal',fg[1].x-1,fg[1].z,0);const w=relAIWant(1,'shatterstone');useRelic(1);
+   const r=[w>=0.7&&!pups.includes(near)&&pups.includes(far),'want '+w.toFixed(2)+'; crystal by your army destroyed '+!pups.includes(near)+', the one by theirs kept '+pups.includes(far)];lbUncrystal(far);return r;}],
+ ['Legendary','Soul Anchor moves your general to the spot on your half; the other half is refused and the relic kept',async()=>{await lbBattle({a:'soul_anchor'},{});const sv=SIM;SIM=false;let a,b,g=fg[0],x0=g.x;try{aim.valid=true;aim.x=10;aim.z=0;a=RACT.soul_anchor(0);
+   let tx=-12,tz=0;for(let i=0;i<20&&!okGround(tx,tz);i++){tx=R(-20,-6);tz=R(-8,8);}aim.x=tx;aim.z=tz;useRelic(0);b=Math.hypot(g.x-tx,g.z-tz)<0.01;}finally{SIM=sv;}const T=alive[0].length;return[!a.ok&&b&&active[0].relSpent,'enemy half: '+a.why+'; own half: moved '+b];}],
+ ['Legendary','Labyrinth Stone: refused on troops; a 15 s wall blocks soldiers of both sides, then fades',async()=>{await lbBattle({a:'labyrinth_stone'},{});const sv=SIM;SIM=false;let a,ok1=false,ok2=false,W;try{aim.valid=true;const U=alive[0][0];aim.x=U.x;aim.z=U.z;a=RACT.labyrinth_stone(0);
+     let tx=0,tz=0;for(let i=0;i<40;i++){tx=R(-8,8);tz=R(-8,8);const w=relWallAt(tx,tz,0);if(!relWallBlocked(w))break;}aim.x=tx;aim.z=tz;useRelic(0);W=R4S.walls[0];}finally{SIM=sv;}
+   if(W){const u0=alive[0].find(u=>!FLY[u.type]),u1=alive[1].find(u=>!FLY[u.type]);for(const u of[u0,u1]){u.lbx=W.x+(W.x2-W.x1)*0+(-(W.z2-W.z1))/R4.lab.len*2;u.lbz=W.z+(W.x2-W.x1)/R4.lab.len*2;u.x=W.x;u.z=W.z;relWallKeep(u);}ok1=segDist(u0.x,u0.z,W)>W.th/2&&segDist(u1.x,u1.z,W)>W.th/2;}
+   const t0=W?W.t:0;if(W)W.t=1.5;await lsec(2.5);ok2=!R4S.walls.length;return[!a.ok&&!!W&&ok1&&ok2&&Math.abs(t0-R4.lab.t)<0.5,'on troops: '+(a.why||'?')+'; wall raised for '+t0.toFixed(1)+' s; soldiers pushed out '+ok1+'; gone when its time ran out (shortened to 1.5 s for the test) '+ok2];}],
+ ['Legendary','Astral Gate sends half your troops to the spot, where they wait in their own squad',async()=>{await lbBattle({a:'astral_gate'},{});const sv=SIM;SIM=false;let n0=alive[0].length,there=0,tx=0,tz=0;try{for(let i=0;i<20&&!okGround(tx,tz);i++){tx=R(-6,6);tz=R(-6,6);}aim.valid=true;aim.x=tx;aim.z=tz;useRelic(0);}finally{SIM=sv;}
+   there=alive[0].filter(u=>Math.hypot(u.x-tx,u.z-tz)<=R4.gate.spread+0.6).length;const sq=TAC.on?TAC.sq[0].filter(q=>!q.dead&&q.ord==='hold'&&q.m.some(u=>Math.hypot(u.x-tx,u.z-tz)<5)).length:1;return[Math.abs(there-Math.floor(n0*0.5))<=3&&sq>=1,there+' of '+n0+' at the spot; waiting squads '+sq];}],
+ ['Legendary','Chalice of Discord: 30% of the enemy attack their own side for 15 s, then stop',async()=>{await lbBattle({a:'chalice_of_discord'},{});const n=alive[1].length;useRelic(0);const t=alive[1].filter(u=>u.discT>0).length;const H=hit;let own=0;hit=function(T,d,a,r){if(a&&a.side===T.side&&a.discT>0)own++;return H.apply(this,arguments);};
+   try{await lsec(5);}finally{hit=H;}await lsec(11);const left=units.filter(u=>u.discT>0).length;return[Math.abs(t-Math.round(n*0.3))<=1&&own>0&&left===0,t+' of '+n+' turned; '+own+' blows on their own side; still turned after 16 s: '+left];}],
+ ['Legendary','Mirror of Transmutation: the enemy\'s strongest troops become infantry for 20 s, then change back',async()=>{const ek=(GENDEFS.find(d=>d.nat!=='aldmere'&&['kni','cav'].includes(d.troop))||GENDEFS.find(d=>d.troop!=='inf')).key;await lbBattle({a:'mirror_of_transmutation'},{},[['kaelen'],[ek]]);
+   const k=active[1].d.troop,n=alive[1].filter(u=>u.type===k).length;useRelic(0);const ch=alive[1].filter(u=>u.mtType===k&&u.type==='inf').length,t0=Math.max(...units.filter(u=>u.mtType).map(u=>u.mtT));for(const u of units)if(u.mtType)u.mtT=1.5;await lsec(2.5);const back=units.filter(u=>u.side===1&&u.mtType).length,bk=units.filter(u=>u.side===1&&u.state!=='gone'&&u.type===k).length;
+   return[ch>0&&ch>=n-2&&back===0&&Math.abs(t0-R4.transmute.t)<0.5,ch+' of '+n+' '+TROOP[k]+' became infantry for '+t0.toFixed(1)+' s (timer shortened to 1.5 s to test the end): still changed '+back+', '+TROOP[k]+' again '+bk];}],
+ ['Legendary','Hourglass of Reversal: the permanent dead of the last 10 s on both sides rise; temporary troops never do',async()=>{await lbBattle({a:'hourglass_of_reversal'},{});const p0=permN(0),p1=permN(1);const T=relSpawnTemp(0,'inf',5,fg[0].x,fg[0].z,2,30,false);
+   for(const u of alive[0].filter(u=>!u.temp).slice(0,12))kill(u,u.x,u.z,1,0);for(const u of alive[1].slice(0,6))kill(u,u.x,u.z,1,0);for(const u of T)kill(u,u.x,u.z,1,0);await lsec(1);useRelic(0);await lsec(0.2);
+   const t=units.filter(u=>u.side===0&&u.temp&&u.state==='alive').length;return[permN(0)>=p0-1&&permN(1)>=p1-1&&t===0,'yours '+p0+'→'+(p0-12)+'→'+permN(0)+', theirs '+p1+'→'+(p1-6)+'→'+permN(1)+', temporary risen '+t];}],
+ ['Legendary','Soul Exchange swaps HP percentages below 25%, once per battle',async()=>{await lbBattle({p:'soul_exchange'},{});const a=active[0],e=active[1];e.hp=e.d.hp*0.9;a.hp=a.d.hp*0.2;await lsec(0.3);const pa=a.hp/a.d.hp,pe=e.hp/e.d.hp;a.hp=a.d.hp*0.1;await lsec(0.3);
+   return[Math.abs(pa-0.9)<0.02&&Math.abs(pe-0.2)<0.02&&a.hp/a.d.hp<0.15,'yours '+Math.round(pa*100)+'%, theirs '+Math.round(pe*100)+'%; a second drop is not swapped ('+Math.round(a.hp/a.d.hp*100)+'%)'];}],
+ ['Legendary','Soul Exchange on a killing blow: it saves him half the time (forced roll)',async()=>{await lbBattle({p:'soul_exchange'},{});const a=active[0],e=active[1];e.hp=e.d.hp;a.hp=1;const MR=Math.random;let alive1;try{Math.random=()=>0.2;generalHit(fg[0],999,null);alive1=!fg[0].dead;}finally{Math.random=MR;}
+   return[alive1&&a.hp>a.d.hp*0.9&&e.hp<=e.d.hp*0.05+1,'roll 0.2: lives at '+Math.round(a.hp)+' HP, enemy at '+Math.round(e.hp)+' HP'];}],
+ ['Legendary','Crown of the Fallen King: below 10% HP, +50% damage and defense and no morale loss for 15 s',async()=>{await lbBattle({p:'crown_of_the_fallen_king'},{});const a=active[0];a.hp=a.d.hp*0.05;await lsec(0.3);const on=relT(0,'cfk'),atk=relMulAtk3(0,1),def=relMulDef3(0);const m=morale[0];morale[0]=0.05;await lsec(0.2);const held=morale[0]>=m-0.01;
+   return[on&&atk>=0.5&&def>=0.5&&held,'active '+on+', damage +'+Math.round(atk*100)+'%, defense +'+Math.round(def*100)+'%, morale held '+held];}],
+ ['Legendary','Soulbound Standard: a killing blow costs 25 troops instead, back to 25% HP',async()=>{await lbBattle({p:'soulbound_standard'},{});const a=active[0],p0=permN(0);generalHit(fg[0],9999,null);await lsec(0.2);
+   return[!fg[0].dead&&Math.abs(a.hp-a.d.hp*0.25)<1&&p0-permN(0)>=25&&p0-permN(0)<=27,'alive '+!fg[0].dead+' at '+Math.round(a.hp)+' HP, troops '+p0+'→'+permN(0)];}],
+ ['Legendary','Worldbreaker Seal: below 10% of your troops, 30% of the enemy are destroyed (no rewards for those kills)',async()=>{await lbBattle({p:'worldbreaker_seal'},{});const e0=alive[1].length,L=alive[0].filter(u=>!u.temp);const x0=active[0].xp,m0=mp[0];NOREW++;try{for(const u of L.slice(0,Math.ceil(L.length*0.92)))kill(u,u.x,u.z,1,0);}finally{NOREW--;}
+   const x1=active[0].xp;await lsec(0.3);const lost=e0-alive[1].length;return[Math.abs(lost-Math.round(e0*0.3))<=2&&active[0].xp===x1,lost+' of '+e0+' enemy soldiers destroyed; your XP '+x1+'→'+active[0].xp];}],
+ ['Legendary','Blackthorn Covenant: one enemy spell killing a quarter of your troops costs their general 20 HP and 8 MP',async()=>{await lbBattle({p:'blackthorn_covenant'},{});const e=active[1];e.hp=e.d.hp;e.mp=mpCap(e);const h=e.hp,m=mpNow(e);relThornCast(1);const L=alive[0].filter(u=>!u.temp),n=Math.ceil(L.length*0.27);
+   SPK++;try{for(const u of L.slice(0,n))kill(u,u.x,u.z,1,0);}finally{SPK--;}return[Math.abs(h-e.hp-20)<0.01&&Math.abs(m-mpNow(e)-Math.min(m,8))<0.01,'enemy HP '+Math.ceil(h)+'→'+Math.ceil(e.hp)+', MP '+m.toFixed(1)+'→'+mpNow(e).toFixed(1)];}],
+ ['Legendary','Shattered Aegis: the first attacking crystal the enemy takes cannot hurt your army or general for 20 s',async()=>{await lbBattle({p:'shattered_aegis'},{});const H=hit,GH=generalHit;let dmg=0;hit=function(T,d,a,r){const b=T.hp;const v=H.apply(this,arguments);if(T.side===0&&CRYS>0&&T.hp<b)dmg++;return v;};
+   generalHit=function(g,d,a){const b=g.rec?g.rec.hp:0;const v=GH.apply(this,arguments);if(g.side===0&&CRYS>0&&g.rec&&g.rec.hp<b)dmg++;return v;};const g=fg[0];const P=lbCrystal('meteor',fg[1].x,fg[1].z,0);try{claimPU(P,1);await lsec(6);}finally{hit=H;generalHit=GH;}
+   return[relT(0,'aegis')&&dmg===0,'immune '+relT(0,'aegis')+', crystal hits that hurt your side: '+dmg];}],
+ ['Legendary','Phoenix Down: below 25% of your troops, 30% of those lost this round return',async()=>{await lbBattle({p:'phoenix_down'},{});const L=alive[0].filter(u=>!u.temp),n=Math.ceil(L.length*0.8);for(const u of L.slice(0,n))kill(u,u.x,u.z,1,0);const p1=permN(0);await lsec(0.3);const back=permN(0)-p1;
+   return[Math.abs(back-Math.floor(n*0.3))<=2,n+' lost, '+back+' returned'];}],
+ ['Legendary','Nothing from these relics carries into the next round: walls, turned and changed soldiers, the dead list',async()=>{await lbBattle({a:'labyrinth_stone'},{a:'chalice_of_discord'});useRelic(0);useRelic(1);await lsec(0.5);for(const u of alive[1].slice())kill(u,u.x,u.z,1,0);await lw(()=>phase==='select'||phase==='fight'&&engT<2||phase==='over',30);await lw(()=>phase==='fight',30);
+   const bad=units.filter(u=>u.discT>0||u.mtType||u.retal).length;return[bad===0&&!R4S.walls.length&&R4S.dead[0].length+R4S.dead[1].length<5,'leftover soldiers '+bad+', walls '+R4S.walls.length+', dead list '+(R4S.dead[0].length+R4S.dead[1].length)];}],
  ['Safeguards','Killing temporary troops gives no charges, XP, berserk or relic counts; illusions cannot kill',async()=>{await lbBattle({p:'gravekeepers_tally'},{p:'last_laugh'});const L=relSpawnTemp(1,'inf',20,0,0,4,20,true);const m0=mp[0],x0=active[0].xp,b0=berserk[0],g0=R3S.grave[0];relSpellCast(0);
    for(const u of L)hit(u,99,alive[0][0],false);for(const u of L)if(u.state==='alive')kill(u,u.x,u.z,1,0);const I=relSpawnTemp(1,'inf',1,0,0,1,20,true)[0],T=alive[0][5],h=T.hp;hit(T,99,I,false);
    return[mp[0]===m0&&active[0].xp===x0&&berserk[0]===b0&&R3S.grave[0]===g0&&!relT(1,'laugh')&&T.hp===h,'charges '+m0.toFixed(2)+'→'+mp[0].toFixed(2)+', XP '+x0+'→'+active[0].xp+', berserk '+b0+'→'+berserk[0]+', Gravekeeper '+g0+'→'+R3S.grave[0]+', Last Laugh '+relT(1,'laugh')+', an illusion\'s blow: HP '+h+'→'+T.hp];}]];
-async function labRunAll(only){if(LABRUN.on||state!=='title')return;LABRUN.on=true;LABRUN.res=[];const LT=only?LABT.filter(t=>new RegExp(only,'i').test(t[1])):LABT;LABRUN.n=LT.length;const P=$('labP');if(P)P.hidden=true;$('skirm').hidden=true;
+async function labRunAll(only){if(LABRUN.on||state!=='title')return;LABRUN.on=true;LABRUN.res=[];const LT=only?LABT.filter(t=>new RegExp(only,'i').test(t[0]+': '+t[1])):LABT;LABRUN.n=LT.length;const P=$('labP');if(P)P.hidden=true;$('skirm').hidden=true;
   for(let i=0;i<LT.length;i++){const [sec,name,fn]=LT[i];LABRUN.i=i;LABRUN.cur=name;showBanner('Battle test '+(i+1)+' of '+LT.length+': '+name);let o;
     try{o=await fn();}catch(e){o=[false,'error: '+e.message];DE4LOG.err(e,'battle test '+name);}LABRUN.res.push({sec,name,ok:!!o[0],got:o[1]});}
   LABRUN.on=false;LABRUN.noAI=false;LABRUN.at=new Date().toLocaleTimeString();try{if(SIM)simLeave();else if(state!=='title')backToTitle();}catch(e){}
@@ -3174,6 +3218,150 @@ function relMimicUse(s){if(!relW(s,'mimics_eye')||!active[1-s])return;const et=a
   showBanner(active[s].d.short+' mimics '+ab.n+'!',s===1);if(LAB.on)labNote(active[s],'p3mimic','Copied ability',true,ab.n+' alongside his own (×'+(ab.dmg||1)+' damage, ×'+(ab.spd||1)+' speed)');}
 const relMimDmg=s=>R3S.mimT[s]>0&&R3S.mimic[s]?(ABIL[R3S.mimic[s]].dmg||1)-1:0;
 const relMimSpd=s=>R3S.mimT[s]>0&&R3S.mimic[s]?(ABIL[R3S.mimic[s]].spd||1)-1:0;
+/* ================= RELICS · STAGE 4a: the first Legendary relics (Build 204) =================
+   Rules for every Legendary from here on:
+   - Kills made by temporary troops (summons, illusions, undead, spectral troops) and by soldiers turned against their own side give no
+     XP, no spell charges, no berserk meter and no kill streaks, and count for no relic.
+   - Resurrection only ever brings back permanent soldiers who died this round; temporary troops never return.
+   - "Until the battle ends" means until the current general's round ends.
+   Every number lives in R4. */
+const R4={bsun:{t:20,miss:0.5,spd:0.25},anchor:{},lab:{t:15,len:10,th:1.2,clear:1.6},gate:{share:0.5,spread:4},
+  discord:{share:0.30,t:15,look:12},transmute:{t:20},reversal:{t:10},
+  soulx:{below:0.25,lethal:0.5},cfk:{below:0.10,dmg:0.50,def:0.50,t:15},soulbound:{n:25,hp:0.25},world:{below:0.10,share:0.30},
+  thorn:{share:0.25,hp:20,mp:8,win:8},aegis:{t:20},phoenix:{below:0.25,share:0.30}};
+const R4A_IDS=['black_sun','shatterstone','soul_anchor','labyrinth_stone','astral_gate','chalice_of_discord','mirror_of_transmutation','hourglass_of_reversal',
+  'soul_exchange','crown_of_the_fallen_king','soulbound_standard','worldbreaker_seal','blackthorn_covenant','shattered_aegis','phoenix_down'];
+for(const id of R4A_IDS)if(REL[id])REL[id].impl=true;
+const R4S={dead:[[],[]],walls:[],cfkM:[0,0],thorn:[null,null],aegisUsed:[false,false]};
+let KBYT=false,NOREW=0;/* the current blow comes from a soldier whose kills give no rewards; NOREW>0: relic kills give none either */
+const noRew=()=>KBYT||NOREW>0;
+/* ---------- the dead of this round (permanent soldiers only), for resurrection ---------- */
+function relLogDeath(u){if(state!=='battle'||u.temp||u.illu||u.sacr)return;R4S.dead[u.side].push({u,type:u.mtType||u.oType||u.type,x:u.x,z:u.z,t:engT});}
+function relNewSquad(s,L,x,z,temp){if(!L.length||!TAC.on||!TAC.sq[s])return;const set=new Set(L);for(const q of TAC.sq[s])q.m=q.m.filter(u=>!set.has(u));const k=TAC.sq[s].length;
+  TAC.sq[s].push({k,side:s,m:L,n0:L.length,na:L.length,cx:x,cz:z,fx:s?-1:1,fz:0,coh:100,mor:80,st:'ok',routT:0,rallied:false,ord:orders[s],pend:null,lock:0,goal:null,ftgt:null,fl:null,flT:0,tgt:null,
+    chg:{d:0,p:0,win:0,pw:0},rec:0,cyc:0,cdur:0,sup:0,hid:false,still:0,amb:0,contactT:-9,sp:0,role:'line',flankT:0,surT:0,dead:false,temp:!!temp});for(const u of L){u.sqd=k;u.hid=false;}tacLayout();try{tacMarkers(true);}catch(e){}}
+/* bring dead permanent soldiers back where they fell, at full health; returns how many rose */
+function relRevive(s,recs){const L=[];for(const D of recs){const u=D.u;if(!u||u.temp||u.illu||u.side!==s||!(u.state==='gone'||u.state==='dying'))continue;
+    Object.assign(u,{type:D.type,hs:-1,state:'alive',hp:STATS[D.type].hp,dodgeT:0,cd:R(0.3,1),atk:0,moving:false,y:0,vy:0,vx:0,vz:0,t:0,target:null,retarget:0,vis:true,sacr:false,psT:0,frzT:0,kbT:0,lureT:0,stone:false,oType:null,mtType:null,discT:0,wall:0});
+    u.x=D.x;u.z=D.z;if(!FLY[u.type]&&solid(u.x,u.z)){const g=fg[s];u.x=g.x+R(-2,2);u.z=g.z+R(-2,2);}L.push(u);if(L.length%3===0)spawn({x:u.x,y:Hb(u.x,u.z)+0.6,z:u.z,tex:T_SPARK,w:0.8,h:0.8,life:0.7,vy:2,blink:true});}
+  const set=new Set(L);R4S.dead[s]=R4S.dead[s].filter(D=>!set.has(D.u));if(L.length){const c=centroid(L,fg[s]);relNewSquad(s,L,c.x,c.z,false);}return L.length;}
+const relAimPt=(s,why)=>{if(s===0&&!SIM){if(!aim.valid)return{why};return{x:aim.x,z:aim.z};}return null;};
+const ownHalf=(s,x)=>s===0?x<=0.5:x>=-0.5;
+const okGround=(x,z)=>x>-FW/2+1.5&&x<FW/2-1.5&&z>-FD/2+2&&z<FD/2-2&&!solid(x,z);
+/* ---------- Active relics ---------- */
+Object.assign(RACT,{
+  black_sun(s){RT[s].bsun=R4.bsun.t;return{ok:true,msg:'an eclipse for '+R4.bsun.t+' s: enemy troop attacks miss half the time, your troops move 25% faster'};},
+  shatterstone(s){if(!pups.length)return{ok:false,why:'there is no crystal on the field'};let p=null;const A=relAimPt(s,'point at the crystal to destroy');
+    if(A&&A.why)return{ok:false,why:A.why};if(A){let bd=7;for(const q of pups){const d=Math.hypot(q.x-A.x,q.z-A.z);if(d<bd){bd=d;p=q;}}if(!p)return{ok:false,why:'point at a crystal (none close enough to the cursor)'};}
+    else p=relAICrystal(s);if(!p)return{ok:false,why:'no crystal worth destroying'};relShatter(p);return{ok:true,msg:'the '+(PU[p.k]?PU[p.k].n:'crystal')+' is destroyed before anyone can take it'};},
+  soul_anchor(s){const g=fg[s];if(!okGen(g))return{ok:false,why:'your general must be on the field'};let x,z;const A=relAimPt(s,'point at a spot on your half of the field');if(A&&A.why)return{ok:false,why:A.why};
+    if(A){x=A.x;z=A.z;}else{const P=relSafeSpot(s);if(!P)return{ok:false,why:'nowhere safe to go'};x=P.x;z=P.z;}
+    if(!ownHalf(s,x))return{ok:false,why:'the spot must be on your own half of the field'};if(!okGround(x,z))return{ok:false,why:'your general cannot stand there'};
+    for(let i=0;i<14;i++)spawn({x:g.x+R(-0.8,0.8),y:Hb(g.x,g.z)+R(0.2,2.4),z:g.z+R(-0.8,0.8),tex:T_SPARK,w:0.5,h:0.5,life:0.6,vy:2,blink:true});g.x=x;g.z=z;g.burst=0;
+    for(let i=0;i<14;i++)spawn({x:x+R(-0.8,0.8),y:Hb(x,z)+R(0.2,2.4),z:z+R(-0.8,0.8),tex:T_SPARK,w:0.5,h:0.5,life:0.6,vy:-1,blink:true});return{ok:true,msg:active[s].d.short+' vanishes and reappears; his troops hold where they are'};},
+  labyrinth_stone(s){let x,z;const A=relAimPt(s,'point at the spot for the wall');if(A&&A.why)return{ok:false,why:A.why};if(A){x=A.x;z=A.z;}else{const P=relAIWallSpot(s);if(!P)return{ok:false,why:'no useful place for a wall'};x=P.x;z=P.z;}
+    const W=relWallAt(x,z,s);const bad=relWallBlocked(W);if(bad)return{ok:false,why:bad};R4S.walls.push(W);relWallMesh(W);return{ok:true,msg:'a magic wall rises for '+R4.lab.t+' s'};},
+  astral_gate(s){let x,z;const A=relAimPt(s,'point at the spot your troops should appear');if(A&&A.why)return{ok:false,why:A.why};if(A){x=A.x;z=A.z;}else{const P=relAIGateSpot(s);if(!P)return{ok:false,why:'no good place to send troops'};x=P.x;z=P.z;}
+    if(!okGround(x,z))return{ok:false,why:'troops cannot stand there'};const L=alive[s].filter(u=>u.state==='alive'&&!u.wall);const n=Math.floor(L.length*R4.gate.share);if(n<1)return{ok:false,why:'too few troops to send'};
+    /* whole squads first, so formations aren't torn in half */
+    let pick=[];const SQ=TAC.on?(TAC.sq[s]||[]).filter(q=>!q.dead):[];if(SQ.length){for(const q of SQ.slice().sort(()=>Math.random()-0.5)){const m=q.m.filter(u=>u.state==='alive'&&!u.wall);if(pick.length+m.length<=n)pick=pick.concat(m);if(pick.length>=n)break;}}
+    if(pick.length<n){const have=new Set(pick);for(const u of L){if(pick.length>=n)break;if(!have.has(u))pick.push(u);}}
+    for(const u of pick){const a=R(0,6.283),r=Math.sqrt(Math.random())*R4.gate.spread;let nx=clamp(x+Math.cos(a)*r,-FW/2+1,FW/2-1),nz=clamp(z+Math.sin(a)*r,-FD/2+1.5,FD/2-1.5);if(!FLY[u.type]&&solid(nx,nz)){nx=x;nz=z;}
+      u.x=nx;u.z=nz;u.vx=0;u.vz=0;u.target=null;u.retarget=0;if(Math.random()<0.3)spawn({x:u.x,y:Hb(u.x,u.z)+0.6,z:u.z,tex:T_SPARK,w:0.6,h:0.6,life:0.5,vy:1.5,blink:true});}
+    /* those who went through form their own squad, waiting for orders */
+    if(TAC.on){const temps=pick.filter(u=>u.temp),perm=pick.filter(u=>!u.temp);relNewSquad(s,perm,x,z,false);relNewSquad(s,temps,x,z,true);const S=TAC.sq[s];for(const q of S.slice(-2))if(q.m.some(u=>pick.includes(u))){q.ord='hold';q.pend=null;}}
+    return{ok:true,msg:pick.length+' soldiers step through the gate and wait for orders'};},
+  chalice_of_discord(s){const o=1-s,L=alive[o].filter(u=>u.state==='alive'&&!u.wall&&!u.illu&&!(u.discT>0));const n=Math.round(L.length*R4.discord.share);if(n<1)return{ok:false,why:'no enemy soldiers to turn'};
+    L.sort(()=>Math.random()-0.5);for(let i=0;i<n;i++){const u=L[i];u.discT=R4.discord.t;u.target=null;u.dT=null;}return{ok:true,msg:n+' enemy soldiers turn on their own side for '+R4.discord.t+' s'};},
+  mirror_of_transmutation(s){const o=1-s,tot={};for(const u of alive[o])if(u.state==='alive'&&!u.mtType&&u.type!=='inf')tot[u.type]=(tot[u.type]||0)+STATS[u.type].hp*STATS[u.type].dmg/STATS[u.type].cd;
+    const k=Object.keys(tot).sort((a,b)=>tot[b]-tot[a])[0];if(!k)return{ok:false,why:'the enemy has nothing stronger than infantry'};let n=0;
+    for(const u of alive[o]){if(u.state!=='alive'||u.type!==k||u.mtType)continue;if(FLY[k]&&solid(u.x,u.z))continue;const f=u.hp/STATS[k].hp;u.mtType=k;u.type='inf';u.hp=Math.max(0.5,f*STATS.inf.hp);u.hs=-1;u.mtT=R4.transmute.t;n++;}
+    return n?{ok:true,msg:n+' enemy '+(TROOP[k]||k)+' become plain infantry for '+R4.transmute.t+' s'}:{ok:false,why:'no '+(TROOP[k]||k)+' can be changed right now'};},
+  hourglass_of_reversal(s){const L=[[],[]];for(let q=0;q<2;q++)L[q]=R4S.dead[q].filter(D=>engT-D.t<=R4.reversal.t);if(!L[0].length&&!L[1].length)return{ok:false,why:'no one has fallen in the last '+R4.reversal.t+' s'};
+    const a=relRevive(s,L[s]),b=relRevive(1-s,L[1-s]);return{ok:true,msg:'time turns back: '+a+' of yours and '+b+' of theirs rise where they fell'};}});
+/* ---------- helpers for the actives ---------- */
+function relShatter(p){battle.remove(p.sp);battle.remove(p.pad);if(p.sp.traverse)freeOrb(p);if(p.L)p.L.intensity=0;spawn({x:p.x,y:Hb(p.x,p.z)+1.5,z:p.z,frames:EXPLO,w:3.5,h:3.5,life:0.5,grow:0.6});
+  for(let i=0;i<20;i++)spawn({x:p.x+R(-1,1),y:Hb(p.x,p.z)+R(0.5,2),z:p.z+R(-1,1),vx:R(-5,5),vz:R(-5,5),vy:R(2,6),tex:T_SPARK,w:0.4,h:0.4,life:R(0.4,0.9)});const i=pups.indexOf(p);if(i>=0)pups.splice(i,1);sfx('boom');}
+/* the computer destroys the crystal the enemy is about to reach first, or the strongest one nearer the enemy */
+function relAICrystal(s){const o=1-s;let best=null,bv=0;for(const p of pups){let a=1e9,b=1e9;for(const u of alive[s])a=Math.min(a,Math.hypot(u.x-p.x,u.z-p.z));for(const u of alive[o])b=Math.min(b,Math.hypot(u.x-p.x,u.z-p.z));
+    const v=(b<a?2:0.3)*(PU[p.k]&&PU[p.k].legend?2:1)/(1+b*0.1);if(b<a&&v>bv){bv=v;best=p;}}return best;}
+function relSafeSpot(s){const o=1-s,dir=s?1:-1;let best=null,bv=-1;for(let i=0;i<24;i++){const x=dir*R(FW*0.15,FW*0.45),z=R(-FD/2+4,FD/2-4);if(!okGround(x,z))continue;let d=1e9;for(const u of alive[o])d=Math.min(d,Math.hypot(u.x-x,u.z-z));if(d>bv){bv=d;best={x,z};}}return best;}
+function relWallAt(x,z,s){const g=fg[s],o=1-s,e=relCluster(o);let ax=1,az=0;if(e&&g){const dx=e.x-g.x,dz=e.z-g.z,d=Math.hypot(dx,dz)||1;ax=dx/d;az=dz/d;}
+  /* the wall runs across the line between the armies */
+  const px=-az,pz=ax,h=R4.lab.len/2;return{x,z,x1:x-px*h,z1:z-pz*h,x2:x+px*h,z2:z+pz*h,th:R4.lab.th,t:R4.lab.t,s,mesh:null};}
+const segDist=(x,z,W)=>{const vx=W.x2-W.x1,vz=W.z2-W.z1,L2=vx*vx+vz*vz||1;let t=((x-W.x1)*vx+(z-W.z1)*vz)/L2;t=clamp(t,0,1);return Math.hypot(x-(W.x1+vx*t),z-(W.z1+vz*t));};
+function relWallBlocked(W){const r=W.th/2+R4.lab.clear*0.5;for(const g of fg)if(g.rec&&!g.dead&&segDist(g.x,g.z,W)<r+0.6)return'it would land on a general';
+  for(const u of units)if(u.state==='alive'&&segDist(u.x,u.z,W)<r)return'it would land on troops';for(const p of pups)if(segDist(p.x,p.z,W)<r+1)return'it would land on a crystal';
+  if(!okGround(W.x,W.z))return'it cannot stand there';return null;}
+function relWallMesh(W){try{const L=Math.hypot(W.x2-W.x1,W.z2-W.z1),m=new THREE.Mesh(new THREE.BoxGeometry(L,2.6,W.th),new THREE.MeshBasicMaterial({color:0x8a5cff,transparent:true,opacity:0.55,depthWrite:false}));
+  m.position.set(W.x,Hb(W.x,W.z)+1.3,W.z);m.rotation.y=-Math.atan2(W.z2-W.z1,W.x2-W.x1);battle.add(m);W.mesh=m;}catch(e){}}
+/* anything inside a wall goes back to where it stood last frame: troops, generals, flyers, both armies */
+function relWallKeep(e){if(!R4S.walls.length){e.lbx=e.x;e.lbz=e.z;return;}for(const W of R4S.walls)if(segDist(e.x,e.z,W)<W.th/2+0.35){if(e.lbx!=null&&segDist(e.lbx,e.lbz,W)>=W.th/2+0.35){e.x=e.lbx;e.z=e.lbz;}else{const vx=W.x2-W.x1,vz=W.z2-W.z1,L=Math.hypot(vx,vz)||1,nx=-vz/L,nz=vx/L,sd=(e.x-W.x)*nx+(e.z-W.z)*nz>=0?1:-1;e.x+=nx*sd*0.2;e.z+=nz*sd*0.2;}if(e.vx!=null){e.vx*=0.2;e.vz*=0.2;}return;}e.lbx=e.x;e.lbz=e.z;}
+/* the computer raises its wall between the nearest enemy squad and its own general, if that squad is coming for him */
+function relAIWallSpot(s){const g=fg[s];if(!okGen(g))return null;const o=1-s;const S=(TAC.sq[o]||[]).filter(q=>!q.dead&&q.na>3);let best=null,bd=1e9;for(const q of S){const d=Math.hypot(q.cx-g.x,q.cz-g.z);if(d<bd){bd=d;best=q;}}
+  if(!best){const c=relCluster(o);if(!c)return null;best={cx:c.x,cz:c.z};bd=Math.hypot(c.x-g.x,c.z-g.z);}if(bd<5||bd>22)return null;for(const f of[0.45,0.55,0.35,0.65]){const x=g.x+(best.cx-g.x)*f,z=g.z+(best.cz-g.z)*f;const W=relWallAt(x,z,s);if(!relWallBlocked(W))return{x,z};}return null;}
+/* the computer sends half its army behind the enemy general, or onto a crystal the enemy is near */
+function relAIGateSpot(s){const o=1-s,e=fg[o];if(okGen(e)){const dir=o?1:-1;for(const k of[4,6,3]){const x=e.x+dir*k,z=e.z+R(-2,2);if(okGround(x,z))return{x,z};}}const c=relCluster(o);if(c&&okGround(c.x,c.z))return c;return null;}
+const R4_AI={black_sun:(s)=>relEngaged(s)>0.2&&relEngaged(1-s)>0.2?0.85:0,
+  shatterstone:(s)=>relAICrystal(s)?0.85:0,
+  soul_anchor:(s,r)=>{const g=fg[s];if(!okGen(g))return 0;let n=0;for(const u of alive[1-s])if(Math.hypot(u.x-g.x,u.z-g.z)<5)n++;return r.hp<r.d.hp*0.4&&n>=4&&relSafeSpot(s)?0.9:0;},
+  labyrinth_stone:(s,r)=>r.hp<r.d.hp*0.6&&relAIWallSpot(s)?0.8:0,
+  astral_gate:(s,r,e)=>okGen(fg[1-s])&&e&&e.hp<e.d.hp*0.6&&alive[s].length>20&&relAIGateSpot(s)?0.8:0,
+  chalice_of_discord:(s)=>alive[1-s].length>=20&&relEngaged(1-s)>0.15?0.85:0,
+  mirror_of_transmutation:(s)=>{const o=1-s;let n=0;for(const u of alive[o])if(u.type!=='inf'&&!u.mtType)n++;return n>=15&&relEngaged(s)>0.1?0.85:0;},
+  hourglass_of_reversal:(s)=>{const a=R4S.dead[s].filter(D=>engT-D.t<=R4.reversal.t).length,b=R4S.dead[1-s].filter(D=>engT-D.t<=R4.reversal.t).length;return a>=8&&a>=b*1.5?0.9:0;}};
+Object.assign(R3_AI,R4_AI);
+/* ---------- effects inside the battle code ---------- */
+const relAtk4=s=>relT(s,'cfk')?R4.cfk.dmg:0,relDef4=s=>relT(s,'cfk')?R4.cfk.def:0,relSpd4=s=>relT(s,'bsun')?R4.bsun.spd:0;
+/* Chalice of Discord: turned soldiers hunt their own side; anyone they strike fights back */
+function relDiscord(u,dt,st){const s=u.side;if(!(u.discT>0)){u.dT=null;return false;}
+  if(!u.dT||u.dT.state!=='alive'||u.dT===u||(u.dRe=(u.dRe||0)-dt)<=0){u.dRe=0.6;let best=null,bd=R4.discord.look;for(const v of alive[s]){if(v===u||v.state!=='alive'||v.discT>0)continue;const d=Math.abs(v.x-u.x)+Math.abs(v.z-u.z);if(d<bd){bd=d;best=v;}}
+    const G=fg[s];if(okGen(G)&&Math.hypot(G.x-u.x,G.z-u.z)<bd*0.8)best=G;u.dT=best;}
+  const T=u.dT;if(!T){u.vx*=0.5;u.vz*=0.5;return true;}const d=Math.hypot(T.x-u.x,T.z-u.z),rg=RANGED[u.type]?st.rng:st.rng+0.3;u.atk=Math.max(0,u.atk-dt);u.cd-=dt;
+  if(d<=rg){u.vx*=0.4;u.vz*=0.4;if(u.cd<=0){u.cd=st.cd*R(0.8,1.25);u.atk=0.25;if(T.rec)generalHit(T,st.dmg*0.45,u);else hit(T,st.dmg,u);}}else{const sp=st.spd*terrSpd(u,u.type);u.vx=(T.x-u.x)/d*sp;u.vz=(T.z-u.z)/d*sp;}
+  if(Math.random()<dt*1.5)spawn({x:u.x,y:Hb(u.x,u.z)+1.3,z:u.z,tex:T_SPARK,w:0.3,h:0.3,life:0.4,vy:0.5});return true;}
+function relRetaliate(u,dt,st){const T=u.retal;if(!T||T.state!=='alive'||!(T.discT>0)){u.retal=null;return false;}const d=Math.hypot(T.x-u.x,T.z-u.z);if(d>4){u.retal=null;return false;}
+  const rg=RANGED[u.type]?st.rng:st.rng+0.3;u.atk=Math.max(0,u.atk-dt);u.cd-=dt;if(d<=rg){u.vx*=0.4;u.vz*=0.4;if(u.cd<=0){u.cd=st.cd*R(0.8,1.25);u.atk=0.25;hit(T,st.dmg,u);}}else{const sp=st.spd*terrSpd(u,u.type);u.vx=(T.x-u.x)/d*sp;u.vz=(T.z-u.z)/d*sp;}return true;}
+/* thresholds and timers, every frame of the fight, the pursuit and the duel */
+function relTick4(dt){if(state!=='battle')return;const inField=phase==='fight'||phase==='pursuit';
+  for(let s=0;s<2;s++){const r=active[s],o=1-s;if(!r)continue;
+    if(relW(s,'soul_exchange')&&r.hp>0&&r.hp<r.d.hp*R4.soulx.below&&(inField||phase==='duel'))relSoulX(s,false);
+    if(!inField)continue;
+    if(phase==='fight'&&relW(s,'crown_of_the_fallen_king')&&r.hp>0&&r.hp<r.d.hp*R4.cfk.below&&relOnce(r,'cfk')){RT[s].cfk=R4.cfk.t;R4S.cfkM[s]=morale[s];for(const sq of TAC.sq[s]||[])if(!sq.dead)sq.cfkM=sq.mor;
+      showBanner(r.d.short+"'s men will not let their king fall!",s===1);sfx('horn');if(LAB.on)labNote(r,'p4cfk','Last stand',true,'+50% damage, +50% defense, no morale loss for '+R4.cfk.t+' s');}
+    if(relT(s,'cfk')){morale[s]=Math.max(morale[s],R4S.cfkM[s]);for(const sq of TAC.sq[s]||[])if(!sq.dead&&sq.cfkM!=null){sq.mor=Math.max(sq.mor,sq.cfkM);if(sq.st==='rout')sq.st='ok';}}
+    if(phase==='fight'&&relW(s,'worldbreaker_seal')&&R3S.start[s]>0&&permN(s)<R3S.start[s]*R4.world.below&&relOnce(r,'world')){const L=alive[o].filter(u=>u.state==='alive'&&!u.wall);const n=Math.round(L.length*R4.world.share);L.sort(()=>Math.random()-0.5);
+      NOREW++;try{for(let i=0;i<n;i++){const u=L[i];if(u.state==='alive')kill(u,u.x,u.z,4,5);}}finally{NOREW--;}showBanner('The Worldbreaker Seal shatters '+active[o].d.short+"'s ranks!",s===1);sfx('boom');if(LAB.on)labNote(r,'p4world','Worldbreaker',true,n+' of '+L.length+' enemy soldiers destroyed');}
+    if(phase==='fight'&&relW(s,'phoenix_down')&&R3S.start[s]>0&&permN(s)<R3S.start[s]*R4.phoenix.below&&relOnce(r,'phxd')){const D=R4S.dead[s].slice().sort(()=>Math.random()-0.5),k=Math.floor(D.length*R4.phoenix.share),n=relRevive(s,D.slice(0,k));
+      showBanner(n+' of '+r.d.short+"'s fallen rise from the ashes!",s===1);sfx('lvlup');if(LAB.on)labNote(r,'p4phxd','Phoenix Down',true,n+' of '+D.length+' fallen this round returned');}}
+  /* timers run in every phase of the round */
+  for(const u of units){if(u.discT>0){u.discT-=dt;if(u.discT<=0){u.discT=0;u.dT=null;u.target=null;}}if(u.mtType){u.mtT-=dt;if(u.mtT<=0||u.state==='gone')relUntransmute(u);}}
+  for(const W of R4S.walls){W.t-=dt;if(W.mesh){W.mesh.material.opacity=0.35+0.2*Math.sin(engT*6);if(W.t<1)W.mesh.material.opacity*=W.t;}}
+  for(const W of R4S.walls)if(W.t<=0&&W.mesh){battle.remove(W.mesh);W.mesh=null;}R4S.walls=R4S.walls.filter(W=>W.t>0);
+  if(inField)for(const g of fg)if(g.rec&&!g.dead)relWallKeep(g);}
+function relUntransmute(u){if(!u.mtType)return;const f=u.hp/STATS.inf.hp;u.type=u.mtType;u.hp=Math.max(0.5,f*STATS[u.type].hp);u.mtType=null;u.mtT=0;u.hs=-1;}
+/* Soul Exchange: below 25% HP (or, half the time, on a killing blow) swap HP percentages with a healthier enemy general */
+function relSoulX(s,lethal){const r=active[s],e=active[1-s];if(!r||!e||!relW(s,'soul_exchange')||(r.relO&&r.relO.soulx))return false;const pe=e.hp/e.d.hp,pr=Math.max(0,r.hp)/r.d.hp;if(pe<=pr)return false;
+  if(lethal&&Math.random()>=R4.soulx.lethal){relOnce(r,'soulx');return false;}relOnce(r,'soulx');r.hp=Math.max(1,pe*r.d.hp);e.hp=Math.max(1,pr*e.d.hp);
+  showBanner(r.d.short+' and '+e.d.short+' trade souls!',s===1);sfx('charge');if(LAB.on)labNote(r,'p4soulx','Soul Exchange',true,'HP '+Math.round(pr*100)+'% ↔ '+Math.round(pe*100)+'%'+(lethal?' (on a killing blow)':''));return true;}
+/* a killing blow to a general: Soul Exchange (half the time), then Soulbound Standard. Returns true when he lives */
+function relSave4(s,r,duel){if(!r||r.hp>0)return false;if(relSoulX(s,true))return true;
+  if(relW(s,'soulbound_standard')&&!(r.relO&&r.relO.soulb)){const L=alive[s].filter(u=>u.state==='alive'&&!u.temp&&!u.illu&&!u.wall);if(L.length>=R4.soulbound.n){relOnce(r,'soulb');L.sort(()=>Math.random()-0.5);
+      for(let i=0;i<R4.soulbound.n;i++){const u=L[i];u.sacr=true;spawn({x:u.x,y:Hb(u.x,u.z)+0.8,z:u.z,tex:T_SPARK,w:0.6,h:0.6,life:0.6,vy:2,blink:true});u.state='gone';u.vis=false;writeUnit(u,0);}
+      r.hp=Math.max(1,r.d.hp*R4.soulbound.hp);showBanner(R4.soulbound.n+' of '+r.d.short+"'s men give their lives for him!",s===1);sfx('lvlup');if(LAB.on)labNote(r,'p4soulb','Soulbound Standard',true,R4.soulbound.n+' troops sacrificed, back to '+Math.round(r.hp)+' HP'+(duel?' (in a duel)':''));return true;}}
+  return false;}
+/* Blackthorn Covenant: one enemy general spell that kills a quarter of your surviving troops */
+function relThornCast(c){const s=1-c;if(!relW(s,'blackthorn_covenant')||phase==='duel')return;R4S.thorn[s]={t:engT,n0:Math.max(1,permN(s)+units.filter(u=>u.side===s&&u.temp&&u.state==='alive').length),k:0};}
+function relThornKill(s){const T=R4S.thorn[s];if(!T||engT-T.t>R4.thorn.win||T.done)return;T.k++;const r=active[s],e=active[1-s];
+  if(T.k>=T.n0*R4.thorn.share&&relOnce(r,'thorn')){T.done=true;const g=fg[1-s];if(e&&okGen(g)){const b=e.hp;e.hp=Math.max(1,e.hp-R4.thorn.hp);const m=mpNow(e);e.mp=Math.max(0,m-R4.thorn.mp);
+      showBanner('The Blackthorn Covenant lashes '+e.d.short+'!',s===1);sfx('boom');if(LAB.on)labNote(r,'p4thorn','Covenant',true,T.k+' of '+T.n0+' killed by one spell: enemy HP '+Math.ceil(b)+' → '+Math.ceil(e.hp)+', MP '+m.toFixed(1)+' → '+e.mp.toFixed(1));}}}
+/* Shattered Aegis: the first attacking crystal the enemy takes */
+const AEGIS_ATK={swift:1,cloud:1,meteor:1,wrath:1};
+function relAegisClaim(p,c){const s=1-c;if(!relW(s,'shattered_aegis')||R4S.aegisUsed[s]||!AEGIS_ATK[p.k])return;R4S.aegisUsed[s]=true;if(!relOnce(active[s],'aegis'))return;RT[s].aegis=R4.aegis.t;
+  showBanner(active[s].d.short+"'s Shattered Aegis flares!",s===1);sfx('charge');if(LAB.on)labNote(active[s],'p4aegis','Crystal immunity',true,'immune to enemy crystal spells for '+R4.aegis.t+' s, from '+(PU[p.k]?PU[p.k].n:p.k));}
+const aegisOn=V=>CRYS>0&&relT(V,'aegis');
+function relReset4(){R4S.dead=[[],[]];for(const W of R4S.walls)if(W.mesh)battle.remove(W.mesh);R4S.walls=[];R4S.cfkM=[0,0];R4S.thorn=[null,null];R4S.aegisUsed=[false,false];
+  for(const u of units){if(u.mtType)relUntransmute(u);u.discT=0;u.dT=null;u.retal=null;u.mtT=0;}KBYT=false;NOREW=0;}
 
 /* the relic button (T, the HUD button, B or right stick click in VR) and the computer's use of it */
 function useRelic(s){if(state!=='battle'||!(phase==='fight'||phase==='pursuit')||!active[s])return;const k=relKey(s),r=active[s];
@@ -3246,8 +3434,10 @@ function relDuelHit(A,B,p,e,dA,dB){dB*=R3S.dice[0];dA*=R3S.dice[1];if(relW(0,'ex
   if(e==='strike'&&dA>0&&relW(1,'scorpions_sting')&&!R2S.poison[0]){R2S.poison[0]=true;showBanner(A.d.short+' is poisoned!',true);}
   return[dA,dB];}
 function relDuelAfter(A,B,dA,dB){const G=[A,B],D=[dB,dA];for(let s=0;s<2;s++){const r=G[s];if(D[s]>0&&r.hp>0&&relW(s,'vampires_fang')){const h=D[s]*R2.fang.heal;r.hp=Math.min(r.d.hp,r.hp+h);if(LAB.on)labNote(r,'p2fang','Heals from blows',true,'+'+h.toFixed(1)+' HP from '+D[s].toFixed(1)+' dealt');}}
-  for(let s=0;s<2;s++){const r=G[s];if(r.hp<=0&&relW(s,'fateweavers_knot')&&!r.relKnot){r.hp=1;r.relKnot=1;showBanner(r.d.short+': the Fateweaver\'s Knot holds! 1 HP',s===1);sfx('lvlup');if(LAB.on)labNote(r,'p2knot','Survives a killing blow',true,'left at 1 HP, once per battle');}}}
+  for(let s=0;s<2;s++){const r=G[s];if(r.hp<=0&&relW(s,'fateweavers_knot')&&!r.relKnot){r.hp=1;r.relKnot=1;showBanner(r.d.short+': the Fateweaver\'s Knot holds! 1 HP',s===1);sfx('lvlup');if(LAB.on)labNote(r,'p2knot','Survives a killing blow',true,'left at 1 HP, once per battle');}}
+  for(let s=0;s<2;s++)if(G[s].hp<=0)relSave4(s,G[s],true);}
 function relDuelTurn(){if((duel.round||0)<=1)return false;for(let s=0;s<2;s++)if(R2S.poison[s]){const r=active[s];if(!r)continue;const b=r.hp;r.hp=Math.max(0,r.hp-R2.sting.hp);showBanner(r.d.short+' suffers the poison: -'+Math.round(b-r.hp)+' HP',s===0);if(LAB.on)labNote(active[1-s],'p2sting','Poison',true,(b-r.hp).toFixed(0)+' HP at the start of a duel turn'+(r.hp<=0?', and it killed':''));}
+  for(let s=0;s<2;s++)if(active[s]&&active[s].hp<=0)relSave4(s,active[s],true);
   if(active[0].hp<=0||active[1].hp<=0){finishDuel(active[1].hp<=0?0:1);return true;}return false;}
 /* field hits on a general: Executioner's Axe, Horn of Pursuit, Vampire's Fang */
 function relGenMul(g){const o=g.side,s=1-o;let m=1;if(g.rec&&relW(s,'executioners_axe')&&g.rec.hp<g.rec.d.hp*R2.axe.below)m+=R2.axe.dmg;if(phase==='pursuit'&&relT(s,'purs')&&pursuit&&pursuit.L===o)m+=R2.purs.dmg;return m;}
@@ -3478,7 +3668,7 @@ function clearSpectacles(){WILD.t=0;if(WILD.sp)WILD.sp.visible=false;clearPops()
 const lateRound=()=>phase==='fight'&&engT>45;
 function tickPU(dt){puT-=dt;const late=lateRound();if(late&&!tickPU.warned){tickPU.warned=true;showBanner('The battle drags on... crystals rise faster!');sfx('chant');}
   if(puT<=0&&(puN<5||late)){const n0=pups.length;spawnPU();if(pups.length>n0){puN++;puT=(puN<2?R(4,6):R(7,10))*(late?Math.max(0.35,1-(engT-45)/100):1);}else puT=1;}fury[0]=Math.max(0,fury[0]-dt);fury[1]=Math.max(0,fury[1]-dt);
-  for(const p of pups.slice()){p.t+=dt;if(TAC.on&&tacPupTick(p,dt))continue;let best=null,bd=0.95;for(let s=0;s<2;s++)for(const u of alive[s]){if(u.state!=='alive'||Math.abs(u.x-p.x)>1||Math.abs(u.z-p.z)>1)continue;const d=Math.hypot(u.x-p.x,u.z-p.z);if(d<bd){bd=d;best=u;}}
+  for(const p of pups.slice()){p.t+=dt;if(TAC.on&&tacPupTick(p,dt))continue;let best=null,bd=0.95;for(let s=0;s<2;s++)for(const u of alive[s]){if(u.state!=='alive'||u.discT>0||Math.abs(u.x-p.x)>1||Math.abs(u.z-p.z)>1)continue;const d=Math.hypot(u.x-p.x,u.z-p.z);if(d<bd){bd=d;best=u;}}
     for(let s=0;s<2&&!best;s++){const g=fg[s];if(okGen(g)&&Math.hypot(g.x-p.x,g.z-p.z)<1.2)best={side:s};}
     if(best)claimPU(p,best.side);}}
 const AMB0=0xffe8d0,SUN0=0xfff0d8;
@@ -3675,7 +3865,7 @@ function clearPops(){for(const P of POPS){P.on=false;P.sp.visible=false;}KB.forE
 function kill(u,fx,fz,power=3,launch=0){
   if(u.wall){u.y+=u.wall;u.wall=0;}if(TAC.on&&u.state==='alive')tacOnDeath(u);u.state='dying';u.t=0;u.lavaDone=false;if(state==='battle'&&!(LAVA_ON()&&lavaDist(u.x,u.z)<0.15))addBlood(u.x,u.z);const dx=u.x-fx,dz=u.z-fz,d=Math.hypot(dx,dz)||1;u.vx=dx/d*power;u.vz=dz/d*power;u.vy=launch;
   chips(u.x,Hb(u.x,u.z)+0.6,u.z,launch>3?4:2,2,4,1.5,[T_CHIPS[u.side?2:1],T_CHIPS[u.side?3:0],T_CHIPS[4]]);
-  killTally[1-u.side]++;BST.kills[1-u.side]++;{const ks=1-u.side;bzAdd(ks,1);bzAdd(u.side,0.5);if(GSRC>0&&state==='battle'){const b=KB[ks];b.n++;b.sx+=u.x;b.sz+=u.z;b.t=0;}}if(state==='battle')onKill(1-u.side);mp[1-u.side]=Math.min(mpMax[1-u.side],mp[1-u.side]+(active[1-u.side]?KILLMP[active[1-u.side].d.troop]||0.012:0.012));gainXP(active[1-u.side],0.35);if(!TAC.on){morale[u.side]=clamp(morale[u.side]-0.0016,0,1);morale[1-u.side]=clamp(morale[1-u.side]+0.001,0,1);}
+  killTally[1-u.side]++;BST.kills[1-u.side]++;{const ks=1-u.side;if(!noRew())bzAdd(ks,1);bzAdd(u.side,0.5);if(GSRC>0&&state==='battle'){const b=KB[ks];b.n++;b.sx+=u.x;b.sz+=u.z;b.t=0;}}if(!noRew()){if(state==='battle')onKill(1-u.side);mp[1-u.side]=Math.min(mpMax[1-u.side],mp[1-u.side]+(active[1-u.side]?KILLMP[active[1-u.side].d.troop]||0.012:0.012));gainXP(active[1-u.side],0.35);}if(!TAC.on){morale[u.side]=clamp(morale[u.side]-0.0016,0,1);morale[1-u.side]=clamp(morale[1-u.side]+0.001,0,1);}
 }
 function startFlee(u){if(u.state==='alive'){u.state='flee';u.t=0;}}
 function LAVA_ON(){return LAVA.rivers.length>0||LAVA.pools.length>0;}
@@ -3778,6 +3968,7 @@ function generalHit(g,dmg,att){
   /* a spell landing on a fleeing general stuns him for a moment (then he can't be stunned again for 2.5 s, so he can't be pinned forever) */
   if(phase==='pursuit'&&pursuit&&g.side===pursuit.L&&!att&&!(g.stun>0)&&!(g.stunImm>0)){g.stun=1.3;g.burst=0;sfx('clang');buzz(0.6,120);showBanner(g.side===1?active[1].d.short+' is stunned!':active[0].d.short+' is stunned!',g.side===0);
     for(let i=0;i<10;i++)spawn({x:g.x+R(-0.6,0.6),y:Hb(g.x,g.z)+R(1.6,2.6),z:g.z+R(-0.6,0.6),tex:T_SPARK,w:0.6,h:0.6,life:0.5,vy:1});}
+  if(g.rec.hp<=0&&relSave4(g.side,g.rec,false))return;
   if(g.rec.hp<=0){if(phase==='pursuit'){g.rec.hp=1;const P=pursuit;captureGen(P.L,P.w);showBanner(g.rec.d.short+' is struck down and captured!',P.L===0);sfx('boom');sfx(P.w===0?'fanfare':'defeat');slowMo(0.9);pursuitEnd(2.6);return;}g.rec.hp=0;g.dead=true;sfx('boom');endEngagement(1-g.side,'fallen');}
 }
 function mageBolt(u,T){const sx=u.x,sz=u.z,sy=Hb(u.x,u.z)+1.1,tx=T.x,tz=T.z,ty=Hb(tx,tz)+0.7,dur=0.25+Math.hypot(tx-sx,tz-sz)*0.035;
@@ -7395,7 +7586,7 @@ function puPieDraw(p){if(!p.pie)return;const f=clamp(1-p.pend/(p.pend0||10),0,1)
 /* claiming a crystal: troops (or a general) within 3 units who outnumber the other side there hold it; 1.5 s of holding claims it.
    Holding starts during the forming countdown, so troops already waiting take it the instant the timer ends. */
 const PU_CR=3,PU_NEED=1.5;
-function tacPupPresence(p,dt){const c=[0,0];for(let q=0;q<2;q++){for(const u of alive[q])if(u.state==='alive'&&!(u.lureT>0)&&Math.abs(u.x-p.x)<PU_CR&&Math.abs(u.z-p.z)<PU_CR&&Math.hypot(u.x-p.x,u.z-p.z)<PU_CR)c[q]++;if(okGen(fg[q])&&Math.hypot(fg[q].x-p.x,fg[q].z-p.z)<PU_CR)c[q]+=2;}
+function tacPupPresence(p,dt){const c=[0,0];for(let q=0;q<2;q++){for(const u of alive[q])if(u.state==='alive'&&!(u.lureT>0)&&!(u.discT>0)&&Math.abs(u.x-p.x)<PU_CR&&Math.abs(u.z-p.z)<PU_CR&&Math.hypot(u.x-p.x,u.z-p.z)<PU_CR)c[q]++;if(okGen(fg[q])&&Math.hypot(fg[q].x-p.x,fg[q].z-p.z)<PU_CR)c[q]+=2;}
   p.ch=p.ch||[0,0];for(let q=0;q<2;q++){if(c[q]>0&&c[q]>c[1-q])p.ch[q]=Math.min(PU_NEED,p.ch[q]+dt);else p.ch[q]=Math.max(0,p.ch[q]-dt*2);}}
 function tacPupClaim(p){if(relPupFrozen())return false;for(let q=0;q<2;q++)if(p.ch&&p.ch[q]>=PU_NEED&&p.ch[q]>=p.ch[1-q]){TAC.inClaim=true;try{claimPU(p,q);}finally{TAC.inClaim=false;}return true;}return false;}
 function tacPupTick(p,dt){tacPupPresence(p,dt);if(p.pend>0){if(!relPupPaused())p.pend-=dt;puPieDraw(p);if(p.pad&&p.pad.material)p.pad.material.opacity=0.35+0.25*Math.sin(p.pend*6);if(p.pend<=0){p.pend=0;puGhost(p,false);if(p.pie){battle.remove(p.pie);p.pie.material.map.dispose();p.pie.material.dispose();p.pie=null;}for(let i=0;i<14;i++)spawn({x:p.x+R(-0.8,0.8),y:Hb(p.x,p.z)+R(0.4,2.4),z:p.z+R(-0.8,0.8),vy:R(2,4),tex:T_SPARK,w:0.5,h:0.5,life:0.6,blink:true});if(p.pad&&p.pad.material)p.pad.material.opacity=0.8;sfx('lock');if(!tacPupClaim(p))showBanner('A '+PU[p.k].n+' crystal is ready. Stand beside it to claim it!');}return true;}
@@ -7598,6 +7789,25 @@ useAbility=(f=>s=>{const c0=abil[s]?abil[s].cd:1;const v=f(s);try{if(c0<=0&&abil
 finishDuel=(f=>function(w){R3S.duelWin=w;return f.apply(this,arguments);})(finishDuel);
 captureGen=(f=>function(L,w){const v=f.apply(this,arguments);try{if(R3S.duelWin===w&&relW(w,'traitors_dagger')&&Math.random()<R3.traitor.p){const r=active[L];if(r&&!r.turned){r.turned=true;roster[w].push(turnRec(r,w,w===0?P0N():pendingBattle.eNat));
     schedule(0.9,()=>showBanner(r.d.short+' turns his coat and joins '+active[w].d.short+'!',w===1));sfx('fanfare');if(LAB.on)labNote(active[w],'p3traitor','Beaten general joins',true,r.d.short+' joined instead of being captured');}}}catch(e){DE4LOG.err(e,'traitor');}R3S.duelWin=-1;return v;})(captureGen);
+/* Stage 4a relic hooks */
+relMulAtk3=(f=>(s,o)=>f(s,o)+relAtk4(s))(relMulAtk3);relMulDef3=(f=>ts=>f(ts)+relDef4(ts))(relMulDef3);relSpd3=(f=>u=>f(u)+relSpd4(u.side))(relSpd3);
+relTroopKill=(f=>function(att,T){if(noRew()||att&&att.discT>0)return;return f.apply(this,arguments);})(relTroopKill);
+hit=(f=>function(T,dmg,att,raw){if(!T||T.state!=='alive'||state!=='battle')return f.apply(this,arguments);
+  if(raw&&aegisOn(T.side))return;
+  if(!raw&&att&&att.uid!==undefined&&att.side!==T.side&&relT(T.side,'bsun')&&Math.random()<R4.bsun.miss){relMiss(T);return;}
+  if(att&&att.uid!==undefined&&att.side===T.side&&att.discT>0&&!(T.discT>0))T.retal=att;
+  const kb=KBYT;KBYT=!!(att&&(att.temp||att.illu||att.discT>0));try{return f.apply(this,arguments);}finally{KBYT=kb;}})(hit);
+generalHit=(f=>function(g,dmg,att){if(!g||!g.rec)return f.apply(this,arguments);if(!att&&aegisOn(g.side))return;if(att&&att.uid!==undefined&&att.side!==g.side&&relT(g.side,'bsun')&&Math.random()<R4.bsun.miss)return;return f.apply(this,arguments);})(generalHit);
+flingNear=(f=>function(V){if(aegisOn(V))return;return f.apply(this,arguments);})(flingNear);
+kill=(f=>function(u){if(u&&u.state==='alive'&&state==='battle'){if(aegisOn(u.side)){if(!(u.hp>0))u.hp=1;return;}const perm=!u.temp&&!u.illu&&!u.sacr,sp=SPK>0&&CRYS===0;const v=f.apply(this,arguments);
+    if(u.state!=='alive'){if(perm)relLogDeath(u);if(sp)relThornKill(u.side);}return v;}return f.apply(this,arguments);})(kill);
+claimPU=(f=>function(p,s){try{relAegisClaim(p,s);}catch(e){DE4LOG.err(e,'aegis');}return f.apply(this,arguments);})(claimPU);
+castSpell=(f=>function(side){const m0=mp[side],a0=active[side]?mpNow(active[side]):0;const v=f.apply(this,arguments);if(mp[side]<m0||v===true||(active[side]&&mpNow(active[side])<a0)){try{relThornCast(side);}catch(e){}}return v;})(castSpell);
+relUnitOverride=(f=>function(u,dt,st){if(u.discT>0&&relDiscord(u,dt,st))return true;if(u.retal&&relRetaliate(u,dt,st))return true;return f.apply(this,arguments);})(relUnitOverride);
+updateUnits=(f=>dt=>{f(dt);try{if(state==='battle'){if(R4S.walls.length)for(const u of units){if(u.state==='alive')relWallKeep(u);}else for(const u of units){u.lbx=u.x;u.lbz=u.z;}}relTick4(dt);}catch(e){DE4LOG.err(e,'relTick4');}})(updateUnits);
+deploy=(f=>()=>{try{relReset4();}catch(e){}return f();})(deploy);
+endBattle=(f=>(win,why)=>{try{relReset4();}catch(e){}return f(win,why);})(endBattle);
+backToTitle=(f=>function(){try{relReset4();}catch(e){}return f.apply(this,arguments);})(backToTitle);
 /* relic lab hooks (wrapping last, so they see what every other deploy step set) */
 deploy=(f=>()=>{const r=f();try{labDeploy();}catch(e){DE4LOG.err(e,'lab');}return r;})(deploy);
 useAbility=(f=>s=>{const c0=abil[s]?abil[s].cd:1;const r=f(s);try{labAbil(s,c0);}catch(e){}return r;})(useAbility);
