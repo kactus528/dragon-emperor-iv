@@ -740,7 +740,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 200';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 201';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -1339,9 +1339,9 @@ function lavaDanger(){const had=ldgOn;LDG.fill(0);ldgOn=false;if(typeof LAVA_ON!
   return true;}
 const LF=new Float64Array(GW*GD);/* while the gate stands, a third of the attackers go for the ladders or the breach instead */
 const chaseF=u=>SIEGE&&SIEGE.lfOn&&u.side===SIEGE.att&&u.i%3===1?LF:FF[u.side];
-function computeFields(){if(lavaDanger())PTF.clear();for(let s=0;s<2;s++){let src=[];const G=GB[1-s];for(let k=0;k<G.length;k++)if(G[k].length)src.push(k);const g=fg[1-s];if(g.rec&&!g.dead&&!g.captured)src.push(gcz(g.z)*GW+gcx(g.x));if(SIEGE&&SIEGE.hp>0&&s===SIEGE.att&&!SIEGE.open){const way=(SIEGE.ladZ&&SIEGE.ladZ.length)||SIEGE.breached;SIEGE.lfOn=!!way;if(way)dijkstra(LF,src);src=SIEGE.app;}else if(SIEGE&&s===SIEGE.att)SIEGE.lfOn=false;dijkstra(FF[s],src);}
+function computeFields(){if(lavaDanger())PTF.clear();for(let s=0;s<2;s++){let src=[];const G=GB[1-s];for(let k=0;k<G.length;k++)if(G[k].length)src.push(k);const g=fg[1-s];if(g.rec&&!g.dead&&!g.captured){const G=genSeen(1-s);src.push(gcz(G.z)*GW+gcx(G.x));}if(SIEGE&&SIEGE.hp>0&&s===SIEGE.att&&!SIEGE.open){const way=(SIEGE.ladZ&&SIEGE.ladZ.length)||SIEGE.breached;SIEGE.lfOn=!!way;if(way)dijkstra(LF,src);src=SIEGE.app;}else if(SIEGE&&s===SIEGE.att)SIEGE.lfOn=false;dijkstra(FF[s],src);}
   if(pursuit){const g=fg[pursuit.L];dijkstra(PF,[gcz(g.z)*GW+gcx(g.x)]);}
-  for(let s=0;s<2;s++)if(seekDuel[s]&&fg[1-s].rec)dijkstra(GF[s],[gcz(fg[1-s].z)*GW+gcx(fg[1-s].x)]);}
+  for(let s=0;s<2;s++)if(seekDuel[s]&&fg[1-s].rec){const G=genSeen(1-s);dijkstra(GF[s],[gcz(G.z)*GW+gcx(G.x)]);}}
 function navDir(e,tx,tz,F){const dx=tx-e.x,dz=tz-e.z,d=Math.hypot(dx,dz)||1;if(!F||(d<(F.pt?1.4:3.5)&&!(ldgOn||LAVA.rivers.length||LAVA.pools.length?lavaDist(e.x+dx/d*1.6,e.z+dz/d*1.6)<LAVA_BUF+0.5:false)))return[dx/d,dz/d];/* close by, go straight, unless straight is into the lava */
   const cx=gcx(e.x),cz=gcz(e.z);let best=F[cz*GW+cx],bx=0,bz=0;
   for(let oz=-1;oz<=1;oz++)for(let ox=-1;ox<=1;ox++){if(!ox&&!oz)continue;const x=cx+ox,z=cz+oz;if(x<0||z<0||x>=GW||z>=GD)continue;const k=z*GW+x;if(BLK(k))continue;
@@ -1472,7 +1472,7 @@ function placeReticle(show,now){reticle.visible=show&&aim.valid;if(reticle.visib
 function mouseAim(e){const r=canvas.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);aimAt(ray.ray.origin.clone(),ray.ray.direction.clone());}
 const storm={on:false,left:0,t:0,gap:0,tot:0,kind:'thunder'};
 function aiStrikePoint(V,cx,cz){const near=alive[V].filter(u=>u.state==='alive'&&Math.hypot(u.x-cx,u.z-cz)<9),L=near.length?near:alive[V].filter(u=>u.state==='alive');
-  const u=L[(Math.random()*L.length)|0],eg=fg[V];if(eg&&eg.rec&&!eg.captured&&(eg.flee||Math.random()<0.12))return {x:eg.x+R(-0.6,0.6),z:eg.z+R(-0.6,0.6)};
+  const u=L[(Math.random()*L.length)|0],eg=fg[V];if(eg&&eg.rec&&!eg.captured&&(eg.flee||Math.random()<0.12)){const G=genSeen(V);return {x:G.x+R(-0.6,0.6),z:G.z+R(-0.6,0.6)};}
   if(!u)return {x:cx,z:cz};return {x:clamp(u.x+R(-1.6,1.6),-FW/2+1,FW/2-1),z:clamp(u.z+R(-1.6,1.6),-FD/2+1.5,FD/2-1.5)};}
 function barrage(x,z,V,side){const dir=side?-1:1,n=20;sfx('whoosh');spawn({x,y:Hb(x,z)+0.15,z,tex:T_RUNE,w:4.6,h:4.6,life:0.9,grow:0.2,blink:true});
   for(let i=0;i<n;i++)schedule(i*0.012,()=>{const a=R(0,6.283),r=2.3*relAoe(side)*Math.sqrt(Math.random());rainArrow(x+Math.cos(a)*r,z+Math.sin(a)*r,V,dir);});
@@ -1633,22 +1633,22 @@ const REL_ROWS=[
  ['windwalkers_boots',"Windwalker's Boots",'A','U',"For 10 s your troops ignore enemy soldiers in their way and press on to their destination: their Move or flank point, else the enemy's archers or general. They can still be hit and still take crystals. No extra speed."],
  /* ---- Rare Active ---- */
  ['blood_pact',"Blood Pact",'A','R',"Sacrifice 20 general HP: for 10 s spells use no charges, even with none left. MP costs and cooldowns still apply. Needs more than 20 HP. Not during duels."],
- ['hourglass_of_ruin',"Hourglass of Ruin",'A','R',"Primes your general's next spell: when it is cast it works as normal and also freezes every enemy troop for 5 s."],
- ['jesters_coin',"Jester's Coin",'A','R',"Instantly swap the battlefield positions of your general and the enemy general."],
+ ['hourglass_of_ruin',"Hourglass of Ruin",'A','R',"Primes your general's next spell: when it is cast it works as normal and also freezes every enemy troop on the field for 5 s."],
+ ['jesters_coin',"Jester's Coin",'A','R',"Instantly swap the battlefield positions of your general and the enemy general. Both must be on the field."],
  ['tricksters_hourglass',"Trickster's Hourglass",'A','R',"Enemy troops move backwards for 8 s. They can still attack what is in range."],
  ['berserkers_heart',"Berserker's Heart",'A','R',"Troops gain 50% damage and 30% attack speed for 20 s. Retreat and Withdraw are unavailable meanwhile; afterwards your general loses 25% of remaining stamina."],
  ['vipers_crown',"Viper's Crown",'A','R',"For 15 s every troop summoned by enemy general spells joins your army instead. The enemy still pays MP and charges. Relic summons are unaffected."],
- ['gravity_well',"Gravity Well",'A','R',"A vortex at a chosen spot for 10 s pulls enemy troops to its centre and holds them there. It deals no damage."],
+ ['gravity_well',"Gravity Well",'A','R',"Opens a vortex where you point for 10 s: enemy troops within reach are pulled to its centre and held there. It deals no damage."],
  ['spellbreakers_seal',"Spellbreaker's Seal",'A','R',"The enemy general cannot cast spells for 10 s, and their MP stops regenerating meanwhile."],
- ['kings_ransom',"King's Ransom",'A','R',"Sacrifice 25% of your surviving permanent troops: your general regains 1 HP per two soldiers (up to the maximum). Temporary troops can't be sacrificed."],
+ ['kings_ransom',"King's Ransom",'A','R',"Sacrifice 25% of your surviving permanent troops: your general regains 1 HP per two soldiers (up to the maximum). Temporary troops can't be sacrificed. Needs a wounded general."],
  ['echoing_blade',"Echoing Blade",'A','R',"Your general's spells cost 50% less MP for 10 s."],
- ['iron_maiden',"Iron Maiden",'A','R',"Cage the enemy general for 8 s: no moving, orders, spells or abilities, and immune to damage meanwhile."],
- ['crystal_ward',"Crystal Ward",'A','R',"For 15 s your troops near any crystal (forming or formed) are invulnerable to attacks, spells and hazards. Protection comes and goes as they move, and ends when that crystal is used. Generals unaffected."],
+ ['iron_maiden',"Iron Maiden",'A','R',"Cage the enemy general for 8 s: no moving, orders, spells, abilities or duels, and immune to damage meanwhile."],
+ ['crystal_ward',"Crystal Ward",'A','R',"For 15 s your troops near any crystal (forming or formed) are invulnerable to attacks, spells and hazards. Protection comes and goes as they move, and ends when that crystal is used. Generals unaffected. Needs a crystal on the field."],
  ['widows_veil',"Widow's Veil",'A','R',"Your surviving troops turn invisible for 10 s. A soldier reappears when he attacks. Enemies can't target invisible soldiers, but area spells still hit them."],
- ['stallions_crest',"Stallion's Crest",'A','R',"30% of your surviving non-cavalry troops become cavalry until the battle ends, keeping their health. Survivors change back afterwards. Adds no troops."],
+ ['stallions_crest',"Stallion's Crest",'A','R',"30% of your surviving non-cavalry troops become cavalry until the round ends, keeping their health. Survivors change back afterwards. Adds no troops."],
  ['gorgons_eye',"Gorgon's Eye",'A','R',"Petrify 30% of surviving enemy troops for 20 s: they can't move or attack and are invulnerable, then resume their orders. Generals unaffected."],
  ['sirens_lyre',"Siren's Lyre",'A','R',"30% of surviving enemy troops chase and attack only your general for 15 s, picked first from those near crystals, then the enemy general's guards. They can't take crystals or obey orders meanwhile."],
- ['harbingers_hourglass',"Harbinger's Hourglass",'A','R',"Reset every enemy general spell and ability cooldown to full, even ones that were ready. No MP or charges drained. Not during duels."],
+ ['harbingers_hourglass',"Harbinger's Hourglass",'A','R',"Reset the enemy general's spell and ability cooldowns to full, even ones that were ready. No MP or charges drained. Not during duels."],
  ['phantom_legion',"Phantom Legion",'A','R',"Summon 40 illusory soldiers you control for 20 s. Enemies think they're real; each vanishes after three hits. Immune to spells, can take crystals, deal no damage, don't count toward your troop limit."],
  ['crown_of_winter',"Crown of Winter",'A','R',"For 20 s neither army can take any crystal. Countdowns keep running; crystals that form meanwhile wait, frozen, and all become available when the effect ends."],
  ['doppelganger_mask',"Doppelgänger Mask",'A','R',"For 15 s an invulnerable decoy of your general draws enemy attacks while your real general is hidden from enemies (area spells still hurt). Attacking, casting and giving orders don't reveal you."],
@@ -1697,21 +1697,21 @@ const REL_ROWS=[
  ['fateweavers_knot',"Fateweaver's Knot",'P','U',"Once per battle, a blow that would kill your general in a duel leaves him at 1 HP instead. The duel goes on."],
  /* ---- Rare Passive ---- */
  ['mana_pearl',"Mana Pearl",'P','R',"+1 spell charge, and your general starts each battle fully charged.",{fx:{charges:1,startFull:1},impl:1,old:'pearl'}],
- ['gamblers_dice',"Gambler's Dice",'P','R',"At the start of each battle: either +40% or -20% attack for the whole battle, at random."],
+ ['gamblers_dice',"Gambler's Dice",'P','R',"At the start of each battle: either +40% or -20% to your troops' damage and your general's duel blows for the whole battle, at random."],
  ['cowards_gambit',"Coward's Gambit",'P','R',"Retreating troops move 50% faster and take 30% less damage."],
  ['mirror_of_vengeance',"Mirror of Vengeance",'P','R',"30% of the damage your general takes from enemy spells is reflected back at the enemy general."],
  ['martyrs_ring',"Martyr's Ring",'P','R',"Once per battle, when your army has lost 75% of its starting troops, the survivors gain 50% damage and 25% attack speed for 20 s."],
  ['resonance_bell',"Resonance Bell",'P','R',"Whenever your army takes a crystal, a shockwave knocks nearby enemy troops back."],
- ['plaguebearers_ring',"Plaguebearer's Ring",'P','R',"Damaging spells also poison enemy troops in a radius 50% larger: 10% of max health per second for 10 s. Refreshes, doesn't stack. Generals immune."],
+ ['plaguebearers_ring',"Plaguebearer's Ring",'P','R',"Your damaging spells (general and crystal) also poison enemy troops in a radius 50% larger: 10% of max health per second for 10 s. Refreshes, doesn't stack. Generals immune."],
  ['traitors_dagger',"Traitor's Dagger",'P','R',"After winning a duel, a 25% chance the beaten enemy general joins you instead of being captured."],
  ['prism_of_fortune',"Prism of Fortune",'P','R',"Each battle round, one random bonus: +30% troop damage, +30% troop defense, +30% troop speed or +30% spell power."],
- ['mimics_eye',"Mimic's Eye",'P','R',"Each round, copy the enemy general's troop ability and use it alongside your own."],
+ ['mimics_eye',"Mimic's Eye",'P','R',"Whenever your general uses his troop ability, the enemy general's troop ability also takes effect for your troops: its damage and speed bonuses and its special effect, alongside your own."],
  ['bloodied_crown',"Bloodied Crown",'P','R',"Each time your general has lost a further 30% of max HP (30, 60, 90%), your troops gain 20% damage for 10 s. Healing doesn't reset it."],
  ['gravekeepers_tally',"Gravekeeper's Tally",'P','R',"Every 10 enemy troops your troops kill restores 1 MP (spell kills don't count)."],
  ['phoenix_standard',"Phoenix Standard",'P','R',"Once per battle, when morale first drops below 30%: +40% morale, +20% defense for 10 s, and fleeing troops rally."],
  ['usurpers_signet',"Usurper's Signet",'P','R',"Whenever your army takes a crystal, 20% of surviving enemy troops are stunned for 5 s. Generals unaffected."],
  ['carrion_kings_crown',"Carrion King's Crown",'P','R',"Every 20 of your permanent troops that die drains 2 MP from the enemy general."],
- ['sovereigns_edict',"Sovereign's Edict",'P','R',"Crystal spells your army takes have 25% larger areas. General spells unaffected."],
+ ['sovereigns_edict',"Sovereign's Edict",'P','R',"Crystal spells your army takes have 25% larger areas (meteors, storms, cyclones, dragon's wrath and crystal blasts). General spells unaffected."],
  ['hourglass_of_the_undying',"Hourglass of the Undying",'P','R',"Once per battle, when your general drops below 20% HP, enemy troops move and attack 50% slower for 10 s. Not during duels."],
  ['dread_sovereigns_crown',"Dread Sovereign's Crown",'P','R',"Once per battle, when your general drops below 50% HP, all surviving enemy troops lose 30% morale. Not during duels."],
  ['crown_of_the_eclipse',"Crown of the Eclipse",'P','R',"Once per battle, when casting empties your general's MP: restore 30% of max MP and enemy morale drops 20%. Charges are not restored."],
@@ -2552,20 +2552,114 @@ function labCamp(){if(state!=='title')return;if($('labP'))$('labP').hidden=true;
   const hq=CASTLES.find(c=>c.o===me&&c.cap)||CASTLES.find(c=>c.o===me);CAMP.mstock=null;CAMP.merch={c:hq.id,to:-1,t:0,from:-1,wait:999,items:relStock().items,until:CAMP.week+60};
   for(const n of NATS)if(n!==me){const P=REL_LIST.filter(R=>R.impl&&R.rar!=='L'&&R.cls==='P');for(let i=0;i<4;i++)relGive(n,P[(Math.random()*P.length)|0].id,'grant');}relAIWeek();CAMP.lab=true;relChanged();
   clog('Relic test campaign: every built relic is in your vault (Commons twice), 5000 gold added, and the merchant waits at '+hq.n+'. The computer kingdoms have relics too.');showBanner('Relic test campaign');}
+/* ---------- 4. Scenario tests in real battles (Relic Lab → "Run battle tests") ----------
+   Each test starts its own watched skirmish (4x speed, random events and the computers' relic use switched off so nothing
+   interferes), sets the scene, lets real battle time pass and checks what happened. The same tests run in the developer's
+   automated suite. */
+const LABRUN={on:false,res:[],cur:'',w:null,t:0,i:0,n:0,noAI:false};
+function labFrame(dt){if(!LABRUN.on)return;LABRUN.t+=dt;const W=LABRUN.w;if(W){let ok=false;try{ok=!!W.c();}catch(e){ok=false;}if(ok||LABRUN.t>=W.until){LABRUN.w=null;W.res(ok);}}}
+const lw=(c,max)=>new Promise(res=>{LABRUN.w={c,until:LABRUN.t+(max||30),res};});
+const lsec=sec=>{const t0=LABRUN.t;return lw(()=>LABRUN.t-t0>=sec,sec+2);};
+async function lbBattle(relA,relB,keys){if(state!=='title'){try{if(SIM)simLeave();else backToTitle();}catch(e){backToTitle();}}await lw(()=>state==='title',10);
+  openSkirm();skSel[0]=keys?keys[0].slice():['kaelen'];skSel[1]=keys?keys[1].slice():['hask'];renderSkirm();for(const k in skRelSel)delete skRelSel[k];
+  for(const k of skSel[0])skRelSel[k]=Object.assign({a:null,p:null},relA||{});for(const k of skSel[1])skRelSel[k]=Object.assign({a:null,p:null},relB||{});$('skRelM').value='choose';$('skLab').checked=false;
+  LABRUN.noAI=true;startWatch();SIMC.spd=4;const ok=await lw(()=>state==='battle'&&phase==='fight'&&alive[0].length>0&&alive[1].length>0,90);EV=null;if(!ok)throw new Error('battle did not start');}
+const lbSel=(s,k)=>{TAC.sel[s]=k;};
+function lbCrystal(k,x,z,pend){const{G,pad}=makeOrb(k);battle.add(G);battle.add(pad);pad.position.set(x,Hb(x,z)+0.12,z);const p={id:++PUID,k,x,z,sp:G,pad,L:null,t:0,ch:[0,0]};pups.push(p);if(pend>0){p.pend=pend;p.pend0=pend;puGhost(p,true);puPie(p);}return p;}
+function lbUncrystal(p){if(!pups.includes(p))return;battle.remove(p.sp);battle.remove(p.pad);freeOrb(p);pups.splice(pups.indexOf(p),1);}
+const LABT=[
+ /* ---- interaction tests ---- */
+ ['Interactions','Illusions keep a round going after the real troops are gone',async()=>{await lbBattle({a:'phantom_legion'},{});useRelic(0);const n=alive[0].filter(u=>u.temp).length;for(const u of alive[0].slice())if(!u.temp)kill(u,u.x,u.z,1,0);await lsec(1);
+   return[phase==='fight'&&alive[0].length>0&&permN(0)===0,n+' illusions; with the real troops gone the round is still '+phase+' ('+alive[0].length+' illusions)'];}],
+ ['Interactions','When the illusions fade the round ends, and none of them count as troops',async()=>{const k=active[0];await lw(()=>phase!=='fight',30);return[phase!=='fight'&&k.troops===0,'round '+phase+', '+k.d.short+' keeps '+k.troops+' troops'];}],
+ ['Interactions','A won round keeps only permanent troops; temporary ones are cleared',async()=>{await lbBattle({a:'phantom_legion'},{});useRelic(0);const perm=permN(0);for(const u of alive[1].slice())kill(u,u.x,u.z,1,0);await lw(()=>phase!=='fight',10);
+   const left=units.filter(u=>u.temp&&u.state==='alive').length;return[active[0].troops===perm&&left===0,'had '+perm+' permanent + 40 illusions; kept '+active[0].troops+', illusions left '+left];}],
+ ['Interactions','Crystal Ward: blasts spare soldiers by a crystal, not the rest',async()=>{await lbBattle({a:'crystal_ward'},{});const P=lbCrystal('mana',alive[0][0].x,alive[0][0].z,30);useRelic(0);
+   const near=alive[0].filter(u=>Math.hypot(u.x-P.x,u.z-P.z)<R3.cward.r-0.5).slice(0,8),far=alive[0].filter(u=>Math.hypot(u.x-P.x,u.z-P.z)>R3.cward.r+3).slice(0,8);for(const u of near.concat(far))impact(u.x,u.z,0,true,false);
+   const a=near.filter(u=>u.state==='alive').length,b=far.filter(u=>u.state==='alive').length;lbUncrystal(P);return[a===near.length&&near.length>0&&b===0,'by the crystal '+a+'/'+near.length+' survive, away from it '+b+'/'+far.length];}],
+ ['Interactions','Crown of Winter: the countdown runs out but nobody takes the crystal until winter ends',async()=>{await lbBattle({a:'crown_of_winter'},{});const P=lbCrystal('mana',alive[0][0].x,alive[0][0].z,2);useRelic(0);let took=-1;const cp=claimPU;claimPU=function(p,q){if(p===P&&took<0)took=relPupFrozen()?1:0;return cp.apply(this,arguments);};
+   const keep=()=>{duel.cd=99;for(const u of alive[1])u.frzT=2;for(const u of alive[0].slice(0,12)){u.x=P.x+R(-1,1);u.z=P.z+R(-1,1);u.frzT=0.5;}};let held=true;try{for(let i=0;i<15;i++){keep();await lsec(1);if(took===1)held=false;}
+   for(let i=0;i<8&&took<0;i++){keep();await lsec(1);}}finally{claimPU=cp;}const taken=took===0;lbUncrystal(P);return[held&&taken,'held through winter '+held+', taken after winter '+taken+(phase!=='fight'?' (round '+phase+')':'')];}],
+ ["Interactions","Sapper's Spike pauses countdowns; Quickening Stone halves what's left",async()=>{await lbBattle({a:'sappers_spike'},{a:'quickening_stone'});const P=lbCrystal('mana',0,FD/2-3,10);useRelic(0);await lsec(5);const a=P.pend;useRelic(1);const b=P.pend;lbUncrystal(P);
+   return[Math.abs(a-10)<0.05&&Math.abs(b-5)<0.05,'paused at '+a.toFixed(1)+' s, halved to '+b.toFixed(1)+' s'];}],
+ ['Interactions','Hourglass of Ruin: the next spell freezes the whole enemy army',async()=>{await lbBattle({a:'hourglass_of_ruin'},{});useRelic(0);mp[0]=mpMax[0];active[0].mp=mpCap(active[0]);spellCD[0]=0;castSpell(0,{x:alive[1][0].x,z:alive[1][0].z});
+   const fz=alive[1].filter(u=>u.frzT>4).length;return[fz===alive[1].length&&!R3S.ruin[0],fz+' of '+alive[1].length+' frozen; primer used '+!R3S.ruin[0]];}],
+ ["Interactions","Gorgon's Eye: stone soldiers are invulnerable to spells",async()=>{await lbBattle({a:'gorgons_eye'},{});useRelic(0);const S=alive[1].filter(u=>u.stone).slice(0,6);for(const u of S)impact(u.x,u.z,1,false,false);const a=S.filter(u=>u.state==='alive').length;return[a===S.length&&S.length>0,a+'/'+S.length+' stone soldiers survive blasts'];}],
+ ["Interactions","King's Ransom takes only permanent troops; temporary deaths don't feed Carrion King's Crown",async()=>{await lbBattle({a:'kings_ransom',p:'carrion_kings_crown'},{});RACT.phantom_legion(0);await lsec(0.2);active[0].hp=10;const t0=units.filter(u=>u.side===0&&u.temp&&u.state==='alive').length,p0=permN(0);useRelic(0);
+   const t1=units.filter(u=>u.side===0&&u.temp&&u.state==='alive').length,p1=permN(0);for(const u of units.filter(u=>u.side===0&&u.temp&&u.state==='alive'))kill(u,u.x,u.z,1,0);return[t0===t1&&p1<p0&&R3S.carrion[0]===0,'illusions '+t0+'→'+t1+', permanent '+p0+'→'+p1+', Carrion count after 40 temporary deaths '+R3S.carrion[0]];}],
+ ['Interactions','Last Laugh: a crystal spell killing 20%+ triggers it',async()=>{await lbBattle({},{p:'last_laugh'});relSpellCast(0);const n=alive[1].length,L=alive[1].slice(0,Math.ceil(n*0.32));for(const u of L)flingNear(1,u.x,u.z,0.5,0.6,0,99);return[relT(1,'laugh'),L.filter(u=>u.state!=='alive').length+' of '+n+' killed by one crystal spell; Last Laugh '+relT(1,'laugh')];}],
+ ['Interactions','Iron Maiden: no casting, no damage and no duel while caged',async()=>{await lbBattle({a:'iron_maiden'},{});useRelic(0);fg[1].x=fg[0].x+1;fg[1].z=fg[0].z;mp[1]=mpMax[1];active[1].mp=mpCap(active[1]);spellCD[1]=0;const c=canCast(1),hp=active[1].hp;generalHit(fg[1],10,null);await lsec(0.6);
+   return[!c&&active[1].hp===hp&&phase==='fight','enemy can cast '+c+', HP '+hp+'→'+active[1].hp+', phase '+phase];}],
+ ["Interactions","Berserker's Heart blocks Withdraw and Retreat on both sides",async()=>{await lbBattle({a:'berserkers_heart'},{a:'berserkers_heart'},[['kaelen','seren'],['hask','mordrae']]);useRelic(0);useRelic(1);withdraw();const p0=phase;endEngagement(0,'withdraw');const p1=phase;setOrder('retreat');
+   return[p0==='fight'&&p1==='fight'&&orders[0]!=='retreat','after your withdraw '+p0+', after the computer\'s '+p1+', order '+orders[0]];}],
+ ["Interactions","Widow's Veil: nobody can target the veiled army; attacking reveals; blasts still land",async()=>{await lbBattle({a:'widows_veil'},{});useRelic(0);const t=nearestEnemy(alive[1][0]),v=alive[0][1],w=alive[0][2];hit(alive[1][3],1,v,false);const rev=!v.inv;impact(w.x,w.z,0,false,false);
+   return[!t&&rev&&w.state!=='alive','target '+(t?'found':'none')+', attacker revealed '+rev+', blast on a veiled soldier: '+w.state];}],
+ ["Interactions","Plaguebearer's Ring: spell blasts poison survivors around them",async()=>{await lbBattle({p:'plaguebearers_ring'},{});let c=alive[1][0],bn=0;for(const u of alive[1]){let k=0;for(const v of alive[1])if(Math.hypot(u.x-v.x,u.z-v.z)<5)k++;if(k>bn){bn=k;c=u;}}impact(c.x,c.z,1,false,false);
+   const P=alive[1].filter(u=>u.psT>0).length;return[P>0,P+' soldiers poisoned'];}],
+ ['Interactions','Mirror of Vengeance reflects 30% once',async()=>{await lbBattle({},{p:'mirror_of_vengeance'});const h1=active[1].hp,h0=active[0].hp;generalHit(fg[1],20,null);const a=h1-active[1].hp,b=h0-active[0].hp;return[a>0&&b>0&&b<a*0.35,'enemy lost '+a.toFixed(1)+', reflected '+b.toFixed(1)];}],
+ ['Interactions','Crystal Ward also stops hazard deaths beside a crystal',async()=>{await lbBattle({a:'crystal_ward'},{});const P=lbCrystal('mana',alive[0][0].x,alive[0][0].z,30);useRelic(0);const u=alive[0][0];kill(u,u.x,u.z,1,0);const a=u.state;lbUncrystal(P);return[a==='alive','a hazard death by the crystal: '+a];}],
+ /* ---- targeted tests for effects the battle check rarely sees ---- */
+ ['Targeted','Doppelgänger Mask: troops and the computer\'s spells go for the decoy, never the hidden general',async()=>{await lbBattle({a:'doppelganger_mask'},{});useRelic(0);const D=relDecoy(0),g=fg[0],hp=active[0].hp;let real=0;fg[0].flee=true;for(let i=0;i<200;i++){const p=aiStrikePoint(0,g.x,g.z);if(Math.hypot(p.x-g.x,p.z-g.z)<1&&Math.hypot(D.x-g.x,D.z-g.z)>2)real++;}fg[0].flee=false;
+   for(const u of alive[1].slice(0,10)){u.x=g.x+R(-1,1);u.z=g.z+R(-1,1);}await lsec(2);return[!!D&&real===0&&active[0].hp===hp,'decoy '+(D?'placed':'missing')+'; computer spells aimed at the hidden general '+real+'/200; troops around him: HP '+hp+'→'+active[0].hp];}],
+ ["Targeted","Martyr's Ring: after losing 75% the survivors get +50% damage and +25% attack speed",async()=>{await lbBattle({p:'martyrs_ring'},{});const L=alive[0].filter(u=>!u.temp);for(const u of L.slice(0,Math.ceil(L.length*0.77)))kill(u,u.x,u.z,1,0);await lsec(0.5);
+   return[relT(0,'martyr')&&Math.abs(relMulAtk(0,1,false)-1.5)<0.01&&Math.abs(relAtkSpd({side:0})-1.25)<0.01,'fury '+relT(0,'martyr')+', damage ×'+relMulAtk(0,1,false).toFixed(2)+', attack speed ×'+relAtkSpd({side:0}).toFixed(2)];}],
+ ["Targeted","Warlock's Ember: refused before 20 s; then a spell costs no MP (the charge is still used)",async()=>{await lbBattle({a:'warlocks_ember'},{});const no=engT<20&&(useRelic(0),!active[0].relSpent);engT=21;useRelic(0);mp[0]=mpMax[0];spellCD[0]=0;const m0=mpNow(active[0]),c0=mp[0];castSpell(0,{x:alive[1][0].x,z:alive[1][0].z});
+   return[no&&mpNow(active[0])===m0&&mp[0]<c0,'early refusal '+no+'; MP '+m0+'→'+mpNow(active[0])+', charges '+c0.toFixed(1)+'→'+mp[0].toFixed(1)];}],
+ ["Targeted","Witchfinder's Eye: a spell costs 8 MP instead of 10",async()=>{await lbBattle({p:'witchfinders_eye'},{});mp[0]=mpMax[0];spellCD[0]=0;active[0].mp=mpCap(active[0]);const m0=active[0].mp;castSpell(0,{x:alive[1][0].x,z:alive[1][0].z});const d=m0-active[0].mp,want=(MPCFG.big[active[0].d.spell]||MPCFG.cost)*0.8;return[Math.abs(d-want)<0.01,'spent '+d+' MP (want '+want+')'];}],
+ ["Targeted","Coward's Gambit: retreating troops move 50% faster and take 30% less damage",async()=>{await lbBattle({p:'cowards_gambit'},{});orders[0]='retreat';const u=alive[0][0],sp=relSpd(u);HITT=u;const d=relMulDef(0,false);HITT=null;orders[0]='charge';return[Math.abs(sp-1.5)<0.01&&Math.abs(d-1/1.3)<0.01,'speed ×'+sp.toFixed(2)+', damage taken ×'+d.toFixed(3)];}],
+ ["Targeted","Sovereign's Edict: crystal spells reach 25% further",async()=>{await lbBattle({p:'sovereigns_edict'},{});const u=alive[1][0],x=u.x+1.1,z=u.z;flingNear(1,x,z,1,1,0,99);const a=u.state;return[a!=='alive','a soldier 1.1 away from a radius-1 crystal blast: '+a];}],
+ ["Targeted","King's Ransom: 25% of the permanent troops for 1 HP per two",async()=>{await lbBattle({a:'kings_ransom'},{});active[0].hp=10;const p0=permN(0),h0=active[0].hp;useRelic(0);const n=p0-permN(0);return[n===Math.floor(p0*0.25)&&Math.abs(active[0].hp-Math.min(active[0].d.hp,h0+n/2))<0.01,n+' sacrificed of '+p0+', HP '+h0+'→'+active[0].hp];}],
+ ['Targeted','Horn of Pursuit: +30% chase speed and damage on the fleeing general; your general stays put',async()=>{await lbBattle({a:'horn_of_pursuit'},{});endEngagement(0,'rout');await lw(()=>phase==='pursuit',5);useRelic(0);const g=fg[0],x0=g.x,z0=g.z,sp=relSpd(alive[0][0]),h=active[1].hp;generalHit(fg[1],10,null);const dm=h-active[1].hp;await lsec(1);
+   return[Math.abs(sp-1.3)<0.01&&dm>0&&Math.hypot(g.x-x0,g.z-z0)<0.5,'troop speed ×'+sp.toFixed(2)+', hit on the fleeing general '+dm.toFixed(1)+' HP, your general moved '+Math.hypot(g.x-x0,g.z-z0).toFixed(1)];}],
+ ['Targeted','Hourglass of the Undying: below 20% HP the enemy moves and attacks 50% slower',async()=>{await lbBattle({p:'hourglass_of_the_undying'},{});active[0].hp=active[0].d.hp*0.15;await lsec(0.5);const u=alive[1][0];return[relT(0,'undy')&&Math.abs(relAtkSpd(u)-0.5)<0.01&&Math.abs(relSpd(u)-0.5*relSpd({side:0,type:u.type}))<0.2,'active '+relT(0,'undy')+', enemy attack speed ×'+relAtkSpd(u).toFixed(2)+', speed ×'+relSpd(u).toFixed(2)];}],
+ ['Targeted','Blood Pact: -20 HP, then spells use no charges even with none left',async()=>{await lbBattle({a:'blood_pact'},{});const h=active[0].hp;useRelic(0);mp[0]=0;spellCD[0]=0;active[0].mp=mpCap(active[0]);const c=canCast(0);castSpell(0,{x:alive[1][0].x,z:alive[1][0].z});return[active[0].hp===h-20&&c&&mp[0]===0,'HP '+h+'→'+active[0].hp+', cast with 0 charges '+c+', charges after '+mp[0]];}],
+ ["Targeted","Traitor's Dagger: a beaten duel opponent can join instead of being captured (forced to 100% for the test)",async()=>{await lbBattle({p:'traitors_dagger'},{},[['kaelen'],['hask','mordrae']]);const p=R3.traitor.p;R3.traitor.p=1;const e=active[1];
+   try{for(const u of alive[0].concat(alive[1]))u.frzT=9;startDuel();await lw(()=>phase==='duel'&&duel.stage==='choose',10);e.hp=0.5;duel.pick='strike';await lw(()=>e.turned||phase==='between'||phase==='pursuit',20);await lsec(0.3);}finally{R3.traitor.p=p;}
+   return[!!e.turned&&roster[0].some(x=>x.d&&x.d.key===e.d.key),'after losing the duel '+e.d.short+' turned '+!!e.turned+', in your roster '+roster[0].some(x=>x.d&&x.d.key===e.d.key)+' (phase '+phase+')'];}],
+ ["Targeted","Scorpion's Sting: a duel Strike poisons for 3 HP at each later turn",async()=>{await lbBattle({p:'scorpions_sting'},{});startDuel();await lw(()=>phase==='duel'&&duel.stage==='choose',10);relDuelHit(active[0],active[1],'strike','power',0,1);const h=active[1].hp;duel.round=1;beginRound();return[R2S.poison[1]&&Math.abs(h-active[1].hp-3)<0.01,'poisoned '+R2S.poison[1]+', HP '+h+'→'+active[1].hp];}],
+ ["Targeted","Huntsman's Whistle: archers shoot from three times their range",async()=>{await lbBattle({a:'huntsmans_whistle'},{},[['seren'],['hask']]);let n=0;const fa=fireArrow;fireArrow=function(){n++;return fa.apply(this,arguments);};try{for(const u of alive[1])u.frzT=9;
+   for(const u of alive[0]){u.frzT=0;}const A=alive[0].filter(u=>u.type==='arc').slice(0,6),T=alive[1][0];for(const a of A){a.x=T.x-(T.side?1:-1)*STATS.arc.rng*2;a.z=T.z;a.frzT=0;}useRelic(0);await lsec(1.2);}finally{fireArrow=fa;}return[n>0,n+' arrows from twice the normal range'];}],
+ /* ---- clean-up, temporary troops, exploits ---- */
+ ['Safeguards','Nothing carries into the next battle: troop states, immunities, transformations, cages, decoys, wells and timers',async()=>{await lbBattle({a:'stallions_crest'},{a:'iron_maiden'});useRelic(0);useRelic(1);RACT.phantom_legion(0);RACT.gorgons_eye(0);RACT.widows_veil(1);RACT.sirens_lyre(0);RACT.gravity_well(1);RACT.doppelganger_mask(0);RACT.tricksters_hourglass(0);RACT.berserkers_heart(1);
+   for(const u of alive[1].slice(0,20)){u.psT=5;u.psD=1;u.panicT=5;u.kbT=0.3;}await lsec(0.5);await lbBattle({},{});
+   const bad=units.filter(u=>u.temp||u.illu||u.stone||u.inv||u.lureT>0||u.frzT>0||u.psT>0||u.kbT>0||u.oType||u.panicT>0).length;const flags=[fg[0].cage||0,fg[1].cage||0,R3S.wells.length,!!R3S.decoy[0],!!R3S.decoy[1],Object.keys(RT[0]).length+Object.keys(RT[1]).length,mpRegMul[0],mpRegMul[1]];
+   const cav=units.filter(u=>u.state==='alive'&&u.side===0&&u.type==='cav').length;return[bad===0&&flags.join()==='0,0,0,false,false,0,1,1'&&(active[0].d.troop==='cav'||cav===0),'soldiers with leftover effects '+bad+'; cages/wells/decoys/timers/MP refill: '+flags.join(',')+'; leftover cavalry '+cav];}],
+ ["Targeted","Berserker's Heart: when the frenzy ends your general loses 25% of his remaining stamina",async()=>{await lbBattle({a:'berserkers_heart'},{});R3S.bersLast=null;useRelic(0);await lw(()=>!!R3S.bersLast,25);const [b,a]=R3S.bersLast;return[Math.abs(a-b*0.75)<0.001,'stamina '+Math.round(b*100)+'% → '+Math.round(a*100)+'% when it ended'];}],
+ ["Targeted","Sovereign's Edict widens crystal storms; Stormglass Orb only widens general spells",async()=>{await lbBattle({p:'sovereigns_edict'},{p:'stormglass_orb'});const a=relAoe(0),b=relAoe(1);CRYS++;const c=relAoe(0),d=relAoe(1);CRYS--;return[a===1&&Math.abs(b-1.1)<1e-6&&Math.abs(c-1.25)<1e-6&&d===1,'general spells: Edict ×'+a+', Stormglass ×'+b.toFixed(2)+'; crystal spells: Edict ×'+c+', Stormglass ×'+d];}],
+ ['Safeguards','The Raise crystal only brings back fallen permanent soldiers, never temporary troops',async()=>{await lbBattle({a:'phantom_legion'},{});const L=alive[0].filter(u=>!u.temp);const dead=L.slice(0,30);for(const u of dead)kill(u,u.x,u.z,1,0);await lsec(1.5);useRelic(0);const ill=units.filter(u=>u.side===0&&u.temp&&u.state==='alive');for(const u of ill)kill(u,u.x,u.z,1,0);await lsec(0.5);
+   const p0=permN(0);const P=lbCrystal('raise',fg[0].x,fg[0].z,0);claimPU(P,0);await lsec(0.5);const p1=permN(0),t1=units.filter(u=>u.side===0&&u.state==='alive'&&(u.temp||u.illu)).length;return[p1-p0<=30&&t1===0,'30 permanent soldiers fell, 40 illusions faded; the Raise crystal brought back '+(p1-p0)+', temporary troops on the field '+t1];}],
+ ['Safeguards','A temporary squad takes its own orders',async()=>{await lbBattle({a:'phantom_legion'},{});useRelic(0);await lsec(0.2);const k=TAC.sq[0].findIndex(q=>q.temp);const pend0=TAC.sq[0].filter(q=>!q.temp&&q.pend&&q.pend.o==='hold').length;lbSel(0,k);tacSetOrder(0,'hold');lbSel(0,-1);
+   const queued=k>=0&&TAC.sq[0][k].pend&&TAC.sq[0][k].pend.o==='hold',others=TAC.sq[0].filter(q=>!q.temp&&q.pend&&q.pend.o==='hold').length;await lw(()=>k>=0&&TAC.sq[0][k].ord==='hold',5);
+   return[queued&&others===pend0&&TAC.sq[0][k].ord==='hold','temporary squad '+(k+1)+': order queued '+!!queued+', now '+(k>=0?TAC.sq[0][k].ord:'none')+'; other squads given it too: '+(others-pend0)];}],
+ ['Safeguards','The computer commands its temporary squad like any other',async()=>{await lbBattle({},{});const L=relSpawnTemp(1,active[1].d.troop,30,fg[1].x-4,fg[1].z,5,40,true);const q=TAC.sq[1].find(x=>x.temp),o0=q.ord;
+   const got=await lw(()=>q.ai||q.pend||q.ord!==o0,25);const what=q.pend?q.pend.o:q.ord;await lw(()=>!q.pend,6);const x0=q.cx,z0=q.cz;await lsec(4);const tg=L.filter(u=>u.state==='alive'&&u.target).length,mv=Math.hypot(q.cx-x0,q.cz-z0);
+   const same=!got&&q.ord===orders[1]&&TAC.sq[1].filter(x=>!x.temp&&!x.dead&&!x.ai).every(x=>x.ord===q.ord);return[(got&&(mv>1.5||q.ord==='hold')||same)&&tg>0,got?'the computer gave its temporary squad an order: '+what+' ('+(q.ai?'a squad task':'the army order')+'); it moved '+mv.toFixed(1)+', '+tg+' soldiers have targets':'no new orders in 25 s; the temporary squad keeps the army order ('+q.ord+') like the rest, '+tg+' soldiers have targets'];}],
+ ['Safeguards','Killing temporary troops gives no charges, XP, berserk or relic counts; illusions cannot kill',async()=>{await lbBattle({p:'gravekeepers_tally'},{p:'last_laugh'});const L=relSpawnTemp(1,'inf',20,0,0,4,20,true);const m0=mp[0],x0=active[0].xp,b0=berserk[0],g0=R3S.grave[0];relSpellCast(0);
+   for(const u of L)hit(u,99,alive[0][0],false);for(const u of L)if(u.state==='alive')kill(u,u.x,u.z,1,0);const I=relSpawnTemp(1,'inf',1,0,0,1,20,true)[0],T=alive[0][5],h=T.hp;hit(T,99,I,false);
+   return[mp[0]===m0&&active[0].xp===x0&&berserk[0]===b0&&R3S.grave[0]===g0&&!relT(1,'laugh')&&T.hp===h,'charges '+m0.toFixed(2)+'→'+mp[0].toFixed(2)+', XP '+x0+'→'+active[0].xp+', berserk '+b0+'→'+berserk[0]+', Gravekeeper '+g0+'→'+R3S.grave[0]+', Last Laugh '+relT(1,'laugh')+', an illusion\'s blow: HP '+h+'→'+T.hp];}]];
+async function labRunAll(only){if(LABRUN.on||state!=='title')return;LABRUN.on=true;LABRUN.res=[];const LT=only?LABT.filter(t=>new RegExp(only,'i').test(t[1])):LABT;LABRUN.n=LT.length;const P=$('labP');if(P)P.hidden=true;$('skirm').hidden=true;
+  for(let i=0;i<LT.length;i++){const [sec,name,fn]=LT[i];LABRUN.i=i;LABRUN.cur=name;showBanner('Battle test '+(i+1)+' of '+LT.length+': '+name);let o;
+    try{o=await fn();}catch(e){o=[false,'error: '+e.message];DE4LOG.err(e,'battle test '+name);}LABRUN.res.push({sec,name,ok:!!o[0],got:o[1]});}
+  LABRUN.on=false;LABRUN.noAI=false;LABRUN.at=new Date().toLocaleTimeString();try{if(SIM)simLeave();else if(state!=='title')backToTitle();}catch(e){}
+  const ok=LABRUN.res.filter(x=>x.ok).length;DE4LOG.info('relic battle tests: '+ok+'/'+LABRUN.res.length+LABRUN.res.filter(x=>!x.ok).map(x=>' | FAIL '+x.name+': '+x.got).join(''));setTimeout(()=>{try{openSkirm();labOpen();}catch(e){}},300);return LABRUN.res;}
+
 /* ---------- the Lab panel ---------- */
 function labOpen(){let P=$('labP');if(!P){P=document.createElement('div');P.id='labP';document.body.appendChild(P);}P.hidden=false;labDraw();}
 function labText(){const L=[];if(LAB.res){L.push('Automatic checks ('+BUILD+'): '+LAB.res.filter(x=>x.ok).length+'/'+LAB.res.length+' pass');let s='';for(const x of LAB.res){if(x.sec!==s){s=x.sec;L.push('['+s+']');}L.push((x.ok?'PASS ':'FAIL ')+x.name+' — '+x.got);}}
   if(LAB.last){L.push('','Battle check ('+LAB.nb+' battles, last at '+LAB.last.at+'): '+labSum());for(const o of LAB.last.rows)L.push((o.ok?'OK   ':labWait(o)?'WAIT ':'BAD  ')+o.rel+' — '+o.label+': '+o.got+' ('+o.who+')');}
+  if(LABRUN.res.length){L.push('','Battle tests ('+LABRUN.at+'): '+LABRUN.res.filter(x=>x.ok).length+'/'+LABRUN.res.length+' pass');for(const x of LABRUN.res)L.push((x.ok?'PASS ':'FAIL ')+'['+x.sec+'] '+x.name+' — '+x.got);}
   L.push('','Checked by hand:');for(const [k,t] of LAB_MAN)L.push((LAB.man[k]?'[x] ':'[ ] ')+t);return L.join('\n');}
 function labDraw(){const P=$('labP');if(!P||P.hidden)return;const R=LAB.res;let html=`<div class="panel labp" role="dialog" aria-labelledby="labH"><div class="selhead"><h2 id="labH">Relic tests</h2><span class="sknote">Stage 1 · ${BUILD}</span></div>
-  <div class="labbtns"><button id="labRunB" class="go">Run automatic checks</button><button id="labBatB" title="Watch AI-vs-AI battles at 4x where each general wears a different relic; it keeps going until every built relic has been measured">Battle check (watch)</button><button id="labCampB" title="A campaign with a stocked vault, gold and the merchant at Highmere">Relic test campaign</button></div>`;
+  <div class="labbtns"><button id="labRunB" class="go">Run automatic checks</button><button id="labBatB" title="Watch AI-vs-AI battles at 4x where each general wears a different relic; it keeps going until every built relic has been measured">Battle check (watch)</button><button id="labCampB" title="A campaign with a stocked vault, gold and the merchant at Highmere">Relic test campaign</button><button id="labRunT" title="${LABT.length} scripted tests, each in its own short watched battle: relics with spells, crystals, temporary troops, battle endings, clean-up between battles">Run battle tests (${LABT.length})</button></div>`;
   if(R){const ok=R.filter(x=>x.ok).length;html+=`<div class="labsum ${ok===R.length?'ok':'bad'}">${ok} of ${R.length} checks pass</div><div class="labres">`;let s='';
     for(const x of R){if(x.sec!==s){s=x.sec;html+=`<h4>${s}</h4>`;}html+=`<div class="${x.ok?'ok':'bad'}"><span>${x.ok?'✓':'✗'} ${x.name}</span><em>${x.got}</em></div>`;}html+='</div>';}
   else html+=`<p class="labnote">The automatic checks build a throwaway campaign in memory, try every Stage 1 rule and wipe it again. Nothing is saved.</p>`;
   if(LAB.last){const L=LAB.last.rows,ok=L.filter(o=>o.ok).length;const left=labLeft().length;html+=`<h4>Battle check (${LAB.nb} battle${LAB.nb===1?'':'s'}, last at ${LAB.last.at}): ${ok} of ${L.length} effects measured ok${left?' · '+left+' relics never came up: run it again':''}</h4><div class="labres">`+L.map(o=>`<div class="${o.ok?'ok':labWait(o)?'wait':'bad'}"><span>${o.ok?'✓':labWait(o)?'…':'✗'} ${o.rel}: ${o.label}</span><em>${o.who}: ${o.got}</em></div>`).join('')+'</div>';}
+  if(LABRUN.res.length&&!LABRUN.on){const L=LABRUN.res,ok=L.filter(x=>x.ok).length;html+=`<div class="labsum ${ok===L.length?'ok':'bad'}">Battle tests (${LABRUN.at}): ${ok} of ${L.length} pass</div><div class="labres">`;let s2='';
+    for(const x of L){if(x.sec!==s2){s2=x.sec;html+=`<h4>${s2}</h4>`;}html+=`<div class="${x.ok?'ok':'bad'}"><span>${x.ok?'✓':'✗'} ${x.name}</span><em>${x.got}</em></div>`;}html+='</div>';}
   html+=`<h4>Check by hand <small>(ticks are remembered)</small></h4><div class="labman">`+LAB_MAN.map(([k,t])=>`<label><input type="checkbox" data-lm="${k}"${LAB.man[k]?' checked':''}> ${t}</label>`).join('')+`</div>
   <div class="row skbtns"><button id="labResetB">Clear ticks</button><button id="labCopyB">Copy results</button><button id="labX" class="go">Close</button></div></div>`;P.innerHTML=html;
-  $('labX').onclick=()=>{P.hidden=true;};$('labRunB').onclick=()=>{$('labRunB').textContent='Running…';setTimeout(()=>{labRun();sfx('blip',600);labDraw();},30);};$('labBatB').onclick=labBattle;$('labCampB').onclick=labCamp;
+  $('labX').onclick=()=>{P.hidden=true;};$('labRunB').onclick=()=>{$('labRunB').textContent='Running…';setTimeout(()=>{labRun();sfx('blip',600);labDraw();},30);};$('labBatB').onclick=labBattle;$('labRunT').onclick=()=>{labRunAll();};$('labCampB').onclick=labCamp;
   $('labResetB').onclick=()=>{LAB.man={};labSaveMan();labDraw();};$('labCopyB').onclick=()=>{const t=labText();const done=()=>{$('labCopyB').textContent='Copied';};try{navigator.clipboard.writeText(t).then(done,()=>{labCopyFallback(t);done();});}catch(e){labCopyFallback(t);done();}};
   P.querySelectorAll('[data-lm]').forEach(b=>b.onchange=()=>{LAB.man[b.dataset.lm]=b.checked;labSaveMan();});}
 function labSaveMan(){try{localStorage.setItem('de4-lab-man',JSON.stringify(LAB.man));}catch(e){}}
@@ -2840,12 +2934,12 @@ const permN=s=>{let n=0;for(const u of alive[s])if(u.state==='alive'&&!u.temp)n+
 const isPerm=u=>!u.temp&&!u.sacr;
 /* once-per-battle passive flags live on the general and are refreshed with his relics */
 const relOnce=(r,k)=>{r.relO=r.relO||{};if(r.relO[k])return false;r.relO[k]=1;return true;};
-function relBattleReset3(){for(const g of fg){g.cage=0;g.cageO=null;}R3S.ruin=[false,false];R3S.grave=[0,0];R3S.carrion=[0,0];R3S.bc=[0,0];
+function relBattleReset3(){for(const g of fg){g.cage=0;g.cageO=null;}R3S.bersOn=[false,false];R3S.ruin=[false,false];R3S.grave=[0,0];R3S.carrion=[0,0];R3S.bc=[0,0];
   for(let s=0;s<2;s++){const r=active[s];R3S.start[s]=0;R3S.prism[s]=null;R3S.dice[s]=1;if(!r)continue;
     if(relW(s,'gamblers_dice')){if(r.relDice==null)r.relDice=Math.random()<0.5?1+R3.dice.up:1-R3.dice.down;R3S.dice[s]=r.relDice;}
     if(relW(s,'prism_of_fortune')){R3S.prism[s]=['dmg','def','spd','sp'][(Math.random()*4)|0];}}}
 const PRISMN={dmg:'+30% troop damage',def:'+30% troop defense',spd:'+30% troop speed',sp:'+30% spell power'};
-function relDeploy3(){for(let s=0;s<2;s++){R3S.start[s]=permN(s);const r=active[s];if(!r)continue;
+function relDeploy3(){for(let s=0;s<2;s++){R3S.start[s]=units.filter(u=>u.side===s&&u.state==='alive'&&!u.temp).length;const r=active[s];if(!r)continue;
   if(R3S.dice[s]!==1&&(s===0||SIM))showBanner(r.d.short+"'s Gambler's Dice: "+(R3S.dice[s]>1?'+40% attack this battle!':'-20% attack this battle...'),s===1);
   if(R3S.prism[s]&&(s===0||SIM))showBanner(r.d.short+"'s Prism of Fortune: "+PRISMN[R3S.prism[s]]+' this round',s===1);
   if(LAB.on){if(relHas(r,'gamblers_dice'))labNote(r,'p3dice','Dice roll',true,(R3S.dice[s]>1?'+':'')+Math.round((R3S.dice[s]-1)*100)+'% attack for the whole battle');if(relHas(r,'prism_of_fortune'))labNote(r,'p3prism','Bonus this round',true,PRISMN[R3S.prism[s]]);}}}
@@ -2887,7 +2981,7 @@ const relSpMul=s=>R3S.prism[s]==='sp'?1+R3.prism.v:1;
 function relTick3(dt){if(state!=='battle'||!(phase==='fight'||phase==='pursuit'))return;
   for(let s=0;s<2;s++){const r=active[s],o=1-s,g=fg[s];if(!r)continue;
     if(relT(s,'bers')&&orders[s]==='retreat'){orders[s]='charge';if(s===0)setOrderUI();}
-    if(RT[s].bers>0&&RT[s].bers<=dt*1.01){g.sta=(g.sta??1)*(1-R3.bers.sta);}
+    {const on=relT(s,'bers');if(R3S.bersOn&&R3S.bersOn[s]&&!on){const b=g.sta??1;g.sta=b*(1-R3.bers.sta);R3S.bersLast=[b,g.sta];showBanner(r.d.short+' is spent after the frenzy',s===1);}R3S.bersOn=R3S.bersOn||[false,false];R3S.bersOn[s]=on;}
     if(relT(o,'seal'))mpRegMul[s]=0;
     if(g.cage>0){g.cage-=dt;if(g.cageO)orders[s]=g.cageO;if(Math.random()<dt*10)spawn({x:g.x+R(-0.7,0.7),y:Hb(g.x,g.z)+R(0.3,2.2),z:g.z+R(-0.7,0.7),tex:T_SPARK,w:0.35,h:0.35,life:0.3});if(g.cage<=0){g.cage=0;g.cageO=null;}}
     if(phase!=='fight')continue;
@@ -2911,9 +3005,9 @@ function relOnClaim(p,s){const o=1-s;
 function relAfterCast(s){const r=active[s],o=1-s;
   if(R3S.ruin[s]){R3S.ruin[s]=false;let n=0;for(const u of alive[o])if(u.state==='alive'){u.frzT=R3.ruin.t;n++;}showBanner('The Hourglass of Ruin freezes '+n+' enemy soldiers!',s===1);if(LAB.on)labNote(r,'act','Used '+relN('hourglass_of_ruin'),true,'the next spell froze '+n+' enemy soldiers for 5 s');}
   if(relW(s,'crown_of_the_eclipse')&&mpNow(r)<1&&relOnce(r,'eclc')){const add=mpCap(r)*R3.eclipseC.mp;r.mp=mpNow(r)+add;morale[o]=clamp(morale[o]-R3.eclipseC.mor,0,1);for(const sq of TAC.sq[o]||[])if(!sq.dead)sq.mor=Math.max(0,sq.mor-R3.eclipseC.mor*100);showBanner(r.d.short+"'s Crown of the Eclipse flares!",s===1);if(LAB.on)labNote(r,'p3eclc','Empty MP restored',true,'+'+add.toFixed(1)+' MP, enemy morale -20%');}}
-function relPlague(V,x,z,rad){const s=1-V;if(!relW(s,'plaguebearers_ring'))return;let n=0;for(const u of alive[V]){if(u.state!=='alive'||u.temp&&u.illu)continue;if(Math.hypot(u.x-x,u.z-z)<rad*R3.plague.r){u.psT=R3.plague.t;u.psD=STATS[u.type].hp*R3.plague.dps;n++;}}if(LAB.on&&n)labNote(active[s],'p3plague','Spell poison',true,n+' enemy soldiers poisoned (10% of max health a second for 10 s)');}
+function relPlague(V,x,z,rad){const s=1-V;if(!relW(s,'plaguebearers_ring'))return;if(LAB.on&&CRYS>0&&relW(s,'sovereigns_edict'))labNote(active[s],'p3edict','Crystal spell area',true,'radius ×'+relAoe(s).toFixed(2));let n=0;for(const u of alive[V]){if(u.state!=='alive'||u.temp&&u.illu)continue;if(Math.hypot(u.x-x,u.z-z)<rad*R3.plague.r){u.psT=R3.plague.t;u.psD=STATS[u.type].hp*R3.plague.dps;n++;}}if(LAB.on&&n)labNote(active[s],'p3plague','Spell poison',true,n+' enemy soldiers poisoned (10% of max health a second for 10 s)');}
 /* troop kills and deaths: Gravekeeper's Tally (kills by your troops), Carrion King's Crown (your permanent deaths) */
-function relTroopKill(att,T){const s=att.side,o=1-s;if(T.temp)return;if(relW(s,'gravekeepers_tally')){R3S.grave[s]++;if(R3S.grave[s]%R3.grave.per===0){const r=active[s];r.mp=Math.min(mpCap(r),mpNow(r)+R3.grave.mp);if(LAB.on)labNote(r,'p3grave','MP from kills',true,R3S.grave[s]+' kills: +'+(R3S.grave[s]/R3.grave.per*R3.grave.mp)+' MP so far');}}}
+function relTroopKill(att,T){const s=att.side,o=1-s;if(T.temp||att.temp)return;if(relW(s,'gravekeepers_tally')){R3S.grave[s]++;if(R3S.grave[s]%R3.grave.per===0){const r=active[s];r.mp=Math.min(mpCap(r),mpNow(r)+R3.grave.mp);if(LAB.on)labNote(r,'p3grave','MP from kills',true,R3S.grave[s]+' kills: +'+(R3S.grave[s]/R3.grave.per*R3.grave.mp)+' MP so far');}}}
 function relPermDeath(u){const s=u.side,o=1-s;if(u.temp||u.sacr)return;if(relW(s,'carrion_kings_crown')){R3S.carrion[s]++;if(R3S.carrion[s]%R3.carrion.per===0){const e=active[o];if(e){const b=mpNow(e);e.mp=Math.max(0,b-R3.carrion.mp);if(LAB.on)labNote(active[s],'p3carrion','Drain on deaths',true,R3S.carrion[s]+' deaths: enemy MP '+b.toFixed(1)+' → '+e.mp.toFixed(1));}}}}
 
 /* ================= RELICS · STAGE 3b: the Rare relics that bend the battlefield, and temporary troops on the field ================= */
@@ -2958,6 +3052,7 @@ Object.assign(R3_AI,{phantom_legion:(s)=>engT>4&&relEngaged(s)<0.3?0.75:0,
   doppelganger_mask:(s,r)=>{const g=fg[s];let n=0;for(const u of alive[1-s])if(Math.hypot(u.x-g.x,u.z-g.z)<8)n++;return r.hp<r.d.hp*0.55&&n>=4?0.9:0;}});
 function relCluster(o){const S=(TAC.sq[o]||[]).filter(q=>!q.dead&&q.na>0&&!q.temp);if(S.length){S.sort((a,b)=>b.na-a.na);return{x:S[0].cx,z:S[0].cz,n:S[0].na};}const L=alive[o];if(!L.length)return null;const c=centroid(L,fg[o]);return{x:c.x,z:c.z,n:L.length};}
 const relDecoy=s=>{const D=R3S.decoy[s];return D&&D.t>0?D:null;};
+const genSeen=s=>relDecoy(s)||fg[s];/* where the enemy believes general s is */
 /* each unit, each frame, before its normal behaviour: wells, lures and backwards walking take over (returns true when handled) */
 function relUnitOverride(u,dt,st){const s=u.side,o=1-s;
   if(u.invT>0){u.invT-=dt;if(u.invT<=0)u.inv=false;}
@@ -2973,7 +3068,7 @@ function relTick3b(dt){if(state!=='battle'||!(phase==='fight'||phase==='pursuit'
   if(R3S.mimT[0]>0)R3S.mimT[0]-=dt;if(R3S.mimT[1]>0)R3S.mimT[1]-=dt;
   for(const u of units)if(u.temp&&u.state==='alive'){u.tempT-=dt;if(u.tempT<=0)relVanish(u);}}
 function relClear3b(){R3S.wells=[];for(let s=0;s<2;s++){const D=R3S.decoy[s];if(D&&D.sp)battle.remove(D.sp);R3S.decoy[s]=null;}R3S.mimT=[0,0];
-  for(const u of units){if(u.temp&&u.state!=='gone')relVanish(u);if(u.oType){u.type=u.oType;u.oType=null;u.hs=-1;}u.inv=false;u.lureT=0;u.stone=false;u.frzT=0;u.psT=0;u.kbT=0;}}
+  for(const u of units){if(u.temp||u.illu){if(u.state!=='gone')relVanish(u);u.temp=false;u.illu=false;}if(u.oType){u.type=u.oType;u.oType=null;u.hs=-1;}u.inv=false;u.invT=0;u.lureT=0;u.stone=false;u.frzT=0;u.psT=0;u.kbT=0;u.panicT=0;u.sacr=false;u.ih=0;}}
 /* Mimic's Eye: using your troop ability also brings the enemy's ability's bonuses to your troops */
 function relMimicUse(s){if(!relW(s,'mimics_eye')||!active[1-s])return;const et=active[1-s].d.troop,ab=ABIL[et];R3S.mimic[s]=et;R3S.mimT[s]=ab.dur;
   if(et==='inf')morale[s]=clamp(morale[s]+0.25,0,1);if(et==='monk')for(const u of alive[s])u.hp=Math.min(STATS[u.type].hp,u.hp+3);
@@ -3017,7 +3112,7 @@ function relAIWant(s,k){const o=1-s,r=active[s],e=active[o];if(R3_AI[k])return R
 /* a relic left unused when the round is slipping away is wasted: buffs and helpers go off then even if the moment isn't ideal */
 const R2_LATE=new Set(['berserkers_heart','echoing_blade','kings_ransom','rallying_horn','second_wind','battle_standard','stonewall_charm','warcry_pendant','dustveil_amulet','false_retreat','spellcatchers_vial','vanguards_beacon','ashen_hourglass','huntsmans_whistle','thunderstone','field_medics_satchel','spellthiefs_lantern','warlocks_ember']);
 function relAILate(s){const r=active[s];return phase==='fight'&&(alive[s].length<(startN[s]||1)*0.45||r.hp<r.d.hp*0.35||morale[s]<0.3||engT>70);}
-function aiRelic(s=1){const r=active[s],k=relOf(s);if(!r||!k||!REL[k]||!REL[k].impl||!RACT[k]||r.relSpent||!(phase==='fight'||phase==='pursuit'))return;if(engT<R2S.aiT[s])return;R2S.aiT[s]=engT+0.5;
+function aiRelic(s=1){if(LABRUN.on&&LABRUN.noAI)return;const r=active[s],k=relOf(s);if(!r||!k||!REL[k]||!REL[k].impl||!RACT[k]||r.relSpent||!(phase==='fight'||phase==='pursuit'))return;if(engT<R2S.aiT[s])return;R2S.aiT[s]=engT+0.5;
   let w=0;try{w=relAIWant(s,k);if(w<0.7&&R2_LATE.has(k)&&relAILate(s)&&!(k==='second_wind'&&(fg[s].sta??1)>0.8)&&!(k==='rallying_horn'&&morale[s]>0.8))w=0.7;}catch(e){return;}const P=typeof gpOf==='function'?gpOf(r):{A:0};if(w>0&&w>=0.6-0.15*(P.A||0))useRelic(s);}
 /* ---------- the effects inside the battle code ---------- */
 /* troop damage dealt (physical only) and taken; percentages add up */
@@ -3036,7 +3131,8 @@ function relSpd(u){if(phase==='duel')return 1;const s=u.side;let m=1;if(relT(s,'
 /* a killing spell: Ward of Ash plus Spellcatcher's Vial */
 const relSurv=s=>1-(1-relFx(active[s],'spellSurvive'))*(1-(relT(s,'vial')?R2.vial.surv:0));
 let SPK=0,HITRAW=false;/* inside a spell's damage */
-const relAoe=s=>1+relFx(active[s],'aoe');
+let CRYS=0;/* inside a crystal spell's damage */
+const relAoe=s=>CRYS>0?1+(relW(s,'sovereigns_edict')?R3.edict.area:0):1+relFx(active[s],'aoe');
 /* Last Laugh: one enemy spell killing 20% of the troops still standing when it was cast */
 function relSpellCast(c){const o=1-c;R2S.spell[o]={t:engT,n0:Math.max(1,alive[o].filter(u=>u.state==='alive').length),k:0};}
 function relSpellKill(side){const S=R2S.spell[side];if(!S||engT-S.t>8)return;S.k++;
@@ -7198,7 +7294,7 @@ addCrater=netWrapHi(addCrater,a=>['cr',r2(a[0]),r2(a[1])]);shatterRocks=netWrapH
 let vOff=0,lastTms=null,SKIPR=false;
 /* Watch-mode fast forward: the simulation runs 2 or 4 steps per displayed frame (only the last one is drawn); every step is an ordinary frame step, so nothing behaves differently at speed */
 function loop(tms){try{const rd=lastTms==null?16:Math.min(50,Math.max(0,tms-lastTms));lastTms=tms;const k=SIM&&!SIMC.pause&&(state==='battle'||state==='transition')?SIMC.spd:1,base=tms+vOff;
-  for(let j=1;j<=k;j++){SKIPR=j<k;loopInner(base+(j-1)*rd);}vOff+=(k-1)*rd;}catch(e){DE4LOG.err(e,'frame');/* a fault in this frame's update must not freeze the picture (in VR that also froze head tracking): draw anyway */try{SKIPR=false;renderer.render(scene,camera);}catch(_){}}finally{SKIPR=false;}}
+  for(let j=1;j<=k;j++){SKIPR=j<k;loopInner(base+(j-1)*rd);}vOff+=(k-1)*rd;if(LABRUN.on)try{labFrame(rd/1000*k);}catch(e){}}catch(e){if(LABRUN.on)try{labFrame(0.016);}catch(_){}DE4LOG.err(e,'frame');/* a fault in this frame's update must not freeze the picture (in VR that also froze head tracking): draw anyway */try{SKIPR=false;renderer.render(scene,camera);}catch(_){}}finally{SKIPR=false;}}
 function loopInner(tms){
   const now=tms/1000;const dt=Math.min(0.05,Math.max(0,now-last));last=now;
   {const rn=performance.now(),fd=rn-lastReal;if(fd>1500&&state!=='title')DE4LOG.add('warn','stall: frame took '+Math.round(fd)+'ms');if(fd<1500&&fd>maxF)maxF=fd;lastReal=rn;}DE4LOG.beat('frame');if(DE4LOG.tracing())DE4LOG.mark('frame start');
@@ -7315,7 +7411,7 @@ endBattle=(f=>(win,why)=>{try{relClear3b();}catch(e){}try{const B=pendingBattle,
 /* spells: one context for every spell's damage, so killing-spell relics see them all */
 impact=(f=>function(x,z,V,small,lance){SPK++;try{return f.apply(this,arguments);}finally{SPK--;try{relPlague(V,x,z,(lance?3.2:small?2.7:3.9)*relAoe(1-V));}catch(e){}}})(impact);
 breathFlame=(f=>function(){SPK++;try{return f.apply(this,arguments);}finally{SPK--;}})(breathFlame);
-flingNear=(f=>function(V,x,z,rk,rd,launch,dmg){SPK++;const m=relW(1-V,'sovereigns_edict')?1+R3.edict.area:1;if(m>1&&LAB.on)labNote(active[1-V],'p3edict','Crystal spell area',true,'radius ×'+m.toFixed(2));try{return f.call(this,V,x,z,rk*m,rd*m,launch,dmg);}finally{SPK--;}})(flingNear);
+flingNear=(f=>function(V,x,z,rk,rd,launch,dmg){SPK++;const m=CRYS>0?1:relW(1-V,'sovereigns_edict')?1+R3.edict.area:1;if(m>1&&LAB.on)labNote(active[1-V],'p3edict','Crystal spell area',true,'radius ×'+m.toFixed(2));try{return f.call(this,V,x,z,rk*m,rd*m,launch,dmg);}finally{SPK--;}})(flingNear);
 kill=(f=>function(u){if(u&&u.state==='alive'&&state==='battle'){
     if(relT(u.side,'cward')&&nearCrystal(u,R3.cward.r)){if(!(u.hp>0))u.hp=1;return;}
     if(u.stone){if(!(u.hp>0))u.hp=1;return;}
@@ -7323,11 +7419,15 @@ kill=(f=>function(u){if(u&&u.state==='alive'&&state==='battle'){
     if(u.temp){u.state='gone';u.vis=false;u.temp=false;u.illu=false;writeUnit(u,0);spawn({x:u.x,y:Hb(u.x,u.z)+0.6,z:u.z,frames:SMOKE,w:1.4,h:1.4,life:0.6,grow:0.8,vy:0.6});return;}}
   if(u&&u.state==='alive'&&(SPK>0||HITRAW)&&state==='battle'&&(phase==='fight'||phase==='pursuit')){
     if(!HITRAW){const sv=Math.random()<relSurv(u.side);if(LAB.on&&relSurv(u.side))labWard(u.side,sv);if(sv){if(!(u.hp>0))u.hp=Math.max(1,Math.round(STATS[u.type].hp*0.25));return;}}
-    relPermDeath(u);const v=f.apply(this,arguments);relSpellKill(u.side);return v;}if(u&&u.state==='alive'&&state==='battle')relPermDeath(u);return f.apply(this,arguments);})(kill);
-claimPU=(f=>function(p,s){relSpellCast(s);const v=f.apply(this,arguments);try{relOnClaim(p,s);}catch(e){DE4LOG.err(e,'relOnClaim');}return v;})(claimPU);
+    relPermDeath(u);const v=f.apply(this,arguments);relSpellKill(u.side);if(relW(1-u.side,'plaguebearers_ring'))relPlague(u.side,u.x,u.z,2.2);return v;}if(u&&u.state==='alive'&&state==='battle')relPermDeath(u);return f.apply(this,arguments);})(kill);
+claimPU=(f=>function(p,s){relSpellCast(s);CRYS++;let v;try{v=f.apply(this,arguments);}finally{CRYS--;}try{relOnClaim(p,s);}catch(e){DE4LOG.err(e,'relOnClaim');}return v;})(claimPU);
 /* returning to (or staying at) a friendly castle refreshes spent relics at once */
 campTick=(f=>function(dt,now){const v=f.apply(this,arguments);if(CAMP&&CAMP.on)for(const r of GENS)if((r.relSpent||r.relKnot||r.relO||r.relDice!=null||r.relBC)&&r.alive&&typeof r.loc==='number'&&CASTLES[r.loc]&&CASTLES[r.loc].o===r.nat)relRefresh([r]);return v;})(campTick);
 
+
+tickSpectacles=(f=>function(){CRYS++;try{return f.apply(this,arguments);}finally{CRYS--;}})(tickSpectacles);
+tickClouds=(f=>function(){CRYS++;try{return f.apply(this,arguments);}finally{CRYS--;}})(tickClouds);
+backToTitle=(f=>function(){try{relClear3b();relBattleReset();relBattleReset3();}catch(e){}return f.apply(this,arguments);})(backToTitle);
 /* the caged general and the berserker can't be ordered back */
 useAbility=(f=>s=>{if(fg[s]&&fg[s].cage>0){if(s===0)showBanner('Your general is caged');return;}return f(s);})(useAbility);
 setOrder=(f=>o=>{if(state==='battle'&&fg[0]&&fg[0].cage>0){showBanner('Your general is caged and cannot give orders');return;}if(o==='retreat'&&relT(0,'bers')){showBanner("Berserker's Heart: no retreat!");return;}return f(o);})(setOrder);
