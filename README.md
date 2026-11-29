@@ -145,6 +145,37 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Legendary relics, batch 1 (Build 204):** 15 more Legendaries work. Every number is in `R4`.
+  - **New rules for all Legendaries:**
+    - Kills made by temporary troops, by soldiers turned against their own side, or by a relic's destruction give no XP, spell charges, berserk meter or kill streaks, and count for no relic.
+    - Resurrection only brings back permanent soldiers who died this round.
+    - "Until the battle ends" now means until the current general's round ends (Necromancer's Bell and Dragonlord's Sigil descriptions updated).
+  - **Actives:**
+    - **Black Sun:** for 20 s, enemy troop attacks (on troops and on your general) miss half the time, and your troops move 25% faster.
+    - **Shatterstone:** destroys the crystal at the aim point. The computer destroys the crystal the enemy is closer to.
+    - **Soul Anchor:** teleports your general to the aim point on your own half. The computer uses it to escape when wounded and surrounded.
+    - **Labyrinth Stone:** raises a 10-wide magic wall at the aim point for 15 s, across the line between the armies.
+      - It blocks soldiers and generals of both armies, flyers included, but not arrows or spells.
+      - It's refused on troops, generals or crystals.
+      - The computer puts it between its general and the enemy squad coming for him.
+    - **Astral Gate:** sends half your troops (whole squads first) to the aim point, where they hold as their own squad. The computer sends them behind a wounded enemy general.
+    - **Chalice of Discord:** 30% of enemy soldiers attack their own side, general included, for 15 s.
+      - They ignore orders and crystals.
+      - Anyone they strike fights back.
+      - Their kills give nobody rewards.
+    - **Mirror of Transmutation:** the enemy's strongest troop type becomes infantry for 20 s, keeping its share of health, then changes back.
+    - **Hourglass of Reversal:** permanent soldiers on both sides who died in the last 10 s rise where they fell, at full health.
+  - **Passives:**
+    - **Soul Exchange:** once per battle, below 25% HP, swaps HP percentages with a healthier enemy general. Against a killing blow it saves him half the time. It works in duels.
+    - **Crown of the Fallen King:** below 10% HP, troops get +50% damage and +50% defense, and their morale can't drop for 15 s.
+    - **Soulbound Standard:** a killing blow is stopped by sacrificing 25 troops, and he returns to 25% HP. It needs 25 permanent troops and works in duels.
+    - **Worldbreaker Seal:** below 10% of your starting troops, 30% of the surviving enemy troops are destroyed.
+    - **Blackthorn Covenant:** if one enemy general spell kills at least 25% of your surviving troops, their general loses 20 HP (never below 1) and 8 MP.
+    - **Shattered Aegis:** the first attacking crystal the enemy takes (Cyclone, Thundercloud, Meteor Shower, Dragon's Wrath) can't hurt your army or general for 20 s, including that one.
+    - **Phoenix Down:** below 25% of your starting troops, 30% of the soldiers lost this round return.
+  - **Clean-up:** walls, turned and changed soldiers and the list of the dead are cleared every round.
+  - **Relic Lab:** 19 new battle tests (55 in all), including the reward rule for temporary troops, aim-point refusals that don't spend the relic, the computer's crystal choice, and clean-up between rounds. Battle tests can now be filtered by section.
+  - **Flaky test fixed:** "The computer commands its temporary squad like any other" (it also failed now and then on Build 203) now checks that the squad follows the army order and is among the squads the computer commands, instead of comparing it with squads that had their own orders.
 - **Ascension relics (Build 203):** the seven Ascension Legendaries now work: Alchemist's Heart, Titan's Blood, Adamantine Soul, Astral Chalice, Eternal Flame, Emperor's Legacy and Philosopher's Stone.
   - **Earning levels:** a level counts for a relic when the general wore it for at least half of the XP that level took (`ASC.thr`).
     - If XP spans several levels at once, it is split level by level.
