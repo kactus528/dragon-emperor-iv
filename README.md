@@ -145,6 +145,11 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **MP balance (Build 199):**
+  - **Spellthief's Lantern** steals up to 6 MP.
+  - **Ashen Hourglass** stops the enemy general's MP refill completely for 30 s.
+  - **New descriptions, ready for later stages:** Gravekeeper's Tally (1 MP per 10 kills), Carrion King's Crown (2 MP per 20 deaths) and Blackthorn Covenant (20 HP and 8 MP).
+  - **Fix:** spell-survival chances now combine as separate chances, as the spec says: Ward of Ash 20% with Spellcatcher's Vial 50% gives 60%, not 70%.
 - **Horn of Pursuit settled (Build 198):** the winning general holds his ground during a pursuit, so the Horn no longer has a general speed bonus. It gives your troops +30% chase speed and +30% damage to the fleeing general for 10 s, and its description says so.
 - **Stage 2 corrections (Build 197):**
   - **Windwalker's Boots** is built, so all 40 Common and Uncommon relics now work. For 10 s your troops ignore enemy soldiers in their way and press on to their destination: their Move or flank point, otherwise the enemy's archers, otherwise his general. They can still be hit and still take crystals, get no extra speed, and fight normally on arrival and when it ends.
