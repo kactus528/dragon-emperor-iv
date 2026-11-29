@@ -740,7 +740,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 194';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 195';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -6470,6 +6470,12 @@ function tacDeploy(){TAC.haz.length=0;TAC.sel=[-1,-1];TAC.duelInit=-1;TAC.mem.cl
   uMesh.instanceMatrix.needsUpdate=true;uCellAttr.needsUpdate=true;tacMarkers(true);
   if(active[1]&&!NET.on)DE4LOG.info('tactical: '+TAC.sq[0].length+' vs '+TAC.sq[1].length+' squads; enemy '+active[1].d.key+' is '+persOf(active[1]));}
 function tacLayout(){for(let s=0;s<2;s++)for(const sq of TAC.sq[s]){let j=0;for(const u of sq.m)if(u.state==='alive'&&!u.wall)u.sj=j++;sq.na=j;}}
+/* Spread: on a charge every soldier advances straight ahead in his own lane, keeping the loose spacing, and only turns in on his
+   foe for the last strides. A soldier who meets an obstacle, or sees one (rock, wall, cliff, lava) within 'look' ahead in his lane,
+   paths around it normally until his lane ahead is clear again. */
+const SPREADK={near:5,fade:14,look:14};
+function laneClear(u,dir){if(FLY[u.type])return true;const lava=ldgOn||LAVA.rivers.length||LAVA.pools.length;
+  for(let i=1.5;i<=SPREADK.look;i+=1.5){const x=u.x+dir*i;if(x<-FW/2+1||x>FW/2-1)break;if(BLK(gcz(u.z)*GW+gcx(x)))return false;if(lava&&lavaDist(x,u.z)<LAVA_BUF+0.8)return false;}return true;}
 function tacSlot(u){const sq=tsq(u),s=u.side,dir=s?-1:1,fm=form[s],cav=!!BIG[u.type],back=RANGED[u.type]||u.type==='monk'?3:0,N=TAC.sq[s].length,mid=(N-1)/2;
   const Wf=(fm==='line'?7.2:fm==='spread'?9.5:fm==='square'?5.4:5.8)*(cav?1.15:1),zc=clamp((sq.k-mid)*Wf,-(FD/2-5),FD/2-5),fk=fm==='wedge'?-Math.abs(sq.k-mid)*2.2:0;
   const j=u.sj||0,n=Math.max(1,sq.na);let f,l;
@@ -6495,6 +6501,9 @@ function tacMove(u,dt,st,rg){const sq=tsq(u);if(!sq||u.wall)return false;
     const[sx,sz]=tacSlot(u);if(Math.hypot(sx-u.x,sz-u.z)>0.5){tacSteer(u,sx,sz,1,FLY[u.type]?null:fieldTo(sq.goal.x,sq.goal.z),dt);}else tacStop(u,dt);return true;}
   if(o==='flank'&&sq.fl==='approach'){const P=flankPoint(sq);if(!P){sq.fl='attack';return false;}const T=u.target,d=T&&T.state==='alive'?Math.hypot(T.x-u.x,T.z-u.z):1e9;if(d<2.2)return false;
     tacSteer(u,P.x+(u.x-sq.cx)*0.6,P.z+(u.z-sq.cz)*0.6,1.05,FLY[u.type]?null:fieldTo(P.x,P.z),dt);return true;}
+  if(form[u.side]==='spread'&&(o==='charge'||o==='flank')&&!(SIEGE&&SIEGE.hp>0)){const T=u.target;if(T&&T.state==='alive'){const d=Math.hypot(T.x-u.x,T.z-u.z),fx=Math.abs(T.x-u.x);
+    if(d>(RANGED[u.type]?rg:SPREADK.near)){u.lnT=(u.lnT||0)-dt;if(u.lnT<=0){u.lnT=0.3+Math.random()*0.2;u.lnB=!laneClear(u,Math.sign(T.x-u.x)||(u.side?-1:1));}
+      if(!u.lnB){const k=clamp((fx-SPREADK.near)/SPREADK.fade,0,1);tacSteer(u,T.x,u.z+(T.z-u.z)*(1-k),1,null,dt);return true;}}}}
   if(sq.tgt&&(o==='charge'||o==='flank')){const E=sq.tgt,T=u.target,d=T&&T.state==='alive'?Math.hypot(T.x-u.x,T.z-u.z):1e9;if(E.dead||E.na<=0||E.st==='rout')sq.tgt=null;else if(d>2.6&&Math.hypot(sq.cx-E.cx,sq.cz-E.cz)>7){tacSteer(u,E.cx+(u.x-sq.cx)*0.7,E.cz+(u.z-sq.cz)*0.7,1,FLY[u.type]?null:fieldTo(E.cx,E.cz),dt);return true;}}
   if(RANGED[u.type]&&o!=='charge'){const T=u.target;if(T&&T.state==='alive'&&!RANGED[T.type]&&!FLY[T.type]&&Math.hypot(T.x-u.x,T.z-u.z)<2.6){tacSteer(u,u.x+(u.x-T.x)*3,u.z+(u.z-T.z)*3,0.9,null,dt);return true;}}
   return false;}

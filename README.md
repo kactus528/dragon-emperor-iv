@@ -145,6 +145,7 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Spread keeps its spacing (Build 195):** a Spread army no longer bunches up as it charges. Each soldier advances straight ahead in his own lane and turns in on his foe only for the last few strides. A soldier who meets an obstacle, or sees a rock, wall, cliff or lava within 14 strides ahead in his lane, paths around it as before until his lane is clear. The distances are in SPREADK.
 - **MP pool (Build 194):** generals now have MP as well as spell charges, ready for the MP-based relics in Stage 2.
   - **A spell needs both:** a charge (the gauge that refills during battle, now labelled CHG) and MP. Most spells cost 10 MP; Dragon's Breath and Eclipse cost 20.
   - **Max MP:** 20 + 2 per level (Lv 5 = 28, Lv 10 = 38). It refills 0.15 per second in battle, and the mana crystal fills it.
