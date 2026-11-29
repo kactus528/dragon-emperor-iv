@@ -145,6 +145,29 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Legendary relics, batch 2 (Build 205):** summons, undead and transformations. Every number is in `R5`.
+  - **Rules for these relics:**
+    - Undead are temporary, keep the type they had in life, last until the round ends and count toward the general's troop limit.
+    - Spectral troops are temporary, last 20 s and don't count toward the limit.
+    - None of them earn rewards, raise further undead, can be resurrected or enter reserves.
+  - **Necromancer's Bell:** up to 25 of this round's fallen rise as undead where they fell. They're taken off the list of the dead, so they can't be raised twice.
+  - **Gravedigger's Lantern:** spectral copies of every soldier lost this round fight again for 20 s.
+  - **Reaper's Scythe:** each enemy soldier your troops kill has a 15% chance to rise as an undead ally of its type. Each soldier can only rise once, and only while you're under your troop limit. Kills by undead, spells or relics raise nothing.
+  - **Deathless Legion:** when your last soldier falls, those lost in the previous 15 s return as spectral warriors for 20 s, so the round goes on.
+  - **Titan's Horn:** a spectral giant fights for 30 s.
+    - It walks to the thickest group of enemies and sweeps every 1.5 s over a radius of 3, knocking enemies back.
+    - Enemies around it wear it down (it's as tough as about 30 soldiers).
+    - Its kills give no rewards.
+  - **Dragon's Bargain:** costs half your general's remaining HP (refused at 1 HP, and it never kills him). The dragon then crosses the field again and again for 30 s under computer control, breathing on the enemy. Its kills give no rewards, and Blackthorn Covenant doesn't count them as an enemy spell.
+  - **Dragonlord's Sigil:** 30% of your surviving permanent non-dragon troops become Dragons until the round ends, keeping their share of health.
+  - **Doppelgänger's Gambit:** both armies take each other's troop types in proportion for 20 s, keeping their share of health. Survivors change back, and ground troops caught over rough ground return to their general.
+  - **Pandora's Box:** three different effects from the six. The general never drops below 1 HP, and the undead it raises respect the troop limit (the result says how many fit).
+  - **The computer** uses all of them, and the description of each is up to date.
+  - **Fixes:**
+    - Summoned and teleported squads now start with the order the army is actually following, not the computer's latest choice before it reached the squads.
+    - That was why "The computer commands its temporary squad like any other" kept failing.
+    - Three timing-sensitive tests no longer depend on how long a test battle lasts.
+  - **Relic Lab:** 11 new battle tests (65 in all), including interactions: undead can't be revived, and kills by undead or Worldbreaker raise nothing.
 - **Legendary relics, batch 1 (Build 204):** 15 more Legendaries work. Every number is in `R4`.
   - **New rules for all Legendaries:**
     - Kills made by temporary troops, by soldiers turned against their own side, or by a relic's destruction give no XP, spell charges, berserk meter or kill streaks, and count for no relic.
