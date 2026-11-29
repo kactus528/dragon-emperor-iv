@@ -145,6 +145,14 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **MP pool (Build 194):** generals now have MP as well as spell charges, ready for the MP-based relics in Stage 2.
+  - **A spell needs both:** a charge (the gauge that refills during battle, now labelled CHG) and MP. Most spells cost 10 MP; Dragon's Breath and Eclipse cost 20.
+  - **Max MP:** 20 + 2 per level (Lv 5 = 28, Lv 10 = 38). It refills 0.15 per second in battle, and the mana crystal fills it.
+  - **MP carries between battles like HP:** a general who casts a lot arrives at his next fight low. Each week at a castle he recovers the same share as his HP (more when the castle rests), and Reinforce refills it. Levelling up adds 2.
+  - **Shown in:** the battle HUD (blue MP bar under CHG, MP on the spell button), the VR HUD, the castle panel (MP number and a blue bar), the castle board in VR and the general choice before each round. "Not enough MP" tells you when a charge is ready but MP isn't.
+  - **Relics:** Wyrmheart's +20% now goes to max MP, and Witchfinder's Eye cuts the MP cost (10 → 8). Mana Pearl still adds a charge. The Equip preview shows spell charges, max MP and spell MP cost.
+  - **Balance:** in watched battles spells drop from about 4.8 to 3.1 a minute with full MP, fewer when generals arrive tired. The computer follows the same rules.
+  - **Every number is in MPCFG.** The Relic Lab has six new MP checks, and its battle check measures max MP and MP spent per spell.
 - **Relic tests in Skirmish (Build 193):** a quick way to check the whole Stage 1 relic system.
   - **Relic tests button** (Skirmish screen) opens the Relic Lab:
     - **Run automatic checks:** builds a throwaway campaign in memory (nothing is saved), runs 40 checks and marks each pass or fail with what was measured. The checks cover the registry, equipping, loyalty, limits, reward odds, dungeon rewards, the merchant, captured and fallen kingdoms' relics, computer kingdoms, the battle formulas and next-Age carry-over.
