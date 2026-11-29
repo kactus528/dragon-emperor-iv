@@ -740,7 +740,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 198';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 199';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -1626,8 +1626,8 @@ const REL_ROWS=[
  ['panic_bell',"Panic Bell",'A','U',"Needs at least one enemy soldier retreating. 25% of the enemy troops still standing flee for 10 s, then return to normal. Generals unaffected."],
  ['sappers_spike',"Sapper's Spike",'A','U',"Pause every crystal countdown for 10 s; the time left is kept and they resume afterwards. Formed crystals stay available."],
  ['vanguards_beacon',"Vanguard's Beacon",'A','U',"Troops move 35% faster and resist knockback by 50% for 10 s, whatever their orders."],
- ['spellthiefs_lantern',"Spellthief's Lantern",'A','U',"Steal up to 15 MP from the enemy general, limited by what they have and what you can hold. Charges unchanged."],
- ['ashen_hourglass',"Ashen Hourglass",'A','U',"The enemy general's MP regenerates 50% slower for 15 s."],
+ ['spellthiefs_lantern',"Spellthief's Lantern",'A','U',"Steal up to 6 MP from the enemy general, limited by what they have and what you can hold. Charges unchanged."],
+ ['ashen_hourglass',"Ashen Hourglass",'A','U',"The enemy general's MP stops regenerating for 30 s."],
  ['horn_of_pursuit',"Horn of Pursuit",'A','U',"For 10 s, when an enemy general flees: your troops chase 30% faster and your attacks on him deal 30% more damage. Your general holds his ground. Not during duels."],
  ['huntsmans_whistle',"Huntsman's Whistle",'A','U',"Ranged troops get triple attack range for 10 s. Damage and attack speed unchanged; spells unaffected."],
  ['windwalkers_boots',"Windwalker's Boots",'A','U',"For 10 s your troops ignore enemy soldiers in their way and press on to their destination: their Move or flank point, else the enemy's archers or general. They can still be hit and still take crystals. No extra speed."],
@@ -1707,10 +1707,10 @@ const REL_ROWS=[
  ['prism_of_fortune',"Prism of Fortune",'P','R',"Each battle round, one random bonus: +30% troop damage, +30% troop defense, +30% troop speed or +30% spell power."],
  ['mimics_eye',"Mimic's Eye",'P','R',"Each round, copy the enemy general's troop ability and use it alongside your own."],
  ['bloodied_crown',"Bloodied Crown",'P','R',"Each time your general has lost a further 30% of max HP (30, 60, 90%), your troops gain 20% damage for 10 s. Healing doesn't reset it."],
- ['gravekeepers_tally',"Gravekeeper's Tally",'P','R',"Every 10 enemy troops your troops kill restores 3 MP (spell kills don't count)."],
+ ['gravekeepers_tally',"Gravekeeper's Tally",'P','R',"Every 10 enemy troops your troops kill restores 1 MP (spell kills don't count)."],
  ['phoenix_standard',"Phoenix Standard",'P','R',"Once per battle, when morale first drops below 30%: +40% morale, +20% defense for 10 s, and fleeing troops rally."],
  ['usurpers_signet',"Usurper's Signet",'P','R',"Whenever your army takes a crystal, 20% of surviving enemy troops are stunned for 5 s. Generals unaffected."],
- ['carrion_kings_crown',"Carrion King's Crown",'P','R',"Every 20 of your permanent troops that die drains 5 MP from the enemy general."],
+ ['carrion_kings_crown',"Carrion King's Crown",'P','R',"Every 20 of your permanent troops that die drains 2 MP from the enemy general."],
  ['sovereigns_edict',"Sovereign's Edict",'P','R',"Crystal spells your army takes have 25% larger areas. General spells unaffected."],
  ['hourglass_of_the_undying',"Hourglass of the Undying",'P','R',"Once per battle, when your general drops below 20% HP, enemy troops move and attack 50% slower for 10 s. Not during duels."],
  ['dread_sovereigns_crown',"Dread Sovereign's Crown",'P','R',"Once per battle, when your general drops below 50% HP, all surviving enemy troops lose 30% morale. Not during duels."],
@@ -1728,7 +1728,7 @@ const REL_ROWS=[
  ['soulbound_standard',"Soulbound Standard",'P','L',"Once per battle, a killing blow to your general is stopped by sacrificing 25 of your troops; he returns to 25% HP. Works in duels."],
  ['worldbreaker_seal',"Worldbreaker Seal",'P','L',"Once per battle, when your army falls below 10% of its starting troops, 30% of surviving enemy troops are destroyed. Generals unaffected."],
  ['deathless_legion',"Deathless Legion",'P','L',"Once per battle, when your last troop falls, the troops lost in the previous 15 s return as spectral warriors for 20 s."],
- ['blackthorn_covenant',"Blackthorn Covenant",'P','L',"Once per battle, when one enemy spell kills at least 25% of your surviving troops, the enemy general loses 20 HP (never below 1) and 20 MP. Not during duels."],
+ ['blackthorn_covenant',"Blackthorn Covenant",'P','L',"Once per battle, when one enemy spell kills at least 25% of your surviving troops, the enemy general loses 20 HP (never below 1) and 8 MP. Not during duels."],
  ['shattered_aegis',"Shattered Aegis",'P','L',"The first time the enemy takes an attacking crystal, your army and general become immune to enemy crystal spells for 20 s, including that one."],
  ['alchemists_heart',"Alchemist's Heart",'P','L',"Ascension: +3 max HP for each level gained while wearing it.",{asc:'hp'}],
  ['titans_blood',"Titan's Blood",'P','L',"Ascension: +1 Attack for each level gained while wearing it.",{asc:'atk'}],
@@ -2421,8 +2421,8 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
     T('Timed troop bonuses: Warcry +20% damage, Stonewall +30% defense, Battle Standard +20% speed (they add up)',()=>withA(null,()=>{RT[0].warcry=5;const a=relMulAtk(0,1,false),sp=relMulAtk(0,1,true);RT[1].stone=5;const d=relMulDef(1,false);RT[0].std=5;RT[0].van=5;const u={side:0,type:'inf'};const v=relSpd(u);
       return{ok:near(a,1.2)&&sp===1&&near(d,1/1.3)&&near(v,1+R2.std.spd+R2.van.spd),got:'damage ×'+a.toFixed(2)+' (spells ×'+sp+'), damage taken ×'+d.toFixed(3)+', speed with Battle Standard + Vanguard ×'+v.toFixed(2)};}));
     T("Warlock's Ember: spells cost no MP while it lasts; only after 20 s of battle",()=>withA([[0,'warlocks_ember']],()=>{const e0=engT;engT=5;const early=RACT.warlocks_ember(0);engT=25;const late=RACT.warlocks_ember(0);const c=manaCost(0);engT=e0;return{ok:!early.ok&&late.ok&&c===0,got:'at 5 s: '+(early.why||'used')+'; at 25 s: '+(late.msg||late.why)+'; MP cost '+c};}));
-    T("Spellthief's Lantern: steals up to 15 MP, limited by both generals",()=>withA(null,()=>{const A=active[0],B=active[1];A.mp=2;B.mp=25;RACT.spellthiefs_lantern(0);const a1=A.mp,b1=B.mp;A.mp=mpCap(A)-4;B.mp=25;RACT.spellthiefs_lantern(0);const a2=A.mp;A.mp=0;B.mp=6;RACT.spellthiefs_lantern(0);
-      return{ok:a1===17&&b1===10&&a2===mpCap(A)&&A.mp===6&&B.mp===0,got:'yours/enemy 2/25 → '+a1+'/'+b1+'; nearly full → '+a2+' of '+mpCap(A)+'; enemy with 6 → took '+A.mp};}));
+    T("Spellthief's Lantern: steals up to "+R2.thief.mp+" MP, limited by both generals",()=>withA(null,()=>{const A=active[0],B=active[1];A.mp=2;B.mp=25;RACT.spellthiefs_lantern(0);const a1=A.mp,b1=B.mp;A.mp=mpCap(A)-4;B.mp=25;RACT.spellthiefs_lantern(0);const a2=A.mp;A.mp=0;B.mp=6;RACT.spellthiefs_lantern(0);
+      return{ok:a1===2+R2.thief.mp&&b1===25-R2.thief.mp&&a2===mpCap(A)&&A.mp===Math.min(6,R2.thief.mp)&&B.mp===6-Math.min(6,R2.thief.mp),got:'yours/enemy 2/25 → '+a1+'/'+b1+'; nearly full → '+a2+' of '+mpCap(A)+'; enemy with 6 → took '+A.mp};}));
     T('Quickening Stone halves crystal countdowns; Sapper\'s Spike pauses them',()=>withA(null,()=>{const p={pend:8,x:0,z:0},q={pend:0,x:0,z:0};pups.push(p,q);try{const o=RACT.quickening_stone(0);const h=p.pend;RACT.sappers_spike(1);const paused=relPupPaused();return{ok:o.ok&&h===4&&q.pend===0&&paused,got:'8 s → '+h+' s ('+o.msg+'), formed crystal untouched, paused '+paused};}finally{pups.splice(pups.indexOf(p),1);pups.splice(pups.indexOf(q),1);}}));
     T('Refusals do not spend the relic: Panic Bell needs a retreating enemy, the Satchel an injured general',()=>withA(null,()=>{const o=RACT.panic_bell(0),m=RACT.field_medics_satchel(0);return{ok:!o.ok&&!m.ok,got:o.why+'; '+m.why};}));
     T('Duel relics: Executioner +50% below 30% HP, Vampire heals 15%, Fateweaver leaves 1 HP once',()=>{const r1=withA([[0,'executioners_axe']],()=>{const A=active[0],B=active[1];B.hp=B.d.hp*0.2;return relDuelHit(A,B,'strike','power',0,10)[1];});
@@ -2436,6 +2436,7 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
       try{const D=relWindDest(u,sq);return{ok:o.ok&&relT(0,'wind')&&D&&near(D.x,30)&&near(D.z,12),got:o.msg+'; heads for '+(D?D.x.toFixed(0)+','+D.z.toFixed(0):'nothing')+' (archers at 30,12)'};}finally{TAC.sq[1]=sv;}}));
     T("Scorpion's Sting can kill",()=>withA(null,()=>{const r=active[1];r.hp=2;R2S.poison=[false,true];const d0=duel.round,fin=finishDuel;let won=null;finishDuel=w=>{won=w;};try{duel.round=3;const ended=relDuelTurn();return{ok:ended&&won===0&&r.hp===0,got:'2 HP poisoned → '+r.hp+' HP, duel ended: '+ended+', winner side '+won};}finally{duel.round=d0;finishDuel=fin;R2S.poison=[false,false];}}));
     T('A general back at a friendly castle has his relics refreshed at once',()=>{const r=g0;r.relSpent=1;r.relKnot=1;const on=CAMP.on;CAMP.on=true;const st=state;state='kingdom';try{campTick(0.001,performance.now());}finally{state=st;CAMP.on=on;}return{ok:!r.relSpent&&!r.relKnot,got:'spent '+(r.relSpent?'yes':'no')+', Fateweaver used '+(r.relKnot?'yes':'no')};});
+    T('Ashen Hourglass stops the enemy\'s MP refill for 30 s; Ward of Ash 20% and Spellcatcher 50% give 60%',()=>withA([[1,'ward_of_ash']],()=>{RACT.ashen_hourglass(0);const st=state,ph=phase;state='battle';phase='fight';try{relTick(0);}finally{state=st;phase=ph;}const m=mpRegMul[1];RT[1].vial=5;const sv=relSurv(1);mpRegMul[1]=1;return{ok:m===0&&RT[0].ash===30&&near(sv,0.6,0.001),got:'enemy MP refill ×'+m+' for '+RT[0].ash+' s; combined spell survival '+Math.round(sv*100)+'%'};}));
     S('Next Age');
     T('Equipped relics, the vault and loyalty history carry over (no second loyalty bonus)',()=>{for(const r of GENS)if(r.nat===me){r.rel={a:null,p:null};r.relAp={};r.relSeen=[];}relV(me);CAMP.rv[me]={};
       relGive(me,'heartwood_charm','grant');relGive(me,'lion_banner','grant');relEquip(g0,'p','heartwood_charm');g0.loy=65;const key=g0.d.key,snap=snapshotAge(),hp=g0.d.hp;
@@ -2740,7 +2741,7 @@ const relKey=s=>(NET.on&&GUEST()?rel[s].rk:relOf(s))||null;const relOn=()=>false
    Timed effects run per side in RT; passives are read where the battle code needs them. Every number lives in R2. */
 const R2={horn:{mor:0.20},wind:{sta:0.40},std:{spd:0.20,t:10},medic:{hp:10},stone:{def:0.30,t:10},warcry:{dmg:0.20,t:10},dust:{miss:0.25,t:8},
   ember:{t:5,after:20},thunder:{r:9,push:4.5,t:0.35},feint:{t:5,str:0.30,st:8},vial:{surv:0.5,t:10},bell:{share:0.25,t:10},sap:{t:10},
-  van:{spd:0.35,kb:0.5,t:10},thief:{mp:15},ash:{slow:0.5,t:15},purs:{spd:0.30,dmg:0.30,t:10},whistle:{rng:3,t:10},
+  van:{spd:0.35,kb:0.5,t:10},thief:{mp:6},ash:{slow:1,t:30},purs:{spd:0.30,dmg:0.30,t:10},whistle:{rng:3,t:10},
   iron:{def:0.20,kb:0.5},buckle:{keep:0.15},medal:{dmg:0.10},drum:{spd:0.20,dmg:0.20,t:5},fang:{heal:0.15},axe:{dmg:0.50,below:0.30},
   sting:{hp:3},wind:{t:10,arrive:2.5},laugh:{kill:0.20,atk:0.25,def:0.25,spd:0.20,t:10}};
 const R2_IDS=['windwalkers_boots','rallying_horn','second_wind','battle_standard','field_medics_satchel','stonewall_charm','warcry_pendant','dustveil_amulet','warlocks_ember','quickening_stone','thunderstone',
@@ -2792,7 +2793,7 @@ const RACT={
   vanguards_beacon(s){RT[s].van=R2.van.t;return{ok:true,msg:'troops +'+Math.round(R2.van.spd*100)+'% speed and resist knockback for '+R2.van.t+' s'};},
   spellthiefs_lantern(s){const A=active[s],B=active[1-s];const take=Math.min(R2.thief.mp,mpNow(B),mpCap(A)-mpNow(A));if(take<=0)return{ok:false,why:mpNow(B)<=0?'the enemy general has no MP':'your MP is already full'};
     B.mp=mpNow(B)-take;A.mp=mpNow(A)+take;return{ok:true,msg:'stole '+(Math.round(take*10)/10)+' MP'};},
-  ashen_hourglass(s){RT[s].ash=R2.ash.t;return{ok:true,msg:'enemy MP refills '+Math.round(R2.ash.slow*100)+'% slower for '+R2.ash.t+' s'};},
+  ashen_hourglass(s){RT[s].ash=R2.ash.t;return{ok:true,msg:(R2.ash.slow>=1?'enemy MP stops refilling':'enemy MP refills '+Math.round(R2.ash.slow*100)+'% slower')+' for '+R2.ash.t+' s'};},
   horn_of_pursuit(s){RT[s].purs=R2.purs.t;return{ok:true,msg:'troops +'+Math.round(R2.purs.spd*100)+'% speed in the pursuit and +'+Math.round(R2.purs.dmg*100)+'% damage to the fleeing general for '+R2.purs.t+' s'};},
   windwalkers_boots(s){RT[s].wind=R2.wind.t;for(const sq of TAC.sq[s]||[]){sq.wdT=0;}return{ok:true,msg:'troops push through enemy soldiers to their destination for '+R2.wind.t+' s, ignoring fights on the way'};},
   huntsmans_whistle(s){RT[s].whistle=R2.whistle.t;return{ok:true,msg:'ranged troops ×'+R2.whistle.rng+' range for '+R2.whistle.t+' s'};}};
@@ -2823,8 +2824,8 @@ function relAIWant(s,k){const o=1-s,r=active[s],e=active[o],eng=relEngaged(s),ne
     case'thunderstone':{const g=fg[s];let n=0;for(const u of alive[o])if(u.state==='alive'&&Math.hypot(u.x-g.x,u.z-g.z)<R2.thunder.r)n++;return n>=12?0.95:n>=6?0.6:0;}
     case'spellcatchers_vial':return e&&mpNow(e)>=MPCFG.cost&&mp[o]>=1&&spellCD[o]<1.5?0.7:0;
     case'panic_bell':return relOppFleeing(o)?0.95:0;
-    case'spellthiefs_lantern':return e&&Math.min(R2.thief.mp,mpNow(e),mpCap(r)-mpNow(r))>=Math.min(10,R2.thief.mp)?0.9:0;
-    case'ashen_hourglass':return e&&mpNow(e)<MPCFG.cost*1.5&&engT<90?0.8:0;
+    case'spellthiefs_lantern':return e&&Math.min(R2.thief.mp,mpNow(e),mpCap(r)-mpNow(r))>=R2.thief.mp*0.8?0.9:0;
+    case'ashen_hourglass':return e&&mpNow(e)<mpCap(e)&&mpNow(e)<MPCFG.cost*1.8&&engT<90?0.8:0;
     case'windwalkers_boots':{const rng=(TAC.sq[o]||[]).some(q=>!q.dead&&q.na>0&&q.m[0]&&RANGED[q.m[0].type]);return eng>0.12&&(rng||okGen(fg[o]))?0.75:0;}
     case'horn_of_pursuit':return phase==='pursuit'&&pursuit&&pursuit.L===o?1:0;
     case'huntsmans_whistle':{const rg=alive[s].filter(u=>RANGED[u.type]).length;return rg>alive[s].length*0.3&&engT>3?0.8:0;}}
@@ -2849,7 +2850,7 @@ function relSpd(u){if(phase==='duel')return 1;const s=u.side;let m=1;if(relT(s,'
   if(relW(s,'war_drummers_charm')&&R2S.contact[s]<0&&phase==='fight'&&tacOrdOf(u)==='charge'){m+=R2.drum.spd;if(LAB.on&&!R2S.drumS){R2S.drumS=1;labNote(active[s],'p2drums','Opening charge speed',true,'×'+(1+R2.drum.spd).toFixed(2)+' until first contact');}}
   return m;}
 /* a killing spell: Ward of Ash plus Spellcatcher's Vial */
-const relSurv=s=>relFx(active[s],'spellSurvive')+(relT(s,'vial')?R2.vial.surv:0);
+const relSurv=s=>1-(1-relFx(active[s],'spellSurvive'))*(1-(relT(s,'vial')?R2.vial.surv:0));
 let SPK=0,HITRAW=false;/* inside a spell's damage */
 const relAoe=s=>1+relFx(active[s],'aoe');
 /* Last Laugh: one enemy spell killing 20% of the troops still standing when it was cast */
