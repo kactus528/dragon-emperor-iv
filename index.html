@@ -740,7 +740,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 196';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 197';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -1475,7 +1475,7 @@ function aiStrikePoint(V,cx,cz){const near=alive[V].filter(u=>u.state==='alive'&
   const u=L[(Math.random()*L.length)|0],eg=fg[V];if(eg&&eg.rec&&!eg.captured&&(eg.flee||Math.random()<0.12))return {x:eg.x+R(-0.6,0.6),z:eg.z+R(-0.6,0.6)};
   if(!u)return {x:cx,z:cz};return {x:clamp(u.x+R(-1.6,1.6),-FW/2+1,FW/2-1),z:clamp(u.z+R(-1.6,1.6),-FD/2+1.5,FD/2-1.5)};}
 function barrage(x,z,V,side){const dir=side?-1:1,n=20;sfx('whoosh');spawn({x,y:Hb(x,z)+0.15,z,tex:T_RUNE,w:4.6,h:4.6,life:0.9,grow:0.2,blink:true});
-  for(let i=0;i<n;i++)schedule(i*0.012,()=>{const a=R(0,6.283),r=2.3*Math.sqrt(Math.random());rainArrow(x+Math.cos(a)*r,z+Math.sin(a)*r,V,dir);});
+  for(let i=0;i<n;i++)schedule(i*0.012,()=>{const a=R(0,6.283),r=2.3*relAoe(side)*Math.sqrt(Math.random());rainArrow(x+Math.cos(a)*r,z+Math.sin(a)*r,V,dir);});
   schedule(0.75,()=>{const eg=fg[V];if(eg.rec&&!eg.captured&&Math.hypot(eg.x-x,eg.z-z)<2.6)generalHit(eg,4,null);});}
 function stormStrike(x,z){if(GUEST()&&state==='battle'){const n=performance.now();if(!storm.on||storm.gap>0||n-(NG.boltT||0)<140)return false;NG.boltT=n;storm.gap=0.15;}if(netIn('bolt',{x,z}))return false;return stormStrike0(x,z);}
 function stormStrike0(x,z){DE4LOG.mark('stormStrike');if(!storm.on||storm.left<=0||storm.gap>0)return false;storm.left--;storm.gap=storm.kind==='volley'?0.2:0.14;
@@ -1630,7 +1630,7 @@ const REL_ROWS=[
  ['ashen_hourglass',"Ashen Hourglass",'A','U',"The enemy general's MP regenerates 50% slower for 15 s."],
  ['horn_of_pursuit',"Horn of Pursuit",'A','U',"For 10 s your troops and general move 30% faster when chasing fleeing enemies and deal 30% more damage to them. Not during duels."],
  ['huntsmans_whistle',"Huntsman's Whistle",'A','U',"Ranged troops get triple attack range for 10 s. Damage and attack speed unchanged; spells unaffected."],
- ['windwalkers_boots',"Windwalker's Boots",'A','U',"For 10 s your troops pass through enemy troops without being blocked. They can still be hit. Speed and generals unaffected."],
+ ['windwalkers_boots',"Windwalker's Boots",'A','U',"For 10 s your troops ignore enemy soldiers in their way and press on to their destination: their Move or flank point, else the enemy's archers or general. They can still be hit and still take crystals. No extra speed."],
  /* ---- Rare Active ---- */
  ['blood_pact',"Blood Pact",'A','R',"Sacrifice 20 general HP: for 10 s spells use no charges, even with none left. MP costs and cooldowns still apply. Needs more than 20 HP. Not during duels."],
  ['hourglass_of_ruin',"Hourglass of Ruin",'A','R',"Primes your general's next spell: when it is cast it works as normal and also freezes every enemy troop for 5 s."],
@@ -1921,7 +1921,7 @@ function campTick(dt,now){
   checkCampaignEnd();if(CAMP.over||CAMP.paused)return;
   flashT=Math.max(0,flashT-dt);const sdt=under?dt*DUN_TIME:dt*effSpeed();
   CAMP.t+=sdt;if(CAMP.t>=WEEK){CAMP.t-=WEEK;CAMP.week++;weekEconomy();
-    for(const r of GENS)if(r.alive&&typeof r.loc==='number'){const pl=isHum(r.nat),c=CASTLES[r.loc],tk=pl?c.task:'rest',m=tk==='rest'?1.5:tk==='fortify'?0.6:1;r.hp=Math.min(r.d.hp,r.hp+r.d.hp*(pl?DIFF.recHP:0.3)*m);mpRest(r,(pl?DIFF.recHP:0.3)*m);r.relSpent=0;r.relKnot=0;r.troops=Math.max(r.troops,Math.min(r.troopsMax,Math.round(r.troops+r.troopsMax*(pl?DIFF.recTr:0.4)*m)));}
+    for(const r of GENS)if(r.alive&&typeof r.loc==='number'){const pl=isHum(r.nat),c=CASTLES[r.loc],tk=pl?c.task:'rest',m=tk==='rest'?1.5:tk==='fortify'?0.6:1;r.hp=Math.min(r.d.hp,r.hp+r.d.hp*(pl?DIFF.recHP:0.3)*m);mpRest(r,(pl?DIFF.recHP:0.3)*m);r.troops=Math.max(r.troops,Math.min(r.troopsMax,Math.round(r.troops+r.troopsMax*(pl?DIFF.recTr:0.4)*m)));}
     let woke=[];for(const r of GENS)if(r.alive&&r.rest>0&&typeof r.loc==='number'){r.rest--;if(!r.rest&&isHum(r.nat))woke.push(r.d.short);}
     clog('Week '+CAMP.week+'. Garrisons rest and muster fresh troops.'+(woke.length?' '+woke.join(', ')+(woke.length>1?' are':' is')+' rested and ready to march.':''));weekTasks();marchBeat();updateCampPanel();}
   merchTick(sdt);
@@ -2417,7 +2417,7 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
     T('Level up adds max MP; reinforcing refills it; old records start full',()=>{const r=g1,c0=mpCap(r);r.mp=1;r.xp=xpNeed(r.lvl)+1;gainXP(r,0);const c1=mpCap(r),m1=r.mp;const f=temp(null);delete f.mp;return{ok:c1===c0+MPCFG.perLvl&&m1===1+MPCFG.perLvl&&mpNow(f)===mpCap(f)&&needsRefill(r),got:'max '+c0+' → '+c1+', current 1 → '+m1+'; new record '+mpNow(f)+'/'+mpCap(f)};});
     S('Stage 2 relics (worked out without a battle; the Battle check uses them in real ones)');
     const withA=(ids,fn)=>{const a0=[active[0],active[1]],m0=[mp[0],mp[1]],rt=RT;active[0]=temp(null);active[1]=temp(null);RT=[{},{}];if(ids)for(const [s,id] of ids){const r=active[s];r.rel[REL[id].cls==='A'?'a':'p']=id;}try{return fn();}finally{active[0]=a0[0];active[1]=a0[1];mp[0]=m0[0];mp[1]=m0[1];RT=rt;}};
-    T('Every Common and Uncommon relic is built except Windwalker\'s Boots',()=>{const L=REL_LIST.filter(R=>(R.rar==='C'||R.rar==='U')),un=L.filter(R=>!R.impl).map(R=>R.n),noFn=L.filter(R=>R.impl&&R.cls==='A'&&!RACT[R.id]).map(R=>R.n);return{ok:un.length===1&&un[0]==="Windwalker's Boots"&&!noFn.length,got:(L.length-un.length)+' of '+L.length+' built; not built: '+(un.join(', ')||'none')+(noFn.length?'; missing code: '+noFn.join(', '):'')};});
+    T('Every Common and Uncommon relic is built',()=>{const L=REL_LIST.filter(R=>(R.rar==='C'||R.rar==='U')),un=L.filter(R=>!R.impl).map(R=>R.n),noFn=L.filter(R=>R.impl&&R.cls==='A'&&!RACT[R.id]).map(R=>R.n);return{ok:!un.length&&!noFn.length,got:(L.length-un.length)+' of '+L.length+' built; not built: '+(un.join(', ')||'none')+(noFn.length?'; missing code: '+noFn.join(', '):'')};});
     T('Timed troop bonuses: Warcry +20% damage, Stonewall +30% defense, Battle Standard +20% speed (they add up)',()=>withA(null,()=>{RT[0].warcry=5;const a=relMulAtk(0,1,false),sp=relMulAtk(0,1,true);RT[1].stone=5;const d=relMulDef(1,false);RT[0].std=5;RT[0].van=5;const u={side:0,type:'inf'};const v=relSpd(u);
       return{ok:near(a,1.2)&&sp===1&&near(d,1/1.3)&&near(v,1+R2.std.spd+R2.van.spd),got:'damage ×'+a.toFixed(2)+' (spells ×'+sp+'), damage taken ×'+d.toFixed(3)+', speed with Battle Standard + Vanguard ×'+v.toFixed(2)};}));
     T("Warlock's Ember: spells cost no MP while it lasts; only after 20 s of battle",()=>withA([[0,'warlocks_ember']],()=>{const e0=engT;engT=5;const early=RACT.warlocks_ember(0);engT=25;const late=RACT.warlocks_ember(0);const c=manaCost(0);engT=e0;return{ok:!early.ok&&late.ok&&c===0,got:'at 5 s: '+(early.why||'used')+'; at 25 s: '+(late.msg||late.why)+'; MP cost '+c};}));
@@ -2429,6 +2429,13 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
       const r2=withA([[0,'vampires_fang']],()=>{const A=active[0],B=active[1];A.hp=A.d.hp-20;const a0=A.hp;relDuelAfter(A,B,0,10);return A.hp-a0;});
       const r3=withA([[1,'fateweavers_knot']],()=>{const A=active[0],B=active[1];B.hp=0;relDuelAfter(A,B,0,30);const once=B.hp;B.hp=0;relDuelAfter(A,B,0,30);return[once,B.hp];});
       return{ok:r1===15&&near(r2,1.5)&&r3[0]===1&&r3[1]===0,got:'blow 10 → '+r1+'; healed '+r2.toFixed(1)+' from 10 dealt; killing blow leaves '+r3[0]+' HP, a second one '+r3[1]+' HP'};});
+    T('Horn of Pursuit: in the pursuit your troops and general move 30% faster and hit the fleeing general 30% harder',()=>withA([[0,'horn_of_pursuit']],()=>{const ph=phase,pu=pursuit;try{RT[0].purs=5;phase='pursuit';pursuit={t:0,L:1,w:0};const u={side:0,type:'inf'},ts=relSpd(u),gs=relGenSpd(fg[0]),gm=relGenMul(fg[1]);
+      phase='fight';const ts2=relSpd(u),gs2=relGenSpd(fg[0]);return{ok:near(ts,1.3)&&near(gs,1.3)&&near(gm,1.3)&&ts2===1&&gs2===1,got:'pursuit: troops ×'+ts.toFixed(2)+', general ×'+gs.toFixed(2)+', damage to the fleeing general ×'+gm.toFixed(2)+'; in the field fight ×'+ts2+' / ×'+gs2};}finally{phase=ph;pursuit=pu;}}));
+    T("Stormglass Orb: +10% spell area",()=>withA([[0,'stormglass_orb']],()=>({ok:near(relAoe(0),1.1)&&relAoe(1)===1,got:'blast radius ×'+relAoe(0).toFixed(2)+' (without it ×'+relAoe(1)+')'})));
+    T("Windwalker's Boots: troops head for the enemy's archers or general, not the nearest fight",()=>withA([[0,'windwalkers_boots']],()=>{const o=RACT.windwalkers_boots(0);const sq={side:0,ord:'charge',cx:0,cz:0,wdT:0},u={side:0,x:0,z:0};const sv=TAC.sq[1];const fake={dead:false,na:10,st:'ok',m:[{type:'arc'}],cx:30,cz:12};TAC.sq[1]=[fake];
+      try{const D=relWindDest(u,sq);return{ok:o.ok&&relT(0,'wind')&&D&&near(D.x,30)&&near(D.z,12),got:o.msg+'; heads for '+(D?D.x.toFixed(0)+','+D.z.toFixed(0):'nothing')+' (archers at 30,12)'};}finally{TAC.sq[1]=sv;}}));
+    T("Scorpion's Sting can kill",()=>withA(null,()=>{const r=active[1];r.hp=2;R2S.poison=[false,true];const d0=duel.round,fin=finishDuel;let won=null;finishDuel=w=>{won=w;};try{duel.round=3;const ended=relDuelTurn();return{ok:ended&&won===0&&r.hp===0,got:'2 HP poisoned → '+r.hp+' HP, duel ended: '+ended+', winner side '+won};}finally{duel.round=d0;finishDuel=fin;R2S.poison=[false,false];}}));
+    T('A general back at a friendly castle has his relics refreshed at once',()=>{const r=g0;r.relSpent=1;r.relKnot=1;const on=CAMP.on;CAMP.on=true;const st=state;state='kingdom';try{campTick(0.001,performance.now());}finally{state=st;CAMP.on=on;}return{ok:!r.relSpent&&!r.relKnot,got:'spent '+(r.relSpent?'yes':'no')+', Fateweaver used '+(r.relKnot?'yes':'no')};});
     S('Next Age');
     T('Equipped relics, the vault and loyalty history carry over (no second loyalty bonus)',()=>{for(const r of GENS)if(r.nat===me){r.rel={a:null,p:null};r.relAp={};r.relSeen=[];}relV(me);CAMP.rv[me]={};
       relGive(me,'heartwood_charm','grant');relGive(me,'lion_banner','grant');relEquip(g0,'p','heartwood_charm');g0.loy=65;const key=g0.d.key,snap=snapshotAge(),hp=g0.d.hp;
@@ -2456,6 +2463,7 @@ function labDeploy(){if(!LAB.on)return;for(let s=0;s<2;s++){const r=active[s];if
   if(fx('morale')){const base=0.5+0.15*(r.hp/r.d.hp);labNote(r,'mor','Starting morale',Math.abs(morale[s]-(base+fx('morale')))<0.01,'+'+(morale[s]-base).toFixed(2)+' (want +'+fx('morale').toFixed(2)+')');}
   if(fx('troopDmg')){const w=fMul(s,1-s,false,r.d.troop),b=labStrip(r,()=>fMul(s,1-s,false,r.d.troop));labNote(r,'dmg','Troop damage',Math.abs(w/b-(1+fx('troopDmg')))<0.002,'×'+(w/b).toFixed(3));}
   if(fx('mpCost'))labNote(r,'cost','MP spent per spell',false,'waiting for a spell');
+  if(fx('aoe'))labNote(r,'aoe','Spell area',Math.abs(relAoe(s)-1-fx('aoe'))<1e-6,'blast radius ×'+relAoe(s).toFixed(2));
   if(fx('abilCd'))labNote(r,'cd','Ability cooldown',false,'waiting for the troop ability');
   if(fx('spPct'))labNote(r,'sp','Spell power',false,'waiting for a spell');
   if(fx('staRegen'))labNote(r,'sta','Stamina recovery',false,'waiting for the general to tire');
@@ -2734,8 +2742,8 @@ const R2={horn:{mor:0.20},wind:{sta:0.40},std:{spd:0.20,t:10},medic:{hp:10},ston
   ember:{t:5,after:20},thunder:{r:9,push:4.5,t:0.35},feint:{t:5,str:0.30,st:8},vial:{surv:0.5,t:10},bell:{share:0.25,t:10},sap:{t:10},
   van:{spd:0.35,kb:0.5,t:10},thief:{mp:15},ash:{slow:0.5,t:15},purs:{spd:0.30,dmg:0.30,t:10},whistle:{rng:3,t:10},
   iron:{def:0.20,kb:0.5},buckle:{keep:0.15},medal:{dmg:0.10},drum:{spd:0.20,dmg:0.20,t:5},fang:{heal:0.15},axe:{dmg:0.50,below:0.30},
-  sting:{hp:3},laugh:{kill:0.20,atk:0.25,def:0.25,spd:0.20,t:10}};
-const R2_IDS=['rallying_horn','second_wind','battle_standard','field_medics_satchel','stonewall_charm','warcry_pendant','dustveil_amulet','warlocks_ember','quickening_stone','thunderstone',
+  sting:{hp:3},wind:{t:10,arrive:2.5},laugh:{kill:0.20,atk:0.25,def:0.25,spd:0.20,t:10}};
+const R2_IDS=['windwalkers_boots','rallying_horn','second_wind','battle_standard','field_medics_satchel','stonewall_charm','warcry_pendant','dustveil_amulet','warlocks_ember','quickening_stone','thunderstone',
   'false_retreat','spellcatchers_vial','panic_bell','sappers_spike','vanguards_beacon','spellthiefs_lantern','ashen_hourglass','horn_of_pursuit','huntsmans_whistle',
   'ironroot_band','steadfast_buckle','veterans_medal','war_drummers_charm','vampires_fang','executioners_axe','scorpions_sting','last_laugh','fateweavers_knot'];
 for(const id of R2_IDS)if(REL[id])REL[id].impl=true;
@@ -2753,6 +2761,11 @@ function relTick(dt){if(state!=='battle'||!(phase==='fight'||phase==='pursuit'))
   /* Dustveil: a dust cloud drifts with the army */
   R2S.dustT-=dt;if(R2S.dustT<=0){R2S.dustT=0.25;for(let s=0;s<2;s++)if(relT(s,'dust'))for(let i=0;i<3;i++){const L=alive[s];if(!L.length)break;const u=L[(Math.random()*L.length)|0];spawn({x:u.x+R(-1,1),y:Hb(u.x,u.z)+R(0.3,1.2),z:u.z+R(-1,1),frames:SMOKE,w:2.2,h:2.2,life:0.9,grow:0.8,vy:0.3});}}}
 /* ---------- Active relics: each returns {ok,msg} or {ok:false,why} (a refusal does not spend the relic) ---------- */
+function relWindDest(u,sq){const o=1-u.side;if(sq.ord==='move'&&sq.goal){const[x,z]=tacSlot(u);return{x,z,F:sq.goal};}
+  if(sq.ord==='flank'&&sq.fl==='approach'){const P=flankPoint(sq);if(P)return{x:P.x,z:P.z,F:P};}
+  if(!(sq.wdT>engT)){sq.wdT=engT+1;let best=null,bd=1e9;for(const E of TAC.sq[o]||[]){if(E.dead||E.na<=0||E.st==='rout'||!E.m[0]||!RANGED[E.m[0].type])continue;const d=Math.hypot(E.cx-sq.cx,E.cz-sq.cz);if(d<bd){bd=d;best=E;}}
+    sq.wd=best?{x:best.cx,z:best.cz}:okGen(fg[o])?{x:fg[o].x,z:fg[o].z}:null;}
+  return sq.wd?{x:sq.wd.x+(u.x-sq.cx)*0.5,z:sq.wd.z+(u.z-sq.cz)*0.5,F:sq.wd}:null;}
 function relEngaged(s){let n=0,m=0;for(const u of alive[s]){if(u.state!=='alive')continue;m++;const T=u.target;if(T&&T.state==='alive'&&Math.hypot(T.x-u.x,T.z-u.z)<2.8)n++;}return m?n/m:0;}
 const relOppFleeing=o=>units.some(u=>u.side===o&&u.state==='flee')||orders[o]==='retreat'||(TAC.sq[o]||[]).some(q=>!q.dead&&(q.ord==='retreat'||q.st==='rout'));
 const relKbRes=u=>{let r=0;if(relT(u.side,'van'))r+=R2.van.kb;if(relW(u.side,'ironroot_band')&&tacOrdOf(u)==='hold')r+=R2.iron.kb;return Math.min(1,r);};
@@ -2781,6 +2794,7 @@ const RACT={
     B.mp=mpNow(B)-take;A.mp=mpNow(A)+take;return{ok:true,msg:'stole '+(Math.round(take*10)/10)+' MP'};},
   ashen_hourglass(s){RT[s].ash=R2.ash.t;return{ok:true,msg:'enemy MP refills '+Math.round(R2.ash.slow*100)+'% slower for '+R2.ash.t+' s'};},
   horn_of_pursuit(s){RT[s].purs=R2.purs.t;return{ok:true,msg:'+'+Math.round(R2.purs.spd*100)+'% speed and damage against a fleeing general for '+R2.purs.t+' s'};},
+  windwalkers_boots(s){RT[s].wind=R2.wind.t;for(const sq of TAC.sq[s]||[]){sq.wdT=0;}return{ok:true,msg:'troops push through enemy soldiers to their destination for '+R2.wind.t+' s, ignoring fights on the way'};},
   huntsmans_whistle(s){RT[s].whistle=R2.whistle.t;return{ok:true,msg:'ranged troops ×'+R2.whistle.rng+' range for '+R2.whistle.t+' s'};}};
 /* the relic button (T, right stick click in VR, the HUD button) and the computer's use of it */
 function useRelic(s){if(state!=='battle'||!(phase==='fight'||phase==='pursuit')||!active[s])return;const k=relKey(s),r=active[s];
@@ -2811,6 +2825,7 @@ function relAIWant(s,k){const o=1-s,r=active[s],e=active[o],eng=relEngaged(s),ne
     case'panic_bell':return relOppFleeing(o)?0.95:0;
     case'spellthiefs_lantern':return e&&Math.min(R2.thief.mp,mpNow(e),mpCap(r)-mpNow(r))>=Math.min(10,R2.thief.mp)?0.9:0;
     case'ashen_hourglass':return e&&mpNow(e)<MPCFG.cost*1.5&&engT<90?0.8:0;
+    case'windwalkers_boots':{const rng=(TAC.sq[o]||[]).some(q=>!q.dead&&q.na>0&&q.m[0]&&RANGED[q.m[0].type]);return eng>0.12&&(rng||okGen(fg[o]))?0.75:0;}
     case'horn_of_pursuit':return phase==='pursuit'&&pursuit&&pursuit.L===o?1:0;
     case'huntsmans_whistle':{const rg=alive[s].filter(u=>RANGED[u.type]).length;return rg>alive[s].length*0.3&&engT>3?0.8:0;}}
   return 0;}
@@ -2835,6 +2850,8 @@ function relSpd(u){if(phase==='duel')return 1;const s=u.side;let m=1;if(relT(s,'
   return m;}
 /* a killing spell: Ward of Ash plus Spellcatcher's Vial */
 const relSurv=s=>relFx(active[s],'spellSurvive')+(relT(s,'vial')?R2.vial.surv:0);
+let SPK=0,HITRAW=false;/* inside a spell's damage */
+const relAoe=s=>1+relFx(active[s],'aoe');
 /* Last Laugh: one enemy spell killing 20% of the troops still standing when it was cast */
 function relSpellCast(c){const o=1-c;R2S.spell[o]={t:engT,n0:Math.max(1,alive[o].filter(u=>u.state==='alive').length),k:0};}
 function relSpellKill(side){const S=R2S.spell[side];if(!S||engT-S.t>8)return;S.k++;
@@ -2850,10 +2867,12 @@ function relDuelHit(A,B,p,e,dA,dB){if(relW(0,'executioners_axe')&&B.hp<B.d.hp*R2
   return[dA,dB];}
 function relDuelAfter(A,B,dA,dB){const G=[A,B],D=[dB,dA];for(let s=0;s<2;s++){const r=G[s];if(D[s]>0&&r.hp>0&&relW(s,'vampires_fang')){const h=D[s]*R2.fang.heal;r.hp=Math.min(r.d.hp,r.hp+h);if(LAB.on)labNote(r,'p2fang','Heals from blows',true,'+'+h.toFixed(1)+' HP from '+D[s].toFixed(1)+' dealt');}}
   for(let s=0;s<2;s++){const r=G[s];if(r.hp<=0&&relW(s,'fateweavers_knot')&&!r.relKnot){r.hp=1;r.relKnot=1;showBanner(r.d.short+': the Fateweaver\'s Knot holds! 1 HP',s===1);sfx('lvlup');if(LAB.on)labNote(r,'p2knot','Survives a killing blow',true,'left at 1 HP, once per battle');}}}
-function relDuelTurn(){if((duel.round||0)<=1)return;for(let s=0;s<2;s++)if(R2S.poison[s]){const r=active[s];if(!r)continue;const b=r.hp;r.hp=Math.max(1,r.hp-R2.sting.hp);if(LAB.on)labNote(active[1-s],'p2sting','Poison',true,(b-r.hp).toFixed(0)+' HP at the start of a duel turn');}}
+function relDuelTurn(){if((duel.round||0)<=1)return false;for(let s=0;s<2;s++)if(R2S.poison[s]){const r=active[s];if(!r)continue;const b=r.hp;r.hp=Math.max(0,r.hp-R2.sting.hp);showBanner(r.d.short+' suffers the poison: -'+Math.round(b-r.hp)+' HP',s===0);if(LAB.on)labNote(active[1-s],'p2sting','Poison',true,(b-r.hp).toFixed(0)+' HP at the start of a duel turn'+(r.hp<=0?', and it killed':''));}
+  if(active[0].hp<=0||active[1].hp<=0){finishDuel(active[1].hp<=0?0:1);return true;}return false;}
 /* field hits on a general: Executioner's Axe, Horn of Pursuit, Vampire's Fang */
+const relGenSpd=g=>phase==='pursuit'&&pursuit&&pursuit.L===1-g.side&&relT(g.side,'purs')?1+R2.purs.spd:1;
 function relGenMul(g){const o=g.side,s=1-o;let m=1;if(g.rec&&relW(s,'executioners_axe')&&g.rec.hp<g.rec.d.hp*R2.axe.below)m+=R2.axe.dmg;if(phase==='pursuit'&&relT(s,'purs')&&pursuit&&pursuit.L===o)m+=R2.purs.dmg;return m;}
-/* refresh: a completed battle refreshes everyone in it (a side that withdrew keeps its spent relics); a week at a friendly castle refreshes too */
+/* refresh: a completed battle refreshes everyone in it (a side that withdrew keeps its spent relics); being at a friendly castle refreshes at once */
 function relRefresh(L){for(const r of L)if(r){r.relSpent=0;r.relKnot=0;}}
 
 const STREAKS=[[20,'Carnage!'],[45,'Rampage!'],[80,'Slaughter!'],[130,'Unstoppable!'],[200,'Legendary!']];
@@ -3406,7 +3425,7 @@ function updateArrows(dt){
     const k2=Math.min(1,k+0.02),y2=a.y0+(a.y1-a.y0)*k2+arcF(k2),x2=a.x0+(a.x1-a.x0)*k2;
     writeArrow(a,x,y,z,Math.atan2(y2-y,x2-x||1e-4));
     if(k>=1){a.active=false;writeArrow(a,0,0,0,0);if(a.net||GUEST())continue;
-      if(a.area){GSRC++;try{for(const u of alive[a.V]){if(u.state==='alive'&&Math.abs(u.x-a.x1)<0.9&&Math.abs(u.z-a.z1)<0.9){hit(u,a.dmg*coverMul(u),{x:a.x0,z:a.z0,type:'arc',side:1-a.V},true);break;}}}finally{GSRC--;}
+      if(a.area){GSRC++;try{for(const u of alive[a.V]){if(u.state==='alive'&&Math.abs(u.x-a.x1)<0.9*relAoe(1-a.V)&&Math.abs(u.z-a.z1)<0.9*relAoe(1-a.V)){hit(u,a.dmg*coverMul(u),{x:a.x0,z:a.z0,type:'arc',side:1-a.V},true);break;}}}finally{GSRC--;}
         const eg=fg[a.V];if(eg.rec&&Math.hypot(eg.x-a.x1,eg.z-a.z1)<0.9)generalHit(eg,1.2,null);}
       else{const T=a.target;if(T.state==='alive'&&(FLY[T.type]?Math.hypot(T.x-a.x1,T.z-a.z1)<3.5:Math.hypot(T.x-a.x1,T.z-a.z1)<0.9))hit(T,STATS.arc.dmg*(a.att&&a.att.wall?1.25:1)*coverMul(T),a.att);}}
   }
@@ -3530,7 +3549,7 @@ function updateGenerals(dt){
           if(sl>0.15){vx=SV.x/Math.max(1,sl)+nd[0]*0.35;vz=SV.z/Math.max(1,sl)+nd[1]*0.35;const vl=Math.hypot(vx,vz)||1;vx/=vl;vz/=vl;}
           if(g.ghost>0){g.ghost-=dt;if(!ghostStep(g,vx*m,vz*m))ghostStep(g,nd[0]*m,nd[1]*m);}else if(!moveSlide(g,vx*m,vz*m)&&!moveSlide(g,nd[0]*m,nd[1]*m))moveSlide(g,-vz*m,vx*m);
           if(Math.hypot(g.x-ox,g.z-oz)<m*0.3){g.rstk=(g.rstk||0)+dt;if(g.rstk>2){g.rstk=0;g.ghost=1.2;}}else g.rstk=0;g.moving=true;}
-      else{const d=Math.hypot(tx-g.x,tz-g.z);if(d>0.35){const nd=navDir(g,tx,tz,g.chase==='gen'?GF[g.side]:g.chase?FF[g.side]:null),m=Math.min(d,spd*terrSpd(g,'inf')*dt);moveSlide(g,nd[0]*m,nd[1]*m);g.moving=true;}}
+      else{const d=Math.hypot(tx-g.x,tz-g.z);if(d>0.35){const nd=navDir(g,tx,tz,g.chase==='gen'?GF[g.side]:g.chase?FF[g.side]:null),m=Math.min(d,spd*terrSpd(g,'inf')*relGenSpd(g)*dt);moveSlide(g,nd[0]*m,nd[1]*m);g.moving=true;}}
     }
     {const fl=phase==='pursuit'&&pursuit&&g.side===pursuit.L;g.x=clamp(g.x,-FW/2-2,FW/2+2);g.z=fl?clamp(g.z,-FD/2-2,FD/2+2):clamp(g.z,-FD/2+1.2,FD/2-1.2);}
     const fr=GMF[g.rec.d.key][g.side][(g.dead||g.captured)?3:g.cast>0?2:g.moving?(Math.floor(g.t*5)%2):(Math.floor(g.t*2)%2)];
@@ -3604,7 +3623,7 @@ function impactCore(x,z,V,small,lance){if(V===1)bossHit(lance?22:small?14:30,x,z
   spawn({x,y:y+0.6,z,frames:FLAME,w:small?2.4:4,h:small?2.4:4,life:0.6,grow:1.2});
   chips(x,y+0.4,z,small?10:22,6,12,4);
   for(let i=0;i<(small?3:8);i++)spawn({x:x+R(-1,1),y:y+R(0.5,2),z:z+R(-1,1),frames:SMOKE,w:1.4,h:1.4,life:R(0.9,1.5),grow:1.4,vy:R(1,3),vz:R(0,2)});
-  const fk=FKR[ef(V)],kr=(lance?1.9:small?1.5:2.4)*fk,dr=(lance?3.2:small?2.7:3.9)*fk;
+  const fk=FKR[ef(V)]*relAoe(1-V),kr=(lance?1.9:small?1.5:2.4)*fk,dr=(lance?3.2:small?2.7:3.9)*fk;
   if(!relOn(V,'ward'))for(const u of alive[V]){if(u.state!=='alive')continue;const d=Math.hypot(u.x-x,u.z-z);
     if(d<kr){if(STATS[u.type].hp>=10){u.hp-=5;if(u.hp<=0)kill(u,x,z,R(4,8),R(7,12));}else kill(u,x,z,R(4,8),R(7,12));}else if(d<dr){u.hp-=3;if(u.hp<=0)kill(u,x,z,R(3,5),R(4,7));}}
   const eg=fg[V];if(eg.rec&&!relOn(V,'ward')&&Math.hypot(eg.x-x,eg.z-z)<(lance?1.8:2.6)){let dm=lance?3:small?5:8;if(lance){dm=Math.min(dm,lanceBud[V]);lanceBud[V]-=dm;}if(dm>0)generalHit(eg,dm,null);}
@@ -3659,7 +3678,7 @@ function breathFlame(){
   sfx('flame');
   spawn({x:mx,y:my,z:mz,frames:FLAME,w:2.4,h:2.4,life:0.45,grow:1.4,update:(p)=>{const k=p.age/p.life;p.x=mx+(gx-mx)*k;p.y=my+(gy+0.4-my)*k;p.z=mz+(gz-mz)*k+k*1.2;},
     onEnd:()=>{spawn({x:gx,y:gy+1,z:gz+0.3,frames:FLAME,w:3.2,h:3.2,life:0.7,grow:0.8,vy:1.2,vz:1});if(Math.random()<0.35)spellLava(gx,gz,false);if(Math.random()<0.3)chips(gx,gy+0.3,gz,2,2,5,2,[T_CHIPS[5],T_CHIPS[7]]);
-      const V=1-(dragon.side===0?0:1),BK=dragon.sup||1;if(BK>1)spawn({x:gx+R(-1.5,1.5),y:gy+1,z:gz+R(-1.5,1.5),frames:FLAME,w:3.6,h:3.6,life:0.7,grow:0.8,vy:1.2});GSRC++;try{for(const u of alive[V]){if(u.state!=='alive')continue;if(Math.hypot(u.x-gx,u.z-gz)<2.2*(BK>1?1.5:1)){u.hp-=2*BK;if(u.hp<=0)kill(u,gx,gz,R(2,4),R(3,6));}}}finally{GSRC--;}
+      const V=1-(dragon.side===0?0:1),BK=dragon.sup||1;if(BK>1)spawn({x:gx+R(-1.5,1.5),y:gy+1,z:gz+R(-1.5,1.5),frames:FLAME,w:3.6,h:3.6,life:0.7,grow:0.8,vy:1.2});GSRC++;try{for(const u of alive[V]){if(u.state!=='alive')continue;if(Math.hypot(u.x-gx,u.z-gz)<2.2*(BK>1?1.5:1)*relAoe(dragon.side)){u.hp-=2*BK;if(u.hp<=0)kill(u,gx,gz,R(2,4),R(3,6));}}}finally{GSRC--;}
       if(fg[V].rec&&Math.hypot(fg[V].x-gx,fg[V].z-gz)<(phase==='pursuit'?3:1.6))generalHit(fg[V],2,null);}});
 }
 
@@ -3723,7 +3742,7 @@ function enemyPick(){
   if(active[1].hp<active[1].d.hp*0.3)w.guard+=0.15;
   const tot=w.strike+w.guard+w.power;let r=Math.random()*tot;for(const k of['strike','guard','power']){r-=w[k];if(r<=0)return k;}return'strike';
 }
-function beginRound(){duel.round=(duel.round||0)+1;relDuelTurn();if(duel.round===1)duel.mom=[0,0];if(duel.round===8)showBanner('Sudden death!',true);duel.win=Math.max(1.8,DIFF.duelWin*0.6)+relFx(active[0],'duelTime');if(LAB.on)labDuelT();duel.stage='choose';duel.t=0;duel.pick=null;duel.reveal=null;duel.eLocked=false;duel.toldFx=false;if(NET.on&&NET.ctl[1]!=='ai'){duel.epick=null;duel.tell=false;duel.elock=1e9;}else{duel.epick=enemyPick();duel.tell=duel.epick==='power'&&Math.random()<DIFF.tell;duel.elock=duel.win*R(0.3,0.75);}if(duel.round===1)showBanner('Fight!');duel.pickT=0;hudAcc=1;}
+function beginRound(){duel.round=(duel.round||0)+1;if(relDuelTurn())return;if(duel.round===1)duel.mom=[0,0];if(duel.round===8)showBanner('Sudden death!',true);duel.win=Math.max(1.8,DIFF.duelWin*0.6)+relFx(active[0],'duelTime');if(LAB.on)labDuelT();duel.stage='choose';duel.t=0;duel.pick=null;duel.reveal=null;duel.eLocked=false;duel.toldFx=false;if(NET.on&&NET.ctl[1]!=='ai'){duel.epick=null;duel.tell=false;duel.elock=1e9;}else{duel.epick=enemyPick();duel.tell=duel.epick==='power'&&Math.random()<DIFF.tell;duel.elock=duel.win*R(0.3,0.75);}if(duel.round===1)showBanner('Fight!');duel.pickT=0;hudAcc=1;}
 function duelPick(a){if(phase!=='duel'||duel.stage!=='choose'||duel.pick)return;if(netIn('duel',{p:a})){if(GUEST()&&NET.bs>=0){duel.pick=a;sfx('lock');hudAcc=1;}return;}duel.pick=a;duel.pickT=duel.t;if(!duel.eLocked)duel.elock=Math.min(duel.elock,duel.t+0.35);sfx('lock');hudAcc=1;}
 function applyClash(){stopHit(0.1);buzz(0.6,120);
   const A=active[0],B=active[1],p=duel.pick||'strike',e=duel.epick;duel.lastP=p;duel.reveal={p,e};
@@ -4448,9 +4467,9 @@ function xrSelect(hand){DE4LOG.trace(6000);DE4LOG.mark('trigger '+hand+' '+state
     if(phase==='plan'){if(planMine()){if(hand==='left')planHover(PLN.idx+1);else planAct(PLN.idx);drawVrHud();}return;}
     if(phase==='select'){const it=selItems();if(!it.length)return;if(hand==='left'){selIdx=(selIdx+1)%it.length;renderSelect();hudAcc=1;}else selAct(it[selIdx%it.length]);}
     else if(phase==='duel')duelPick(hand==='left'?'guard':'strike');
-    else if(phase==='pursuit'&&pursuit&&pursuit.L===0){if(hand!=='left'&&storm.on){if(aim.valid)stormStrike(aim.x,aim.z);}else if(hand!=='left'&&canCast(0)&&spellCD[0]<=0)castSpell(0,aim.valid?{x:aim.x,z:aim.z}:null);else if(hand!=='left')showBanner(!canCast(0)?'No magic. A sprints':'Spell recharging. A sprints');}
+    else if(phase==='pursuit'&&pursuit&&pursuit.L===0){if(hand!=='left'&&storm.on){if(aim.valid)stormStrike(aim.x,aim.z);}else if(hand!=='left'&&canCast(0)&&spellCD[0]<=0)castSpell(0,aim.valid?{x:aim.x,z:aim.z}:null);else if(hand!=='left')showBanner(mp[0]<spellCost(0)?'No spell charge. A sprints':!canCast(0)?'Not enough MP. A sprints':'Spell recharging. A sprints');}
     else if(phase==='pursuit'&&pursuit&&pursuit.L===1&&hand!=='left'){if(storm.on){if(aim.valid)stormStrike(aim.x,aim.z);}else if(canCast(0)&&spellCD[0]<=0)castSpell(0,aim.valid?{x:aim.x,z:aim.z}:null);}
-    else if(phase==='fight'){if(hand==='left')cycleOrder();else if(storm.on){if(aim.valid)stormStrike(aim.x,aim.z);}else if(canCast(0)&&spellCD[0]<=0)castSpell(0,aim.valid?{x:aim.x,z:aim.z}:null);else if(mp[0]>=spellCost(0)&&spellCD[0]<=0&&!canCast(0))mpShort();else if(mp[0]<1&&orders[0]!=='retreat')setOrder('charge');else if(orders[0]==='retreat')showBanner(mp[0]<1?'No magic yet':'Spell recharging');}
+    else if(phase==='fight'){if(hand==='left')cycleOrder();else if(storm.on){if(aim.valid)stormStrike(aim.x,aim.z);}else if(canCast(0)&&spellCD[0]<=0)castSpell(0,aim.valid?{x:aim.x,z:aim.z}:null);else if(mp[0]>=spellCost(0)&&spellCD[0]<=0&&!canCast(0))mpShort();else if(mp[0]<1&&orders[0]!=='retreat')setOrder('charge');else if(orders[0]==='retreat')showBanner(mp[0]<1?'No spell charge yet':!canCast(0)?'Not enough MP':'Spell recharging');}
   }
   else if(state==='end'&&endT>1.5)backToKingdom();}
 function xrFace(hand){DE4LOG.trace(6000);DE4LOG.mark('button '+hand+' '+state+'/'+phase);if(state==='title')return;if(SIM&&(state==='battle'||state==='end'))return;
@@ -6642,6 +6661,7 @@ function tacStop(u,dt){const k=Math.min(1,dt*6);u.vx-=u.vx*k;u.vz-=u.vz*k;}
 function flankPoint(sq){const E=sq.ftgt;if(!E||E.dead||E.na<=0)return null;const px=-E.fz,pz=E.fx,sg=((sq.cx-E.cx)*px+(sq.cz-E.cz)*pz)>=0?1:-1;
   return{x:clamp(E.cx+px*sg*9-E.fx*4,-FW/2+3,FW/2-3),z:clamp(E.cz+pz*sg*9-E.fz*4,-FD/2+3,FD/2-3)};}
 function tacMove(u,dt,st,rg){const sq=tsq(u);if(!sq||u.wall)return false;
+  if(relT(u.side,'wind')){const D=relWindDest(u,sq);if(D&&Math.hypot(D.x-u.x,D.z-u.z)>R2.wind.arrive){tacSteer(u,D.x,D.z,1,FLY[u.type]?null:fieldTo(D.F.x,D.F.z),dt);return true;}}
   if(relT(u.side,'feint')){const T=u.target;if(T&&T.state==='alive'&&Math.hypot(T.x-u.x,T.z-u.z)<8){tacSteer(u,u.x+(u.x-T.x)*3,u.z+(u.z-T.z)*3,1.1,null,dt);return true;}}
   if(pups.length)for(const p of pups){if((!p.pend||p.pend<2)&&Math.abs(u.x-p.x)<1.8&&Math.abs(u.z-p.z)<1.8){tacStop(u,dt);return true;}}
   if(sq.rec>0){const[sx,sz]=tacSlot(u);tacSteer(u,sx,sz,0.6,null,dt);return true;}
@@ -7093,13 +7113,24 @@ fMul=(f=>(s,ts,raw,type)=>f(s,ts,raw,type)*relMulAtk(s,ts,raw)*relMulDef(ts,raw)
 ord2spd=(f=>u=>f(u)*relSpd(u))(ord2spd);
 hit=(f=>function(T,dmg,att,raw){if(!T||T.state!=='alive')return f.apply(this,arguments);
   if(!raw&&att&&att.uid!==undefined){if(relT(T.side,'dust')&&Math.random()<R2.dust.miss){relMiss(T);return;}if(R2S.contact[att.side]<0&&Math.hypot(att.x-T.x,att.z-T.z)<2.4)R2S.contact[att.side]=engT;}
-  const hp0=T.hp;HITT=T;try{return f.apply(this,arguments);}finally{HITT=null;if(raw&&hp0>0&&T.state!=='alive')relSpellKill(T.side);}})(hit);
+  HITT=T;const hr=HITRAW;HITRAW=!!raw;try{return f.apply(this,arguments);}finally{HITT=null;HITRAW=hr;}})(hit);
 generalHit=(f=>function(g,dmg,att){if(!g||!g.rec)return f.apply(this,arguments);const s=1-g.side,hp0=g.rec.hp;const v=f.call(this,g,dmg*relGenMul(g),att);const dealt=Math.max(0,hp0-g.rec.hp);
   if(dealt>0&&(!att||att===fg[s])&&relW(s,'vampires_fang')&&active[s]&&active[s].hp>0){active[s].hp=Math.min(active[s].d.hp,active[s].hp+dealt*R2.fang.heal);}return v;})(generalHit);
 castSpell=(f=>function(side){const m0=mp[side];const v=f.apply(this,arguments);if(mp[side]<m0||v===true)relSpellCast(side);return v;})(castSpell);
 updateUnits=(f=>dt=>{f(dt);try{relTick(dt);}catch(e){DE4LOG.err(e,'relTick');}})(updateUnits);
 deploy=(f=>()=>{relBattleReset();return f();})(deploy);
 endBattle=(f=>(win,why)=>{try{const B=pendingBattle,wd=/withdr|surrend|abandon|conced/i.test(why||'');if(B){relRefresh((B.e||[]).concat(wd?[]:(B.p||[])));}}catch(e){}return f(win,why);})(endBattle);
+
+/* spells: one context for every spell's damage, so killing-spell relics see them all */
+impact=(f=>function(){SPK++;try{return f.apply(this,arguments);}finally{SPK--;}})(impact);
+breathFlame=(f=>function(){SPK++;try{return f.apply(this,arguments);}finally{SPK--;}})(breathFlame);
+flingNear=(f=>function(){SPK++;try{return f.apply(this,arguments);}finally{SPK--;}})(flingNear);
+kill=(f=>function(u){if(u&&u.state==='alive'&&(SPK>0||HITRAW)&&state==='battle'&&(phase==='fight'||phase==='pursuit')){
+    if(!HITRAW){const sv=Math.random()<relSurv(u.side);if(LAB.on&&relSurv(u.side))labWard(u.side,sv);if(sv){if(!(u.hp>0))u.hp=Math.max(1,Math.round(STATS[u.type].hp*0.25));return;}}
+    const v=f.apply(this,arguments);relSpellKill(u.side);return v;}return f.apply(this,arguments);})(kill);
+claimPU=(f=>function(p,s){relSpellCast(s);return f.apply(this,arguments);})(claimPU);
+/* returning to (or staying at) a friendly castle refreshes spent relics at once */
+campTick=(f=>function(dt,now){const v=f.apply(this,arguments);if(CAMP&&CAMP.on)for(const r of GENS)if((r.relSpent||r.relKnot)&&r.alive&&typeof r.loc==='number'&&CASTLES[r.loc]&&CASTLES[r.loc].o===r.nat){r.relSpent=0;r.relKnot=0;}return v;})(campTick);
 /* relic lab hooks (wrapping last, so they see what every other deploy step set) */
 deploy=(f=>()=>{const r=f();try{labDeploy();}catch(e){DE4LOG.err(e,'lab');}return r;})(deploy);
 useAbility=(f=>s=>{const c0=abil[s]?abil[s].cd:1;const r=f(s);try{labAbil(s,c0);}catch(e){}return r;})(useAbility);
