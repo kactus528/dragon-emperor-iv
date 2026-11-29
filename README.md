@@ -145,6 +145,39 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Ascension relics (Build 203):** the seven Ascension Legendaries now work: Alchemist's Heart, Titan's Blood, Adamantine Soul, Astral Chalice, Eternal Flame, Emperor's Legacy and Philosopher's Stone.
+  - **Earning levels:** a level counts for a relic when the general wore it for at least half of the XP that level took (`ASC.thr`).
+    - If XP spans several levels at once, it is split level by level.
+    - Progress toward the current level is shown in the equip panel.
+  - **Bonuses per counted level:**
+    - +3 max HP;
+    - +1 Attack;
+    - +1 Defense;
+    - +3 max MP (no extra charges);
+    - +5 troop limit (no free troops: the limit rises, the troops don't);
+    - +3% spell power.
+  - **Permanent:** the bonuses stay when the relic comes off, aren't added twice when it goes back on, and carry into the next Age.
+  - **Turned generals:** a general who changes sides gets his own copy of the record.
+  - **Multiplayer:** guests see the same bonuses.
+  - **Eternal Flame:** sprinting drains less stamina and stamina recovers faster, with diminishing returns.
+    - Drain is cut by 8% at 1 level, 25% at 5 and 32% at 9, and is never cut by half.
+    - Recovery is +17% at 1 level, +50% at 5 and +64% at 9.
+    - Recovery from every source together, including Swiftmail, is capped at 2.5 times normal.
+- **Reserve overflow:** leftover won troops now go to the nearest friendly reserve with room, then to the next nearest, until all are placed.
+  - Only if every friendly reserve is full do they go to the nearest one past capacity, so no troops are lost.
+  - That reserve then refuses stores and recruits until it is back under capacity.
+- **Relic Lab:** 11 new automatic checks (97 in all), covering:
+  - the 50% rule;
+  - XP that spans several levels;
+  - each relic's bonus;
+  - unequip and re-equip;
+  - a new Age;
+  - no free troops;
+  - Eternal Flame's limits with Swiftmail;
+  - turned generals;
+  - multiplayer sync;
+  - overflow order;
+  - that overflow can't be farmed.
 - **Castle reserves (Build 202):** every castle now keeps a reserve of troops.
   - **Storing and drawing:** a general stationed at the castle can store his troops there or draw from it. Both are free and instant.
     - A general only draws troops of his own type, so there are no mixed armies.
