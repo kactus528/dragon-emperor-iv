@@ -145,6 +145,24 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Relic system hardening (Build 201):** checks and fixes before Stage 4.
+  - **Battle tests in the Relic Lab:** a new "Run battle tests" button runs 36 scripted tests (about a minute), each in its own short watched battle with random events and the computers' relic use switched off. Results go in the Lab panel and Copy results.
+    - The 16 interaction tests: relics with spells, crystals, temporary troops and how rounds end.
+    - 15 targeted tests for effects that rarely come up by chance, including Doppelgänger Mask, Martyr's Ring, Warlock's Ember, Witchfinder's Eye, Coward's Gambit, Sovereign's Edict, King's Ransom, Horn of Pursuit, Hourglass of the Undying, Blood Pact, Traitor's Dagger, Scorpion's Sting, Huntsman's Whistle and Berserker's Heart.
+    - 5 safeguard tests:
+      - nothing carries into the next battle;
+      - temporary squads take their own orders;
+      - the computer commands its temporary squads like any other;
+      - killing temporary troops gives no charges, XP, berserk meter or relic counts, and illusions can't kill;
+      - the Raise crystal only brings back fallen permanent soldiers.
+  - **Doppelgänger Mask:** the computer no longer knows where your hidden general is. Its spells, its troops' pathing and a duel-seeking general all go by the decoy.
+  - **Fix:** Martyr's Ring never triggered, because the army's starting size was counted before the soldiers were on the field.
+  - **Fix:** leaving a battle part-way could leave soldier slots marked as temporary, so a later battle could treat real soldiers as temporary. Every temporary mark is now cleared however a battle ends.
+  - **Fix:** Berserker's Heart's 25% stamina cost when it ends was never applied.
+  - **Sovereign's Edict:** now widens every crystal spell (meteor storms, thunder clouds, cyclones, dragon's wrath and crystal blasts). Stormglass Orb now only widens general spells.
+  - **Plaguebearer's Ring:** now poisons around every spell kill, so Arrow Storm, Dragon's Breath and crystal spells count as well as blasts.
+  - **Kills by temporary troops** don't count for Gravekeeper's Tally.
+  - **Descriptions** of 12 Rare relics now say exactly what they do (where Gravity Well opens, what Iron Maiden blocks, what Mimic's Eye adds, when King's Ransom, Crystal Ward and Jester's Coin can be used, and more).
 - **Relics, Stage 3 of 4 (Build 200):** 37 Rare relics now work, so 79 of the 120 are built. Every Common, Uncommon and Rare relic works except Viper's Crown, which waits for summoning spells (planned to come with the perk system).
   - **Temporary troops:** the game now tells permanent troops from temporary ones (illusions now; summons, spectral and undead troops later).
     - Temporary troops are never kept after a battle, never counted as the general's troops, and can't be sacrificed.
