@@ -145,6 +145,25 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Relics, Stage 1 of 4 (Build 192):** the foundation of the new relic system.
+  - **Registry:** all 120 relics are defined as data (60 Active, 60 Passive; 10 Common, 10 Uncommon, 20 Rare, 20 Legendary of each), with a self-check that runs at start-up.
+  - **What works in this stage:** 14 relics. The 13 old relics became their matching Passive relics, plus Witchfinder's Eye. Wyrmheart and Ward of Ash have their new effects.
+  - **Only built relics drop:** relics that aren't built yet never drop. One you already own is marked "arrives in a later stage".
+  - **Two slots:** every general has one Active and one Passive slot. The old relic special moves are gone; the relic button (T, or right stick click in VR) is now for Active relics, which come in Stage 2.
+  - **Vaults:** each kingdom has a shared vault, with ownership limits (Common and Uncommon 4 per kingdom, Rare 2, Legendary 1 in the whole world).
+  - **Equip panel:** an Equip button sits on every general in the castle panel. It opens next to the castle panel on desktop, over it on phones, and as its own board in VR. It has the two slots, Active/Passive tabs, rarity filters, sorting, owned/free/worn-by counts, full descriptions, current → projected stats, swapping, taking a relic from another general and selling to the merchant. Changes are only allowed at your own castles.
+  - **Loyalty:** a general gains +20 loyalty the first time he receives each relic type.
+  - **Where relics come from:**
+    - Won battles roll on the S–D rank tables, scaled by how strong the beaten army was (relic chance capped at 80%).
+    - Castle Search weeks roll on the C table.
+    - The wild dragon still gives Wyrmheart, and only the dragon does.
+    - Dungeon bosses give one guaranteed Uncommon-or-better relic the first time. Hidden vault chests use the hidden-treasure tables, with the rarity fixed when the map is made.
+    - The wandering merchant keeps a stock of 3–5 relics between visits (75% Common, 25% Uncommon). It sells at 100 / 300 G, buys back at 50 / 150 / 500 / 1,500 G, and refills sold slots weekly.
+  - **Spoils:** relics move with captured or executed generals and fallen kingdoms. Any copy over a limit becomes gold.
+  - **Computer kingdoms:** they get the same vaults, rewards and limits, and re-equip their generals each week to suit their troops and personality.
+  - **Next Age:** carry-over keeps equipped relics, the vault and the relic loyalty history; older saves convert automatically.
+  - **Developer tools:** add ?dev to the address for a Relic dev panel (grant, force a rarity, simulate reward odds, Legendary owners, inspect a general), or use window.relDev in the console.
+  - **Castle panel:** its styling, lost back in Build 24, is restored.
 - **Dragons face forward, triggers fixed (Build 191):**
   - **Flyers:** dragons and harpies in battle now turn to face the way they're flying, so a dragon no longer flies tail-first or breathes fire out of the wrong end.
   - **VR triggers:** the game now reads which hand pulled the trigger from the trigger event itself. Before, after a controller dropped out and reconnected (headset sleep, tracking loss), both triggers could act as the left one and pause the war map, instead of the right one selecting.
