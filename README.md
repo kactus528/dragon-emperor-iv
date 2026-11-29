@@ -145,6 +145,17 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Stage 2 corrections (Build 197):**
+  - **Windwalker's Boots** is built, so all 40 Common and Uncommon relics now work. For 10 s your troops ignore enemy soldiers in their way and press on to their destination: their Move or flank point, otherwise the enemy's archers, otherwise his general. They can still be hit and still take crystals, get no extra speed, and fight normally on arrival and when it ends.
+  - **Horn of Pursuit:** also gives the general +30% speed. The winning general doesn't move during a pursuit yet, so in practice it's the troops (measured ×1.25 while still accelerating) and the +30% damage to the fleeing general (7.8 → 10.1 HP per hit).
+  - **Scorpion's Sting:** the poison can now kill, which ends the duel.
+  - **Last Laugh:** now counts crystal spells as well as general spells.
+  - **Spell kills:** every spell kill now goes through one place (blasts, lightning, meteors, eclipse strikes, dragon breath, arrow storms, crystal spells). Before, Ward of Ash, Spellcatcher's Vial and Last Laugh only saw a small share, mainly arrow storms.
+  - **Thunderstone** still never moves generals.
+  - **Refresh:** a general at a friendly castle has his spent relics refreshed at once; there's no wait for the week.
+  - **Stormglass Orb:** its +10% spell area now works on blasts, lightning, meteors, eclipse strikes, dragon breath and arrow storms.
+  - **Clearer messages:** "No magic" now says whether the spell charge or the MP is missing.
+  - **Relic Lab:** 5 new checks (57 in all), plus a targeted Horn of Pursuit test in a real pursuit.
 - **Relics, Stage 2 of 4 (Build 196):** 28 Common and Uncommon relics now work, which makes 42 built in all. Only Windwalker's Boots is held back, waiting on a design decision.
   - **Active relics:** the relic button (T, the HUD button, or right stick click in VR) can be used once per battle, during the field fight or the pursuit, never in a duel.
     - A completed battle, or a week at one of your castles, makes the relic usable again. A battle you withdraw from does not.
