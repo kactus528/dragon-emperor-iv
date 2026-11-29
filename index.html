@@ -740,7 +740,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 202';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 203';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -1730,13 +1730,13 @@ const REL_ROWS=[
  ['deathless_legion',"Deathless Legion",'P','L',"Once per battle, when your last troop falls, the troops lost in the previous 15 s return as spectral warriors for 20 s."],
  ['blackthorn_covenant',"Blackthorn Covenant",'P','L',"Once per battle, when one enemy spell kills at least 25% of your surviving troops, the enemy general loses 20 HP (never below 1) and 8 MP. Not during duels."],
  ['shattered_aegis',"Shattered Aegis",'P','L',"The first time the enemy takes an attacking crystal, your army and general become immune to enemy crystal spells for 20 s, including that one."],
- ['alchemists_heart',"Alchemist's Heart",'P','L',"Ascension: +3 max HP for each level gained while wearing it.",{asc:'hp'}],
- ['titans_blood',"Titan's Blood",'P','L',"Ascension: +1 Attack for each level gained while wearing it.",{asc:'atk'}],
- ['adamantine_soul',"Adamantine Soul",'P','L',"Ascension: +1 Defense for each level gained while wearing it.",{asc:'def'}],
- ['astral_chalice',"Astral Chalice",'P','L',"Ascension: +3 max MP for each level gained while wearing it (no extra charges).",{asc:'mp'}],
- ['eternal_flame',"Eternal Flame",'P','L',"Ascension: +3 max stamina for each level gained while wearing it.",{asc:'sta'}],
- ['emperors_legacy',"Emperor's Legacy",'P','L',"Ascension: +5 troop limit for each level gained while wearing it (no free troops).",{asc:'cap'}],
- ['philosophers_stone',"Philosopher's Stone",'P','L',"Ascension: +3% spell power for each level gained while wearing it.",{asc:'sp'}]];
+ ['alchemists_heart',"Alchemist's Heart",'P','L',"Ascension: +3 max HP for each level gained while wearing it (a level counts when it was worn for at least half of that level's XP). Bonuses are permanent.",{asc:'hp',impl:1}],
+ ['titans_blood',"Titan's Blood",'P','L',"Ascension: +1 Attack for each level gained while wearing it (worn for at least half of that level's XP). Bonuses are permanent.",{asc:'atk',impl:1}],
+ ['adamantine_soul',"Adamantine Soul",'P','L',"Ascension: +1 Defense for each level gained while wearing it (worn for at least half of that level's XP). Bonuses are permanent.",{asc:'def',impl:1}],
+ ['astral_chalice',"Astral Chalice",'P','L',"Ascension: +3 max MP for each level gained while wearing it (worn for at least half of that level's XP; no extra charges). Bonuses are permanent.",{asc:'mp',impl:1}],
+ ['eternal_flame',"Eternal Flame",'P','L',"Ascension: each level gained while wearing it (worn for at least half of that level's XP) makes sprinting drain less stamina and stamina recover faster, with diminishing returns: drain is never cut by half or more and recovery never passes 2.5 times normal. Bonuses are permanent.",{asc:'sta',impl:1}],
+ ['emperors_legacy',"Emperor's Legacy",'P','L',"Ascension: +5 troop limit for each level gained while wearing it (worn for at least half of that level's XP; no free troops). Bonuses are permanent.",{asc:'cap',impl:1}],
+ ['philosophers_stone',"Philosopher's Stone",'P','L',"Ascension: +3% spell power for each level gained while wearing it (worn for at least half of that level's XP). Bonuses are permanent.",{asc:'sp',impl:1}]];
 const REL={},REL_LIST=[],REL_OLD={};
 REL_ROWS.forEach((row,i)=>{const [id,n,cls,rar,d,x]=row,e=x||{};const R0={id,n,cls,rar,d,num:i+1,impl:!!e.impl,mods:e.mods||{},fx:e.fx||{},src:e.src||null,asc:e.asc||null,once:cls==='A'};REL[id]=R0;REL_LIST.push(R0);if(e.old)REL_OLD[e.old]=id;});
 const relN=id=>(REL[id]||{n:id}).n,relShort=id=>{const R=REL[id];if(!R)return'';return R.d+(R.impl?'':' (Not built yet: this relic\'s effect arrives in a later stage.)');};
@@ -1765,7 +1765,7 @@ const relHas=(r,id)=>!!(r&&r.rel&&(r.rel.a===id||r.rel.p===id));
 const relAct=r=>(r&&r.rel&&r.rel.a)||null,relPas=r=>(r&&r.rel&&r.rel.p)||null;
 /* the summed bonus of one kind from everything a general wears (percentages add up) */
 function relFx(r,k){let v=0;for(const id of relEq(r)){const R=REL[id];if(R&&R.impl&&R.fx[k])v+=R.fx[k];}return v;}
-const relCapOf=r=>{let v=0;if(r&&r.relAp)for(const k in r.relAp)v+=r.relAp[k].cap||0;return v;};
+const relCapOf=r=>{let v=0;if(r&&r.relAp)for(const k in r.relAp)v+=r.relAp[k].cap||0;if(r&&r.relAsc&&typeof ascCap==='function')v+=ascCap(r);return v;};
 /* make the recorded stat changes match what is worn: take off what isn't worn any more, put on what is */
 function relSync(r){if(!r||!r.d)return;const ap=r.relAp||(r.relAp={}),want=new Set(relEq(r).filter(id=>REL[id]&&REL[id].impl));let capCh=false;
   for(const id of Object.keys(ap))if(!want.has(id)){const m=ap[id];if(m.atk)r.d.atk-=m.atk;if(m.def)r.d.def-=m.def;if(m.hp){r.d.hp-=m.hp;r.hp=Math.min(r.hp,r.d.hp);}if(m.cap)capCh=true;delete ap[id];}
@@ -1776,8 +1776,8 @@ function relPreview(r,slot,id){const cur=relEq(r),nx=cur.filter(x=>x!==(r.rel?r.
   const sum=(L,k)=>L.reduce((a,x)=>a+((REL[x]&&REL[x].impl&&REL[x].mods[k])||0),0),fx=(L,k)=>L.reduce((a,x)=>a+((REL[x]&&REL[x].impl&&REL[x].fx[k])||0),0);
   const base={atk:r.d.atk-sum(cur,'atk'),def:r.d.def-sum(cur,'def'),hp:r.d.hp-sum(cur,'hp'),cap:relCapOf(r)-sum(cur,'cap')};
   const pf=(typeof MPPROF!=='undefined'&&MPPROF[r.d.troop])||{max:3},cap=L=>Math.min(NPS,Math.round((troopCap(r.lvl)+base.cap+sum(L,'cap'))*(TCAP[r.d.troop]||1)));
-  const st=L=>({atk:base.atk+sum(L,'atk'),def:base.def+sum(L,'def'),hp:base.hp+sum(L,'hp'),cap:cap(L),mp:pf.max+fx(L,'charges'),mana:Math.round((MPCFG.base+MPCFG.perLvl*((r.lvl||1)-1))*(1+fx(L,'mpPct'))),mcost:+(MPCFG.cost*(1-fx(L,'mpCost'))).toFixed(1),
-    sp:Math.round(100*(1+fx(L,'spPct'))),cost:Math.round(100*(1-fx(L,'mpCost'))),morale:Math.round(fx(L,'morale')*100),dmg:Math.round(fx(L,'troopDmg')*100)});
+  const st=L=>({atk:base.atk+sum(L,'atk'),def:base.def+sum(L,'def'),hp:base.hp+sum(L,'hp'),cap:cap(L),mp:pf.max+fx(L,'charges'),mana:Math.round((MPCFG.base+MPCFG.perLvl*((r.lvl||1)-1))*(1+fx(L,'mpPct')))+ascMp(r),mcost:+(MPCFG.cost*(1-fx(L,'mpCost'))).toFixed(1),
+    sp:Math.round(100*(1+fx(L,'spPct')+ascSp(r))),cost:Math.round(100*(1-fx(L,'mpCost'))),morale:Math.round(fx(L,'morale')*100),dmg:Math.round(fx(L,'troopDmg')*100)});
   return{now:st(cur),then:st(nx)};}
 /* who owns how many */
 function relOwned(n,id){let c=relV(n)[id]||0;for(const r of GENS)if(r.alive&&r.nat===n&&relHas(r,id))c++;return c;}
@@ -1849,7 +1849,7 @@ function relAIWeek(){for(const n of NATS){if(isHum(n)||!natLives(n))continue;con
 /* ---------- carried into the next Age ---------- */
 const relSnapGen=r=>({rel:{a:relAct(r),p:relPas(r)},seen:(r.relSeen||[]).slice(),asc:r.relAsc?JSON.parse(JSON.stringify(r.relAsc)):undefined});
 function relLoadGen(r,c){if(c.seen)r.relSeen=c.seen.slice();if(c.rel){for(const s of['a','p']){const id=relFromOld(c.rel[s]);if(id&&REL[id]&&!relHolderExcept(id,r))relWear(r,id);}}else if(c.relic){const id=relFromOld(c.relic);if(id)relWear(r,id);}
-  if(c.seen)r.relSeen=c.seen.slice();if(c.asc)r.relAsc=c.asc;if(r.loy!==undefined&&c.loy!=null)r.loy=Math.max(r.loy,c.loy);}
+  if(c.seen)r.relSeen=c.seen.slice();if(c.asc){r.relAsc=JSON.parse(JSON.stringify(c.asc));if(!r.relAsc.lv)r.relAsc={lv:{},pr:{}};ascSync(r);r.hp=r.d.hp;r.mp=mpCap(r);}if(r.loy!==undefined&&c.loy!=null)r.loy=Math.max(r.loy,c.loy);}
 function relHolderExcept(id,r){if(REL[id].rar!=='L')return false;const h=relHolder(id);return!!h&&!relHas(r,id);}
 function relLoadVault(v){const out={};if(Array.isArray(v)){for(const k of v){const id=relFromOld(k);if(id)out[id]=(out[id]||0)+1;}}else if(v)for(const [k,c] of Object.entries(v)){const id=relFromOld(k);if(id)out[id]=(out[id]||0)+c;}return out;}
 /* a random relic for a computer general at the start of an Age (respecting every limit) */
@@ -1857,6 +1857,34 @@ function relAIStart(r){const rar=relRoll([0,55,30,13,2],1)||'C',id=relPick(r.nat
 /* old helper kept for the places that hand a general a relic directly */
 function giveRelic(r,k){const id=relFromOld(k);return id?relWear(r,id):false;}
 const relLabel=r=>relEq(r).map(id=>relN(id)).join(' + ');
+/* ================= ASCENSION (Build 203) =================
+   Seven Legendary Passives grow with the general. A level counts for a relic when he wore it for at least half of the XP that level
+   took (ASC.thr). Each counted level adds a permanent bonus that stays when the relic comes off and carries into the next Age; nothing
+   is added the moment it is equipped. r.relAsc={lv:{id:levels counted},pr:{id:XP worn this level}}; r.ascAp holds what is applied to r.d.
+   Eternal Flame has diminishing returns: each counted level cuts sprint drain and speeds recovery by less than the last, the drain cut
+   never passes ASC.sta.drainMax and recovery (with every other bonus) never passes STA.regMax times normal, so stamina is never free. */
+const ASC={thr:0.5,hp:3,atk:1,def:1,mp:3,cap:5,sp:0.03,sta:{drainMax:0.5,regenMax:1.0,half:5}};
+const ASC_OF={};for(const R of REL_LIST)if(R.asc)ASC_OF[R.asc]=R.id;
+const ascRec=r=>r.relAsc||(r.relAsc={lv:{},pr:{}});
+const ascLv=(r,k)=>{const id=ASC_OF[k];return(r&&r.relAsc&&r.relAsc.lv&&r.relAsc.lv[id])||0;};
+const ascCap=r=>ascLv(r,'cap')*ASC.cap,ascMp=r=>ascLv(r,'mp')*ASC.mp,ascSp=r=>ascLv(r,'sp')*ASC.sp;
+const ascDim=(L,max)=>max*L/(L+ASC.sta.half);
+const staDrainMul=r=>1-ascDim(ascLv(r,'sta'),ASC.sta.drainMax);
+const staRegMul=r=>Math.min(STA.regMax,(1+relFx(r,'staRegen'))*(1+ascDim(ascLv(r,'sta'),ASC.sta.regenMax)));
+const relSpP=r=>relFx(r,'spPct')+ascSp(r);
+/* keep r.d in step with the counted levels (hp, attack, defense); safe to call any time */
+function ascSync(r){if(!r||!r.d)return;const want={hp:ascLv(r,'hp')*ASC.hp,atk:ascLv(r,'atk')*ASC.atk,def:ascLv(r,'def')*ASC.def},ap=r.ascAp||(r.ascAp={hp:0,atk:0,def:0});
+  for(const k of['hp','atk','def']){const d=want[k]-(ap[k]||0);if(!d)continue;r.d[k]+=d;if(k==='hp')r.hp=Math.max(1,Math.min(r.d.hp,r.hp+Math.max(0,d)));ap[k]=want[k];}
+  const tm=capOf(r);if(tm!==r.troopsMax){r.troopsMax=tm;if(r.troops>tm)r.troops=tm;}}
+/* XP earned while wearing an Ascension relic counts toward its share of the current level */
+function ascEarn(r,n){if(r.lvl>=10||n<=0)return;const A=ascRec(r);for(const id of relEq(r))if(REL[id]&&REL[id].asc)A.pr[id]=(A.pr[id]||0)+n;}
+function ascLevel(r,need){const A=ascRec(r),got=[];for(const id of Object.keys(A.pr)){if(A.pr[id]>=need*ASC.thr-1e-9){A.lv[id]=(A.lv[id]||0)+1;got.push(id);}}A.pr={};
+  if(got.length){ascSync(r);if(isHum(r.nat)&&typeof clog==='function'&&CAMP.on)got.forEach(id=>clog(r.d.short+' ascends with the '+relN(id)+': '+ascTxt(r,id)+'.'));}return got;}
+function ascTxt(r,id){const R=REL[id],L=(r.relAsc&&r.relAsc.lv[id])||0;if(!R||!R.asc)return'';
+  const v={hp:'+'+L*ASC.hp+' max HP',atk:'+'+L*ASC.atk+' Attack',def:'+'+L*ASC.def+' Defense',mp:'+'+L*ASC.mp+' max MP',cap:'+'+L*ASC.cap+' troop limit',sp:'+'+Math.round(L*ASC.sp*100)+'% spell power',
+    sta:'sprint drain −'+Math.round(ascDim(L,ASC.sta.drainMax)*100)+'%, recovery +'+Math.round(ascDim(L,ASC.sta.regenMax)*100)+'%'}[R.asc];return L+' level'+(L===1?'':'s')+' ('+v+')';}
+function ascProg(r,id){const p=(r.relAsc&&r.relAsc.pr[id])||0,need=xpNeed(r.lvl);return r.lvl>=10?'max level':Math.min(100,Math.round(100*p/need))+'% of this level worn (needs '+Math.round(ASC.thr*100)+'%)';}
+
 
 const relOf=s=>relAct(active[s]);
 function capOf(r){return Math.min(NPS,Math.round((troopCap(r.lvl)+relCapOf(r))*(TCAP[r.d.troop]||1)));}
@@ -1868,9 +1896,11 @@ function enemyRecruitCh(){return clamp(0.25+(DIFF.turn||0.2),0.2,0.7);}
 function joinWith(nr,anchor,nat){if(anchor&&String(anchor.loc).startsWith('army')){const a=CAMP.armies.find(a=>'army'+a.id===anchor.loc);if(a){a.gens.push(nr);nr.loc=anchor.loc;refreshArmy(a);return;}}
   if(anchor&&typeof anchor.loc==='number'&&CASTLES[anchor.loc]&&CASTLES[anchor.loc].o===nat){nr.loc=anchor.loc;refreshCastle(CASTLES[nr.loc]);return;}
   const h=nearestOwned(nat,anchor&&typeof anchor.loc==='number'?anchor.loc:0);if(h===null){nr.alive=false;return;}nr.loc=h;refreshCastle(CASTLES[h]);}
-function turnRec(r,side,nat){return Object.assign({},r,{rel:r.rel?{a:r.rel.a,p:r.rel.p}:{a:null,p:null},relAp:r.relAp?JSON.parse(JSON.stringify(r.relAp)):{},relSeen:(r.relSeen||[]).slice(),d:Object.assign({},r.d,{side}),nat,hp:Math.max(10,r.d.hp*0.6),troops:Math.round((r.troopsMax||NPS)*0.6),out:false,captor:null,turned:false,tried:-1,alive:true,loc:null});}
-function gainXP(r,n){if(!r||r.lvl===undefined||!r.alive)return;r.xp+=n*(isHum(r.nat)?DIFF.xp:1);
-  while(r.lvl<10&&r.xp>=xpNeed(r.lvl)){r.xp-=xpNeed(r.lvl);r.lvl++;r.d.hp+=5;r.hp=Math.min(r.d.hp,r.hp+5);r.mp=Math.min(mpCap(r),(r.mp??mpCap(r))+MPCFG.perLvl);r.d.atk+=0.7;r.d.def+=0.5;r.troopsMax=capOf(r);levelUps.push(r);}}
+function turnRec(r,side,nat){return Object.assign({},r,{rel:r.rel?{a:r.rel.a,p:r.rel.p}:{a:null,p:null},relAp:r.relAp?JSON.parse(JSON.stringify(r.relAp)):{},relSeen:(r.relSeen||[]).slice(),relAsc:r.relAsc?JSON.parse(JSON.stringify(r.relAsc)):undefined,ascAp:r.ascAp?Object.assign({},r.ascAp):undefined,d:Object.assign({},r.d,{side}),nat,hp:Math.max(10,r.d.hp*0.6),troops:Math.round((r.troopsMax||NPS)*0.6),out:false,captor:null,turned:false,tried:-1,alive:true,loc:null});}
+function gainXP(r,n){if(!r||r.lvl===undefined||!r.alive)return;let add=n*(isHum(r.nat)?DIFF.xp:1);
+  /* walk the XP level by level so Ascension relics only count XP toward the level it was earned in */
+  for(;;){const room=r.lvl<10?Math.max(0,xpNeed(r.lvl)-r.xp):add,step=Math.min(add,room);ascEarn(r,step);r.xp+=step;add-=step;if(!(r.lvl<10&&r.xp>=xpNeed(r.lvl)))break;
+    const need=xpNeed(r.lvl);r.xp-=need;r.lvl++;r.d.hp+=5;r.hp=Math.min(r.d.hp,r.hp+5);r.mp=Math.min(mpCap(r),(r.mp??mpCap(r))+MPCFG.perLvl);r.d.atk+=0.7;r.d.def+=0.5;r.troopsMax=capOf(r);ascLevel(r,need);levelUps.push(r);}}
 const power=r=>r.troops*(1+r.lvl*0.08)+Math.max(0,r.hp)*r.d.atk*0.8;
 const isRuler=r=>!!(r&&r.d&&NATIONS[r.nat]&&r.d.key===NATIONS[r.nat].ruler);
 const ready=r=>r.alive&&!(r.rest>0)&&r.troops>=r.troopsMax*0.5&&r.hp>=r.d.hp*0.5;
@@ -2241,7 +2271,7 @@ function eqDom(){const P=$('eqPanel'),r=EQ.r;if(!P||!r)return;const ok=relCanCha
     <span class="eqrar">${['all',...RAR].map(k=>`<button data-eqrar="${k}" class="${EQ.rar===k?'on':''}" ${k!=='all'?`style="color:${RARC[k]}"`:''}>${k==='all'?'All':RARN[k]}</button>`).join('')}</span>
     <select id="eqSort"><option value="rarity">By rarity</option><option value="name">By name</option><option value="avail">By availability</option></select></div>`;
   h+=`<div class="eqlist">${items.length?items.map(x=>`<button class="eqit${EQ.sel===x.id?' on':''}${x.avail?'':' none'}" data-eqsel="${x.id}"><img src="${relIconUrl(x.id)}" alt=""><span><b style="color:${RARC[x.R.rar]}">${x.R.n}</b> <em>${RARN[x.R.rar]}</em>${x.R.impl?'':' <em class="nb">not built yet</em>'}<small>${x.avail} free of ${x.owned}${x.wear.length?' · worn by '+x.wear.map(g=>g.d.short).join(', '):''}</small><small class="eqd">${x.R.d}</small></span></button>`).join(''):`<p class="cpnote">Your vault holds no ${EQ.tab==='A'?'Active':'Passive'} relics${EQ.rar!=='all'?' of that rarity':''}. Relics come from won battles, dungeon bosses and hidden vaults, castle searches and the wandering merchant.</p>`}</div>`;
-  if(EQ.sel){const R=REL[EQ.sel],A=eqActions();h+=`<div class="eqdet"><b style="color:${RARC[R.rar]}">${R.n}</b> <em>${RARN[R.rar]} ${R.cls==='A'?'Active':'Passive'}</em><p>${relShort(EQ.sel)}</p>${R.asc?'<p class="cpnote">Ascension bonuses are earned level by level while worn; nothing is added the moment you equip it.</p>':''}<div class="eqbtns">${A.map(([a,l,en])=>`<button data-eqdo="${a}" ${en?'':'disabled'}>${l}</button>`).join('')}</div></div>`;}
+  if(EQ.sel){const R=REL[EQ.sel],A=eqActions();h+=`<div class="eqdet"><b style="color:${RARC[R.rar]}">${R.n}</b> <em>${RARN[R.rar]} ${R.cls==='A'?'Active':'Passive'}</em><p>${relShort(EQ.sel)}</p>${R.asc?'<p class="cpnote">Ascension bonuses are earned level by level while worn; nothing is added the moment you equip it.'+(EQ.r?'<br>'+EQ.r.d.short+': '+ascTxt(EQ.r,EQ.sel)+(relHas(EQ.r,EQ.sel)?' · '+ascProg(EQ.r,EQ.sel):''):'')+'</p>':''}<div class="eqbtns">${A.map(([a,l,en])=>`<button data-eqdo="${a}" ${en?'':'disabled'}>${l}</button>`).join('')}</div></div>`;}
   if(EQ.msg)h+=`<p class="cpnote eqmsg">${EQ.msg}</p>`;
   P.innerHTML=h;P.hidden=false;eqPlace();
   const sel=$('eqSort');if(sel){sel.value=EQ.sort;sel.onchange=()=>{EQ.sort=sel.value;eqDom();};}
@@ -2380,7 +2410,7 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
       const ks=Object.keys(RCFG.battle),gr=ks.map(k=>share(k,1)),mono=gr.every((v,i)=>!i||v<=gr[i-1]),st=[0.2,1,3].map(x=>share('B',x));let cap=0;for(let i=0;i<20000;i++)if(relRoll(RCFG.battle.S,relStrMult(50)))cap++;
       return{ok:mono&&st[0]<=st[1]&&st[1]<=st[2]&&100*cap/20000<RCFG.maxDrop+1.2,got:ks.join('>')+': '+gr.map(v=>v.toFixed(0)).join('/')+'% · B vs weak/even/strong: '+st.map(v=>v.toFixed(0)).join('/')+'% · S at ×50: '+(100*cap/20000).toFixed(1)+'%'};});
     T('A won battle puts the relic in the vault',()=>{relForce='U';const v=relV(me),n0=Object.values(v).reduce((a,b)=>a+b,0);const s=relBattleReward(me,'A',1);relForce=null;const n1=Object.values(relV(me)).reduce((a,b)=>a+b,0);return{ok:/Relic found/.test(s||'')&&n1===n0+1,got:s};});
-    T('An empty rarity steps down, never up; nothing left pays gold',()=>{relForce='L';const s1=relBattleReward('dusk','S',1);const id=Object.keys(relV('dusk'))[0],r1=id&&REL[id].rar;
+    T('An empty rarity steps down, never up; nothing left pays gold',()=>{for(const x of REL_LIST.filter(R=>R.impl&&R.rar==='L'&&R.src!=='dragon'))while(relCanGain('ashen',x.id,'battle'))relGive('ashen',x.id,'battle');relForce='L';const s1=relBattleReward('dusk','S',1);const id=Object.keys(relV('dusk'))[0],r1=id&&REL[id].rar;
       for(const x of builtC)while(relCanGain('dusk',x.id,'battle'))relGive('dusk',x.id,'battle');relForce='C';const g=goldOf('dusk'),s2=relBattleReward('dusk','S',1);relForce=null;
       return{ok:!!r1&&r1!=='L'&&/Treasure/.test(s2||'')&&goldOf('dusk')>g,got:'forced Legendary gave '+(r1?RARN[r1]:'nothing')+' ('+s1+') · forced Common with all Commons full: '+s2};});
     T('Castle Search uses the '+RCFG.search+' table',()=>({ok:RCFG.search==='C'&&!!RCFG.battle[RCFG.search],got:'table '+RCFG.search}));
@@ -2502,6 +2532,38 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
     T('Reserves travel with the castle state to other players',()=>{const{c}=rsvSet();c.rsv={inf:12,arc:3};c.rsvUp=1;const sent=JSON.parse(JSON.stringify({C:CASTLES.map(k=>[k.o,k.fort||0,k.task||'rest',k.oil||0,k.rsv||{},k.rsvUp||0])}));
       const sendOk=/c\.rsv\|\|\{\},c\.rsvUp/.test(netCampSend.toString()),recvOk=/c\.rsv=Object\.assign\(\{\},a\[4\]/.test(netApplyCamp.toString());c.rsv={};c.rsvUp=0;const a4=sent.C[c.id];c.rsv=Object.assign({},a4[4]);c.rsvUp=a4[5];
       return{ok:sendOk&&recvOk&&rsvTot(c)===15&&c.rsvUp===1,got:'host sends '+sendOk+', guest applies '+recvOk+', restored '+rsvTxt(c)};});
+    T('Overflow fills friendly reserves with room first and only goes past capacity when every one is full',()=>{const{c,a}=rsvSet();const mine=CASTLES.filter(k=>k.o===me),other=Object.keys(TROOP).find(t=>t!==a.d.troop);
+      c.rsv={[other]:rsvCap(c)};const r1=rsvAward(me,a,other,40);const wentElse=r1.over===0&&rsvTot(c)===rsvCap(c)&&r1.to.every(([n])=>n!==c.n);
+      mine.forEach(k=>{k.rsv={[other]:rsvCap(k)};});const tot0=mine.reduce((t,k)=>t+rsvTot(k),0),r2=rsvAward(me,a,other,30),tot1=mine.reduce((t,k)=>t+rsvTot(k),0);
+      a.troops=Math.max(0,a.troops-10);addGold(me,500);const st=rsvIn(me,c,a,5),rc=rsvRecruit(me,c,a.d.troop,25);
+      return{ok:wentElse&&r1.rsv===40&&r2.over===30&&tot1===tot0+30&&!st&&!rc,got:'with room elsewhere: '+JSON.stringify(r1.to)+', over capacity 0; all full: '+r2.over+' past capacity at '+(r2.c&&r2.c.n)+'; then store '+st+', recruit '+rc};});
+    T('Overflow cannot be farmed: a full or over-capacity reserve refuses stores and recruits, drawing out and storing back gains nothing',()=>{const{c,a,b}=rsvSet();const t=a.d.troop;c.rsv={[t]:rsvCap(c)+50};a.troops=0;const t0=allTroops(me);
+      const d=rsvOut(me,c,a),s1=rsvIn(me,c,a,a.troops),s2=rsvIn(me,c,a,a.troops),t1=allTroops(me);return{ok:d>0&&s1===Math.min(d,Math.max(0,rsvCap(c)-rsvTot(c)+s1))&&t1===t0&&rsvTot(c)<=rsvCap(c)+50,got:'drew '+d+', stored back '+s1+'+'+s2+', reserve '+rsvTot(c)+'/'+rsvCap(c)+', troops '+t0+'→'+t1};});
+    S('Ascension');
+    const ascSet=(id)=>{initCampaign();const g=GENS.find(r=>r.alive&&r.nat===me);g.rel={a:null,p:null};g.relAp={};g.relAsc={lv:{},pr:{}};g.ascAp=undefined;relSync(g);ascSync(g);if(id)relWear(g,id);relSync(g);g.xp=0;if(g.lvl>=9){g.lvl=3;}return g;};
+    T('A level counts only when the relic was worn for at least half of its XP',()=>{const g=ascSet('titans_blood'),L0=g.lvl,need=xpNeed(g.lvl),mul=isHum(g.nat)?DIFF.xp:1;
+      gainXP(g,need*0.5/mul);g.rel.p=null;relSync(g);gainXP(g,need*0.5/mul+0.001);const lv1=ascLv(g,'atk');relWear(g,'titans_blood');relSync(g);const need2=xpNeed(g.lvl);
+      gainXP(g,need2*0.49/mul);g.rel.p=null;relSync(g);gainXP(g,need2*0.52/mul);const lv2=ascLv(g,'atk');return{ok:g.lvl===L0+2&&lv1===1&&lv2===1,got:'levels '+L0+'→'+g.lvl+'; worn 50%: counted '+lv1+'; then worn 49%: total '+lv2};});
+    T('XP that spans several levels is split level by level',()=>{const g=ascSet('alchemists_heart'),L0=g.lvl,mul=isHum(g.nat)?DIFF.xp:1;const big=xpNeed(L0)+xpNeed(L0+1)+xpNeed(L0+2)*0.3;gainXP(g,big/mul);
+      return{ok:g.lvl===L0+2&&ascLv(g,'hp')===2&&Math.abs(g.relAsc.pr.alchemists_heart-xpNeed(L0+2)*0.3)<0.01,got:'levels +'+(g.lvl-L0)+', counted '+ascLv(g,'hp')+', carried '+Math.round(g.relAsc.pr.alchemists_heart||0)+' XP into the next level'};});
+    T('Each Ascension relic gives its bonus per counted level',()=>{const out=[];let ok=true;for(const id of Object.values(ASC_OF)){const g=ascSet(id),k=REL[id].asc,b={hp:g.d.hp,atk:g.d.atk,def:g.d.def,mp:mpCap(g),cap:g.troopsMax,sp:relSpP(g),t:g.troops};
+        const mul=isHum(g.nat)?DIFF.xp:1;gainXP(g,(xpNeed(g.lvl)-g.xp)/mul);gainXP(g,(xpNeed(g.lvl)-g.xp)/mul);const lvl=5*2,a={hp:g.d.hp-b.hp-lvl,atk:+(g.d.atk-b.atk-1.4).toFixed(2),def:+(g.d.def-b.def-1).toFixed(2),mp:mpCap(g)-b.mp-2*MPCFG.perLvl,sp:+(relSpP(g)-b.sp).toFixed(3)};
+        const want={hp:k==='hp'?2*ASC.hp:0,atk:k==='atk'?2*ASC.atk:0,def:k==='def'?2*ASC.def:0,mp:k==='mp'?2*ASC.mp:0,sp:k==='sp'?+(2*ASC.sp).toFixed(3):0};const capOk=k!=='cap'||capOf(g)>=Math.min(NPS,Math.round((troopCap(g.lvl)+2*ASC.cap)*(TCAP[g.d.troop]||1)))-1;
+        const staOk=k!=='sta'||(staDrainMul(g)<1&&staRegMul(g)>1);const good=JSON.stringify(a)===JSON.stringify(want)&&capOk&&staOk&&g.troops===b.t;if(!good)ok=false;out.push(relN(id)+(good?' ok':' '+JSON.stringify(a)));}
+      return{ok,got:out.join('; ')};});
+    T('Bonuses stay when the relic comes off and are not doubled when it goes back on',()=>{const g=ascSet('adamantine_soul'),mul=isHum(g.nat)?DIFF.xp:1;gainXP(g,(xpNeed(g.lvl)-g.xp)/mul);const d1=g.d.def;g.rel.p=null;relSync(g);ascSync(g);const d2=g.d.def;relWear(g,'adamantine_soul');relSync(g);ascSync(g);ascSync(g);const d3=g.d.def;
+      return{ok:ascLv(g,'def')===1&&d1===d2&&d2===d3,got:'Defense '+d1.toFixed(2)+' worn, '+d2.toFixed(2)+' off, '+d3.toFixed(2)+' back on'};});
+    T('Ascension carries into the next Age with the same stats',()=>{const g=ascSet('titans_blood'),mul=isHum(g.nat)?DIFF.xp:1;gainXP(g,(xpNeed(g.lvl)-g.xp)/mul);gainXP(g,(xpNeed(g.lvl)-g.xp)/mul);g.rel.p=null;relSync(g);relWear(g,'emperors_legacy');relSync(g);gainXP(g,(xpNeed(g.lvl)-g.xp)/mul);
+      const key=g.d.key,atk=g.d.atk,cap=g.troopsMax,lvA=JSON.stringify(g.relAsc.lv),snap=snapshotAge();AGE=2;initCampaign();applyAge(snap);const r2=GENS.find(x=>x.d.key===key&&x.alive);AGE=AGE0;
+      return{ok:!!r2&&JSON.stringify(r2.relAsc.lv)===lvA&&Math.abs(r2.d.atk-atk)<0.01&&r2.troopsMax===cap,got:r2?'levels '+JSON.stringify(r2.relAsc.lv)+', Attack '+atk.toFixed(2)+'→'+r2.d.atk.toFixed(2)+', troop limit '+cap+'→'+r2.troopsMax:'missing'};});
+    T('No free troops: the troop limit rises but troops do not',()=>{const g=ascSet('emperors_legacy'),mul=isHum(g.nat)?DIFF.xp:1;g.troops=Math.floor(g.troopsMax/2);const t=g.troops,m=g.troopsMax;gainXP(g,(xpNeed(g.lvl)-g.xp)/mul);
+      return{ok:g.troops===t&&g.troopsMax>m,got:'troops '+t+'→'+g.troops+', limit '+m+'→'+g.troopsMax};});
+    T('Eternal Flame has diminishing returns: drain never halves and recovery stays capped, even with Swiftmail',()=>{const g=ascSet('swiftmail');const rows=[];let ok=true,lastD=1,lastStep=1;
+      for(const L of[1,2,3,4,5,6,7,8,9,30,1000]){g.relAsc={lv:{eternal_flame:L},pr:{}};const d=staDrainMul(g),r=staRegMul(g),step=lastD-d;rows.push(L+': drain ×'+d.toFixed(2)+' regen ×'+r.toFixed(2));if(!(d<lastD&&d>1-ASC.sta.drainMax&&r<=STA.regMax+1e-9))ok=false;if(L>1&&L<=9&&step>=lastStep)ok=false;lastStep=step;lastD=d;}
+      return{ok,got:rows.join(' · ')};});
+    T('Turned generals get their own copy of the Ascension record',()=>{const g=ascSet('titans_blood');g.relAsc.lv.titans_blood=2;const t=turnRec(g,1,'ashen');t.relAsc.lv.titans_blood=9;return{ok:g.relAsc.lv.titans_blood===2,got:'original '+g.relAsc.lv.titans_blood+', copy '+t.relAsc.lv.titans_blood};});
+    T('Guests see the same Ascension (synced, stats not added twice)',()=>{const g=ascSet('adamantine_soul');g.relAsc.lv.adamantine_soul=3;ascSync(g);const a=JSON.parse(JSON.stringify(serRec(g)));const c=deserRec(null,a);ascSync(c);
+      return{ok:Math.abs(c.d.def-g.d.def)<0.01&&ascLv(c,'def')===3,got:'host Defense '+g.d.def.toFixed(2)+', guest '+c.d.def.toFixed(2)+', levels '+ascLv(c,'def')};});
   }finally{relForce=F0;AGE=AGE0;try{initCampaign();}catch(e){}CAMP.on=false;}
   const ok=R.filter(x=>x.ok).length;LAB.res=R;DE4LOG.info('relic lab: '+ok+'/'+R.length+' checks pass'+R.filter(x=>!x.ok).map(x=>' | FAIL '+x.name+': '+x.got).join(''));return R;}
 
@@ -2540,12 +2602,12 @@ function labDeploy(){if(!LAB.on)return;for(let s=0;s<2;s++){const r=active[s];if
   for(const id in P2)if(relHas(r,id)){const [k,l,w]=P2[id];if(!LAB.chk[r.d.key+'|'+k])labNote(r,k,l,false,w);}}}
 function labCast(r,before){if(!LAB.on||!r||!relFx(r,'mpCost'))return;const spent=before-mpNow(r);if(spent<=0)return;const base=MPCFG.big[r.d.spell]||MPCFG.cost,want=base*(1-relFx(r,'mpCost'));labNote(r,'cost','MP spent per spell',Math.abs(spent-want)<0.05,spent.toFixed(1)+' MP (base '+base+')');}
 function labAbil(s,cd0){const r=active[s];if(!LAB.on||!r||!relFx(r,'abilCd'))return;const A=abil[s],base=ABIL[r.d.troop].cd,want=base/(1+relFx(r,'abilCd'));if(A.cd>0&&cd0<=0)labNote(r,'cd','Ability cooldown',Math.abs(A.cd-want)<0.01,A.cd.toFixed(1)+' s (base '+base+' s)');}
-function labSp(r,mul){if(!LAB.on||!r||!relFx(r,'spPct'))return;const want0=(1+relFx(r,'spPct'))*relSpMul(active[1]===r?1:0);const k=r.d.key+'|sp',n=LAB.chk[k]&&LAB.chk[k].ok?LAB.chk[k].casts||1:0;labNote(r,'sp','Spell power',Math.abs(mul-want0)<0.001,'×'+mul.toFixed(2)+' on '+(n+1)+' cast'+(n?'s':''));LAB.chk[k].casts=n+1;}
+function labSp(r,mul){if(!LAB.on||!r||!relSpP(r))return;const want0=(1+relSpP(r))*relSpMul(active[1]===r?1:0);const k=r.d.key+'|sp',n=LAB.chk[k]&&LAB.chk[k].ok?LAB.chk[k].casts||1:0;labNote(r,'sp','Spell power',Math.abs(mul-want0)<0.001,'×'+mul.toFixed(2)+' on '+(n+1)+' cast'+(n?'s':''));LAB.chk[k].casts=n+1;}
 const LABW={};
 function labWard(side,saved){const r=active[side];if(!LAB.on||!r||!relSurv(side))return;const w=LABW[r.d.key]||(LABW[r.d.key]={n:0,s:0});w.n++;if(saved)w.s++;const p=w.s/w.n,want=relSurv(side);
   labNote(r,'ward','Survive killing spells',w.n<15?w.s>=0:Math.abs(p-want)<Math.max(0.12,2.5*Math.sqrt(want*(1-want)/w.n)),w.s+' of '+w.n+' saved ('+Math.round(100*p)+'%, want '+Math.round(100*want)+'%)');}
 function labSta(g,before,after,dt){const r=g.rec;if(!LAB.on||!r||!relFx(r,'staRegen')||after>=1||after<=before)return;const k=r.d.key+'|sta';if(LAB.chk[k]&&LAB.chk[k].ok&&performance.now()-LAB.chk[k].t<2000)return;
-  const mul=(after-before)/(STA.regen*dt);labNote(r,'sta','Stamina recovery',Math.abs(mul-(1+relFx(r,'staRegen')))<0.01,'×'+mul.toFixed(2)+' (want ×'+(1+relFx(r,'staRegen')).toFixed(2)+')');}
+  const mul=(after-before)/(STA.regen*dt);labNote(r,'sta','Stamina recovery',Math.abs(mul-staRegMul(r))<0.01,'×'+mul.toFixed(2)+' (want ×'+staRegMul(r).toFixed(2)+')');}
 function labDuelT(){const r=active[0];if(!LAB.on||!r||!relFx(r,'duelTime'))return;const base=Math.max(1.8,DIFF.duelWin*0.6);labNote(r,'dt','Duel choice time',Math.abs(duel.win-base-relFx(r,'duelTime'))<0.01,duel.win.toFixed(1)+' s (base '+base.toFixed(1)+' s)');}
 function labDuelD(A,mulA,B,mulB){for(const [r,m] of [[A,mulA],[B,mulB]])if(LAB.on&&r&&relFx(r,'duelDmg'))labNote(r,'dd','Duel damage',Math.abs(m-(1+relFx(r,'duelDmg')))<0.001,'×'+m.toFixed(2)+' on each blow');}
 function labRelicBtn(s){const r=active[s];if(!LAB.on||!r)return;if(relAct(r)&&REL[relAct(r)].impl)return;const id=relAct(r);if(id)labNote(r,'act','Relic button',!REL[id].impl,REL[id].impl?'used '+relN(id):'says it arrives in a later stage');}
@@ -2847,7 +2909,7 @@ const MPPROF={arc:{max:5,start:2,every:10},inf:{max:3,start:1,every:16},cav:{max
    max MP = base + perLvl per level after the first (relics can add a percentage); it refills in battle at 'regen' per second and on the
    war table each week at the same share as HP; a spell costs 'cost' MP ('big' for the heavy spells). */
 const MPCFG={base:20,perLvl:2,cost:10,big:{breath:20,eclipse:20},regen:0.15};
-const mpCap=r=>r&&r.d?Math.round((MPCFG.base+MPCFG.perLvl*((r.lvl||1)-1))*(1+relFx(r,'mpPct'))):0;
+const mpCap=r=>r&&r.d?Math.round((MPCFG.base+MPCFG.perLvl*((r.lvl||1)-1))*(1+relFx(r,'mpPct')))+(r.relAsc?ascMp(r):0):0;
 const mpNow=r=>{if(!r||!r.d)return 0;const c=mpCap(r);if(r.mp==null||!(r.mp<=c))r.mp=c;if(r.mp<0)r.mp=0;return r.mp;};
 const mpRest=(r,share)=>{const c=mpCap(r);r.mp=Math.min(c,mpNow(r)+c*share);};
 const mpRegMul=[1,1];/* in-battle MP refill multiplier (relics change it) */
@@ -3890,7 +3952,7 @@ function castSpell(side,tgt){if(side===0)DE4LOG.mark('castSpell '+(active[0]&&ac
   morale[side]=clamp(morale[side]+0.08,0,1);morale[1-side]=clamp(morale[1-side]-0.05,0,1);
   spawn({x:g.x,y:Hb(g.x,g.z)+1.4,z:g.z+0.3,tex:T_RUNE,w:3.4,h:3.4,life:1.5,grow:0.6,vy:0.8,blink:true});
   for(let i=0;i<14;i++)spawn({x:g.x+R(-1,1),y:Hb(g.x,g.z)+R(0,2),z:g.z+R(-0.5,0.5),vy:R(3,7),vz:R(0,2),tex:T_SPARK,w:0.4,h:0.4,life:R(0.6,1.2),blink:true});
-  const pw=(1+0.06*((g.rec.lvl||1)-1))*(1+relFx(g.rec,'spPct'))*relSpMul(side)*K,V=1-side;if(LAB.on&&K)labSp(g.rec,pw/((1+0.06*((g.rec.lvl||1)-1))*K));let cx,cz;if(tgt){cx=tgt.x;cz=tgt.z;}else{const c=phase==='pursuit'?fg[V]:densest(alive[V])||fg[V];cx=c.x;cz=c.z;}
+  const pw=(1+0.06*((g.rec.lvl||1)-1))*(1+relSpP(g.rec))*relSpMul(side)*K,V=1-side;if(LAB.on&&K)labSp(g.rec,pw/((1+0.06*((g.rec.lvl||1)-1))*K));let cx,cz;if(tgt){cx=tgt.x;cz=tgt.z;}else{const c=phase==='pursuit'?fg[V]:densest(alive[V])||fg[V];cx=c.x;cz=c.z;}
   const cl=(x,z)=>[clamp(x,-FW/2+1,FW/2-1),clamp(z,-FD/2+1.5,FD/2-1.5)];
   if(sp==='starfall'||sp==='ashrain'){const chase=phase==='pursuit'&&!tgt;for(let i=0;i<Math.round(12*pw);i++)schedule(0.55+i*(sup?0.11:0.18),()=>{const eg=fg[V],bx=chase&&eg.rec&&!eg.captured?eg.x+eg.x*0.04:cx,bz=chase&&eg.rec&&!eg.captured?eg.z:cz,sp2=chase?3:7;const[x,z]=cl(bx+R(-sp2,sp2),bz+R(-sp2,sp2));dropMeteor(x,z,V);});}
   else if((sp==='thunder'||sp==='volley')&&side===1&&NET.on&&NET.ctl[1]==='remote'){const vol=sp==='volley',n=Math.round((vol?7:8)*pw);Object.assign(storm1,{kind:sp,on:true,left:n,tot:n,t:sup?16:10,gap:0.35});if(tgt)schedule(0.35,()=>{storm1.gap=0;stormStrikeS(1,cx,cz);});}
@@ -4019,12 +4081,12 @@ let duelBoard=null;
 const okGen=g=>g.rec&&!g.dead&&!g.flee&&!g.captured;
 const steer={x:0,z:0},_sq=new THREE.Quaternion();let vrSteered=false;const fleeing0=()=>(state==='battle'&&phase==='pursuit'&&pursuit&&pursuit.L===0&&!fg[0].captured)||retreating0();
 const retreating0=()=>state==='battle'&&phase==='fight'&&orders[0]==='retreat'&&fg[0]&&fg[0].rec&&!fg[0].dead&&!fg[0].captured&&!fg[0].flee;
-const STA={drain:0.42,regen:0.09,mult:1.9,min:0.2};
+const STA={drain:0.42,regen:0.09,mult:1.9,min:0.2,regMax:2.5};
 function sprint(g,auto){if(!auto&&g.side===0&&netIn('sprint',{}))return false;if(g.burst>0||g.sta<STA.min||g.captured||g.dead)return false;g.burst=1.8;sfx('whoosh');if(!auto&&g.side===0)buzz(0.5,120);hudAcc=1;return true;}
-function staTick(g,dt){if(g.burst>0){g.burst-=dt;g.sta=Math.max(0,g.sta-STA.drain*dt);if(g.sta<=0)g.burst=0;
+function staTick(g,dt){if(g.burst>0){g.burst-=dt;g.sta=Math.max(0,g.sta-STA.drain*dt*staDrainMul(g.rec));if(g.sta<=0)g.burst=0;
     if(Math.random()<dt*14)spawn({x:g.x+(g.side?0.6:-0.6)*(phase==='pursuit'&&pursuit&&pursuit.L===g.side?-1:1),y:Hb(g.x,g.z)+0.3,z:g.z+R(-0.3,0.3),frames:SMOKE,w:0.8,h:0.8,life:0.5,grow:0.9,vy:0.5});
     return STA.mult;}
-  {const b=g.sta;g.sta=Math.min(1,g.sta+STA.regen*dt*(1+relFx(g.rec,'staRegen')));if(LAB.on)labSta(g,b,g.sta,dt);}return 1;}
+  {const b=g.sta;g.sta=Math.min(1,g.sta+STA.regen*dt*staRegMul(g.rec));if(LAB.on)labSta(g,b,g.sta,dt);}return 1;}
 function nearestFoe(g){let bd=1e9;for(const u of alive[1-g.side]){if(u.state!=='alive')continue;const d=Math.abs(u.x-g.x)+Math.abs(u.z-g.z);if(d<bd)bd=d;}return bd;}
 function startDuel(){DE4LOG.trace(6000);DE4LOG.mark("startDuel");
   if(phase!=='fight')return;
@@ -6224,11 +6286,18 @@ function rsvIn(nat,c,r,n){if(!rsvHere(nat,c,r))return 0;n=Math.floor(Math.min(n,
 function rsvOut(nat,c,r,n){if(!rsvHere(nat,c,r))return 0;const R=rsvOf(c),t=r.d.troop;n=Math.floor(Math.min(n==null?1e9:n,R[t]||0,Math.max(0,r.troopsMax-r.troops)));if(n<=0)return 0;R[t]-=n;if(R[t]<=0)delete R[t];r.troops+=n;return n;}
 const rsvTypes=(nat,c)=>[...new Set(garrison(c).filter(r=>r.nat===nat).map(r=>r.d.troop))];
 function rsvRecruit(nat,c,type,n){if(!c||c.o!==nat||!rsvTypes(nat,c).includes(type))return 0;n=Math.floor(Math.min(n,rsvRoom(c)));if(n<=0)return 0;const cost=rsvPrice(n);if(goldOf(nat)<cost)return 0;addGold(nat,-cost);const R=rsvOf(c);R[type]=(R[type]||0)+n;return n;}
-/* permanent troops won in battle: those of the general's own type join him up to his limit; the rest go to the nearest friendly castle's
-   reserve, even past its capacity, so none are lost. Returns what happened. */
-function rsvAward(nat,r,type,n,nearId){n=Math.floor(n);if(n<=0)return{join:0,rsv:0,c:null};let join=0;if(r&&r.alive&&r.nat===nat&&type===r.d.troop){join=Math.min(n,Math.max(0,r.troopsMax-r.troops));r.troops+=join;}
-  const left=n-join;let c=null;if(left>0){const from=nearId!=null?nearId:typeof r.loc==='number'?r.loc:null;let id=from!=null&&CASTLES[from]&&CASTLES[from].o===nat?from:from!=null?nearestOwned(nat,from):null;if(id==null){const any=CASTLES.find(k=>k.o===nat);id=any?any.id:null;}
-    if(id!=null){c=CASTLES[id];const R=rsvOf(c);R[type]=(R[type]||0)+left;}}return{join,rsv:c?left:0,c};}
+/* permanent troops won in battle (only ever real enemy soldiers, each once): those of the general's own type join him up to his limit.
+   The rest go to friendly reserves with room, nearest first, so they never let a reserve grow past capacity while any friendly castle
+   still has room. Only if every friendly reserve is full do they go, past capacity, to the nearest one, so none are lost; that reserve
+   then takes no stores or recruits until it is back under capacity. Returns what happened. */
+function rsvOrder(nat,from){const out=[],seen=new Set();if(from!=null&&CASTLES[from]){const q=[from];seen.add(from);while(q.length){const v=q.shift();if(CASTLES[v].o===nat)out.push(CASTLES[v]);for(const w of CASTLES[v].adj)if(!seen.has(w)){seen.add(w);q.push(w);}}}
+  for(const k of CASTLES)if(k.o===nat&&!out.includes(k))out.push(k);return out;}
+function rsvAward(nat,r,type,n,nearId){n=Math.floor(n);const res={join:0,rsv:0,c:null,over:0,to:[]};if(n<=0||!TROOP[type])return res;
+  if(r&&r.alive&&r.nat===nat&&type===r.d.troop){res.join=Math.min(n,Math.max(0,r.troopsMax-r.troops));r.troops+=res.join;}
+  let left=n-res.join;if(left<=0)return res;const from=nearId!=null?nearId:r&&typeof r.loc==='number'?r.loc:r&&String(r.loc).startsWith('army')?((CAMP.armies.find(a=>'army'+a.id===r.loc)||{}).path||[])[0]:null;
+  const L=rsvOrder(nat,from);for(const c of L){if(left<=0)break;const m=Math.min(left,rsvRoom(c));if(m<=0)continue;const R=rsvOf(c);R[type]=(R[type]||0)+m;left-=m;res.rsv+=m;res.to.push([c.n,m]);if(!res.c)res.c=c;}
+  if(left>0&&L.length){const c=L[0],R=rsvOf(c);R[type]=(R[type]||0)+left;res.rsv+=left;res.over=left;res.to.push([c.n,left]);if(!res.c)res.c=c;left=0;}
+  return res;}
 /* the computer: draw from reserves before paying to reinforce, and stockpile at border castles (next to any castle it does not hold) when it has gold to spare */
 function rsvAI(n){if(isHum(n))return;for(const c of CASTLES){if(c.o!==n)continue;const G=garrison(c).filter(r=>r.nat===n&&r.alive);
   for(const r of G)if(r.troops<r.troopsMax)rsvOut(n,c,r);
@@ -6633,10 +6702,11 @@ function persuadeS(s,r){if(s===0){persuade(r);return;}if(phase!=='select'||r.tri
   else{showBanner(r.d.short+' refuses',false);sfx('defeat');}renderSelect();hudAcc=1;}
 /* ---------- host → guests: the war table ---------- */
 const r3=v=>Math.round(v*1000)/1000,r2=v=>Math.round(v*100)/100;
-function serRec(r){return[r.d.key,r.nat,r.lvl,r2(r.xp||0),r2(r.hp),r.troops,r.troopsMax,r.loc===null||r.loc===undefined?null:r.loc,r.alive?1:0,r.rest||0,r.loy===undefined?null:r2(r.loy),(relAct(r)||'')+'|'+(relPas(r)||''),r2(r.d.hp),r2(r.d.atk),r2(r.d.def),r.absent?1:0,r.mp==null?-1:r2(r.mp)];}
+function serRec(r){return[r.d.key,r.nat,r.lvl,r2(r.xp||0),r2(r.hp),r.troops,r.troopsMax,r.loc===null||r.loc===undefined?null:r.loc,r.alive?1:0,r.rest||0,r.loy===undefined?null:r2(r.loy),(relAct(r)||'')+'|'+(relPas(r)||''),r2(r.d.hp),r2(r.d.atk),r2(r.d.def),r.absent?1:0,r.mp==null?-1:r2(r.mp),r.relAsc&&Object.keys(r.relAsc.lv||{}).length?r.relAsc.lv:0];}
 const GDEF={};function gdef(k){if(!GDEF[k]){const d=GENDEFS.find(x=>x.key===k);GDEF[k]=d;}return GDEF[k];}
 function deserRec(r,a){const D=gdef(a[0]);if(!r||r.d.key!==a[0]){r=mkRec(D);r.d=Object.assign({},D);}
-  r.nat=a[1];r.lvl=a[2];r.xp=a[3];r.hp=a[4];r.troops=a[5];r.troopsMax=a[6];r.loc=a[7];r.alive=!!a[8];r.rest=a[9];r.loy=a[10]===null?undefined:a[10];{const q=(a[11]||'|').split('|');r.rel={a:q[0]||null,p:q[1]||null};}r.d.hp=a[12];r.d.atk=a[13];r.d.def=a[14];r.absent=!!a[15];r.mp=a[16]==null||a[16]<0?undefined:a[16];return r;}
+  r.nat=a[1];r.lvl=a[2];r.xp=a[3];r.hp=a[4];r.troops=a[5];r.troopsMax=a[6];r.loc=a[7];r.alive=!!a[8];r.rest=a[9];r.loy=a[10]===null?undefined:a[10];{const q=(a[11]||'|').split('|');r.rel={a:q[0]||null,p:q[1]||null};}r.d.hp=a[12];r.d.atk=a[13];r.d.def=a[14];r.absent=!!a[15];r.mp=a[16]==null||a[16]<0?undefined:a[16];
+  /* Ascension: the host's stats already include it, so record it as applied */if(a[17]){r.relAsc={lv:Object.assign({},a[17]),pr:{}};r.ascAp={hp:ascLv(r,'hp')*ASC.hp,atk:ascLv(r,'atk')*ASC.atk,def:ascLv(r,'def')*ASC.def};}else if(r.relAsc){r.relAsc=undefined;r.ascAp=undefined;}return r;}
 let netLastG='';
 function netCampSend(full){if(!HOSTMP()||!NTX.conns.size)return;const G=JSON.stringify(GENS.map(serRec)),sendG=full||G!==netLastG;netLastG=G;
   netBcast({t:'camp',w:CAMP.week,ct:r2(CAMP.t),ov:CAMP.over?1:0,win:CAMP.winner||null,pa:CAMP.paused?1:0,sp:CAMP.speed,va:CAMP.rv||{},ms:CAMP.mstock||null,dead:[...(NET.dead||[])],
