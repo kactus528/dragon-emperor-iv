@@ -145,6 +145,23 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Relics, Stage 2 of 4 (Build 196):** 28 Common and Uncommon relics now work, which makes 42 built in all. Only Windwalker's Boots is held back, waiting on a design decision.
+  - **Active relics:** the relic button (T, the HUD button, or right stick click in VR) can be used once per battle, during the field fight or the pursuit, never in a duel.
+    - A completed battle, or a week at one of your castles, makes the relic usable again. A battle you withdraw from does not.
+    - If a relic can't work right now (Quickening Stone with no crystal forming, Panic Bell with no enemy retreating, Warlock's Ember in the first 20 s), it says why and stays unused.
+    - The button shows "(spent)" once it's been used.
+  - **The 19 Actives:** Rallying Horn, Second Wind, Battle Standard, Field Medic's Satchel, Stonewall Charm, Warcry Pendant, Dustveil Amulet, Warlock's Ember, Quickening Stone, Thunderstone, False Retreat, Spellcatcher's Vial, Panic Bell, Sapper's Spike, Vanguard's Beacon, Spellthief's Lantern, Ashen Hourglass, Horn of Pursuit and Huntsman's Whistle.
+  - **The 9 Passives:** Ironroot Band, Steadfast Buckle, Veteran's Medal, War Drummer's Charm, Vampire's Fang, Executioner's Axe, Scorpion's Sting, Last Laugh and Fateweaver's Knot.
+  - **New mechanics:**
+    - Attack misses (Dustveil).
+    - Knockback for living troops: Thunderstone throws them back; Vanguard's Beacon and Ironroot Band resist it.
+    - Panicked troops flee and come back instead of leaving the field.
+    - Crystal countdowns can be halved or paused.
+    - MP can be stolen, and its refill slowed.
+  - **Bonuses stack:** percentage bonuses add up, as the spec says. Every number is in R2.
+  - **Computer:** it uses its Active relics when they suit the moment, with aggressive generals quicker to act. It also fires them before a losing round ends rather than waste them.
+  - **VR relic board:** it now shows the full name, kind and description of the relic you point at (or picked), so you can read before choosing. The Sell button is no longer cut off.
+  - **Relic Lab:** 7 new Stage 2 checks (52 in all). The battle check now gives each general an Active as well as a Passive and keeps going until all have been seen; in testing, 47 effects measured correctly in 12 battles.
 - **Spread keeps its spacing (Build 195):** a Spread army no longer bunches up as it charges. Each soldier advances straight ahead in his own lane and turns in on his foe only for the last few strides. A soldier who meets an obstacle, or sees a rock, wall, cliff or lava within 14 strides ahead in his lane, paths around it as before until his lane is clear. The distances are in SPREADK.
 - **MP pool (Build 194):** generals now have MP as well as spell charges, ready for the MP-based relics in Stage 2.
   - **A spell needs both:** a charge (the gauge that refills during battle, now labelled CHG) and MP. Most spells cost 10 MP; Dragon's Breath and Eclipse cost 20.
