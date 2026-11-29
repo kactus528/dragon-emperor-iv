@@ -254,7 +254,33 @@ button.on{border-color:var(--gold);color:var(--gold);background:#2a2140}
 .skopts{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}.skopts label{display:flex;gap:6px;align-items:center}
 .skopts select{background:#1c1730;color:var(--ink);border:1px solid var(--line);padding:6px;font:inherit;text-transform:none;letter-spacing:0}.skchk input{accent-color:var(--gold)}
 .skbtns{display:flex;gap:8px;justify-content:flex-end}.skbtns .go{background:linear-gradient(#ffe7a3,var(--gold) 50%,var(--goldd));color:#2a1604;border-color:#ffe7a3;font-weight:700}
+/* castle panel (restored: these rules were lost in Build 24) */
+#campPanel{padding:10px 12px;display:grid;gap:8px;width:min(440px,100%);max-height:52vh;overflow:auto;box-sizing:border-box}
+.cphead{display:flex;flex-direction:column;gap:2px}.cphead b{font-family:var(--f-display);font-size:18px}.cphead span{font-size:10px;color:var(--dim);letter-spacing:.06em}
+#cpList{display:grid;gap:6px}.cpnote{margin:0;color:var(--dim);font-size:10px;align-self:center}
+.grow{display:grid;grid-template-columns:auto 34px minmax(0,1fr);gap:8px;align-items:center;padding:6px;border:1px solid var(--line);background:#16121f;cursor:pointer}
+.grow.ro{grid-template-columns:34px minmax(0,1fr);cursor:default}.grow input{accent-color:var(--gold);width:16px;height:16px}
+.grow img{width:34px;height:45px;image-rendering:pixelated;background:#1a1426;border:1px solid var(--line)}
+.gi{display:grid;gap:3px;min-width:0}.gi .gn{font-weight:700;font-size:12px}.gi .gn em{font-style:normal;font-weight:400;color:var(--gold);font-size:10px}
+.gi .gt{font-size:10px;color:var(--dim)}.gi .gb{font-family:var(--f-term);font-size:14px;color:#857aa0;line-height:1.1}
+.gbars{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.cb{height:4px;background:#221b33;display:block;position:relative}.cb i{position:absolute;inset:0 auto 0 0;display:block}
+.cpbtns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .relic{color:var(--gold)}
+/* relic equipment */
+#eqPanel{position:fixed;z-index:6;padding:10px 12px;box-sizing:border-box;overflow:auto;display:grid;gap:8px;font-size:11px;background:#120e1c;align-content:start}#eqPanel.over{z-index:8}
+.eqhead{display:flex;gap:10px;align-items:center}.eqhead img{width:36px;height:48px;image-rendering:pixelated;background:#1a1426;border:1px solid var(--line)}.eqhead div{flex:1;display:grid}.eqhead b{font-size:13px}.eqhead small{color:var(--dim)}
+.eqgens{display:flex;gap:4px;flex-wrap:wrap}.eqgens button{display:flex;gap:4px;align-items:center;padding:3px 6px;font-size:10px;text-transform:none}.eqgens img{width:16px;height:21px;image-rendering:pixelated}
+.eqslots{display:grid;grid-template-columns:1fr 1fr;gap:6px}.eqsl{display:grid;gap:4px;align-content:start}.eqslot{display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto auto;column-gap:8px;text-align:left;text-transform:none;letter-spacing:0;padding:6px 8px;min-height:52px}
+.eqslot .eqlab{grid-column:1/-1;font-size:9px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}.eqslot img{grid-row:span 2;width:28px;height:28px;image-rendering:pixelated}.eqslot i{color:#6a6280}.eqslot small{color:var(--dim);font-size:9px}.eqx{font-size:10px;padding:4px 8px}
+.eqstats{border-collapse:collapse;font-size:10px;justify-self:start}.eqstats td,.eqstats th{padding:1px 8px 1px 0;text-align:left;color:var(--dim)}.eqstats td:first-child{color:var(--ink)}.eqstats .up{color:#7fe39a}.eqstats .down{color:#ff7a5a}
+.eqtools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.eqtools button{font-size:10px;padding:4px 7px}.eqtools select{background:#1c1730;border:1px solid var(--line);padding:4px;font:inherit}.eqtabs,.eqrar{display:flex;gap:3px}
+.eqlist{display:grid;gap:3px;max-height:260px;overflow:auto}.eqit{display:grid;grid-template-columns:24px 1fr;gap:8px;text-align:left;text-transform:none;letter-spacing:0;padding:5px 8px}.eqit img{width:24px;height:24px;image-rendering:pixelated}
+.eqit small{display:block;color:var(--dim);font-size:9px}.eqit .eqd{color:#cfc6dc}.eqit em{font-style:normal;font-size:9px;color:var(--dim)}.eqit em.nb,.eqslot .nb{color:#ffb347}.eqit.none{opacity:.55}.eqit.on{border-color:var(--gold);background:#2a2140}
+.eqdet{border:1px solid var(--line);padding:8px;display:grid;gap:6px}.eqdet p{margin:0;line-height:1.5}.eqbtns{display:flex;gap:6px;flex-wrap:wrap}.eqbtns button{font-size:10px;padding:6px 9px}.eqwarn{color:#ffb347}.eqmsg{color:var(--gold)}
+.eqchips{display:inline-flex;gap:3px;vertical-align:middle;margin:2px 6px 2px 0}.eqchip{width:16px;height:16px;image-rendering:pixelated;border:1px solid var(--line);background:#120e1c;box-sizing:border-box;display:inline-block}.eqchip.empty{border-style:dashed;opacity:.6}
+.eqrow{display:flex;gap:6px;align-items:center}.eqbtn{font-size:9px;padding:3px 9px}
+#relDevB{position:fixed;right:8px;bottom:8px;z-index:20;font-size:10px;padding:4px 8px}#relDevP{position:fixed;right:8px;bottom:40px;z-index:20;width:min(560px,96vw);max-height:70vh;overflow:auto;padding:10px;font-size:11px}#relDevP pre{white-space:pre-wrap;font-size:10px}
+
 .tasks{display:flex;gap:4px;flex-wrap:wrap}.tasks button{font-size:10px;padding:6px 8px}.tasks button.on{border-color:var(--gold);color:var(--gold);background:#2a2140}
 #story{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:16px;background:rgba(7,6,12,.85)}#story[hidden]{display:none}
 .storyp{padding:26px;width:min(560px,100%);box-sizing:border-box;display:grid;gap:14px;text-align:center}.storyp h2{margin:0;font-family:var(--f-display);font-weight:900;font-size:clamp(24px,6vw,36px);color:var(--gold)}
@@ -480,6 +506,7 @@ html.phone #dunHud .dhkeys{display:none}html.phone #dunHud button{padding:10px 1
     <div id="cpList"></div>
     <div class="cpbtns" id="cpBtns"></div>
   </div>
+  <div class="panel" id="eqPanel" hidden></div>
   <div class="dock panel" id="dockKingdom" hidden>
     <button id="pauseBtn">Pause</button>
     <button id="spdBtn">Speed 1×</button>
@@ -699,7 +726,7 @@ html.phone #dunHud .dhkeys{display:none}html.phone #dunHud button{padding:10px 1
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 191';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 192';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -1547,24 +1574,278 @@ const troopCap=l=>Math.min(NPS,110+l*35);
 const RANKS=['Captain','Captain','Commander','Commander','General','General','Marshal','Marshal','Warlord','Warlord'];
 const rankOf=l=>RANKS[clamp(l,1,10)-1];
 const xpNeed=l=>60+l*40;
-const RELICS={
-  sunsteel:{n:'Sunsteel Blade',d:'+2 attack, +25% duel damage'},aegis:{n:'Aegis of Highmere',d:'+2 defense'},heart:{n:'Heartwood Charm',d:'+12 max HP'},
-  standard:{n:'War Standard',d:'+40 troop limit'},pearl:{n:'Mana Pearl',d:'+1 spell charge, starts charged'},storm:{n:'Stormglass Orb',d:'+25% spell power'},
-  gauntlet:{n:"Duelist's Gauntlet",d:'+1.5 s to choose in duels'},swift:{n:'Swiftmail',d:'Stamina refills 60% faster'},lion:{n:'Lion Banner',d:'Army starts with +15% morale'},
-  wyrm:{n:'Wyrmheart',d:'+20% spell power, +10 HP, +1 spell charge'},ember:{n:'Ember Ring',d:'Troops deal 10% more damage'},ward:{n:'Ward of Ash',d:'Troops take 20% less magic damage'},echo:{n:'Crown of Echoes',d:'Ability recharges 30% faster'}};
-/* each relic also gives its bearer one special move per round (right stick click in VR, T on the keyboard) */
-const RELP={sunsteel:['Blinding Flash','enemy troops near your general are dazzled and cannot strike for 3 s'],aegis:['Bulwark','your troops take half damage for 7 s'],
-  heart:['Regrowth','heals your general by a third and restores every soldier'],standard:['Call the Banners','14 reinforcements charge onto the field'],
-  pearl:['Wellspring','refills all your magic at once'],storm:['Stormcall','four lightning bolts strike the thickest enemy ranks'],
-  gauntlet:['Call Out','forces the enemy general into a duel he cannot refuse'],swift:['Forced March','your troops move 45% faster for 6 s and your general gets full stamina'],
-  lion:["Lion's Roar",'a big morale boost, the enemy loses heart and your routed troops return'],ember:['Ring of Fire','a ring of fire bursts around your general'],
-  ward:['Veil of Ash','enemy magic cannot hurt your army or general for 8 s'],echo:['Echo','your general ability recharges and fires again at once'],
-  wyrm:["Wyrm's Call",'a dragon sweeps across the enemy army']};
-const relDesc=k=>RELICS[k].d+' · Power: '+RELP[k][0]+' ('+RELP[k][1]+')';
-const RELK=Object.keys(RELICS).filter(k=>k!=='wyrm');
-const relOf=s=>(active[s]&&active[s].relic)||null;
-function giveRelic(r,k){if(!r||r.relic)return false;r.relic=k;if(r.loy!==undefined)r.loy=Math.min(100,r.loy+20);if(k==='sunsteel')r.d.atk+=2;else if(k==='aegis')r.d.def+=2;else if(k==='heart'){r.d.hp+=12;r.hp+=12;}else if(k==='wyrm'){r.d.hp+=10;r.hp+=10;}else if(k==='standard')r.troopsMax=capOf(r);return true;}
-function capOf(r){return Math.min(NPS,Math.round((troopCap(r.lvl)+(r.relic==='standard'?40:0))*(TCAP[r.d.troop]||1)));}
+/* ================= RELICS (Build 192) =================
+   Data-driven registry of all 120 relics. Every general has two slots: one Active (used with the relic button: T, or the right stick
+   click in VR) and one Passive (always on, or triggers by itself). Relics live in each kingdom's shared vault when nobody carries them.
+   Only relics whose effects are built ("impl") can be found, bought or rewarded; the rest are listed so the registry is complete, and a
+   relic that hasn't been built yet says so wherever it appears. Numbers live in RCFG so they can be rebalanced in one place. */
+const RCFG={
+  limit:{C:4,U:4,R:2,L:1},                 /* copies per kingdom; Legendary: one in the whole world */
+  buy:{C:100,U:300},sell:{C:50,U:150,R:500,L:1500},
+  merch:{min:3,max:5,pC:0.75,restockDays:7},
+  loyalty:20,
+  /* battle reward odds (percent): none, Common, Uncommon, Rare, Legendary */
+  battle:{S:[60,15,15,8,2],A:[70,15,10,4,1],B:[80,12,6,1.8,0.2],C:[90,7,2.5,0.5,0],D:[95,4,1,0,0]},
+  strength:[[0.25,0.10,0],[0.50,0.25,0],[0.75,0.50,0],[1.25,1.00,1],[1.50,1.25,1],[2.00,1.50,1],[1e9,2.00,1]],/* enemy/friendly strength below (or up to, when the third value is 1) x -> multiplier */
+  maxDrop:80,
+  boss:{easy:[0,80,19,1],normal:[0,60,35,5],hard:[0,35,50,15],expert:[0,15,55,30],legendary:[0,0,50,50]},/* Common, Uncommon, Rare, Legendary */
+  hidden:{easy:[80,15,5,0,0],normal:[70,18,9,3,0],hard:[60,15,15,9,1],expert:[50,10,20,17,3],legendary:[40,5,20,25,10]},
+  tier:[[2,'easy'],[4,'normal'],[7,'hard'],[10,'expert'],[1e9,'legendary']],/* dungeon danger up to x -> tier */
+  search:'C'};
+const RAR=['C','U','R','L'],RARN={C:'Common',U:'Uncommon',R:'Rare',L:'Legendary'},RARC={C:'#a9a3b4',U:'#6fd07a',R:'#5b9cff',L:'#f0c055'};
+/* [id, name, A|P, rarity, description, extras] */
+const REL_ROWS=[
+ /* ---- Common Active ---- */
+ ['rallying_horn',"Rallying Horn",'A','C',"Restore 20% morale to surviving troops. Troops fleeing from broken morale rally and return to their previous orders."],
+ ['second_wind',"Second Wind",'A','C',"Restore 40% of your general's maximum stamina."],
+ ['battle_standard',"Battle Standard",'A','C',"Surviving troops move 20% faster for 10 s. Attack speed is unchanged."],
+ ['field_medics_satchel',"Field Medic's Satchel",'A','C',"Restore 10 general HP (up to the maximum). Not during duels."],
+ ['stonewall_charm',"Stonewall Charm",'A','C',"Surviving troops gain 30% defense for 10 s. Does not protect against magic."],
+ ['warcry_pendant',"Warcry Pendant",'A','C',"Troops deal 20% more physical damage for 10 s. General attacks and spells are unaffected."],
+ ['dustveil_amulet',"Dustveil Amulet",'A','C',"A dust cloud follows your army for 8 s: enemy troop attacks miss 25% of the time. Your troops and spells are unaffected."],
+ ['warlocks_ember',"Warlock's Ember",'A','C',"For 5 s your general's spells cost no MP. Only after the first 20 s of battle. Charges and cooldowns still apply."],
+ ['quickening_stone',"Quickening Stone",'A','C',"Instantly halve the remaining countdown of every crystal still forming. Crystals already formed are unaffected; both armies can still take them."],
+ ['thunderstone',"Thunderstone",'A','C',"A harmless shockwave around your general knocks nearby enemy troops back. No damage, never moves generals. Not during duels."],
+ /* ---- Uncommon Active ---- */
+ ['false_retreat',"False Retreat",'A','U',"Engaged troops feign retreat for 5 s, drawing pursuers after them, then turn and strike with 30% more damage for 8 s."],
+ ['spellcatchers_vial',"Spellcatcher's Vial",'A','U',"For 10 s each of your troops has a 50% chance to survive an otherwise lethal enemy spell (general or crystal). Knockback still applies. Generals unaffected."],
+ ['panic_bell',"Panic Bell",'A','U',"Needs at least one enemy soldier retreating. 25% of the enemy troops still standing flee for 10 s, then return to normal. Generals unaffected."],
+ ['sappers_spike',"Sapper's Spike",'A','U',"Pause every crystal countdown for 10 s; the time left is kept and they resume afterwards. Formed crystals stay available."],
+ ['vanguards_beacon',"Vanguard's Beacon",'A','U',"Troops move 35% faster and resist knockback by 50% for 10 s, whatever their orders."],
+ ['spellthiefs_lantern',"Spellthief's Lantern",'A','U',"Steal up to 15 MP from the enemy general, limited by what they have and what you can hold. Charges unchanged."],
+ ['ashen_hourglass',"Ashen Hourglass",'A','U',"The enemy general's MP regenerates 50% slower for 15 s."],
+ ['horn_of_pursuit',"Horn of Pursuit",'A','U',"For 10 s your troops and general move 30% faster when chasing fleeing enemies and deal 30% more damage to them. Not during duels."],
+ ['huntsmans_whistle',"Huntsman's Whistle",'A','U',"Ranged troops get triple attack range for 10 s. Damage and attack speed unchanged; spells unaffected."],
+ ['windwalkers_boots',"Windwalker's Boots",'A','U',"For 10 s your troops pass through enemy troops without being blocked. They can still be hit. Speed and generals unaffected."],
+ /* ---- Rare Active ---- */
+ ['blood_pact',"Blood Pact",'A','R',"Sacrifice 20 general HP: for 10 s spells use no charges, even with none left. MP costs and cooldowns still apply. Needs more than 20 HP. Not during duels."],
+ ['hourglass_of_ruin',"Hourglass of Ruin",'A','R',"Primes your general's next spell: when it is cast it works as normal and also freezes every enemy troop for 5 s."],
+ ['jesters_coin',"Jester's Coin",'A','R',"Instantly swap the battlefield positions of your general and the enemy general."],
+ ['tricksters_hourglass',"Trickster's Hourglass",'A','R',"Enemy troops move backwards for 8 s. They can still attack what is in range."],
+ ['berserkers_heart',"Berserker's Heart",'A','R',"Troops gain 50% damage and 30% attack speed for 20 s. Retreat and Withdraw are unavailable meanwhile; afterwards your general loses 25% of remaining stamina."],
+ ['vipers_crown',"Viper's Crown",'A','R',"For 15 s every troop summoned by enemy general spells joins your army instead. The enemy still pays MP and charges. Relic summons are unaffected."],
+ ['gravity_well',"Gravity Well",'A','R',"A vortex at a chosen spot for 10 s pulls enemy troops to its centre and holds them there. It deals no damage."],
+ ['spellbreakers_seal',"Spellbreaker's Seal",'A','R',"The enemy general cannot cast spells for 10 s, and their MP stops regenerating meanwhile."],
+ ['kings_ransom',"King's Ransom",'A','R',"Sacrifice 25% of your surviving permanent troops: your general regains 1 HP per two soldiers (up to the maximum). Temporary troops can't be sacrificed."],
+ ['echoing_blade',"Echoing Blade",'A','R',"Your general's spells cost 50% less MP for 10 s."],
+ ['iron_maiden',"Iron Maiden",'A','R',"Cage the enemy general for 8 s: no moving, orders, spells or abilities, and immune to damage meanwhile."],
+ ['crystal_ward',"Crystal Ward",'A','R',"For 15 s your troops near any crystal (forming or formed) are invulnerable to attacks, spells and hazards. Protection comes and goes as they move, and ends when that crystal is used. Generals unaffected."],
+ ['widows_veil',"Widow's Veil",'A','R',"Your surviving troops turn invisible for 10 s. A soldier reappears when he attacks. Enemies can't target invisible soldiers, but area spells still hit them."],
+ ['stallions_crest',"Stallion's Crest",'A','R',"30% of your surviving non-cavalry troops become cavalry until the battle ends, keeping their health. Survivors change back afterwards. Adds no troops."],
+ ['gorgons_eye',"Gorgon's Eye",'A','R',"Petrify 30% of surviving enemy troops for 20 s: they can't move or attack and are invulnerable, then resume their orders. Generals unaffected."],
+ ['sirens_lyre',"Siren's Lyre",'A','R',"30% of surviving enemy troops chase and attack only your general for 15 s, picked first from those near crystals, then the enemy general's guards. They can't take crystals or obey orders meanwhile."],
+ ['harbingers_hourglass',"Harbinger's Hourglass",'A','R',"Reset every enemy general spell and ability cooldown to full, even ones that were ready. No MP or charges drained. Not during duels."],
+ ['phantom_legion',"Phantom Legion",'A','R',"Summon 40 illusory soldiers you control for 20 s. Enemies think they're real; each vanishes after three hits. Immune to spells, can take crystals, deal no damage, don't count toward your troop limit."],
+ ['crown_of_winter',"Crown of Winter",'A','R',"For 20 s neither army can take any crystal. Countdowns keep running; crystals that form meanwhile wait, frozen, and all become available when the effect ends."],
+ ['doppelganger_mask',"Doppelgänger Mask",'A','R',"For 15 s an invulnerable decoy of your general draws enemy attacks while your real general is hidden from enemies (area spells still hurt). Attacking, casting and giving orders don't reveal you."],
+ /* ---- Legendary Active ---- */
+ ['necromancers_bell',"Necromancer's Bell",'A','L',"Raise up to 25 of your fallen soldiers as undead allies until the battle ends."],
+ ['shatterstone',"Shatterstone",'A','L',"Destroy a chosen crystal before anyone takes it, denying its spell to both armies."],
+ ['titans_horn',"Titan's Horn",'A','L',"Summon a giant spectral warrior for 30 s whose sweeping blows hit an area and knock enemy troops back."],
+ ['treason_stone',"Treason Stone",'A','L',"After the first 20 s of battle, 20% of surviving enemy troops switch to your side where they stand."],
+ ['gravediggers_lantern',"Gravedigger's Lantern",'A','L',"For 20 s, spectral copies of every soldier you have lost this round fight again, same types and abilities. They don't count toward your limit and vanish afterwards."],
+ ['puppetmasters_crown',"Puppetmaster's Crown",'A','L',"Take control of the enemy general for 10 s and give orders to the enemy troops."],
+ ['black_sun',"Black Sun",'A','L',"An eclipse for 20 s: enemy troop attacks miss 50% of the time and your troops move 25% faster."],
+ ['dragons_bargain',"Dragon's Bargain",'A','L',"Sacrifice half your general's remaining HP (it can't kill him) to summon a flying dragon for 30 s."],
+ ['thiefs_hand',"Thief's Hand",'A','L',"For 15 s your general can also cast spells paid with the enemy general's MP, using a second spell button. Your repertoire, charges and cooldowns apply."],
+ ['crystal_usurper',"Crystal Usurper",'A','L',"For 20 s every crystal the enemy takes turns its spell on their own army. It looks the same, so they won't know at first."],
+ ['void_mirror',"Void Mirror",'A','L',"For 10 s every enemy general spell is reflected: attacks hit their own army, summons fight for you, blessings help you. The enemy still pays. Crystals and relics can't be reflected."],
+ ['soul_anchor',"Soul Anchor",'A','L',"Teleport your general to a chosen spot on your own half of the field. Troops stay where they are."],
+ ['doppelgangers_gambit',"Doppelgänger's Gambit",'A','L',"Swap the troop types of both armies for 20 s (mixed armies swap proportionally). Counts, health and morale are kept; casualties are permanent; survivors change back."],
+ ['hourglass_of_reversal',"Hourglass of Reversal",'A','L',"Troops killed on both sides in the last 10 s rise where they fell at full health. Generals, MP, charges and crystals unchanged. Not during duels."],
+ ['pandoras_box',"Pandora's Box",'A','L',"Three random effects at once from: meteor shower on the enemy, +50% troop damage for 15 s, freeze enemy troops 5 s, 30 undead allies, swap general positions, your general loses 20 HP."],
+ ['labyrinth_stone',"Labyrinth Stone",'A','L',"Raise an impassable magic wall at a chosen spot for 15 s. It blocks movement for both armies but not arrows or spells. Can't be placed on generals, troops or crystals."],
+ ['dragonlords_sigil',"Dragonlord's Sigil",'A','L',"30% of your surviving non-dragon troops become Dragons until the battle ends, keeping their health. Survivors change back afterwards."],
+ ['astral_gate',"Astral Gate",'A','L',"Teleport half of your surviving troops to a chosen spot, keeping health and morale. Your general stays put; they wait for new orders."],
+ ['chalice_of_discord',"Chalice of Discord",'A','L',"30% of surviving enemy troops attack their own side, general included, for 15 s. They ignore orders and crystals, and both armies can hit them."],
+ ['mirror_of_transmutation',"Mirror of Transmutation",'A','L',"Every surviving enemy troop of their strongest type becomes basic infantry for 20 s, losing its abilities but keeping its health. Generals unaffected."],
+ /* ---- Common Passive ---- */
+ ['sunsteel_blade',"Sunsteel Blade",'P','C',"+2 general Attack and +25% duel damage.",{mods:{atk:2},fx:{duelDmg:0.25},impl:1,old:'sunsteel'}],
+ ['aegis_of_highmere',"Aegis of Highmere",'P','C',"+2 general Defense.",{mods:{def:2},impl:1,old:'aegis'}],
+ ['heartwood_charm',"Heartwood Charm",'P','C',"+12 general maximum HP.",{mods:{hp:12},impl:1,old:'heart'}],
+ ['duelists_gauntlet',"Duelist's Gauntlet",'P','C',"+1.5 s to choose each duel move.",{fx:{duelTime:1.5},impl:1,old:'gauntlet'}],
+ ['lion_banner',"Lion Banner",'P','C',"Your army starts every battle with 15% more morale.",{fx:{morale:0.15},impl:1,old:'lion'}],
+ ['ember_ring',"Ember Ring",'P','C',"Your troops deal 10% more damage.",{fx:{troopDmg:0.10},impl:1,old:'ember'}],
+ ['ironroot_band',"Ironroot Band",'P','C',"Troops on Hold orders gain 20% defense and take 50% less knockback."],
+ ['steadfast_buckle',"Steadfast Buckle",'P','C',"Troops on Hold orders lose 15% less morale."],
+ ['veterans_medal',"Veteran's Medal",'P','C',"Your troops deal 10% more damage while outnumbered by surviving enemy troops."],
+ ['war_drummers_charm',"War Drummer's Charm",'P','C',"Troops move 20% faster on their opening charge, and deal 20% more damage for 5 s after first contact."],
+ /* ---- Uncommon Passive ---- */
+ ['war_standard',"War Standard",'P','U',"+40 to your general's troop limit.",{mods:{cap:40},impl:1,old:'standard'}],
+ ['stormglass_orb',"Stormglass Orb",'P','U',"+25% spell power and +10% spell area.",{fx:{spPct:0.25,aoe:0.10},impl:1,old:'storm'}],
+ ['swiftmail',"Swiftmail",'P','U',"Your general's stamina refills 60% faster.",{fx:{staRegen:0.60},impl:1,old:'swift'}],
+ ['ward_of_ash',"Ward of Ash",'P','U',"Each of your troops struck by an otherwise lethal spell (general or crystal) has a 20% chance to survive with its current health. Knockback still applies. Generals unaffected.",{fx:{spellSurvive:0.20},impl:1,old:'ward'}],
+ ['crown_of_echoes',"Crown of Echoes",'P','U',"Your general's ability recharges 30% faster.",{fx:{abilCd:0.30},impl:1,old:'echo'}],
+ ['vampires_fang',"Vampire's Fang",'P','U',"Your general heals 15% of the damage he deals to enemy generals, duels included."],
+ ['executioners_axe',"Executioner's Axe",'P','U',"+50% damage against enemy generals below 30% HP, duels included."],
+ ['scorpions_sting',"Scorpion's Sting",'P','U',"A successful Strike in a duel poisons the enemy general: 3 HP at the start of each later duel turn. Doesn't stack."],
+ ['last_laugh',"Last Laugh",'P','U',"When one enemy spell kills at least 20% of your surviving troops, they gain 25% attack, 25% defense and 20% speed for 10 s. Doesn't stack or refresh while active."],
+ ['fateweavers_knot',"Fateweaver's Knot",'P','U',"Once per battle, a blow that would kill your general in a duel leaves him at 1 HP instead. The duel goes on."],
+ /* ---- Rare Passive ---- */
+ ['mana_pearl',"Mana Pearl",'P','R',"+1 spell charge, and your general starts each battle fully charged.",{fx:{charges:1,startFull:1},impl:1,old:'pearl'}],
+ ['gamblers_dice',"Gambler's Dice",'P','R',"At the start of each battle: either +40% or -20% attack for the whole battle, at random."],
+ ['cowards_gambit',"Coward's Gambit",'P','R',"Retreating troops move 50% faster and take 30% less damage."],
+ ['mirror_of_vengeance',"Mirror of Vengeance",'P','R',"30% of the damage your general takes from enemy spells is reflected back at the enemy general."],
+ ['martyrs_ring',"Martyr's Ring",'P','R',"Once per battle, when your army has lost 75% of its starting troops, the survivors gain 50% damage and 25% attack speed for 20 s."],
+ ['resonance_bell',"Resonance Bell",'P','R',"Whenever your army takes a crystal, a shockwave knocks nearby enemy troops back."],
+ ['plaguebearers_ring',"Plaguebearer's Ring",'P','R',"Damaging spells also poison enemy troops in a radius 50% larger: 10% of max health per second for 10 s. Refreshes, doesn't stack. Generals immune."],
+ ['traitors_dagger',"Traitor's Dagger",'P','R',"After winning a duel, a 25% chance the beaten enemy general joins you instead of being captured."],
+ ['prism_of_fortune',"Prism of Fortune",'P','R',"Each battle round, one random bonus: +30% troop damage, +30% troop defense, +30% troop speed or +30% spell power."],
+ ['mimics_eye',"Mimic's Eye",'P','R',"Each round, copy the enemy general's troop ability and use it alongside your own."],
+ ['bloodied_crown',"Bloodied Crown",'P','R',"Each time your general has lost a further 30% of max HP (30, 60, 90%), your troops gain 20% damage for 10 s. Healing doesn't reset it."],
+ ['gravekeepers_tally',"Gravekeeper's Tally",'P','R',"Every 10 enemy troops your troops kill restores 3 MP (spell kills don't count)."],
+ ['phoenix_standard',"Phoenix Standard",'P','R',"Once per battle, when morale first drops below 30%: +40% morale, +20% defense for 10 s, and fleeing troops rally."],
+ ['usurpers_signet',"Usurper's Signet",'P','R',"Whenever your army takes a crystal, 20% of surviving enemy troops are stunned for 5 s. Generals unaffected."],
+ ['carrion_kings_crown',"Carrion King's Crown",'P','R',"Every 20 of your permanent troops that die drains 5 MP from the enemy general."],
+ ['sovereigns_edict',"Sovereign's Edict",'P','R',"Crystal spells your army takes have 25% larger areas. General spells unaffected."],
+ ['hourglass_of_the_undying',"Hourglass of the Undying",'P','R',"Once per battle, when your general drops below 20% HP, enemy troops move and attack 50% slower for 10 s. Not during duels."],
+ ['dread_sovereigns_crown',"Dread Sovereign's Crown",'P','R',"Once per battle, when your general drops below 50% HP, all surviving enemy troops lose 30% morale. Not during duels."],
+ ['crown_of_the_eclipse',"Crown of the Eclipse",'P','R',"Once per battle, when casting empties your general's MP: restore 30% of max MP and enemy morale drops 20%. Charges are not restored."],
+ ['witchfinders_eye',"Witchfinder's Eye",'P','R',"Your general's spells cost 20% less MP. Charges and cooldowns unchanged.",{fx:{mpCost:0.20},impl:1}],
+ /* ---- Legendary Passive ---- */
+ ['wyrmheart',"Wyrmheart",'P','L',"+20% spell power, +10 max HP and +20% max MP. Only ever found on a slain wild dragon.",{mods:{hp:10},fx:{spPct:0.20,mpPct:0.20},impl:1,old:'wyrm',src:'dragon'}],
+ ['chaos_prism',"Chaos Prism",'P','L',"Each spell has a 20% chance to trigger a bonus random spell, free and ignoring cooldowns (it may be one your general doesn't know). Bonus spells can't chain."],
+ ['soul_exchange',"Soul Exchange",'P','L',"Once per battle, when your general drops below 25% HP, swap HP percentages with the enemy general if theirs is higher (50% chance even against a killing blow). Works in duels."],
+ ['reapers_scythe',"Reaper's Scythe",'P','L',"Each enemy soldier your troops kill has a 15% chance to rise as an undead ally of the same type, once per soldier. They count toward your limit and vanish after the battle."],
+ ['phoenix_down',"Phoenix Down",'P','L',"Once per battle, when your army falls below 25% of its starting troops, 30% of the soldiers lost this round return at full health."],
+ ['crown_of_the_fallen_king',"Crown of the Fallen King",'P','L',"Once per battle, when your general drops below 10% HP, your troops gain 50% damage, 50% defense and can't lose morale for 15 s. Not during duels."],
+ ['tyrants_mirror',"Tyrant's Mirror",'P','L',"Once per battle, copy an Active relic the enemy general uses, at full strength, without spending your own."],
+ ['conquerors_debt',"Conqueror's Debt",'P','L',"Winning a duel permanently wins over 50% of the enemy's surviving permanent troops, keeping their types. Any over your limit go to the nearest friendly castle's reserves."],
+ ['soulbound_standard',"Soulbound Standard",'P','L',"Once per battle, a killing blow to your general is stopped by sacrificing 25 of your troops; he returns to 25% HP. Works in duels."],
+ ['worldbreaker_seal',"Worldbreaker Seal",'P','L',"Once per battle, when your army falls below 10% of its starting troops, 30% of surviving enemy troops are destroyed. Generals unaffected."],
+ ['deathless_legion',"Deathless Legion",'P','L',"Once per battle, when your last troop falls, the troops lost in the previous 15 s return as spectral warriors for 20 s."],
+ ['blackthorn_covenant',"Blackthorn Covenant",'P','L',"Once per battle, when one enemy spell kills at least 25% of your surviving troops, the enemy general loses 20 HP (never below 1) and 20 MP. Not during duels."],
+ ['shattered_aegis',"Shattered Aegis",'P','L',"The first time the enemy takes an attacking crystal, your army and general become immune to enemy crystal spells for 20 s, including that one."],
+ ['alchemists_heart',"Alchemist's Heart",'P','L',"Ascension: +3 max HP for each level gained while wearing it.",{asc:'hp'}],
+ ['titans_blood',"Titan's Blood",'P','L',"Ascension: +1 Attack for each level gained while wearing it.",{asc:'atk'}],
+ ['adamantine_soul',"Adamantine Soul",'P','L',"Ascension: +1 Defense for each level gained while wearing it.",{asc:'def'}],
+ ['astral_chalice',"Astral Chalice",'P','L',"Ascension: +3 max MP for each level gained while wearing it (no extra charges).",{asc:'mp'}],
+ ['eternal_flame',"Eternal Flame",'P','L',"Ascension: +3 max stamina for each level gained while wearing it.",{asc:'sta'}],
+ ['emperors_legacy',"Emperor's Legacy",'P','L',"Ascension: +5 troop limit for each level gained while wearing it (no free troops).",{asc:'cap'}],
+ ['philosophers_stone',"Philosopher's Stone",'P','L',"Ascension: +3% spell power for each level gained while wearing it.",{asc:'sp'}]];
+const REL={},REL_LIST=[],REL_OLD={};
+REL_ROWS.forEach((row,i)=>{const [id,n,cls,rar,d,x]=row,e=x||{};const R0={id,n,cls,rar,d,num:i+1,impl:!!e.impl,mods:e.mods||{},fx:e.fx||{},src:e.src||null,asc:e.asc||null,once:cls==='A'};REL[id]=R0;REL_LIST.push(R0);if(e.old)REL_OLD[e.old]=id;});
+const relN=id=>(REL[id]||{n:id}).n,relShort=id=>{const R=REL[id];if(!R)return'';return R.d+(R.impl?'':' (Not built yet: this relic\'s effect arrives in a later stage.)');};
+/* registry self-check: counts, classes, rarities, ids, special cases, reward tables */
+function relValidate(){const E=[],cnt={};for(const R of REL_LIST){const k=R.cls+R.rar;cnt[k]=(cnt[k]||0)+1;}
+  if(REL_LIST.length!==120)E.push('expected 120 relics, found '+REL_LIST.length);if(new Set(REL_LIST.map(r=>r.id)).size!==REL_LIST.length)E.push('duplicate ids');
+  for(const c of['A','P'])for(const [r,n] of [['C',10],['U',10],['R',20],['L',20]])if((cnt[c+r]||0)!==n)E.push(`${c==='A'?'Active':'Passive'} ${RARN[r]}: ${cnt[c+r]||0}, expected ${n}`);
+  if(REL_LIST.filter(r=>r.asc).length!==7)E.push('expected 7 Ascension relics');if(REL_LIST.some(r=>r.asc&&r.rar!=='L'))E.push('Ascension relic not Legendary');
+  if(REL.wyrmheart.src!=='dragon')E.push('Wyrmheart must be dragon-only');
+  for(const [k,t] of Object.entries(RCFG.battle))if(Math.abs(t.reduce((a,b)=>a+b,0)-100)>1e-6)E.push('battle table '+k+' sums to '+t.reduce((a,b)=>a+b,0));
+  for(const [k,t] of Object.entries(RCFG.hidden))if(Math.abs(t.reduce((a,b)=>a+b,0)-100)>1e-6)E.push('hidden table '+k+' sums wrong');
+  for(const [k,t] of Object.entries(RCFG.boss))if(Math.abs(t.reduce((a,b)=>a+b,0)-100)>1e-6||t[0]!==0)E.push('boss table '+k+' wrong');
+  for(const R of REL_LIST){for(const k in R.mods)if(!['atk','def','hp','cap'].includes(k))E.push(R.id+': unknown mod '+k);for(const k in R.fx)if(!RFX.has(k))E.push(R.id+': unknown effect '+k);}
+  return E;}
+function relHiddenRoll(rng,diff){const T=RCFG.hidden[relTier(diff)];let x=rng()*100;for(let i=0;i<5;i++){if(x<T[i])return i;x-=T[i];}return 0;}
+const RFX=new Set(['duelDmg','duelTime','morale','troopDmg','spPct','aoe','staRegen','spellSurvive','abilCd','charges','startFull','mpPct','mpCost']);
+
+/* ---------- relic ownership, equipping and rewards ---------- */
+/* CAMP.rv[nation] = {relicId: unequipped copies}. Equipped relics sit on the general: r.rel={a,p}. What a relic changed on a general's own
+   numbers is recorded in r.relAp so it can always be taken off exactly (and relics built in a later stage start working on their own). */
+function relVaults(){if(!CAMP.rv)CAMP.rv={};return CAMP.rv;}
+function relV(n){const V=relVaults();return V[n]||(V[n]={});}
+const relSlots=r=>r.rel||(r.rel={a:null,p:null});
+const relEq=r=>r&&r.rel?[r.rel.a,r.rel.p].filter(Boolean):[];
+const relHas=(r,id)=>!!(r&&r.rel&&(r.rel.a===id||r.rel.p===id));
+const relAct=r=>(r&&r.rel&&r.rel.a)||null,relPas=r=>(r&&r.rel&&r.rel.p)||null;
+/* the summed bonus of one kind from everything a general wears (percentages add up) */
+function relFx(r,k){let v=0;for(const id of relEq(r)){const R=REL[id];if(R&&R.impl&&R.fx[k])v+=R.fx[k];}return v;}
+const relCapOf=r=>{let v=0;if(r&&r.relAp)for(const k in r.relAp)v+=r.relAp[k].cap||0;return v;};
+/* make the recorded stat changes match what is worn: take off what isn't worn any more, put on what is */
+function relSync(r){if(!r||!r.d)return;const ap=r.relAp||(r.relAp={}),want=new Set(relEq(r).filter(id=>REL[id]&&REL[id].impl));let capCh=false;
+  for(const id of Object.keys(ap))if(!want.has(id)){const m=ap[id];if(m.atk)r.d.atk-=m.atk;if(m.def)r.d.def-=m.def;if(m.hp){r.d.hp-=m.hp;r.hp=Math.min(r.hp,r.d.hp);}if(m.cap)capCh=true;delete ap[id];}
+  for(const id of want)if(!ap[id]){const m=Object.assign({},REL[id].mods);if(m.atk)r.d.atk+=m.atk;if(m.def)r.d.def+=m.def;if(m.hp){r.d.hp+=m.hp;r.hp+=m.hp;}if(m.cap)capCh=true;ap[id]=m;}
+  if(capCh&&typeof capOf==='function'){r.troopsMax=capOf(r);if(r.troops>r.troopsMax)r.troops=r.troopsMax;}}
+/* what a general would look like with a different relic in a slot, without touching the real one */
+function relPreview(r,slot,id){const cur=relEq(r),nx=cur.filter(x=>x!==(r.rel?r.rel[slot]:null));if(id)nx.push(id);
+  const sum=(L,k)=>L.reduce((a,x)=>a+((REL[x]&&REL[x].impl&&REL[x].mods[k])||0),0),fx=(L,k)=>L.reduce((a,x)=>a+((REL[x]&&REL[x].impl&&REL[x].fx[k])||0),0);
+  const base={atk:r.d.atk-sum(cur,'atk'),def:r.d.def-sum(cur,'def'),hp:r.d.hp-sum(cur,'hp'),cap:relCapOf(r)-sum(cur,'cap')};
+  const pf=(typeof MPPROF!=='undefined'&&MPPROF[r.d.troop])||{max:3},cap=L=>Math.min(NPS,Math.round((troopCap(r.lvl)+base.cap+sum(L,'cap'))*(TCAP[r.d.troop]||1)));
+  const st=L=>({atk:base.atk+sum(L,'atk'),def:base.def+sum(L,'def'),hp:base.hp+sum(L,'hp'),cap:cap(L),mp:+((pf.max+fx(L,'charges'))*(1+fx(L,'mpPct'))).toFixed(1),
+    sp:Math.round(100*(1+fx(L,'spPct'))),cost:Math.round(100*(1-fx(L,'mpCost'))),morale:Math.round(fx(L,'morale')*100),dmg:Math.round(fx(L,'troopDmg')*100)});
+  return{now:st(cur),then:st(nx)};}
+/* who owns how many */
+function relOwned(n,id){let c=relV(n)[id]||0;for(const r of GENS)if(r.alive&&r.nat===n&&relHas(r,id))c++;return c;}
+function relHolder(id){const V=relVaults();for(const n in V)if((V[n][id]||0)>0)return n;for(const r of GENS)if(r.alive&&relHas(r,id))return r.nat;return null;}
+/* can this kingdom receive this relic this way ('battle','search','merchant','boss','hidden','dragon','grant') */
+function relCanGain(n,id,how){const R=REL[id];if(!R||!R.impl&&how!=='grant')return false;if(R.src==='dragon'&&how!=='dragon'&&how!=='grant')return false;
+  if(R.rar==='L')return!relHolder(id);return relOwned(n,id)<RCFG.limit[R.rar];}
+/* pick an eligible relic of a rarity, stepping down (never up) when that pool is empty; floor = lowest rarity allowed */
+function relPick(n,rar,how,floor){const i0=RAR.indexOf(rar),lo=RAR.indexOf(floor||'C');for(let i=i0;i>=lo;i--){const P=REL_LIST.filter(R=>R.rar===RAR[i]&&R.src!=='dragon'&&relCanGain(n,R.id,how));if(P.length)return P[(Math.random()*P.length)|0].id;}return null;}
+/* put a relic in a kingdom's vault; a copy over the limit becomes gold instead */
+function relGive(n,id,how){if(!n||n==='none'||n==='wander'||!REL[id])return null;if(!relCanGain(n,id,how||'grant')){const g=RCFG.sell[REL[id].rar]||0;if(REL[id].rar!=='L'&&g){addGold(n,g);return{gold:g};}return null;}
+  const V=relV(n);V[id]=(V[id]||0)+1;DE4LOG.info('relic '+id+' -> '+n+' ('+how+')');return{id};}
+/* one reward roll: odds are [none, C, U, R, L] in percent, scaled by mult (the relic share capped at RCFG.maxDrop) */
+let relForce=null;/* dev tool: force the rarity of the next rolls */
+function relRoll(odds,mult){if(relForce)return relForce==='none'?null:relForce;let p=odds.slice(1).map(x=>x*(mult??1));const tot=p.reduce((a,b)=>a+b,0);if(tot>RCFG.maxDrop)p=p.map(x=>x*RCFG.maxDrop/tot);
+  let x=Math.random()*100;for(let i=0;i<4;i++){if(x<p[i])return RAR[i];x-=p[i];}return null;}
+const relStrMult=x=>{for(const [up,m,inc] of RCFG.strength)if(inc?x<=up:x<up)return m;return 2;};
+const relPow=L=>L.reduce((a,r)=>a+(r.troops||0)*(STATS[r.d.troop]?Math.sqrt(STATS[r.d.troop].hp*STATS[r.d.troop].dmg/6):1)*(1+(r.lvl||1)*0.08)+Math.max(0,r.hp||0)*(r.d.atk||5)*0.8+(r.d.def||0)*4,0);
+/* a won battle: roll on the rank table; returns a spoils line or null */
+function relBattleReward(n,rank,ratio,how){const rar=relRoll(RCFG.battle[rank]||RCFG.battle.C,relStrMult(ratio));if(!rar)return null;
+  const id=relPick(n,rar,how||'battle');if(id){const g=relGive(n,id,how||'battle');if(g&&g.id)return'Relic found: '+relN(id)+' ('+RARN[REL[id].rar]+') goes to the vault';if(g&&g.gold)return'A relic you already hold enough of is sold for '+g.gold+' gold';}
+  const gold=RCFG.sell[rar]||50;addGold(n,gold);return'Treasure: '+gold+' gold (no new relic to find)';}
+/* dungeon tier from danger */
+const relTier=dg=>{for(const [up,t] of RCFG.tier)if(dg<=up)return t;return'legendary';};
+function relBossReward(n,danger){const T=RCFG.boss[relTier(danger)],x=relForce&&relForce!=='none'?null:Math.random()*100;let rar=relForce&&relForce!=='none'?relForce:null;
+  if(!rar){let a=x;for(let i=0;i<4;i++){if(a<T[i]){rar=RAR[i];break;}a-=T[i];}rar=rar||'U';}if(rar==='C')rar='U';
+  const id=relPick(n,rar,'boss','U');if(id){const g=relGive(n,id,'boss');if(g&&g.id)return{id};}const gold=RCFG.sell[rar]||150;addGold(n,gold);return{gold};}
+function relHiddenReward(n,rr){/* rr: rarity index rolled when the dungeon was made (0 = no relic) */if(!rr)return null;const rar=RAR[rr-1],id=relPick(n,rar,'hidden');if(id){const g=relGive(n,id,'hidden');if(g&&g.id)return{id};}const gold=RCFG.sell[rar]||50;addGold(n,gold);return{gold};}
+/* ---------- equipping ---------- */
+/* a general may change relics only while stationed at a castle his kingdom holds (not marching, not in battle, not underground) */
+function relCanChange(r){return!!(r&&r.alive&&!r.inDun&&!r.out&&typeof r.loc==='number'&&CASTLES[r.loc]&&CASTLES[r.loc].o===r.nat&&state!=='battle');}
+function relFirst(r,id){const s=r.relSeen||(r.relSeen=[]);if(s.includes(id))return false;s.push(id);if(r.loy!==undefined)r.loy=Math.min(100,r.loy+RCFG.loyalty);return true;}
+/* all equipment changes go through these, synchronously, so a copy can never be duplicated or lost */
+function relEquip(r,slot,id){if(!relCanChange(r)||!REL[id]||REL[id].cls!==(slot==='a'?'A':'P'))return false;const V=relV(r.nat);if(!(V[id]>0))return false;
+  const S=relSlots(r),old=S[slot];if(old===id)return false;V[id]--;if(!V[id])delete V[id];if(old)V[old]=(V[old]||0)+1;S[slot]=id;relSync(r);const first=relFirst(r,id);relChanged();return{first};}
+function relUnequip(r,slot){if(!relCanChange(r))return false;const S=relSlots(r),id=S[slot];if(!id)return false;const V=relV(r.nat);S[slot]=null;V[id]=(V[id]||0)+1;relSync(r);relChanged();return true;}
+/* take a relic straight from another general of the same kingdom (both must be at friendly castles) */
+function relTake(r,from,slot){if(!relCanChange(r)||!relCanChange(from)||from.nat!==r.nat||from===r)return false;const id=relSlots(from)[slot];if(!id)return false;
+  if(!relUnequip(from,slot))return false;if(!relEquip(r,slot,id)){relEquip(from,slot,id);return false;}return true;}
+/* put a relic straight onto a general, no vault involved (old saves, AI armies at the start of an Age, skirmish armies) */
+function relWear(r,id){if(!r||!REL[id])return false;const S=relSlots(r),slot=REL[id].cls==='A'?'a':'p';if(S[slot])return false;S[slot]=id;relSync(r);relFirst(r,id);return true;}
+/* old one-slot relic keys from earlier builds */
+const relFromOld=k=>REL[k]?k:REL_OLD[k]||null;
+let relRev=0;function relChanged(){relRev++;if(typeof eqRefresh==='function')eqRefresh();}
+/* ---------- custody: relics follow captured, executed and fallen kingdoms ---------- */
+function relSweep(){if(!CAMP||!GENS)return;
+  for(const r of GENS){if(r.alive||r.absent||!r.rel||(!r.rel.a&&!r.rel.p))continue;const to=r.prisonerOf||r.execBy||null;
+    for(const s of['a','p']){const id=r.rel[s];if(!id)continue;r.rel[s]=null;if(to){relGive(to,id,'grant');if(to===NET.me)clog(`The ${relN(id)} carried by ${r.d.short} is now yours.`);}}relSync(r);}
+  const V=relVaults();for(const n of Object.keys(V)){if(n==='none'||!Object.keys(V[n]).length)continue;if(typeof natLives==='function'&&natLives(n))continue;
+    const to=(CAMP.lastTaker&&CAMP.lastTaker[n])||NATS.filter(x=>natLives(x)).sort((a,b)=>CASTLES.filter(c=>c.o===b).length-CASTLES.filter(c=>c.o===a).length)[0];if(!to||to===n)continue;
+    const L=[],was=V[n];V[n]={};for(const [id,k] of Object.entries(was)){for(let i=0;i<k;i++){const g=relGive(to,id,'grant');L.push(g&&g.id?relN(id):g&&g.gold?g.gold+' gold':'');}}
+    if(L.length)clog(`The treasury of ${NATIONS[n]?NATIONS[n].name:n} falls to ${NATIONS[to].name}: ${L.filter(Boolean).join(', ')}.`);}}
+/* ---------- the wandering merchant's stock (kept between visits) ---------- */
+function relStock(){const M=CAMP.mstock||(CAMP.mstock={items:[],due:[]});if(!M.items.length){const n=RCFG.merch.min+Math.floor(Math.random()*(RCFG.merch.max-RCFG.merch.min+1));for(let i=0;i<n;i++){M.items.push(relStockPick());M.due.push(null);}}return M;}
+function relStockPick(){const rar=Math.random()<RCFG.merch.pC?'C':'U',P=REL_LIST.filter(R=>R.impl&&R.rar===rar&&R.src!=='dragon');const Q=P.length?P:REL_LIST.filter(R=>R.impl&&(R.rar==='C'||R.rar==='U')&&R.src!=='dragon');return Q.length?Q[(Math.random()*Q.length)|0].id:null;}
+function relStockTick(){const M=CAMP.mstock;if(!M)return;for(let i=0;i<M.items.length;i++)if(!M.items[i]&&M.due[i]!=null&&CAMP.week>=M.due[i]){M.items[i]=relStockPick();M.due[i]=null;}}
+const relMerchHere=n=>{const M=CAMP.merch;return M&&!(M.to>=0)&&CASTLES[M.c]&&CASTLES[M.c].o===n?CASTLES[M.c]:null;};
+function relBuy(n,i){const c=relMerchHere(n),M=relStock(),id=M.items[i];if(!c||!id)return false;const R=REL[id],cost=RCFG.buy[R.rar];if(!cost||goldOf(n)<cost||!relCanGain(n,id,'merchant'))return false;
+  addGold(n,-cost);M.items[i]=null;M.due[i]=CAMP.week+Math.max(1,Math.round(RCFG.merch.restockDays/7));relGive(n,id,'merchant');relChanged();if(n===NET.me)clog(`You buy the ${R.n} from the merchant for ${cost} gold. It goes to the vault.`);return true;}
+function relSell(n,id){const c=relMerchHere(n),V=relV(n);if(!c||!(V[id]>0))return false;const g=RCFG.sell[REL[id].rar]||0;V[id]--;if(!V[id])delete V[id];addGold(n,g);relChanged();if(n===NET.me)clog(`You sell the ${relN(id)} to the merchant for ${g} gold.`);return true;}
+/* ---------- the computer kingdoms ---------- */
+/* how much a general wants a relic: rarity first, then what suits him (his personality and troops) */
+function relWant(r,id){const R=REL[id];if(!R||!R.impl)return-1;let s=[1,2,3,4][RAR.indexOf(R.rar)]*10;const P=typeof gpOf==='function'?gpOf(r):{A:0,O:0},f=R.fx,m=R.mods;
+  if(f.spPct||f.mpPct||f.mpCost||f.charges)s+=(r.d.troop==='mage'||r.d.troop==='monk'||r.d.troop==='arc'?6:2);if(f.troopDmg||f.morale)s+=3+3*(P.A||0);if(m.atk||f.duelDmg||f.duelTime)s+=2+(r.d.atk>11?3:0)+2*(P.A||0);
+  if(m.def||m.hp||f.spellSurvive)s+=3-2*(P.A||0);if(m.cap)s+=r.troops>=r.troopsMax*0.9?6:1;if(f.staRegen)s+=1;if(f.abilCd)s+=2;return s;}
+function relAIWeek(){for(const n of NATS){if(isHum(n)||!natLives(n))continue;const G=GENS.filter(r=>r.nat===n&&relCanChange(r)).sort((a,b)=>(isRuler(b)?1:0)-(isRuler(a)?1:0)||power(b)-power(a));
+    for(const r of G)for(const slot of['p','a']){const V=relV(n),cur=relSlots(r)[slot],cv=cur?relWant(r,cur):-1;let best=null,bv=cv;for(const id of Object.keys(V))if(V[id]>0&&REL[id].cls===(slot==='a'?'A':'P')){const v=relWant(r,id);if(v>bv+0.5){bv=v;best=id;}}
+      if(best){relEquip(r,slot,best);DE4LOG.info('AI relic: '+r.d.short+' ('+n+') equips '+best);}}}}
+/* ---------- carried into the next Age ---------- */
+const relSnapGen=r=>({rel:{a:relAct(r),p:relPas(r)},seen:(r.relSeen||[]).slice(),asc:r.relAsc?JSON.parse(JSON.stringify(r.relAsc)):undefined});
+function relLoadGen(r,c){if(c.rel){for(const s of['a','p']){const id=relFromOld(c.rel[s]);if(id&&REL[id]&&!relHolderExcept(id,r))relWear(r,id);}}else if(c.relic){const id=relFromOld(c.relic);if(id)relWear(r,id);}
+  if(c.seen)r.relSeen=c.seen.slice();if(c.asc)r.relAsc=c.asc;if(r.loy!==undefined&&c.loy!=null)r.loy=Math.max(r.loy,c.loy);}
+function relHolderExcept(id,r){if(REL[id].rar!=='L')return false;const h=relHolder(id);return!!h&&!relHas(r,id);}
+function relLoadVault(v){const out={};if(Array.isArray(v)){for(const k of v){const id=relFromOld(k);if(id)out[id]=(out[id]||0)+1;}}else if(v)for(const [k,c] of Object.entries(v)){const id=relFromOld(k);if(id)out[id]=(out[id]||0)+c;}return out;}
+/* a random relic for a computer general at the start of an Age (respecting every limit) */
+function relAIStart(r){const rar=relRoll([0,55,30,13,2],1)||'C',id=relPick(r.nat,rar,'battle');if(id)relWear(r,id);}
+/* old helper kept for the places that hand a general a relic directly */
+function giveRelic(r,k){const id=relFromOld(k);return id?relWear(r,id):false;}
+const relLabel=r=>relEq(r).map(id=>relN(id)).join(' + ');
+
+const relOf=s=>relAct(active[s]);
+function capOf(r){return Math.min(NPS,Math.round((troopCap(r.lvl)+relCapOf(r))*(TCAP[r.d.troop]||1)));}
 let GENS=[],levelUps=[];
 const BST={kills:[0,0],rounds:[0,0],snap:new Map()};let RES=null,resBoard=null;
 const xpTot=(l,x)=>{let t=x;for(let i=0;i<l;i++)t+=xpNeed(i);return t;};
@@ -1573,7 +1854,7 @@ function enemyRecruitCh(){return clamp(0.25+(DIFF.turn||0.2),0.2,0.7);}
 function joinWith(nr,anchor,nat){if(anchor&&String(anchor.loc).startsWith('army')){const a=CAMP.armies.find(a=>'army'+a.id===anchor.loc);if(a){a.gens.push(nr);nr.loc=anchor.loc;refreshArmy(a);return;}}
   if(anchor&&typeof anchor.loc==='number'&&CASTLES[anchor.loc]&&CASTLES[anchor.loc].o===nat){nr.loc=anchor.loc;refreshCastle(CASTLES[nr.loc]);return;}
   const h=nearestOwned(nat,anchor&&typeof anchor.loc==='number'?anchor.loc:0);if(h===null){nr.alive=false;return;}nr.loc=h;refreshCastle(CASTLES[h]);}
-function turnRec(r,side,nat){return Object.assign({},r,{d:Object.assign({},r.d,{side}),nat,hp:Math.max(10,r.d.hp*0.6),troops:Math.round((r.troopsMax||NPS)*0.6),out:false,captor:null,turned:false,tried:-1,alive:true,loc:null});}
+function turnRec(r,side,nat){return Object.assign({},r,{rel:r.rel?{a:r.rel.a,p:r.rel.p}:{a:null,p:null},relAp:r.relAp?JSON.parse(JSON.stringify(r.relAp)):{},relSeen:(r.relSeen||[]).slice(),d:Object.assign({},r.d,{side}),nat,hp:Math.max(10,r.d.hp*0.6),troops:Math.round((r.troopsMax||NPS)*0.6),out:false,captor:null,turned:false,tried:-1,alive:true,loc:null});}
 function gainXP(r,n){if(!r||r.lvl===undefined||!r.alive)return;r.xp+=n*(isHum(r.nat)?DIFF.xp:1);
   while(r.lvl<10&&r.xp>=xpNeed(r.lvl)){r.xp-=xpNeed(r.lvl);r.lvl++;r.d.hp+=5;r.hp=Math.min(r.d.hp,r.hp+5);r.d.atk+=0.7;r.d.def+=0.5;r.troopsMax=capOf(r);levelUps.push(r);}}
 const power=r=>r.troops*(1+r.lvl*0.08)+Math.max(0,r.hp)*r.d.atk*0.8;
@@ -1596,7 +1877,7 @@ function nearestOwned(nat,from){const seen=new Set([from]),q=[from];while(q.leng
 function initCampaign(){if(CAMP){CAMP.gold=null;CAMP.merch=null;CAMP.offers=[];CAMP.fx=[];}if(merchSp)merchSp.visible=false;if(merchTok)merchTok.visible=false;
   CAMP.armies.forEach(a=>{kingdom.remove(a.tok);kingdom.remove(a.pick);dropLabel(a);const i=pickables.indexOf(a.pick);if(i>=0)pickables.splice(i,1);});
   if(endCard){kingdom.remove(endCard);endCard=null;}
-  Object.assign(CAMP,{dunSites:null,dunRoadWk:0,dunNextWk:null,dunLastC:null,dungeons:{},dunPick:undefined,dunSeed:0,/* a new campaign starts with a fresh dungeon, not the last campaign's */vault:[],feed:[],endShown:false,won:null,on:true,week:1,t:0,speed:1,paused:false,armies:[],aiT:0,log:'',sel:null,target:false,picked:new Set(),over:false});
+  Object.assign(CAMP,{dunSites:null,dunRoadWk:0,dunNextWk:null,dunLastC:null,dungeons:{},dunPick:undefined,dunSeed:0,/* a new campaign starts with a fresh dungeon, not the last campaign's */rv:{},mstock:null,lastTaker:{},feed:[],endShown:false,won:null,on:true,week:1,t:0,speed:1,paused:false,armies:[],aiT:0,log:'',sel:null,target:false,picked:new Set(),over:false});
   CASTLES.forEach(c=>{c.o=c.o0;c.fort=c.cap?1:0;c.task='rest';});
   GENS=GENDEFS.map(mkRec);const at=(k,cn)=>{GENS.find(r=>r.d.key===k).loc=CASTLES.findIndex(c=>c.n===cn);};
   for(const r of GENS){r.loy=r.d.key==='kaelen'?100:70;if(r.nat==='wander'){r.alive=false;r.loc=null;}}
@@ -1646,7 +1927,7 @@ function arrive(a,c){
   if(a.retreat&&c.o!==a.nat){const h=nearestOwned(a.nat,c.id),p=h===null?null:bfs(c.id,h);if(p&&p.length>1){a.path=p;a.seg=0;a.t=0;a.from=c.id;if(isHum(a.nat))clog(`${a.gens[0].d.short} finds ${c.n} lost and turns toward ${CASTLES[h].n}.`);return;}}
   if(c.o===a.nat){a.gens.forEach(r=>{r.loc=c.id;if(DIFF.marchRest)r.rest=Math.max(r.rest||0,a.retreat?2:1);});removeArmy(a);refreshCastle(c);updateCampPanel();return;}
   const def=garrison(c).filter(r=>r.troops>0||r.hp>0);
-  if(!def.length){const was=c.o;c.o=a.nat;
+  if(!def.length){const was=c.o;c.o=a.nat;(CAMP.lastTaker=CAMP.lastTaker||{})[was]=a.nat;
     if(a.seg<a.path.length-1){refreshCastle(c);if(isHum(a.nat)||isHum(was))clog(`${NATIONS[a.nat].name} claims ${c.n} on the march.`);checkCampaignEnd();updateCampPanel();return;}
     a.gens.forEach(r=>{r.loc=c.id;if(DIFF.marchRest)r.rest=Math.max(r.rest||0,1);});removeArmy(a);refreshCastle(c);
     if(isHum(a.nat)||isHum(was))clog(`${NATIONS[a.nat].name} takes ${c.n}${was!=='none'?' from '+NATIONS[was].name:''}.`);checkCampaignEnd();updateCampPanel();return;}
@@ -1671,7 +1952,7 @@ function clash(ctx){
   const turned=[];
   L.forEach(r=>{if(Math.random()<(r.d.key===NATIONS[r.nat].ruler?0.08:0.22)){r.alive=false;if(r.d.key!==NATIONS[r.nat].ruler&&Math.random()<0.4)turned.push(r);else r.prisonerOf=wn;}else{r.troops=Math.round(r.troops*0.15);r.hp=Math.max(5,r.hp*0.6);}});
   const capN=L.filter(r=>!r.alive&&r.prisonerOf===wn).map(r=>r.d.short);
-  resolveOutcome(ctx,aw);
+  resolveOutcome(ctx,aw);relSweep();if(fought)relBattleReward(wn,'C',(aw?sD:sA)/Math.max(1,aw?sA:sD),'battle');
   /* wars between the computer nations are not shown, but the board and the feed report them */
   if(fought){const an=NATIONS[attN].name,dn=NATIONS[defN].name,cx=ctx.kind==='castle'?ctx.castle.x:ctx.x,cz=ctx.kind==='castle'?ctx.castle.z:ctx.z;
     clog((ctx.kind==='castle'?(aw?`${an} takes ${ctx.castle.n} from ${dn}.`:`${dn} holds ${ctx.castle.n} against ${an}.`):`${NATIONS[wn].name} beats ${NATIONS[aw?defN:attN].name} on the road near ${CASTLES[ctx.att.path[Math.min(ctx.att.seg+1,ctx.att.path.length-1)]].n}.`)+(capN.length?` ${capN.join(' and ')} ${capN.length>1?'are':'is'} taken prisoner.`:''));
@@ -1685,7 +1966,7 @@ function resolveOutcome(ctx,attWon){
     const path=bfs(from,h);if(!path||path.length<2){list.forEach(r=>r.loc=h);refreshCastle(CASTLES[h]);return;}
     const a=makeArmy(nat,list,path);a.retreat=true;if(isHum(nat))clog(`${list[0].d.short}${list.length>1?' and '+(list.length-1)+' more':''} fall back toward ${CASTLES[h].n}.`);};
   if(ctx.kind==='castle'){const c=ctx.castle,was=c.o;
-    if(attWon&&Ax.length){c.o=ctx.attN;Ax.forEach(r=>r.loc=c.id);home(D,was,c.id);if(isHum(ctx.attN)||isHum(was))clog(`${NATIONS[ctx.attN].name} storms ${c.n}.`);}
+    if(attWon&&Ax.length){(CAMP.lastTaker=CAMP.lastTaker||{})[c.o]=ctx.attN;c.o=ctx.attN;Ax.forEach(r=>r.loc=c.id);home(D,was,c.id);if(isHum(ctx.attN)||isHum(was))clog(`${NATIONS[ctx.attN].name} storms ${c.n}.`);}
     else{home(Ax,ctx.attN,c.id);D.forEach(r=>r.loc=c.id);if(isHum(ctx.attN)||isHum(was))clog(`${c.n} holds against ${NATIONS[ctx.attN].name}.`);}
     removeArmy(ctx.att);refreshCastle(c);}
   else{const a=ctx.att,b=ctx.defArmy,winA=attWon,W=winA?a:b,Lr=winA?b:a,Wl=winA?Ax:D,Ll=winA?D:Ax;
@@ -1715,9 +1996,10 @@ function weekTasks(){
     if(!G.length)continue;const t=c.task||'rest';
     if(t==='fortify'&&(c.fort||0)<3){c.fort=(c.fort||0)+1;clog(`${c.n}'s walls are raised to level ${c.fort}.`);}
     else if(t==='reward')G.forEach(r=>{r.loy=Math.min(100,(r.loy??70)+15);});
-    else if(t==='search'&&Math.random()<0.22){const W=GENS.filter(r=>r.nat==='wander'&&!r.alive);
-      if(W.length&&Math.random()<0.45){const r=W[(Math.random()*W.length)|0];r.alive=true;r.nat=c.o;r.loc=c.id;r.loy=60;r.troops=Math.round(r.troopsMax*0.7);clog(`Scouts from ${c.n} return with ${r.d.name}, who offers you her sword.`.replace(' her ',' '+(['lyra'].includes(r.d.key)?'her':'his')+' '));showBanner(r.d.short+' joins '+NATIONS[c.o].name+'!');sfx('fanfare');}
-      else{const k=RELK[(Math.random()*RELK.length)|0],r=G.find(x=>!x.relic);if(r){giveRelic(r,k);r.loy=Math.min(100,(r.loy??70)+10);clog(`Searchers from ${c.n} unearth the ${RELICS[k].n}. ${r.d.short} takes it up (${relDesc(k)}).`);}else{CAMP.vault.push(k);clog(`Searchers from ${c.n} unearth the ${RELICS[k].n}. It goes to the vault.`);}sfx('lvlup');}}}
+    else if(t==='search'){const W=GENS.filter(r=>r.nat==='wander'&&!r.alive);
+      if(W.length&&Math.random()<0.1){const r=W[(Math.random()*W.length)|0];r.alive=true;r.nat=c.o;r.loc=c.id;r.loy=60;r.troops=Math.round(r.troopsMax*0.7);clog(`Scouts from ${c.n} return with ${r.d.name}, who offers you her sword.`.replace(' her ',' '+(['lyra'].includes(r.d.key)?'her':'his')+' '));showBanner(r.d.short+' joins '+NATIONS[c.o].name+'!');sfx('fanfare');}
+      /* searchers can also turn up a relic: the C-rank battle table, with every rarity and ownership limit */
+      {const t2=relBattleReward(c.o,RCFG.search,1,'search');if(t2&&c.o===NET.me){clog(`Searchers from ${c.n}: ${t2}.`);sfx('lvlup');}}}}
   for(const r of GENS){if(!r.alive||!isHum(r.nat)||r.d.key===NATIONS[r.nat].ruler||typeof r.loc!=='number')continue;const c=CASTLES[r.loc];if(c.task!=='reward')r.loy=Math.max(0,(r.loy??70)-1.5);
     if(r.loy<40&&r.loy>=38.5)clog(`${r.d.short} grows restless (loyalty ${Math.round(r.loy)}). A Reward week at ${c.n} would help.`);
     if(r.loy<25&&Math.random()<0.3){const ec=c.adj.map(i=>CASTLES[i]).filter(x=>x.o!==r.nat&&x.o!=='none');if(ec.length){const to=ec[0];r.nat=to.o;r.loc=to.id;r.loy=60;refreshCastle(c);refreshCastle(to);clog(`${r.d.name} has defected to ${NATIONS[to.o].name}!`);showBanner(r.d.short+' defects!',true);sfx('defeat');}}}
@@ -1729,7 +2011,7 @@ const AGE_TXT={2:['The Embers Wake','A hundred years have passed. The realm Kael
 function ageText(a){return AGE_TXT[a]||['The Wheel Turns','Age '+ROMAN(a)+'. The banners rise again, as they always do. The enemy is stronger than ever.'];}
 function lvlTo(r,L){L=Math.min(10,L);while(r.lvl<L){r.lvl++;r.d.hp+=5;r.d.atk+=0.7;r.d.def+=0.5;}r.hp=r.d.hp;r.troopsMax=capOf(r);r.troops=r.troopsMax;}
 function ageDiff(){DIFF=Object.assign({},DIFFS[diffKey]);if(AGE>1){DIFF.eDmg*=1+0.06*(AGE-1);DIFF.eMP=Math.max(0.75,DIFF.eMP-0.08*(AGE-1));DIFF.counter=Math.min(0.85,DIFF.counter+0.08*(AGE-1));DIFF.name=DIFFS[diffKey].name+' · Age '+ROMAN(AGE);}}
-function snapshotAge(){const gens={};for(const r of GENS)if(r.alive&&r.nat==='aldmere')gens[r.d.key]={lvl:r.lvl,xp:r.xp,relic:r.relic||null,loy:r.loy};return{age:AGE,gens,vault:(CAMP.vault||[]).slice()};}
+function snapshotAge(){const gens={};for(const r of GENS)if(r.alive&&r.nat==='aldmere')gens[r.d.key]=Object.assign({lvl:r.lvl,xp:r.xp,loy:r.loy},relSnapGen(r));return{age:AGE,gens,vault:Object.assign({},relV('aldmere'))};}
 function saveAge(d){try{localStorage.setItem('de4-ngp',JSON.stringify(d));}catch(e){}}
 function loadAge(){try{const v=JSON.parse(localStorage.getItem('de4-ngp')||'null');return v&&v.age>1?v:null;}catch(e){return null;}}
 function applyAge(save){const hq=CASTLES.findIndex(c=>c.n==='Highmere');
@@ -1738,9 +2020,9 @@ function applyAge(save){const hq=CASTLES.findIndex(c=>c.n==='Highmere');
     const have=GENS.filter(r=>r.nat==='aldmere'&&r.alive&&r.d.key!=='kaelen').length;const extra=mine.filter(r=>r.absent&&!save.gens[r.d.key]).sort(()=>Math.random()-0.5).slice(0,Math.max(0,4-have));
     for(const r of extra){r.alive=true;r.absent=false;r.loc=home[(hi++)%home.length];lvlTo(r,r.d.lvl+AGE-1);}}
   for(const r of GENS){const c=save&&save.gens[r.d.key];
-    if(c){if(r.nat==='wander'){r.alive=true;r.nat='aldmere';r.loc=hq;}if(r.nat==='aldmere'){lvlTo(r,c.lvl);r.xp=c.xp||0;r.loy=Math.max(60,c.loy??70);if(c.relic)giveRelic(r,c.relic);}}
-    if(r.nat==='ashen'||r.nat==='dusk'){lvlTo(r,r.d.lvl+2*(AGE-1));if(Math.random()<Math.min(0.8,0.3*(AGE-1)))giveRelic(r,RELK[(Math.random()*RELK.length)|0]);}}
-  CAMP.vault=(save&&save.vault||[]).slice();
+    if(c){if(r.nat==='wander'){r.alive=true;r.nat='aldmere';r.loc=hq;}if(r.nat==='aldmere'){lvlTo(r,c.lvl);r.xp=c.xp||0;r.loy=Math.max(60,c.loy??70);relLoadGen(r,c);}}
+    if(r.nat==='ashen'||r.nat==='dusk'){lvlTo(r,r.d.lvl+2*(AGE-1));if(Math.random()<Math.min(0.8,0.3*(AGE-1)))relAIStart(r);}}
+  if(save&&save.vault)relV('aldmere');if(save&&save.vault)CAMP.rv.aldmere=Object.assign(relLoadVault(save.vault),CAMP.rv.aldmere);
   for(const c of CASTLES)if(c.o!=='aldmere'&&c.o!=='none')c.fort=Math.min(3,(c.fort||0)+Math.floor(AGE/2));
   buildLabels();updateCampPanel();}
 let storyVR=false;
@@ -1800,14 +2082,15 @@ function startCampaignBattle(ctx){if(state==='dungeon'&&DUN&&!DUN.sk){const pN=!
   const canP=P.some(r=>r.troops>0&&r.hp>0),canE=E.some(r=>r.troops>0&&r.hp>0);
   if(!canP||!canE){const pw=canP;if(!pw)P.forEach(r=>{r.troops=0;});resolveOutcome(ctx,pAtt?pw:!pw);clog(pw?'The enemy has no strength to fight.':'Your generals have no troops to fight with.');return;}
   [...P,...E].forEach(r=>Object.assign(r,{out:false,captor:null,turned:false,tried:-1}));
-  pendingBattle={ctx,p:P.slice(),e:E.slice(),eNat,pNat};
+  pendingBattle={ctx,str:[relPow(P),relPow(E)],p:P.slice(),e:E.slice(),eNat,pNat};
   sidePal[0]=NATIONS[pNat].pal??0;sidePal[1]=NATIONS[eNat].pal??1;castleB.material=castleMats[NATIONS[eNat].mat];
   PASS.x=ctx.x;PASS.z=ctx.z;mapChoice=ctx.b;CAMP.sel=null;CAMP.target=false;
   clog(ctx.kind==='castle'?`Battle for ${ctx.castle.n}!`:'Armies clash on the road!');showBanner(ctx.kind==='castle'?ctx.castle.n:'Ambush on the road',!pAtt);if(NET.on&&NET.ctl[0]!=='local')showBanner('Watching: '+NATIONS[pNat].name+' vs '+NATIONS[eNat].name);
   state='transition';trT=0;swapped=false;sfx('fanfare');updateModeUI();updateCampPanel();
   setOrbitGoal({theta:0,phi:1.08,r:100,ty:0,tx:0,tz:0},0.9);
 }
-function applyCampaignBattle(win){
+function applyCampaignBattle(win){try{applyCampaignBattle0(win);}finally{relSweep();}}
+function applyCampaignBattle0(win){
   const B=pendingBattle;if(!B)return;if(B.ctx.kind==='skirmish'){pendingBattle=null;return;}
   for(const r of B.p)if(r.loy!==undefined&&r.d.key!=='kaelen')r.loy=clamp(r.loy+(win?6:-8),0,100);pendingBattle=null;const ctx=B.ctx,pN=B.pNat||'aldmere',pAtt=ctx.attN===pN;
   const newP=roster[0].filter(r=>!B.p.includes(r)),newE=roster[1].filter(r=>!B.e.includes(r));
@@ -1839,16 +2122,16 @@ function applyCampaignBattle(win){
 function genRow(r,own,checked){
   const bar=(f,c)=>`<span class="cb"><i style="width:${clamp(f*100,0,100)}%;background:${c}"></i></span>`;
   return `<label class="grow${own?'':' ro'}">${own?`<input type="checkbox" data-g="${GENS.indexOf(r)}"${checked?' checked':''}${r.rest>0?' disabled':''}>`:''}<img src="${portrait(r.d.key)}" alt="">
-  <span class="gi"><span class="gn">${r.d.short} <em>${rankOf(r.lvl)} · Lv ${r.lvl}</em>${r.rest>0?` <em style="color:#ffb347">· Resting ${r.rest} wk</em>`:''}</span><span class="gt">${TROOP[r.d.troop]} · ${r.troops}/${r.troopsMax} · ${SPELL[r.d.spell]}${r.relic?` · <b class="relic">${RELICS[r.relic].n}</b>`:""}${r.loy!==undefined&&r.nat===NET.me&&r.d.key!==NATIONS[r.nat].ruler?` · <span style="color:${r.loy<30?'#ff7a5a':r.loy<50?'#ffb347':'#7fe39a'}">♥${Math.round(r.loy)}</span>`:''}</span>
-  <span class="gbars">${bar(r.troops/r.troopsMax,'#5b8cff')}${bar(r.hp/r.d.hp,'#7fe39a')}${bar(r.xp/xpNeed(r.lvl),'#f0c055')}</span><span class="gb">${r.d.bio}</span></span></label>`;}
+  <span class="gi"><span class="gn">${r.d.short} <em>${rankOf(r.lvl)} · Lv ${r.lvl}</em>${r.rest>0?` <em style="color:#ffb347">· Resting ${r.rest} wk</em>`:''}</span><span class="gt">${TROOP[r.d.troop]} · ${r.troops}/${r.troopsMax} · ${SPELL[r.d.spell]}${r.loy!==undefined&&r.nat===NET.me&&r.d.key!==NATIONS[r.nat].ruler?` · <span style="color:${r.loy<30?'#ff7a5a':r.loy<50?'#ffb347':'#7fe39a'}">♥${Math.round(r.loy)}</span>`:''}</span>
+  <span class="eqrow">${eqChips(r)}${own&&r.nat===NET.me?`<button class="eqbtn" data-eqopen="${GENS.indexOf(r)}"${relCanChange(r)?'':' disabled title="Only while stationed at your castle"'}>Equip</button>`:''}</span><span class="gbars">${bar(r.troops/r.troopsMax,'#5b8cff')}${bar(r.hp/r.d.hp,'#7fe39a')}${bar(r.xp/xpNeed(r.lvl),'#f0c055')}</span><span class="gb">${r.d.bio}</span></span></label>`;}
 function updateCampPanel(){
-  const P=$('campPanel');const s=CAMP.sel;if(!s||state!=='kingdom'){P.hidden=true;selRing.visible=false;return;}
+  const P=$('campPanel');const s=CAMP.sel;if(!s||state!=='kingdom'){P.hidden=true;selRing.visible=false;if(EQ.open)eqClose();return;}if(EQ.open&&(!s.castle||!garrison(s.castle).includes(EQ.r)))eqClose();
   P.hidden=xrActive;let html='',btns='';
   if(s.castle){const c=s.castle,own=c.o===NET.me,G=garrison(c);selRing.visible=true;selRing.position.set(c.x,c.y+0.1,c.z);
     $('cpName').textContent=c.n;$('cpName').style.color=NATIONS[c.o].col;$('cpSub').textContent=`${NATIONS[c.o].name}${c.cap?' capital':''} · ${BIOMES[c.b].name}`;
     html=G.length?G.map(r=>genRow(r,own,CAMP.picked.has(r))).join(''):'<p class="cpnote">No generals stationed here.</p>';
     html=`<p class="cpnote">Walls: level ${c.fort||0}${own?' · Task this week:':''}</p>`+(own?`<div class="tasks">${Object.keys(TASKS).map(k=>`<button data-task="${k}" class="${(c.task||'rest')===k?'on':''}" title="${TASKD[k]}">${TASKS[k]}</button>`).join('')}</div><p class="cpnote">${TASKD[c.task||'rest']}</p>`:'')+html;
-    const V=CAMP.vault||[];if(own&&G.length&&V.length)html+=`<p class="cpnote">Vault: ${V.map((k,i)=>`<button data-vault="${i}" title="${relDesc(k)}">Give ${RELICS[k].n}</button>`).join(' ')} (goes to the first ticked general without a relic)</p>`;
+    if(own&&G.length){const V=relV(NET.me),n=Object.values(V).reduce((a,b)=>a+b,0);html+=`<p class="cpnote">Relic vault: ${n} unequipped relic${n===1?'':'s'} · press <b>Equip</b> beside a general to manage his Active and Passive relics</p>`;}
     if(own&&G.length>0)html=`<p class="cpnote"><b style="color:var(--gold)">Marching party: ${CAMP.picked.size}/5</b> · tick the generals who should go</p>`+html;
     if(own&&G.length)btns=CAMP.picked.size?`<span class="cpnote">Click any castle on the map to march there with ${CAMP.picked.size} general${CAMP.picked.size>1?'s':''}.</span>`:'<span class="cpnote">Tick at least one general with troops to march.</span>';}
   else if(s.army){const a=s.army,own=a.nat===NET.me;selRing.visible=false;
@@ -1856,11 +2139,10 @@ function updateCampPanel(){
     html=a.gens.map(r=>genRow(r,false,false)).join('');
     if(own)btns=CAMP.target?'<span class="cpnote">Click the castle to march to instead.</span><button id="cpCancel">Cancel</button>':`<span class="cpnote">${a.halt?'Halted on the road. ':''}Click an enemy castle to redirect, or Change course for any castle.</span><button id="cpRedirect">Change course</button><button id="cpHalt">${a.halt?'March on':'Halt'}</button><button id="cpBack">Turn back</button>${TAC.on&&!GUEST()?`<button id="cpBlk">${a.bsg!=null?'Storm the castle':a.blk?'Blockade: on':'Blockade: off'}</button>`:''}`;}
   const SH=shopItems();if(SH.length)html+=`<p class="cpnote"><b style="color:var(--gold)">Market · you have ${goldOf(NET.me)} gold</b></p><div class="shop">${SH.map((it,i)=>`<button data-shop="${i}" ${it.ok?'':'disabled'}>${it.label} · ${it.cost} gold<small>${it.desc}</small></button>`).join('')}</div>`;
-  $('cpList').innerHTML=html;$('cpBtns').innerHTML=btns+'<button id="cpClose">Close</button>';
+  $('cpList').innerHTML=html;$('cpBtns').innerHTML=btns+'<button id="cpClose">Close</button>';if(EQ.open)eqRefresh();
   $('cpList').querySelectorAll('input[data-g]').forEach(i=>i.addEventListener('change',e=>{const r=GENS[+e.target.dataset.g];if(!r)return;if(e.target.checked){if(CAMP.picked.size>=5||r.rest>0){e.target.checked=false;if(r.rest>0)clog(r.d.short+' is resting for '+r.rest+' more week'+(r.rest>1?'s':'')+'.');return;}CAMP.picked.add(r);}else CAMP.picked.delete(r);updateCampPanel();}));
   $('cpList').querySelectorAll('[data-task]').forEach(b=>b.addEventListener('click',()=>{actTask(s.castle,b.dataset.task);sfx('blip',400);updateCampPanel();}));
-  $('cpList').querySelectorAll('[data-vault]').forEach(b=>b.addEventListener('click',()=>{const V=CAMP.vault,i=+b.dataset.vault,G=s.castle?garrison(s.castle):[];const r=[...CAMP.picked].find(x=>!x.relic&&G.includes(x))||G.find(x=>!x.relic);
-    if(!r){clog('Every general here already carries a relic.');return;}if(actVault(s.castle,i,r)){sfx('lvlup');return;}const k=V.splice(i,1)[0];giveRelic(r,k);clog(`${r.d.short} takes up the ${RELICS[k].n}: ${relDesc(k)}.`);sfx('lvlup');updateCampPanel();}));
+  $('cpList').querySelectorAll('[data-eqopen]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();eqOpen(GENS[+b.dataset.eqopen]);}));
   $('cpList').querySelectorAll('[data-shop]').forEach(b=>b.addEventListener('click',()=>{const it=SH[+b.dataset.shop];if(it&&it.ok)actBuy(it.k,it.arg);}));
   const on=(id,f)=>{const b=$(id);if(b)b.addEventListener('click',f);};
   on('cpMarch',()=>{CAMP.target=true;updateCampPanel();});on('cpRedirect',()=>{CAMP.target=true;updateCampPanel();});on('cpCancel',()=>{CAMP.target=false;updateCampPanel();});
@@ -1875,12 +2157,12 @@ function redirect(a,to){a.halt=false;a.retreat=false;const S0=a.path[a.seg],S1=a
   else if(dF<=dB){a.path=[S0,...pF];a.seg=0;a.t=t;}
   else{a.path=[S1,...pB];a.seg=0;a.t=1-t;}
   CAMP.target=false;clog('Your army changes course for '+CASTLES[to].n+'.');sfx('lock');updateCampPanel();}
-const castC=cv(1024,640),castX=castC.getContext('2d'),castT=tex(castC,true);let castBoard=null,castHash='',castHover=-1,castRows=[];
+const castC=cv(1024,640),castX=castC.getContext('2d'),castT=tex(castC,true);let castBoard=null,castHash='',castHover=-1,castRows=[],castEqHov=false;
 function updateCastBoard(){const S=CAMP.sel,c=S&&S.castle,show=xrActive&&state==='kingdom'&&!CAMP.over&&c&&c.o===NET.me&&garrison(c).length>0&&!storyVR&&!TUT.open;
   if(!show){if(castBoard)castBoard.visible=false;castHover=-1;return;}
   if(!castBoard){castBoard=new THREE.Mesh(new THREE.PlaneGeometry(56,35),new THREE.MeshBasicMaterial({map:castT,transparent:true,depthTest:false}));castBoard.renderOrder=13;world.add(castBoard);}
   castBoard.visible=true;castBoard.position.set(-60,20,-18);castBoard.rotation.set(0,0.75,0);
-  const G=garrison(c).slice(0,8);castRows=G;const h=c.id+'|'+G.map(r=>r.d.key+(CAMP.picked.has(r)?1:0)+r.troops+'r'+(r.rest||0)).join(',')+'|'+castHover+'|'+(c.task||'');if(h===castHash)return;castHash=h;
+  const G=garrison(c).slice(0,8);castRows=G;const h=c.id+'|'+G.map(r=>r.d.key+(CAMP.picked.has(r)?1:0)+r.troops+'r'+(r.rest||0)+relEq(r).join('')).join(',')+'|'+castHover+'|'+castEqHov+'|'+(c.task||'');if(h===castHash)return;castHash=h;
   const x=castX,W=1024,H=640;x.clearRect(0,0,W,H);x.fillStyle='rgba(16,12,26,0.94)';x.fillRect(0,0,W,H);x.strokeStyle='#4a3d63';x.lineWidth=4;x.strokeRect(2,2,W-4,H-4);
   x.textBaseline='top';x.textAlign='left';x.font='900 38px Silkscreen, monospace';x.fillStyle='#5b8cff';x.fillText(c.n.toUpperCase(),32,24);
   x.font='700 20px Silkscreen, monospace';x.fillStyle='#f0c055';x.textAlign='right';x.fillText('PARTY '+CAMP.picked.size+'/5',W-32,34);x.textAlign='left';
@@ -1889,10 +2171,129 @@ function updateCastBoard(){const S=CAMP.sel,c=S&&S.castle,show=xrActive&&state==
     x.strokeStyle=on?'#f0c055':'#6a5e86';x.lineWidth=4;x.strokeRect(36,y+8,30,30);if(on){x.fillStyle='#f0c055';x.fillRect(43,y+15,16,16);}
     x.imageSmoothingEnabled=false;x.drawImage(GCV[r.d.key][0],84,y,34,46);
     x.font='700 22px Silkscreen, monospace';x.fillStyle=on?'#ffffff':'#d8d0e8';x.fillText(r.d.short,134,y+2);
-    x.font='15px Silkscreen, monospace';x.fillStyle='#a99fb8';x.fillText(`${rankOf(r.lvl)} Lv ${r.lvl} · ${TROOP[r.d.troop]} · ${r.troops}/${r.troopsMax} troops · HP ${Math.ceil(r.hp)}${r.relic?' · '+RELICS[r.relic].n:''}`,134,y+28);
-    const rdy=ready(r);x.textAlign='right';x.font='700 15px Silkscreen, monospace';x.fillStyle=r.rest>0?'#ff7a5a':rdy?'#7fe39a':'#ffb347';x.fillText(r.rest>0?'RESTING '+r.rest+' WK':rdy?'READY':'RECOVERING',W-36,y+12);x.textAlign='left';});
+    x.font='15px Silkscreen, monospace';x.fillStyle='#a99fb8';x.fillText(`${rankOf(r.lvl)} Lv ${r.lvl} · ${TROOP[r.d.troop]} · ${r.troops}/${r.troopsMax} troops · HP ${Math.ceil(r.hp)}`,134,y+28);if(relEq(r).length){const nw=(x.font='700 22px Silkscreen, monospace',x.measureText(r.d.short).width);x.font='14px Silkscreen, monospace';x.fillStyle='#f0c055';x.fillText('◆ '+relLabel(r).slice(0,40),134+nw+16,y+6);}
+    {const hv2=hv&&castEqHov;x.fillStyle=hv2?'rgba(240,192,85,0.35)':'#1c1730';x.fillRect(W-200,y+2,150,40);x.strokeStyle=hv2?'#f0c055':'#4a3d63';x.lineWidth=3;x.strokeRect(W-200,y+2,150,40);x.font='700 18px Silkscreen, monospace';x.fillStyle='#f1e8d4';x.textAlign='center';x.fillText('EQUIP',W-125,y+12);x.textAlign='left';}
+    const rdy=ready(r);x.textAlign='right';x.font='700 15px Silkscreen, monospace';x.fillStyle=r.rest>0?'#ff7a5a':rdy?'#7fe39a':'#ffb347';x.fillText(r.rest>0?'RESTING '+r.rest+' WK':rdy?'READY':'RECOVERING',W-214,y+12);x.textAlign='left';});
   x.textAlign='center';x.font='700 17px Silkscreen, monospace';x.fillStyle='#f0c055';x.fillText('POINT + TRIGGER: TICK GENERALS · THEN TRIGGER ANY CASTLE TO MARCH',W/2,604);castT.needsUpdate=true;}
 function castToggle(i){const r=castRows[i];if(!r)return;if(CAMP.picked.has(r))CAMP.picked.delete(r);else{if(CAMP.picked.size>=5){clog('A party can take at most 5 generals.');return;}if(r.rest>0){clog(r.d.short+' is resting for '+r.rest+' more week'+(r.rest>1?'s':'')+'.');sfx('blip',200);return;}if(r.troops<=0){clog(r.d.short+' has no troops to march with.');return;}CAMP.picked.add(r);}sfx('blip',CAMP.picked.has(r)?500:300);castHash='';updateCampPanel();}
+/* ---------- relic icons: a small gem (Active) or amulet (Passive) in the rarity colour, with a mark of its own ---------- */
+const RICON={};
+function relIconCv(id){if(RICON[id])return RICON[id];const R=REL[id],c=cv(16,16),g=rectFn(c.getContext('2d')),col=RARC[R.rar],dk={C:'#5a5468',U:'#2f7a3a',R:'#284f9a',L:'#9c6519'}[R.rar];
+  let h=0;for(const ch of id)h=(h*31+ch.charCodeAt(0))>>>0;const mk=['#ffffff','#ff7a5a','#9fe0ff','#c9a0ff','#ffe08a','#8fe39a'][h%6];
+  if(R.cls==='A'){g(7,1,2,1,dk);g(5,2,6,2,col);g(3,4,10,3,col);g(4,7,8,3,col);g(6,10,4,2,col);g(7,12,2,2,dk);g(5,4,2,2,'#ffffff');g(7,6,2,3,mk);}
+  else{g(6,1,4,1,dk);g(5,2,1,3,dk);g(10,2,1,3,dk);g(4,5,8,1,dk);g(3,6,10,7,col);g(4,13,8,1,dk);g(5,8,6,3,dk);g(6+(h%3),9,2,1,mk);g(4,6,2,1,'#ffffff');}
+  return RICON[id]=c;}
+const relIconUrl=(()=>{const U={};return id=>U[id]||(U[id]=relIconCv(id).toDataURL());})();
+/* ---------- the equipment panel, beside the castle panel (desktop and phone) and as a board beside the castle board (VR) ---------- */
+const EQ={open:false,r:null,tab:'P',rar:'all',sort:'rarity',sel:null,page:0,msg:''};
+function eqOpen(r){if(!r)return;EQ.r=r;EQ.open=true;EQ.sel=null;EQ.page=0;EQ.msg='';if(!relAct(r)&&relPas(r))EQ.tab='A';EQ.tab=EQ.tab||'P';sfx('lock');eqRefresh();}
+function eqClose(){EQ.open=false;EQ.r=null;EQ.sel=null;const P=$('eqPanel');if(P)P.hidden=true;if(eqBoard)eqBoard.visible=false;eqHover=null;updateCampPanel();}
+/* the generals this panel can switch between: those at the selected castle */
+const eqGens=()=>{const c=CAMP.sel&&CAMP.sel.castle;return c?garrison(c).filter(r=>r.nat===NET.me):[];};
+/* every relic this kingdom owns of one class: copies in the vault, and who wears the rest */
+function eqItems(){const n=NET.me,V=relV(n),ids=new Set(Object.keys(V).filter(k=>V[k]>0));for(const r of GENS)if(r.alive&&r.nat===n)for(const id of relEq(r))ids.add(id);
+  let L=[...ids].filter(id=>REL[id]&&REL[id].cls===EQ.tab&&(EQ.rar==='all'||REL[id].rar===EQ.rar)).map(id=>{const wear=GENS.filter(r=>r.alive&&r.nat===n&&relHas(r,id));return{id,R:REL[id],avail:V[id]||0,owned:(V[id]||0)+wear.length,wear};});
+  const ri=x=>RAR.indexOf(x.R.rar);L.sort(EQ.sort==='name'?(a,b)=>a.R.n.localeCompare(b.R.n):EQ.sort==='avail'?(a,b)=>b.avail-a.avail||ri(b)-ri(a)||a.R.n.localeCompare(b.R.n):(a,b)=>ri(b)-ri(a)||a.R.n.localeCompare(b.R.n));return L;}
+/* what can be done with the selected relic, as [action, label, enabled] */
+function eqActions(){const r=EQ.r,id=EQ.sel;if(!r||!id)return[];const R=REL[id],slot=R.cls==='A'?'a':'p',ok=relCanChange(r),V=relV(NET.me),out=[];
+  if(relSlots(r)[slot]===id)out.push(['unequip:'+slot,'Unequip',ok]);
+  else{out.push(['equip',relSlots(r)[slot]?'Swap in':'Equip',ok&&(V[id]||0)>0]);if(!(V[id]>0))for(const g of GENS)if(g!==r&&g.alive&&g.nat===NET.me&&relSlots(g)[slot]===id&&relCanChange(g))out.push(['take:'+GENS.indexOf(g),'Take from '+g.d.short,ok]);}
+  const mc=relMerchHere(NET.me);if(mc&&(V[id]||0)>0)out.push(['sell','Sell to the merchant · '+RCFG.sell[R.rar]+' G',true]);return out;}
+function eqDo(act){const r=EQ.r;if(!r)return;const id=EQ.sel,ok=t=>{EQ.msg=t;sfx('lvlup');},no=t=>{EQ.msg=t;sfx('blip',200);};
+  if(GUEST()){netAct('rel',{op:act,g:GENS.indexOf(r),id});sfx('lock');return;}
+  const res=relOp(NET.me,act,r,id);if(res===true||res&&res.ok)ok(res.msg||'Done.');else no((res&&res.msg)||(!relCanChange(r)?r.d.short+' must be at one of your castles to change relics.':'That cannot be done right now.'));eqRefresh();updateCampPanel();}
+/* the one place equipment commands are carried out (the host runs guests' commands through it too) */
+function relOp(n,act,r,id){if(!r||r.nat!==n)return{msg:'Not your general.'};const [op,arg]=act.split(':');
+  if(op==='equip'){const R=REL[id];if(!R)return null;const res=relEquip(r,R.cls==='A'?'a':'p',id);if(!res)return{msg:'No copy is free to equip.'};return{ok:1,msg:r.d.short+' takes up the '+R.n+'.'+(res.first&&r.loy!==undefined?' Loyalty +'+RCFG.loyalty+'.':'')};}
+  if(op==='unequip'){const was=relSlots(r)[arg];if(!relUnequip(r,arg))return null;return{ok:1,msg:'The '+relN(was)+' goes back to the vault.'};}
+  if(op==='take'){const g=GENS[+arg];if(!g)return null;const R=REL[id];if(!relTake(r,g,R.cls==='A'?'a':'p'))return{msg:'Both generals must be at your castles.'};return{ok:1,msg:r.d.short+' takes the '+R.n+' from '+g.d.short+'.'};}
+  if(op==='sell'){if(!relSell(n,id))return{msg:'The merchant must be at one of your castles.'};return{ok:1,msg:'Sold.'}}
+  return null;}
+function eqPreviewLines(){const r=EQ.r,id=EQ.sel;if(!r)return[];const slot=id?(REL[id].cls==='A'?'a':'p'):null,cur=slot?relSlots(r)[slot]:null;
+  const P=relPreview(r,slot||'p',slot?(cur===id?null:id):relPas(r)),L=[['Max HP','hp'],['Attack','atk'],['Defense','def'],['Troop limit','cap'],['Max MP','mp'],['Spell power %','sp'],['Spell MP cost %','cost'],['Starting morale +%','morale'],['Troop damage +%','dmg']];
+  const f=v=>Math.round(v*10)/10;return L.map(([lab,k])=>[lab,f(P.now[k]),f(P.then[k])]).filter(x=>id?true:x[1]!==0||['hp','atk','def','cap','mp'].includes(L.find(y=>y[0]===x[0])[1]));}
+function eqRefresh(){if(!EQ.open)return;const r=EQ.r;if(!r||!r.alive||r.nat!==NET.me||state!=='kingdom'||!CAMP.sel||!CAMP.sel.castle||!garrison(CAMP.sel.castle).includes(r)){eqClose();return;}
+  if(xrActive){const P=$('eqPanel');if(P)P.hidden=true;eqBoardDraw();return;}eqDom();}
+function eqDom(){const P=$('eqPanel'),r=EQ.r;if(!P||!r)return;const ok=relCanChange(r),items=eqItems(),S=relSlots(r);
+  const slot=(s,lab)=>{const id=S[s],R=id&&REL[id];return`<div class="eqsl"><button class="eqslot${EQ.tab===(s==='a'?'A':'P')?' on':''}" data-eqtab="${s==='a'?'A':'P'}"><span class="eqlab">${lab}</span>${R?`<img src="${relIconUrl(id)}" alt=""><b style="color:${RARC[R.rar]}">${R.n}</b><small>${RARN[R.rar]}${R.impl?'':' · not built yet'}</small>`:'<i>empty</i>'}</button>${R&&ok?`<button class="eqx" data-eqdo="unequip:${s}" data-eqsel="${id}">Unequip</button>`:''}</div>`;};
+  const gens=eqGens();const prev=eqPreviewLines();
+  let h=`<div class="eqhead"><img src="${portrait(r.d.key)}" alt=""><div><b>${r.d.name||r.d.short}</b><small>${rankOf(r.lvl)} · Lv ${r.lvl} · ${TROOP[r.d.troop]}</small></div><button id="eqClose">Back</button></div>`;
+  if(gens.length>1)h+=`<div class="eqgens">${gens.map(g=>`<button data-eqg="${GENS.indexOf(g)}" class="${g===r?'on':''}" title="${g.d.short}"><img src="${portrait(g.d.key)}" alt="">${g.d.short}</button>`).join('')}</div>`;
+  if(!ok)h+=`<p class="cpnote eqwarn">${r.d.short} can only change relics while stationed at one of your castles.</p>`;
+  h+=`<div class="eqslots">${slot('a','Active')}${slot('p','Passive')}</div>`;
+  h+=`<table class="eqstats"><tr><th></th><th>now</th>${EQ.sel?'<th>with it</th>':''}</tr>${prev.map(([l,a,b])=>`<tr><td>${l}</td><td>${a}</td>${EQ.sel?`<td class="${b>a?'up':b<a?'down':''}">${b}</td>`:''}</tr>`).join('')}</table>`;
+  h+=`<div class="eqtools"><span class="eqtabs"><button data-eqtab="A" class="${EQ.tab==='A'?'on':''}">Active</button><button data-eqtab="P" class="${EQ.tab==='P'?'on':''}">Passive</button></span>
+    <span class="eqrar">${['all',...RAR].map(k=>`<button data-eqrar="${k}" class="${EQ.rar===k?'on':''}" ${k!=='all'?`style="color:${RARC[k]}"`:''}>${k==='all'?'All':RARN[k]}</button>`).join('')}</span>
+    <select id="eqSort"><option value="rarity">By rarity</option><option value="name">By name</option><option value="avail">By availability</option></select></div>`;
+  h+=`<div class="eqlist">${items.length?items.map(x=>`<button class="eqit${EQ.sel===x.id?' on':''}${x.avail?'':' none'}" data-eqsel="${x.id}"><img src="${relIconUrl(x.id)}" alt=""><span><b style="color:${RARC[x.R.rar]}">${x.R.n}</b> <em>${RARN[x.R.rar]}</em>${x.R.impl?'':' <em class="nb">not built yet</em>'}<small>${x.avail} free of ${x.owned}${x.wear.length?' · worn by '+x.wear.map(g=>g.d.short).join(', '):''}</small><small class="eqd">${x.R.d}</small></span></button>`).join(''):`<p class="cpnote">Your vault holds no ${EQ.tab==='A'?'Active':'Passive'} relics${EQ.rar!=='all'?' of that rarity':''}. Relics come from won battles, dungeon bosses and hidden vaults, castle searches and the wandering merchant.</p>`}</div>`;
+  if(EQ.sel){const R=REL[EQ.sel],A=eqActions();h+=`<div class="eqdet"><b style="color:${RARC[R.rar]}">${R.n}</b> <em>${RARN[R.rar]} ${R.cls==='A'?'Active':'Passive'}</em><p>${relShort(EQ.sel)}</p>${R.asc?'<p class="cpnote">Ascension bonuses are earned level by level while worn; nothing is added the moment you equip it.</p>':''}<div class="eqbtns">${A.map(([a,l,en])=>`<button data-eqdo="${a}" ${en?'':'disabled'}>${l}</button>`).join('')}</div></div>`;}
+  if(EQ.msg)h+=`<p class="cpnote eqmsg">${EQ.msg}</p>`;
+  P.innerHTML=h;P.hidden=false;eqPlace();
+  const sel=$('eqSort');if(sel){sel.value=EQ.sort;sel.onchange=()=>{EQ.sort=sel.value;eqDom();};}
+  P.querySelectorAll('[data-eqtab]').forEach(b=>b.onclick=e=>{e.preventDefault();EQ.tab=b.dataset.eqtab;EQ.sel=null;eqDom();});
+  P.querySelectorAll('[data-eqrar]').forEach(b=>b.onclick=()=>{EQ.rar=b.dataset.eqrar;EQ.sel=null;eqDom();});
+  P.querySelectorAll('[data-eqsel]').forEach(b=>{if(b.dataset.eqdo)return;b.onclick=()=>{EQ.sel=EQ.sel===b.dataset.eqsel?null:b.dataset.eqsel;EQ.msg='';eqDom();};});
+  P.querySelectorAll('[data-eqdo]').forEach(b=>b.onclick=e=>{e.stopPropagation();if(b.dataset.eqsel)EQ.sel=b.dataset.eqsel;eqDo(b.dataset.eqdo);});
+  P.querySelectorAll('[data-eqg]').forEach(b=>b.onclick=()=>{const g=GENS[+b.dataset.eqg];if(g){EQ.r=g;EQ.sel=null;EQ.msg='';eqDom();}});
+  $('eqClose').onclick=eqClose;}
+/* sit beside the castle panel when there is room, otherwise over it (phones) */
+function eqPlace(){const P=$('eqPanel'),C=$('campPanel');if(!P)return;const W=innerWidth,cr=C&&!C.hidden?C.getBoundingClientRect():null;
+  if(cr&&W-cr.right>=380){P.style.left=(cr.right+8)+'px';P.style.top='8px';P.style.right='auto';P.style.width=Math.min(480,W-cr.right-24)+'px';P.style.maxHeight=(innerHeight-16)+'px';P.classList.remove('over');}
+  else{P.style.left='8px';P.style.right='8px';P.style.top='52px';P.style.width='auto';P.style.maxHeight=(innerHeight-150)+'px';P.classList.add('over');}}
+addEventListener('resize',()=>{if(EQ.open&&!xrActive)eqPlace();});
+/* ---------- VR board ---------- */
+const eqC=cv(1024,768),eqX=eqC.getContext('2d'),eqT=tex(eqC,true);let eqBoard=null,eqHover=null,eqZones=[],eqHash='';
+function eqBoardDraw(){const r=EQ.r;if(!r)return;if(!eqBoard){eqBoard=new THREE.Mesh(new THREE.PlaneGeometry(52,39),new THREE.MeshBasicMaterial({map:eqT,transparent:true,depthTest:false}));eqBoard.renderOrder=14;world.add(eqBoard);}
+  eqBoard.visible=true;eqBoard.position.set(-6,21,-58);eqBoard.rotation.set(0,0.12,0);
+  const items=eqItems(),pg=6,np=Math.max(1,Math.ceil(items.length/pg));EQ.page=Math.min(EQ.page,np-1);
+  const hsh=[r.d.key,EQ.tab,EQ.rar,EQ.sel,EQ.page,eqHover,EQ.msg,relRev,items.length].join('|');if(hsh===eqHash)return;eqHash=hsh;
+  const x=eqX,W=1024,H=768,Z=eqZones=[];x.clearRect(0,0,W,H);x.fillStyle='rgba(16,12,26,0.95)';x.fillRect(0,0,W,H);x.strokeStyle='#4a3d63';x.lineWidth=4;x.strokeRect(2,2,W-4,H-4);x.textBaseline='top';
+  const btn=(k,bx,by,bw,bh,lab,on,en=true,col)=>{Z.push({k,x:bx,y:by,w:bw,h:bh,en});const hv=eqHover===k;x.fillStyle=hv&&en?'rgba(240,192,85,0.25)':on?'#2a2140':'#1c1730';x.fillRect(bx,by,bw,bh);x.strokeStyle=on||hv?'#f0c055':'#4a3d63';x.lineWidth=3;x.strokeRect(bx,by,bw,bh);
+    x.fillStyle=en?(col||'#f1e8d4'):'#6a6280';x.font='700 20px Silkscreen, monospace';x.textAlign='center';x.fillText(lab,bx+bw/2,by+bh/2-11);x.textAlign='left';};
+  x.imageSmoothingEnabled=false;x.drawImage(GCV[r.d.key][0],24,18,40,54);x.font='900 30px Silkscreen, monospace';x.fillStyle='#5b8cff';x.fillText(r.d.short.toUpperCase()+' · RELICS',80,22);
+  x.font='16px Silkscreen, monospace';x.fillStyle='#a99fb8';x.fillText(`${rankOf(r.lvl)} Lv ${r.lvl} · ${TROOP[r.d.troop]}${relCanChange(r)?'':' · must be at your castle to change'}`,80,58);
+  btn('close',W-150,18,128,46,'BACK');const G=eqGens();if(G.length>1){btn('gprev',W-330,18,80,46,'◀');btn('gnext',W-240,18,80,46,'▶');}
+  const S=relSlots(r);[['a','ACTIVE'],['p','PASSIVE']].forEach(([s,l],i)=>{const bx=24+i*500,id=S[s],R=id&&REL[id];btn('tab:'+(s==='a'?'A':'P'),bx,90,330,70,'',EQ.tab===(s==='a'?'A':'P'));
+    x.font='700 14px Silkscreen, monospace';x.fillStyle='#a99fb8';x.fillText(l,bx+10,96);if(R){x.drawImage(relIconCv(id),bx+10,116,36,36);x.font='700 18px Silkscreen, monospace';x.fillStyle=RARC[R.rar];x.fillText(R.n.slice(0,22),bx+54,122);}else{x.font='italic 18px Silkscreen, monospace';x.fillStyle='#6a6280';x.fillText('empty',bx+54,122);}
+    if(R&&relCanChange(r))btn('do:unequip:'+s,bx+340,90,140,70,'UNEQUIP',false);});
+  {let bx=24;[['all','ALL',84],['C','COMMON',124],['U','UNCOMMON',150],['R','RARE',96],['L','LEGEND',120]].forEach(([k,lab,w])=>{btn('rar:'+k,bx,176,w,44,lab,EQ.rar===k,true,k==='all'?null:RARC[k]);bx+=w+8;});}
+  btn('pup',W-200,176,82,44,'▲',false,EQ.page>0);btn('pdn',W-106,176,82,44,'▼',false,EQ.page<np-1);
+  const L=items.slice(EQ.page*pg,EQ.page*pg+pg);if(!L.length){x.font='18px Silkscreen, monospace';x.fillStyle='#a99fb8';x.fillText('No '+(EQ.tab==='A'?'Active':'Passive')+' relics here yet.',36,250);}
+  L.forEach((it,i)=>{const y=232+i*62,k='sel:'+it.id,hv=eqHover===k,on=EQ.sel===it.id;Z.push({k,x:20,y,w:W-40,h:58,en:true});x.fillStyle=hv?'rgba(240,192,85,0.2)':on?'#2a2140':i%2?'rgba(255,255,255,0.03)':'rgba(0,0,0,0)';x.fillRect(20,y,W-40,58);
+    x.drawImage(relIconCv(it.id),32,y+9,40,40);x.font='700 20px Silkscreen, monospace';x.fillStyle=it.avail?RARC[it.R.rar]:'#6a6280';x.fillText(it.R.n+(it.R.impl?'':' (later stage)'),86,y+6);
+    x.font='14px Silkscreen, monospace';x.fillStyle='#a99fb8';x.fillText((RARN[it.R.rar]+' · '+it.avail+' free of '+it.owned+(it.wear.length?' · worn by '+it.wear.map(g=>g.d.short).join(', '):'')).slice(0,78),86,y+34);});
+  if(EQ.sel){const R=REL[EQ.sel],y0=610;x.font='15px Silkscreen, monospace';x.fillStyle='#d8d0e8';const words=relShort(EQ.sel).split(' ');let line='',ly=y0;for(const w of words){if((line+w).length>92){x.fillText(line,24,ly);ly+=20;line='';}line+=w+' ';}x.fillText(line,24,ly);
+    const pv=eqPreviewLines().filter(([l,a,b])=>a!==b).map(([l,a,b])=>l+' '+a+'→'+b).join('  ');if(pv){x.fillStyle='#7fe39a';x.fillText(pv.slice(0,92),24,ly+22);}
+    eqActions().slice(0,4).forEach(([a,l,en],i)=>btn('do:'+a,24+i*250,700,238,50,l.toUpperCase().slice(0,18),false,en));}
+  else if(EQ.msg){x.font='16px Silkscreen, monospace';x.fillStyle='#f0c055';x.fillText(EQ.msg.slice(0,92),24,700);}
+  eqT.needsUpdate=true;}
+/* point and click on the board (the laser hit is handed over by vrAim; xrSelect calls eqVrPick, which always swallows the trigger) */
+function eqVrHit(uv){const px=uv.x*1024,py=(1-uv.y)*768,z=eqZones.find(z=>px>=z.x&&px<=z.x+z.w&&py>=z.y&&py<=z.y+z.h);const k=z&&z.en?z.k:null;if(k!==eqHover){eqHover=k;eqBoardDraw();}}
+function eqVrPick(){const k=eqHover;if(!k){sfx('blip',200);return;}const [a,...rest]=k.split(':'),v=rest.join(':');
+  if(a==='close')eqClose();else if(a==='tab'){EQ.tab=v;EQ.sel=null;EQ.page=0;}else if(a==='rar'){EQ.rar=v;EQ.sel=null;EQ.page=0;}else if(a==='pup')EQ.page=Math.max(0,EQ.page-1);else if(a==='pdn')EQ.page++;
+  else if(a==='sel')EQ.sel=EQ.sel===v?null:v;else if(a==='do'){if(v.startsWith('unequip'))EQ.sel=relSlots(EQ.r)[v.split(':')[1]];eqDo(v);}
+  else if(a==='gprev'||a==='gnext'){const G=eqGens(),i=G.indexOf(EQ.r);EQ.r=G[(i+(a==='gnext'?1:G.length-1))%G.length];EQ.sel=null;EQ.msg='';}
+  sfx('blip',500);eqHash='';eqRefresh();}
+/* the two slot chips and the Equip button on every general row of the castle panel */
+function eqChips(r){const S=r.rel||{},one=(id,lab)=>id&&REL[id]?`<img class="eqchip" src="${relIconUrl(id)}" title="${lab}: ${REL[id].n} (${RARN[REL[id].rar]}) · ${REL[id].d.replace(/"/g,'&quot;')}">`:`<span class="eqchip empty" title="${lab} slot: empty"></span>`;return`<span class="eqchips">${one(S.a,'Active')}${one(S.p,'Passive')}</span>`;}
+/* ---------- developer tools: ?dev in the address (or localStorage de4-dev=1) adds a Relic dev button; window.relDev for the console ---------- */
+const relDev={validate:relValidate,grant:(id,n)=>relGive(n||NET.me,id,'grant'),force:r=>{relForce=r||null;},legend:()=>REL_LIST.filter(R=>R.rar==='L').map(R=>R.n+': '+(relHolder(R.id)||'-')),
+  sim(rank='S',ratio=1,N=10000){const c={none:0,C:0,U:0,R:0,L:0},saved=relForce;relForce=null;for(let i=0;i<N;i++){const r=relRoll(RCFG.battle[rank],relStrMult(ratio));c[r||'none']++;}relForce=saved;const o={};for(const k in c)o[k]=(100*c[k]/N).toFixed(1)+'%';return o;},
+  inspect(r){r=r||EQ.r;if(!r)return null;const fx={};for(const k of RFX)fx[k]=relFx(r,k);return{name:r.d.short,nat:r.nat,slots:relSlots(r),applied:r.relAp,seen:r.relSeen,fx,canChange:relCanChange(r)};},
+  vault:n=>relV(n||NET.me),stock:()=>relStock()};
+const DEV=(()=>{try{return/[?&]dev\b/.test(location.search)||localStorage.getItem('de4-dev')==='1';}catch(e){return false;}})();
+function relDevOpen(){let P=$('relDevP');if(!P){P=document.createElement('div');P.id='relDevP';P.className='panel';document.body.appendChild(P);}P.hidden=false;
+  const E=relValidate(),opts=REL_LIST.map(R=>`<option value="${R.id}">${R.num}. ${R.n} (${R.cls}/${R.rar})${R.impl?'':' ·later'}</option>`).join('');
+  P.innerHTML=`<b>Relic dev</b> <button id="rdX">×</button><p>Registry: ${E.length?'<span style="color:#ff7a5a">'+E.join('; ')+'</span>':'120 relics, all checks pass'} · built: ${REL_LIST.filter(r=>r.impl).length}</p>
+  <p><select id="rdId">${opts}</select> <select id="rdNat">${NATS.map(n=>`<option>${n}</option>`).join('')}</select> <button id="rdGive">Grant</button></p>
+  <p>Force rarity of next rolls: <select id="rdF"><option value="">off</option><option>none</option>${RAR.map(r=>`<option>${r}</option>`).join('')}</select></p>
+  <p>Simulate: <select id="rdRank">${Object.keys(RCFG.battle).map(k=>`<option>${k}</option>`).join('')}</select> enemy/friendly strength <input id="rdRat" value="1" size="4"> <button id="rdSim">Run 10,000</button> <span id="rdOut"></span></p>
+  <p>Legendary owners: ${relDev.legend().filter(x=>!x.endsWith(': -')).join(', ')||'none'}</p><p id="rdInsp">${EQ.r?'<pre>'+JSON.stringify(relDev.inspect(),null,1).slice(0,900)+'</pre>':'Open a general\'s Equip panel to inspect him here.'}</p>`;
+  $('rdX').onclick=()=>P.hidden=true;$('rdGive').onclick=()=>{const g=relDev.grant($('rdId').value,$('rdNat').value);clog('[dev] grant: '+JSON.stringify(g));relChanged();relDevOpen();};
+  $('rdF').value=relForce||'';$('rdF').onchange=()=>relDev.force($('rdF').value);$('rdSim').onclick=()=>{$('rdOut').textContent=JSON.stringify(relDev.sim($('rdRank').value,+$('rdRat').value||1));};}
+if(DEV){const b=document.createElement('button');b.id='relDevB';b.textContent='Relic dev';b.onclick=relDevOpen;document.body.appendChild(b);}
+{const E=relValidate();if(E.length)DE4LOG.err(new Error('relic registry: '+E.join('; ')),'relics');}
+
 function campClick(hit){
   if(!hit){if(!CAMP.target){CAMP.sel=null;updateCampPanel();}return;}
   const c=hit.userData.castle,a=hit.userData.army;
@@ -2022,7 +2423,7 @@ let state='title',phase='intro',introT=0,trT=0,swapped=false,endT=0,result=null,
 let kprog=0,kMarch=false,kMet=false;
 const MPPROF={arc:{max:5,start:2,every:10},inf:{max:3,start:1,every:16},cav:{max:3,start:1,every:20},kni:{max:2,start:0,every:24},monk:{max:4,start:2,every:12},mage:{max:5,start:2,every:10},harp:{max:3,start:1,every:16},drag:{max:2,start:1,every:22}},mpMax=[3,3],spellCD=[0,0];
 const KILLMP={arc:0.016,inf:0.012,cav:0.009,kni:0.008,monk:0.016,mage:0.014,harp:0.012,drag:0.02},SPELLCOST={breath:2,eclipse:2};
-const spellCost=s=>bzReady(s)?0:(active[s]&&SPELLCOST[active[s].d.spell])||1;
+const spellCost=s=>bzReady(s)?0:((active[s]&&SPELLCOST[active[s].d.spell])||1)*(1-relFx(active[s],'mpCost'));
 const orders=['charge','hold'],holdStamp=[0,0],mp=[0,0],anchor=[-35,35],morale=[0.6,0.6];
 let pursuit=null,tyrantTaken=false,traitorMsg='',timers=[],shake=0,round=0,aiT=0,chalT=0,withdrawArm=0,chal=null,selIdx=0,selEnemyHint=null;
 const alive=[[],[]];
@@ -2048,48 +2449,23 @@ let engT=0,exhB=false,aiCast=false,aiFormCD=0,hitStop=0,slowT=0,frameK=0,MOD='no
 const MODN={none:'',fog:'Fog',night:'Night',storm:'Storm',blizzard:'Blizzard',bloodmoon:'Blood Moon'};
 function stopHit(t){if(reduceMotion)return;hitStop=Math.max(hitStop,t);}
 function slowMo(t){if(reduceMotion)return;slowT=Math.max(slowT,t);}
-function fMul(s,ts,raw,type){let m=raw?FMAG[ef(ts)]:FDM[ef(s)][ef(ts)];if(!raw&&abil[s].t>0&&active[s])m*=ABIL[active[s].d.troop].dmg;if(ls[s])m*=1.6;if(ls[ts])m*=0.65;if(abil[ts].t>0&&active[ts]&&ABIL[active[ts].d.troop].def)m*=ABIL[active[ts].d.troop].def;if(fury[s]>0)m*=1.6;if(fury[ts]>0)m*=0.75;if(MOD==='bloodmoon')m*=1.25;if(ecl[1-s]>0)m*=0.7;if(!raw&&relOf(s)==='ember')m*=1.1;if(raw&&relOf(ts)==='ward')m*=0.8;if(!raw&&relOn(ts,'aegis'))m*=0.5;if(raw&&relOn(ts,'ward'))m*=0;if(MOD==='night'&&type==='arc')m*=0.8;return m;}
+function fMul(s,ts,raw,type){let m=raw?FMAG[ef(ts)]:FDM[ef(s)][ef(ts)];if(!raw&&abil[s].t>0&&active[s])m*=ABIL[active[s].d.troop].dmg;if(ls[s])m*=1.6;if(ls[ts])m*=0.65;if(abil[ts].t>0&&active[ts]&&ABIL[active[ts].d.troop].def)m*=ABIL[active[ts].d.troop].def;if(fury[s]>0)m*=1.6;if(fury[ts]>0)m*=0.75;if(MOD==='bloodmoon')m*=1.25;if(ecl[1-s]>0)m*=0.7;if(!raw)m*=1+relFx(active[s],'troopDmg');if(MOD==='night'&&type==='arc')m*=0.8;return m;}
 function setForm(s,f){if(state!=='battle'||(phase!=='fight'&&phase!=='intro')||form[s]===f)return;if(s===0&&netIn('form',{f}))return;form[s]=f;reform[s]=1.2;holdStamp[s]++;
   if(s===0){showBanner(FNAME[f]+' formation');setFormUI();sfx('lock');}else showBanner(active[1].d.short+': '+FNAME[f]+'!',true);hudAcc=1;}
 function cycleForm(){if(SIM&&(state==='battle'||state==='end'))return;setForm(0,FORMS[(FORMS.indexOf(form[0])+1)%FORMS.length]);}
 function setFormUI(){document.querySelectorAll('[data-form]').forEach(b=>{b.classList.toggle('on',b.dataset.form===form[0]);b.textContent=(b.dataset.form===form[0]?'F ':'')+FNAME[b.dataset.form];});}
-function useAbility(s){if(state!=='battle'||phase!=='fight'||!active[s])return;if(s===0&&netIn('abil',{}))return;const A=abil[s];if(A.cd>0)return;const ab=ABIL[active[s].d.troop];A.cd=ab.cd*(relOf(s)==='echo'?0.7:1);A.t=ab.dur;
+function useAbility(s){if(state!=='battle'||phase!=='fight'||!active[s])return;if(s===0&&netIn('abil',{}))return;const A=abil[s];if(A.cd>0)return;const ab=ABIL[active[s].d.troop];A.cd=ab.cd/(1+relFx(active[s],'abilCd'));A.t=ab.dur;
   if(active[s].d.troop==='inf')morale[s]=clamp(morale[s]+0.25,0,1);if(active[s].d.troop==='monk')for(const u of alive[s])u.hp=Math.min(STATS[u.type].hp,u.hp+3);showBanner(active[s].d.short+': '+ab.n+'!',s===1);battleCry(s,18,1);sfx('horn');if(s===0)buzz(0.6,200);fg[s].cast=1;hudAcc=1;
   const g=fg[s];spawn({x:g.x,y:Hb(g.x,g.z)+0.2,z:g.z,tex:T_RUNE,w:5,h:5,life:0.8,grow:1.2,blink:true});}
 const rel=[{used:false,t:0,k:null,rk:''},{used:false,t:0,k:null,rk:''}];
-const relKey=s=>(NET.on&&GUEST()?rel[s].rk:relOf(s))||null;
-const relOn=(s,k)=>rel[s].t>0&&rel[s].k===k;
+const relKey=s=>(NET.on&&GUEST()?rel[s].rk:relOf(s))||null;const relOn=()=>false;
 function useRelic(s){if(state!=='battle'||phase!=='fight'||!active[s])return;const k=relKey(s),Q=rel[s];
-  if(!k){if(s===0){showBanner(active[0].d.short+' carries no relic');sfx('blip',200);}return;}
-  if(Q.used){if(s===0){showBanner(RELP[k][0]+' is spent for this round');sfx('blip',200);}return;}
+  if(!k){if(s===0){showBanner(active[0].d.short+' carries no Active relic');sfx('blip',200);}return;}
+  const R=REL[k];if(!R||!R.impl){if(s===0){showBanner((R?R.n:'This relic')+': its power arrives in a later stage');sfx('blip',200);}return;}
+  if(Q.used){if(s===0){showBanner(R.n+' is spent for this battle');sfx('blip',200);}return;}
   if(s===0&&netIn('relic',{}))return;
-  const g=fg[s],V=1-s,r=active[s];if(!okGen(g))return;
-  if(k==='gauntlet'&&!okGen(fg[V])){if(s===0)showBanner('No general to call out');return;}
-  if(k==='wyrm'&&wr[s].t>0)return;
-  Q.used=true;showBanner(r.d.short+': '+RELP[k][0]+'!',s===1);sfx('lvlup');if(s===0)buzz(0.9,260);g.cast=1;hudAcc=1;flash(0.25);DE4LOG.info('relic power '+k+' side '+s);
-  spawn({x:g.x,y:Hb(g.x,g.z)+0.25,z:g.z,tex:T_RUNE,w:7,h:7,life:1,grow:1.4,blink:true});
-  for(let i=0;i<16;i++){const a=i/16*6.283;spawn({x:g.x+Math.cos(a)*1.5,y:Hb(g.x,g.z)+1,z:g.z+Math.sin(a)*1.5,vx:Math.cos(a)*5,vz:Math.sin(a)*5,vy:R(3,6),tex:T_SPARK,w:0.5,h:0.5,life:R(0.6,1),blink:true});}
-  if(k==='sunsteel'){flash(0.8);for(const u of alive[V]){if(u.state!=='alive')continue;if(Math.hypot(u.x-g.x,u.z-g.z)<7.5){u.cd=Math.max(u.cd,3);u.atk=0;u.hp-=1.2;spawn({x:u.x,y:Hb(u.x,u.z)+1.2,z:u.z,tex:T_SPARK,w:0.6,h:0.6,life:0.5,blink:true});if(u.hp<=0)kill(u,g.x,g.z,3,2);}}}
-  else if(k==='aegis'){Q.k=k;Q.t=7;}
-  else if(k==='heart'){r.hp=Math.min(r.d.hp,r.hp+r.d.hp*0.34);for(const u of alive[s])u.hp=Math.max(u.hp,STATS[u.type].hp);}
-  else if(k==='standard')schedule(0.3,()=>{if(phase==='fight')reinforce(s,14);});
-  else if(k==='pearl'){mp[s]=mpMax[s];spellCD[s]=0;}
-  else if(k==='storm'){for(let i=0;i<4;i++)schedule(0.2+i*0.35,()=>{if(phase!=='fight')return;const c=densest(alive[V]);if(c)lightning(clamp(c.x+R(-0.8,0.8),-FW/2+1,FW/2-1),clamp(c.z+R(-0.8,0.8),-FD/2+1.5,FD/2-1.5),V,false);});}
-  else if(k==='gauntlet'){if(s===1&&chal){chal=null;$('chal').hidden=true;}startDuel();if(phase!=='duel'){Q.used=false;}}
-  else if(k==='swift'){Q.k=k;Q.t=6;g.sta=1;}
-  else if(k==='lion'){morale[s]=clamp(morale[s]+0.3,0,1);morale[V]=clamp(morale[V]-0.15,0,1);rallied[s]=false;routT[s]=0;battleCry(s,26,1.3);
-    for(const u of units)if(u.side===s&&u.state==='flee'&&Math.abs(u.x)<FW/2-2){u.state='alive';u.target=null;u.retarget=0;}
-    if(TAC.on)for(const q of TAC.sq[s]){if(q.dead)continue;q.mor=Math.min(100,Math.max(q.mor,55)+20);q.lowT=0;if(q.st!=='ok')q.st='ok';}}
-  else if(k==='ember'){for(let i=0;i<7;i++){const a=i/7*6.283;schedule(0.1+i*0.08,()=>{if(phase!=='fight')return;const x=clamp(g.x+Math.cos(a)*4.5,-FW/2+1,FW/2-1),z=clamp(g.z+Math.sin(a)*4.5,-FD/2+1.5,FD/2-1.5);impact(x,z,V,true);});}}
-  else if(k==='ward'){Q.k=k;Q.t=8;}
-  else if(k==='echo'){abil[s].cd=0;abil[s].t=0;schedule(0.4,()=>useAbility(s));}
-  else if(k==='wyrm'){dragonWrath(s);morale[V]=clamp(morale[V]-0.1,0,1);}}
-function aiRelic(s=1){const k=relOf(s),Q=rel[s],P=gpOf(active[s]),RW=PWT.relic;if(!k||Q.used||engT<RW.engT+RW.engTAgg*P.A||!okGen(fg[s]))return;const me=alive[s],th=alive[1-s],g=fg[s],r=active[s];let go=false;
-  const near=th.filter(u=>u.state==='alive'&&Math.hypot(u.x-g.x,u.z-g.z)<7).length;
-  if(k==='pearl')go=mp[s]<spellCost(s)*0.5;else if(k==='heart')go=r.hp<r.d.hp*0.55||me.length<startN[s]*0.55;
-  else if(k==='lion'||k==='standard')go=morale[s]<0.42||me.length<th.length*0.8;else if(k==='gauntlet')go=okGen(fg[1-s])&&strength(r)>strength(active[1-s])*1.2&&r.hp>r.d.hp*0.5;
-  else if(k==='echo')go=abil[s].cd>8;else if(k==='ward')go=mp[1-s]>=spellCost(1-s)&&Math.random()<0.5;else if(k==='sunsteel'||k==='ember')go=near>=7+RW.nearOpp*Math.max(0,P.O);
-  else go=engT>12+RW.engTAgg*P.A&&Math.random()<RW.chance*(1+RW.chanceAgg*P.A);if(go){repWhy(s,'relic: uses '+RELP[k][0]+' at '+engT.toFixed(1)+'s (earliest '+(RW.engT+RW.engTAgg*P.A).toFixed(1)+'s)');useRelic(s);}}
+  /* Active relic effects are added from Stage 2 */}
+function aiRelic(s=1){const k=relOf(s),Q=rel[s];if(!k||!REL[k]||!REL[k].impl||Q.used)return;/* Stage 2 adds the decisions */}
 const STREAKS=[[20,'Carnage!'],[45,'Rampage!'],[80,'Slaughter!'],[130,'Unstoppable!'],[200,'Legendary!']];
 function onKill(ks){streak[ks]++;streakT[ks]=2.4;frameK++;const n=streak[ks];
   for(let i=0;i<STREAKS.length;i++)if(n===STREAKS[i][0]){showBanner((ks?active[1].d.short+': ':'')+STREAKS[i][1]+' ×'+n,ks===1);sfx('blip',380+i*140);if(i>=2)sfx('lvlup');
@@ -2126,7 +2502,7 @@ const BLOODT=[0,1,2,3].map(i=>{const c=cv(128,128),x=c.getContext('2d');const rn
 const T_DROP=(()=>{const c=cv(8,8),x=c.getContext('2d');x.fillStyle='#8a0a0c';x.beginPath();x.arc(4,4,3.5,0,7);x.fill();return tex(c);})();
 const TAC={on:false,sq:[[],[]],sel:[-1,-1],acc:0,am:[0.5,0.5],ao:['charge','hold'],tel:null,mk:[],haz:[],warnT:new Map(),ai:[{},{}],sk:['',''],mem:new Map(),
   duelInit:-1,inEv:false,inClaim:false,rl:null,bopLog:'',auto0:null,skillOver:null};
-TAC.on=true;/* Tactical is now the game; the classic rules stay in the code but are no longer offered */
+TAC.on=true;/* Tactical rules are the only battle rules (no setting chooses otherwise, multiplayer included). The old classic branches that remain are dead code kept only for test harnesses */
 let goreX=false;try{goreX=localStorage.getItem('de4-gore')==='1';}catch(e){}
 let closeUps=true;try{closeUps=localStorage.getItem('de4-close')!=='0';}catch(e){}
 const T_BPUFF=(()=>{const c=cv(64,64),x=c.getContext('2d'),g=x.createRadialGradient(32,32,2,32,32,30);g.addColorStop(0,'rgba(200,10,14,1)');g.addColorStop(0.6,'rgba(140,4,8,0.9)');g.addColorStop(1,'rgba(90,0,4,0)');x.fillStyle=g;x.beginPath();x.arc(32,32,30,0,7);x.fill();return tex(c,true);})();
@@ -2395,7 +2771,7 @@ function clearField(){
 function deploy(){siegeClose();DE4LOG.beat('deploy');DE4LOG.trace(6000);DE4LOG.mark('deploy start');try{DE4LOG.info('deploy round '+(round+1)+': '+active[0].d.key+'('+active[0].d.troop+') vs '+active[1].d.key+'('+active[1].d.troop+') map '+lastType+(SIEGE?' siege':'')+(BOSS.on?' boss':''));}catch(e){}
   squadAim=false;squadCD=0;esc[0]=esc[1]=0;puT=R(3,4.5);puN=0;tickPU.warned=false;clearPops();EV={at:Math.random()<0.35?R(10,22):-1,done:false};ecl[0]=ecl[1]=0;eclZ[0]=eclZ[1]=null;if(eclSp)eclSp.visible=false;for(const u of units){u.sq=null;u.ramc=0;}form[0]=form[1]='line';reform[0]=reform[1]=0;for(const A of abil){A.cd=8;A.t=0;}for(const q of rel){q.used=false;q.t=0;q.k=null;}ls[0]=ls[1]=false;rallied[0]=rallied[1]=false;routT[0]=routT[1]=0;streak[0]=streak[1]=0;engT=0;exhB=false;aiCast=false;aiFormCD=0;shrine.own=-1;shrine.hold=[0,0];shrine.won=false;clearPU();puT=R(5,8);tickPU.warned=false;shrRing.material.color.setHex(0xd8d0e8);$('combo').hidden=true;
   storm.on=false;storm.left=0;round++;phase='taunt';introT=0;seekDuel=[false,false];avoidDuel=false;aim.mode=false;timers=[];anchor[0]=-28;anchor[1]=28;orders[0]='charge';orders[1]='hold';aiT=0;chalT=0;chal=null;duel.on=false;duel.cd=6;withdrawArm=0;
-  for(let s=0;s<2;s++){const r=active[s],g=fg[s];{const pf=MPPROF[r.d.troop]||MPPROF.inf,pe=r.relic==='pearl';mpMax[s]=pf.max+(pe||r.relic==='wyrm'?1:0);mp[s]=pe?mpMax[s]:pf.start;}spellCD[s]=0;morale[s]=0.5+0.15*(r.hp/r.d.hp)+(r.relic==='lion'?0.15:0);g.rec=r;g.x=s?52:-52;g.z=0;g.cast=0;g.cd=0;g.flee=false;g.dead=false;g.captured=false;g.lunge=0;g.t=0;g.sta=1;g.burst=0;g.sp.visible=true;}
+  for(let s=0;s<2;s++){const r=active[s],g=fg[s];{const pf=MPPROF[r.d.troop]||MPPROF.inf;mpMax[s]=(pf.max+relFx(r,'charges'))*(1+relFx(r,'mpPct'));mp[s]=relFx(r,'startFull')?mpMax[s]:Math.min(mpMax[s],pf.start);}spellCD[s]=0;morale[s]=0.5+0.15*(r.hp/r.d.hp)+relFx(r,'morale');g.rec=r;g.x=s?52:-52;g.z=0;g.cast=0;g.cd=0;g.flee=false;g.dead=false;g.captured=false;g.lunge=0;g.t=0;g.sta=1;g.burst=0;g.sp.visible=true;}
   for(const u of units){const r=active[u.side];
     if(u.i<r.troops){u.type=r.d.troop;const st=STATS[u.type];Object.assign(u,{hs:-1,lx:undefined,lz:undefined,state:'alive',hp:st.hp,dodgeT:0,cd:R(0,0.8),atk:0,walk:Math.random(),moving:false,y:0,vy:0,t:0,target:null,retarget:0,vx:0,vz:0,wall:0});
       const[x,z]=slotPos(u);u.x=x+R(-0.15,0.15);u.z=z+R(-0.15,0.15);for(let k=0;k<40&&navAt(u.x,u.z)===1;k++)u.x+=(u.side?1:-1)*0.8;u.vis=true;}
@@ -2599,9 +2975,10 @@ function hit(T,dmg,att,raw){
   if(!raw&&T.state==='alive'&&att.uid!==undefined&&!T.wall&&!FLY[T.type]&&!FLY[att.type]&&(LAVA.rivers.length||LAVA.pools.length)&&Math.hypot(att.x-T.x,att.z-T.z)<2.2&&lavaDist(T.x,T.z)<LAVA_BUF+0.9&&Math.random()<0.07){lavaShove(T,att);return;}
   if(T.state!=='alive')return;hitsAcc++;if(T.wall)dmg*=0.4;const s=att.side!=null?att.side:1-T.side;
   if(SIEGE&&(RANGED[att.type]||raw)&&behindWall(T))dmg*=0.7;
-  const tm=TAC.on?tacHit(T,att,raw,s):1;
+  const tm=TAC.on?tacHit(T,att,raw,s):1,hp0=T.hp;
   T.hp-=dmg*tm*(raw?1:TAC.on?tacAtk(att,T,s):MULT[att.type][T.type]*(0.75+0.5*morale[s])*ORD[orders[s]].dmg)*ORD[TAC.on?tacOrdOf(T):orders[T.side]].def*R(0.7,1.2)*(s===1&&NET.ctl[1]==='ai'&&!TAC.on?DIFF.eDmg:1)*fMul(s,T.side,raw,att.type);
   spawn({x:T.x,y:Hb(T.x,T.z)+0.7,z:T.z+0.1,tex:T_SPARK,w:0.35,h:0.35,life:0.12});
+  if(T.hp<=0&&raw&&hp0>0&&Math.random()<relFx(active[T.side],'spellSurvive'))T.hp=hp0;/* Ward of Ash: a soldier shrugs off a killing spell */
   if(T.hp<=0)kill(T,att.x,att.z,att.type==='cav'?5:3,att.type==='cav'?4:1.5);
   sfx('clang');
 }
@@ -2783,7 +3160,7 @@ function castSpell(side,tgt){if(side===0)DE4LOG.mark('castSpell '+(active[0]&&ac
   morale[side]=clamp(morale[side]+0.08,0,1);morale[1-side]=clamp(morale[1-side]-0.05,0,1);
   spawn({x:g.x,y:Hb(g.x,g.z)+1.4,z:g.z+0.3,tex:T_RUNE,w:3.4,h:3.4,life:1.5,grow:0.6,vy:0.8,blink:true});
   for(let i=0;i<14;i++)spawn({x:g.x+R(-1,1),y:Hb(g.x,g.z)+R(0,2),z:g.z+R(-0.5,0.5),vy:R(3,7),vz:R(0,2),tex:T_SPARK,w:0.4,h:0.4,life:R(0.6,1.2),blink:true});
-  const pw=(1+0.06*((g.rec.lvl||1)-1))*(g.rec.relic==='storm'?1.25:g.rec.relic==='wyrm'?1.2:1)*K,V=1-side;let cx,cz;if(tgt){cx=tgt.x;cz=tgt.z;}else{const c=phase==='pursuit'?fg[V]:densest(alive[V])||fg[V];cx=c.x;cz=c.z;}
+  const pw=(1+0.06*((g.rec.lvl||1)-1))*(1+relFx(g.rec,'spPct'))*K,V=1-side;let cx,cz;if(tgt){cx=tgt.x;cz=tgt.z;}else{const c=phase==='pursuit'?fg[V]:densest(alive[V])||fg[V];cx=c.x;cz=c.z;}
   const cl=(x,z)=>[clamp(x,-FW/2+1,FW/2-1),clamp(z,-FD/2+1.5,FD/2-1.5)];
   if(sp==='starfall'||sp==='ashrain'){const chase=phase==='pursuit'&&!tgt;for(let i=0;i<Math.round(12*pw);i++)schedule(0.55+i*(sup?0.11:0.18),()=>{const eg=fg[V],bx=chase&&eg.rec&&!eg.captured?eg.x+eg.x*0.04:cx,bz=chase&&eg.rec&&!eg.captured?eg.z:cz,sp2=chase?3:7;const[x,z]=cl(bx+R(-sp2,sp2),bz+R(-sp2,sp2));dropMeteor(x,z,V);});}
   else if((sp==='thunder'||sp==='volley')&&side===1&&NET.on&&NET.ctl[1]==='remote'){const vol=sp==='volley',n=Math.round((vol?7:8)*pw);Object.assign(storm1,{kind:sp,on:true,left:n,tot:n,t:sup?16:10,gap:0.35});if(tgt)schedule(0.35,()=>{storm1.gap=0;stormStrikeS(1,cx,cz);});}
@@ -2917,7 +3294,7 @@ function sprint(g,auto){if(!auto&&g.side===0&&netIn('sprint',{}))return false;if
 function staTick(g,dt){if(g.burst>0){g.burst-=dt;g.sta=Math.max(0,g.sta-STA.drain*dt);if(g.sta<=0)g.burst=0;
     if(Math.random()<dt*14)spawn({x:g.x+(g.side?0.6:-0.6)*(phase==='pursuit'&&pursuit&&pursuit.L===g.side?-1:1),y:Hb(g.x,g.z)+0.3,z:g.z+R(-0.3,0.3),frames:SMOKE,w:0.8,h:0.8,life:0.5,grow:0.9,vy:0.5});
     return STA.mult;}
-  g.sta=Math.min(1,g.sta+STA.regen*dt*(g.rec&&g.rec.relic==='swift'?1.6:1));return 1;}
+  g.sta=Math.min(1,g.sta+STA.regen*dt*(1+relFx(g.rec,'staRegen')));return 1;}
 function nearestFoe(g){let bd=1e9;for(const u of alive[1-g.side]){if(u.state!=='alive')continue;const d=Math.abs(u.x-g.x)+Math.abs(u.z-g.z);if(d<bd)bd=d;}return bd;}
 function startDuel(){DE4LOG.trace(6000);DE4LOG.mark("startDuel");
   if(phase!=='fight')return;
@@ -2955,11 +3332,11 @@ function enemyPick(){
   if(active[1].hp<active[1].d.hp*0.3)w.guard+=0.15;
   const tot=w.strike+w.guard+w.power;let r=Math.random()*tot;for(const k of['strike','guard','power']){r-=w[k];if(r<=0)return k;}return'strike';
 }
-function beginRound(){duel.round=(duel.round||0)+1;if(duel.round===1)duel.mom=[0,0];if(duel.round===8)showBanner('Sudden death!',true);duel.win=Math.max(1.8,DIFF.duelWin*0.6)+(relOf(0)==='gauntlet'?1:0);duel.stage='choose';duel.t=0;duel.pick=null;duel.reveal=null;duel.eLocked=false;duel.toldFx=false;if(NET.on&&NET.ctl[1]!=='ai'){duel.epick=null;duel.tell=false;duel.elock=1e9;}else{duel.epick=enemyPick();duel.tell=duel.epick==='power'&&Math.random()<DIFF.tell;duel.elock=duel.win*R(0.3,0.75);}if(duel.round===1)showBanner('Fight!');duel.pickT=0;hudAcc=1;}
+function beginRound(){duel.round=(duel.round||0)+1;if(duel.round===1)duel.mom=[0,0];if(duel.round===8)showBanner('Sudden death!',true);duel.win=Math.max(1.8,DIFF.duelWin*0.6)+relFx(active[0],'duelTime');duel.stage='choose';duel.t=0;duel.pick=null;duel.reveal=null;duel.eLocked=false;duel.toldFx=false;if(NET.on&&NET.ctl[1]!=='ai'){duel.epick=null;duel.tell=false;duel.elock=1e9;}else{duel.epick=enemyPick();duel.tell=duel.epick==='power'&&Math.random()<DIFF.tell;duel.elock=duel.win*R(0.3,0.75);}if(duel.round===1)showBanner('Fight!');duel.pickT=0;hudAcc=1;}
 function duelPick(a){if(phase!=='duel'||duel.stage!=='choose'||duel.pick)return;if(netIn('duel',{p:a})){if(GUEST()&&NET.bs>=0){duel.pick=a;sfx('lock');hudAcc=1;}return;}duel.pick=a;duel.pickT=duel.t;if(!duel.eLocked)duel.elock=Math.min(duel.elock,duel.t+0.35);sfx('lock');hudAcc=1;}
 function applyClash(){stopHit(0.1);buzz(0.6,120);
   const A=active[0],B=active[1],p=duel.pick||'strike',e=duel.epick;duel.lastP=p;duel.reveal={p,e};
-  const bA=Math.max(2,A.d.atk*R(0.85,1.15)-B.d.def*0.25)*(A.relic==='sunsteel'?1.25:1),bB=Math.max(2,B.d.atk*R(0.85,1.15)-A.d.def*0.25)*(B.relic==='sunsteel'?1.25:1);
+  const bA=Math.max(2,A.d.atk*R(0.85,1.15)-B.d.def*0.25)*(1+relFx(A,'duelDmg')),bB=Math.max(2,B.d.atk*R(0.85,1.15)-A.d.def*0.25)*(1+relFx(B,'duelDmg'));
   let dA=0,dB=0,txt='';
   const key=p+'-'+e;
   if(key==='strike-strike'){dA=bB*0.8;dB=bA*0.8;txt='Blades clash';}
@@ -3111,7 +3488,7 @@ function randArmy(s){const K=GENDEFS.map(d=>d.key).filter(k=>!skSel[1-s].include
 function startSkirm(watch){if(!skSel[0].length||!skSel[1].length)return;if(watch!==true)simOff();const lv=+$('skLvl').value,rel=$('skRel').checked;
   SK={cond:$('skCond').value,map:$('skMap').value,lvl:lv,rel,siege:$('skSiege').value,ratio:+$('skRatio').value||1};launchSkirm();}
 function launchSkirm(){const P=skSel[0].map(k=>skRec(GENDEFS.find(d=>d.key===k),0,SK.lvl)),E=skSel[1].map(k=>skRec(GENDEFS.find(d=>d.key===k),1,SK.lvl));
-  if(SK.rel){for(const r of P.concat(E))if(Math.random()<0.6)giveRelic(r,RELK[(Math.random()*RELK.length)|0]);}
+  if(SK.rel){const B=REL_LIST.filter(R=>R.impl&&R.src!=='dragon');for(const r of P.concat(E))if(Math.random()<0.6){const R=B[(Math.random()*B.length)|0];relWear(r,R.id);}}
   if(SK.ratio>1)for(const r of P)r.troops=Math.max(10,Math.round(r.troops/SK.ratio));
   const eNat=E[0].nat;pendingBattle={ctx:{kind:'skirmish'},p:P,e:E,eNat};sidePal[1]=NATIONS[eNat].pal;
   mapChoice=SK.map==='random'?'random':SK.map;$('skirm').hidden=true;$('title').hidden=true;$('endp').hidden=true;
@@ -3219,7 +3596,7 @@ function renderSelect(){
   it.forEach((x,i)=>{const r=x.r,b=document.createElement('button');b.type='button';
     if(x.k==='sur'){const armed=performance.now()<surArm;b.className='gcard cap sur'+(i===selIdx?' on':'');b.innerHTML=`<span class="gn">${i+1}. ⚐ ${surLabel()}</span><span class="gt">${armed?'Click again to confirm':'Ends the battle as a defeat'}</span><span class="gh">${surBlurb()}</span>`;}
     else if(x.k==='gen'){const m=e?matchup(r.d.troop,e.d.troop):'';b.className='gcard'+(i===selIdx?' on':'');
-      b.innerHTML=`<img src="${portrait(r.d.key)}" alt=""><span class="gn">${i+1}. ${r.d.short}</span><span class="gt">${rankOf(r.lvl||1)} Lv ${r.lvl||1} · ${TROOP[r.d.troop]} · ${r.troops}</span><span class="gh">${r.relic?`<b class="relic">${RELICS[r.relic].n}</b> · `:""}HP ${Math.ceil(r.hp)}/${r.d.hp} · ${SPELL[r.d.spell]} ×${(MPPROF[r.d.troop]||MPPROF.inf).max}</span>${m?`<span class="gm ${m.toLowerCase()}">${m} vs ${e.d.short}</span>`:''}`;}
+      b.innerHTML=`<img src="${portrait(r.d.key)}" alt=""><span class="gn">${i+1}. ${r.d.short}</span><span class="gt">${rankOf(r.lvl||1)} Lv ${r.lvl||1} · ${TROOP[r.d.troop]} · ${r.troops}</span><span class="gh">${relEq(r).length?`<b class="relic">${relLabel(r)}</b> · `:""}HP ${Math.ceil(r.hp)}/${r.d.hp} · ${SPELL[r.d.spell]} ×${(MPPROF[r.d.troop]||MPPROF.inf).max}</span>${m?`<span class="gm ${m.toLowerCase()}">${m} vs ${e.d.short}</span>`:''}`;}
     else{const tried=r.tried===round;b.className='gcard cap'+(i===selIdx?' on':'');b.disabled=tried;
       b.innerHTML=`<img src="${portrait(r.d.key)}" alt=""><span class="gn">${i+1}. ${r.d.short}</span><span class="gt">Prisoner · ${TROOP[r.d.troop]}</span><span class="gh">${tried?'Refused you this round':'Persuade to join · ${Math.round(DIFF.persuade*100)}%'}</span><span class="gm even">Joins with ${Math.round((r.troopsMax||NPS)*0.6)} troops</span>`;}
     b.addEventListener('click',()=>selAct(x));box.appendChild(b);});
@@ -3316,10 +3693,10 @@ function endBattle(win,why){const bN=pendingBattle&&pendingBattle.ctx&&pendingBa
      const v0=g.sn?g.sn.lvl+Math.min(0.999,g.sn.xp/xpNeed(g.sn.lvl)):r.lvl+Math.min(0.999,r.xp/xpNeed(r.lvl)),v1=r.lvl+Math.min(0.999,r.xp/xpNeed(r.lvl));
      return{r,tag,cls,v0,v1,gain:g.sn?Math.round(xpTot(r.lvl,r.xp)-xpTot(g.sn.lvl,g.sn.xp)):0,lv0:g.sn?g.sn.lvl:r.lvl,shownLv:g.sn?g.sn.lvl:r.lvl};});
    for(const x of rows)if(x.r.lvl>x.lv0)spoils.push(['big',x.r.d.short+' is now '+rankOf(x.r.lvl)+' · leads '+x.r.troopsMax+' troops']);
-   if(BOSS.slain&&!SK){const r=rows.find(x=>!x.r.relic&&!x.tag);if(r){giveRelic(r.r,'wyrm');spoils.push(['big','Wyrmheart claimed → '+r.r.d.short+' ('+relDesc('wyrm')+')']);}else{CAMP.vault.push('wyrm');spoils.push(['big','Wyrmheart claimed (stored in the vault)']);}}
+   if(BOSS.slain&&!SK){const g=relCanGain(pN0,'wyrmheart','dragon')?relGive(pN0,'wyrmheart','dragon'):null;spoils.push(['big',g&&g.id?'Wyrmheart claimed: it goes to the vault ('+REL.wyrmheart.d+')':'The Wyrmheart is already held: the dragon\'s hoard pays '+(RCFG.sell.L)+' gold instead']);if(!(g&&g.id))addGold(pN0,RCFG.sell.L);}
    if(BOSS.slain)spoils.push(['big','The Ashen Wyrm is slain!']);
-   if(win&&!SK&&Math.random()<(why==='tyrant'?1:0.55)){const k=RELK[(Math.random()*RELK.length)|0],cand=rows.filter(x=>x.r.alive!==false&&!x.r.relic&&!x.tag).sort((a,b)=>b.gain-a.gain)[0];
-     if(cand){giveRelic(cand.r,k);spoils.push(['big','Relic found: '+RELICS[k].n+' → '+cand.r.d.short+' ('+relDesc(k)+')']);}else{CAMP.vault=(CAMP.vault||[]);CAMP.vault.push(k);spoils.push(['big','Relic found: '+RELICS[k].n+' (stored in the vault)']);}}
+   if(!SK&&bN){/* relic rewards: the winner rolls on its rank's table, scaled by how strong the beaten army was */const st=(pendingBattle&&pendingBattle.str)||[1,1],wNat=win?bN[0]:bN[1],ratio=win?st[1]/Math.max(1,st[0]):st[0]/Math.max(1,st[1]);
+     const eRank=!win?(Lo/Math.max(1,K)>=2.5?'S':Lo/Math.max(1,K)>=1.5?'A':Lo/Math.max(1,K)>=0.9?'B':'C'):null,t=relBattleReward(wNat,win?grade:eRank,ratio,'battle');if(t&&win)spoils.push(['big',t+'.']);else if(t&&!win)DE4LOG.info('enemy relic reward: '+t);}
    RES={t:0,T:4.2,win,K,Lo,R:[...BST.rounds],grade,rows,spoils,stamped:false,spoiled:0,lastBlip:0,where,eName,why};}
   if(CAMP.over&&!SK&&RES){RES.spoils.unshift([CAMP.won?'big':'bad',CAMP.won?'The war is won! Every castle will fly the banner of Aldmere.':'Aldmere has fallen.']);DE4LOG.info('campaign over: '+(CAMP.won?'won':'lost')+' age '+AGE);}
   if(HOSTMP())netSendResults();
@@ -3447,7 +3824,7 @@ function simBoardTick(){const show=SIM&&(state==='battle'||state==='end'||state=
    in localStorage; "AI report" on the title screen (or Report while watching) shows them so they can be copied and sent back for tuning. */
 const REP={b:null,r:null,last:{},smpT:0,KEY:'de4-reports'};
 const repT=()=>(engT||0).toFixed(1);
-function repGen(r){if(!r)return'-';const sk=TAC.on?' ':'';return r.d.short+' ('+TROOP[r.d.troop]+', '+SPELL[r.d.spell]+', Lv '+(r.lvl||1)+', '+r.troops+' troops, HP '+Math.ceil(r.hp)+'/'+r.d.hp+(r.relic?', '+RELICS[r.relic].n:'')+', '+gpLabel(r)+(isRuler(r)?', ruler':'')+')';}
+function repGen(r){if(!r)return'-';const sk=TAC.on?' ':'';return r.d.short+' ('+TROOP[r.d.troop]+', '+SPELL[r.d.spell]+', Lv '+(r.lvl||1)+', '+r.troops+' troops, HP '+Math.ceil(r.hp)+'/'+r.d.hp+(relEq(r).length?', '+relLabel(r):'')+', '+gpLabel(r)+(isRuler(r)?', ruler':'')+')';}
 function repBegin(){const ctx=pendingBattle&&pendingBattle.ctx;REP.b={at:new Date().toISOString().slice(0,16).replace('T',' '),mode:SIM?'WATCH (AI vs AI)':ctx&&ctx.kind==='skirmish'?'Skirmish':'Campaign',
   diff:diffKey,skill:[TAC.on&&SIM?(tacSkill(0).name||diffKey):'player',TAC.on?(tacSkill(1).name||diffKey):diffKey],map:BIO.name,siege:SIEGE&&SIEGE.hp>0?(SIEGE.def===0?'left defends the castle':'right defends the castle'):'none',
   armies:[roster[0].map(repGen),roster[1].map(repGen)],rounds:[],res:null};}
@@ -3534,7 +3911,7 @@ function updateHud(dt){
     $('objLbl').textContent='BERSERK '+(berserk[0]>=BZMAX?'READY: NEXT SPELL FREE ×2':Math.round(berserk[0]/BZMAX*100)+'%')+' · '+(ecl[0]>0?'YOUR ECLIPSE '+Math.ceil(ecl[0])+' · ':'')+(ecl[1]>0?'ECLIPSE '+Math.ceil(ecl[1])+' · ':'')+(SIEGE?(SIEGE.hp>0?'GATE '+Math.ceil(SIEGE.hp/SIEGE.max*100)+'% · ':'GATE BROKEN · '):'')+(pups.length?pups.length+' POWER-UP'+(pups.length>1?'S':''):'')+(fury[0]>0?' · BERSERK '+Math.ceil(fury[0]):'')+(tcloud[0].t>0?' · STORM '+Math.ceil(tcloud[0].t):'')+(MOD!=='none'?' · '+MODN[MOD].toUpperCase():'');
     {const qb=$('squadBtn');qb.disabled=phase!=='fight'||squadCD>0;qb.textContent=squadAim?'Click a spot':'G Send squad'+(squadCD>0?' '+Math.ceil(squadCD):'');}
     {const ab=$('abilBtn'),A=abil[0],AB=ABIL[active[0].d.troop];ab.textContent='R '+AB.n+(A.t>0?' ON':A.cd>0?' '+Math.ceil(A.cd):'');ab.disabled=phase!=='fight'||A.cd>0;ab.classList.toggle('ready',phase==='fight'&&A.cd<=0);}
-    {const rb=$('relicBtn'),k=relKey(0),Q=rel[0];rb.hidden=!k;if(k){rb.textContent='T '+RELP[k][0]+(Q.t>0?' ON':Q.used?' (used)':'');rb.title=RELICS[k].n+': '+RELP[k][1]+'. Once per round.';rb.disabled=phase!=='fight'||Q.used;rb.classList.toggle('ready',phase==='fight'&&!Q.used);}}
+    {const rb=$('relicBtn'),k=relKey(0),Q=rel[0];rb.hidden=!k;if(k&&REL[k]){rb.textContent='T '+REL[k].n+(REL[k].impl?(Q.used?' (used)':''):' (later)');rb.title=REL[k].n+': '+REL[k].d+' Once per battle.';}}
     const sp=$('spell'),ready=(phase==='pursuit'&&pursuit&&pursuit.L===0&&fg[0].sta>=STA.min&&fg[0].burst<=0)||storm.on||(mp[0]>=spellCost(0)&&spellCD[0]<=0&&castPhase(0)&&state==='battle');sp.disabled=!ready;sp.classList.toggle('ready',ready);
     sp.textContent=phase==='pursuit'&&pursuit&&pursuit.L===0?'Space Sprint · '+Math.round(fg[0].sta*100)+'%':storm.on?'Click or hold to '+(storm.kind==='volley'?'loose · '+storm.left+' volleys · ':'strike · '+storm.left+' bolts · ')+Math.ceil(storm.t)+'s':aim.mode?'Click the field · Esc':'Space '+SPELL[active[0].d.spell]+' ×'+Math.floor(mp[0]);
     if(chal)$('chalTime').style.width=(100*chal.t/chal.max)+'%';
@@ -3608,7 +3985,7 @@ function drawVrHudInner(){
     else if(state==='end'){line(SIM?(RES&&RES.live&&RES.t<RES.T?'Trigger: skip · panel: Rematch, Report, Exit':'Trigger: leave · panel: Rematch, Report, Exit'):RES&&RES.live&&RES.t<RES.T?'Trigger: skip':'Trigger: return to the war table',110,'#f0c055');if(RES)line('Rank '+(RES.stamped?RES.grade:'?')+' · slain '+RES.K+' · lost '+RES.Lo,140,'#a99fb8','16px');}
     else if(phase==='pursuit'&&pursuit){const g=fg[pursuit.L];line(pursuit.L===0?'FLEE! L STICK STEER · A SPRINT · R TRIG MAGIC':'RUN HIM DOWN! AIM + R TRIG: MAGIC',96,'#f0c055');x.fillStyle='#2a2238';x.fillRect(24,130,400,12);x.fillStyle=g.burst>0?'#fff3a0':'#ffb347';x.fillRect(24,130,400*(g.sta||0),12);line('STAMINA '+Math.round((g.sta||0)*100)+'%',150,'#a99fb8','16px');}
     else{if(bossActive()){x.fillStyle='#2a0e0e';x.fillRect(470,20,270,12);x.fillStyle='#e8401a';x.fillRect(470,20,270*BOSS.hp/BOSS.max,12);x.font='700 14px Silkscreen, monospace';x.fillStyle='#ff7a4a';x.fillText('ASHEN WYRM',470,38);}
-      line('ORDER: '+orders[0].toUpperCase()+' · '+FNAME[form[0]].toUpperCase()+' · MORALE '+Math.round(morale[0]*100),96);line((relKey(0)?'R-STICK: '+RELP[relKey(0)][0].toUpperCase()+(rel[0].t>0?' ON':rel[0].used?' USED':' READY'):'R-STICK: NO RELIC')+' · Y FORM · L-STICK: '+ABIL[A.d.troop].n.toUpperCase()+(abil[0].t>0?' ON':abil[0].cd>0?' '+Math.ceil(abil[0].cd):' READY')+(pups.length?' · '+pups.length+' POWER-UPS':''),190,abil[0].cd<=0?'#9ab8ff':'#857aa0','15px');
+      line('ORDER: '+orders[0].toUpperCase()+' · '+FNAME[form[0]].toUpperCase()+' · MORALE '+Math.round(morale[0]*100),96);line((relKey(0)&&REL[relKey(0)]?'R-STICK: '+REL[relKey(0)].n.toUpperCase()+(!REL[relKey(0)].impl?' (LATER)':rel[0].used?' USED':' READY'):'R-STICK: NO ACTIVE RELIC')+' · Y FORM · L-STICK: '+ABIL[A.d.troop].n.toUpperCase()+(abil[0].t>0?' ON':abil[0].cd>0?' '+Math.ceil(abil[0].cd):' READY')+(pups.length?' · '+pups.length+' POWER-UPS':''),190,abil[0].cd<=0?'#9ab8ff':'#857aa0','15px');
       line(storm.on?(storm.kind==='volley'?'VOLLEYS: HOLD R TRIG · ':'STORM: HOLD R TRIG · ')+storm.left+' LEFT · '+Math.ceil(storm.t)+'s':mp[0]>=spellCost(0)?'AIM + R TRIG: '+SPELL[A.d.spell].toUpperCase()+(spellCost(0)?' x'+Math.floor(mp[0]/spellCost(0)):' FREE'):'R trig charge · L trig next order',128,storm.on||mp[0]>=spellCost(0)?'#f0c055':'#857aa0');
       line(withdrawArm>0?'Press X again to withdraw':'A squad/gate · hold A '+(seekDuel[0]?'stop seeking':'duel')+' · X withdraw',160,withdrawArm>0?'#ffb09a':'#857aa0');}
   }
@@ -3674,7 +4051,7 @@ function vrPointAct(){if(SIM&&(state==='battle'||state==='end'))return;if(!aim.v
 function xrSelect(hand){DE4LOG.trace(6000);DE4LOG.mark('trigger '+hand+' '+state+'/'+phase+(storm.on?' storm':'')+' mp'+(mp[0]||0).toFixed(1));audioInit();if(SIM&&(state==='battle'||state==='end'||state==='transition')){if(simHover>=0){simBtn(simHover);return;}if(state!=='end')return;}/* on the results screen a trigger anywhere else works as usual: skip the tally, then leave */
   if(TUT.open){tutGo(hand==='left'?-1:1);return;}
   if(storyVR&&storyVR!=='sticky'){closeStoryBoard();return;}
-  if(state==='title'){if(hand==='left'){const K=Object.keys(DIFFS);setDiff(K[(K.indexOf(diffKey)+1)%K.length]);drawVrHud();}else startGame();}else if(state==='kingdom'){if(CAMP.over){if(!CAMP.won&&hand!=='left'&&performance.now()-(CAMP.endAt||0)>2500){closeStoryBoard();fightAgain();}return;}if(hand==='left'){if(openOffer())actWait();else togglePause();}else if(shopHover>=0){const it=shopRows[shopHover];if(it&&it.ok)actBuy(it.k,it.arg);else sfx('blip',200);shopHash='';}else if(castHover>=0)castToggle(castHover);else campClick(vrHover);drawVrHud();}
+  if(state==='title'){if(hand==='left'){const K=Object.keys(DIFFS);setDiff(K[(K.indexOf(diffKey)+1)%K.length]);drawVrHud();}else startGame();}else if(state==='kingdom'){if(CAMP.over){if(!CAMP.won&&hand!=='left'&&performance.now()-(CAMP.endAt||0)>2500){closeStoryBoard();fightAgain();}return;}if(hand==='left'){if(openOffer())actWait();else togglePause();}else if(shopHover>=0){const it=shopRows[shopHover];if(it&&it.ok)actBuy(it.k,it.arg);else sfx('blip',200);shopHash='';}else if(eqHover)eqVrPick();else if(castHover>=0){if(castEqHov&&castRows[castHover])eqOpen(castRows[castHover]);else castToggle(castHover);}else if(EQ.open&&eqBoard&&eqBoard.visible)sfx('blip',200);/* the equipment board is open: a stray trigger must not order armies about */else campClick(vrHover);drawVrHud();}
   else if(state==='battle'){
     if(phase==='taunt'){endTaunt();return;}
     if(phase==='plan'){if(planMine()){if(hand==='left')planHover(PLN.idx+1);else planAct(PLN.idx);drawVrHud();}return;}
@@ -3792,12 +4169,12 @@ async function setupVR(){
 }
 setupVR();
 
-let vrHover=null;
+let vrHover=null;const W_EQX=1024-210;
 function vrAim(now){
   let rc=null;for(const c of ctrls){c.userData.laser.visible=false;if((c.userData.hand||'right')==='right')rc=c;}
   hoverRing.visible=false;
   if(state==='kingdom'&&rc){world.updateMatrixWorld(true);rc.updateMatrixWorld(true);const o=new THREE.Vector3().setFromMatrixPosition(rc.matrixWorld),d=new THREE.Vector3(0,0,-1).transformDirection(rc.matrixWorld);
-    ray.set(o,d);castHover=-1;{const was=shopHover;shopHover=-1;if(shopBoard&&shopBoard.visible){const sh=ray.intersectObject(shopBoard,false)[0];if(sh&&sh.uv){const py=(1-sh.uv.y)*512,row=Math.floor((py-80)/64);if(row>=0&&row<shopRows.length)shopHover=row;const L0=rc.userData.laser;L0.visible=true;L0.scale.z=sh.distance;L0.material.color.set(0xf0c055);vrHover=null;hoverRing.visible=false;updateShopBoard();return;}}if(was!==shopHover)shopHash='';}if(castBoard&&castBoard.visible){const bh=ray.intersectObject(castBoard,false)[0];if(bh&&bh.uv){const py=(1-bh.uv.y)*640,row=Math.floor((py-106)/58);if(row>=0&&row<castRows.length)castHover=row;const L0=rc.userData.laser;L0.visible=true;L0.scale.z=bh.distance;L0.material.color.set(0xf0c055);vrHover=null;hoverRing.visible=false;updateCastBoard();return;}}
+    ray.set(o,d);castHover=-1;if(eqBoard&&eqBoard.visible){const eh=ray.intersectObject(eqBoard,false)[0];if(eh&&eh.uv){eqVrHit(eh.uv);const L0=rc.userData.laser;L0.visible=true;L0.scale.z=eh.distance;L0.material.color.set(0xf0c055);vrHover=null;hoverRing.visible=false;return;}if(eqHover){eqHover=null;eqBoardDraw();}}{const was=shopHover;shopHover=-1;if(shopBoard&&shopBoard.visible){const sh=ray.intersectObject(shopBoard,false)[0];if(sh&&sh.uv){const py=(1-sh.uv.y)*512,row=Math.floor((py-80)/64);if(row>=0&&row<shopRows.length)shopHover=row;const L0=rc.userData.laser;L0.visible=true;L0.scale.z=sh.distance;L0.material.color.set(0xf0c055);vrHover=null;hoverRing.visible=false;updateShopBoard();return;}}if(was!==shopHover)shopHash='';}if(castBoard&&castBoard.visible){const bh=ray.intersectObject(castBoard,false)[0];if(bh&&bh.uv){const py=(1-bh.uv.y)*640,row=Math.floor((py-106)/58);castEqHov=bh.uv.x*1024>W_EQX;if(row>=0&&row<castRows.length)castHover=row;const L0=rc.userData.laser;L0.visible=true;L0.scale.z=bh.distance;L0.material.color.set(0xf0c055);vrHover=null;hoverRing.visible=false;updateCastBoard();return;}}
     const h=pickFirst(ray.intersectObjects(pickables,false));vrHover=h?h.object:null;const L=rc.userData.laser;L.visible=true;L.scale.z=h?h.distance:3;L.material.color.set(CAMP.target?0xf0c055:0xd8d0e8);
     if(vrHover){hoverRing.visible=true;hoverRing.position.copy(vrHover.position);hoverRing.position.y+=0.12;}return;}
   if(SIM&&rc&&(state==='battle'||state==='end'||state==='transition')){reticle.visible=false;aim.valid=false;const was=simHover;simHover=-1;const L=rc.userData.laser;L.visible=true;L.scale.z=4;L.material.color.set(0x7a6f98);
@@ -4076,7 +4453,7 @@ function dunTry(seed,att,opt){const FL=opt.floor||0,LAST=opt.last!==false;
   ent(FL?'up':'portal',M[0],take(M[0],[M[0].tx-3,M[0].ty-3]),FL?{}:{exit:1});
   ent('key',K,take(K));
   if(C)ent('chest',C,take(C),{gold:gold(25+diff*12)});else ent('chest',K,take(K),{gold:gold(25+diff*12)});
-  for(const n of nodes)if(n.role==='vault')ent('chest',n,take(n),{gold:gold((multi?90:60)+diff*20),vault:1});
+  for(const n of nodes)if(n.role==='vault')ent('chest',n,take(n),{gold:gold((multi?90:60)+diff*20),vault:1,rr:relHiddenRoll(rng,diff)});/* a hidden vault may hold a relic: its rarity is fixed with the map, the relic itself is chosen when opened */
   const S=M[L-1];if(LAST)ent('altar',S,take(S,[S.tx,S.ty-3])||[S.tx+2,S.ty-2],{gold:gold(80+diff*30)});else ent('down',S,take(S,[S.tx+3,S.ty-3]));
   for(const g of D.gates){const nn=nodes[g.near],fn=nodes[g.far];
     ent('sign',nn,take(nn,[g.x,g.y]),{gate:g.id,txt:gateClue(g.k)});
@@ -4701,11 +5078,13 @@ function dunPlates(){for(const g of DUN.D.gates){if(g.k!=='plates'||DUN.st.solve
 function dunTakeKey(o,side){const e=o.e;if(DUN.st.open[e.id])return;DUN.st.open[e.id]=1;if(o.sp){dunG.remove(o.sp);o.sp=null;}for(let i=0;i<10;i++)dunFx(o.x,0.6,o.z,{col:0xffe39a,s:0.4,life:0.7,vx:R(-1,1),vy:R(1,3),vz:R(-1,1)});
   if(side===0){DUN.st.keys++;sfx('lvlup');showBanner('You found a key. Bring it to the locked door');}else{DUN.rk=(DUN.rk||0)+1;if(dRoomOf(dAct().x,dAct().z)===dRoomOf(o.x,o.z))showBanner(NATIONS[DUN.rivNat].name+' takes the key!',true);}}
 function dunOpenChest(o,side){const e=o.e;if(DUN.st.open[e.id])return;DUN.st.open[e.id]=1;const v=e.gold||20;if(o.sp)o.sp.material=dunEMat('chestO').m;for(let i=0;i<10;i++)dunFx(o.x,0.6,o.z,{col:0xf0c055,s:0.4,life:0.8,vx:R(-1,1),vy:R(1,3),vz:R(-1,1)});
-  if(side===0){if(!DUN.sk)addGold(NET.me,v);DUN.gold+=v;DUN.found=(DUN.found||[]).concat(v+' gold');sfx('lvlup');showBanner(`Treasure! ${v} gold`);}
+  const rw=!DUN.sk&&e.rr?relHiddenReward(side===0?NET.me:DUN.rivNat,e.rr):null,rt=rw&&rw.id?' and the '+relN(rw.id)+' ('+RARN[REL[rw.id].rar]+')':rw&&rw.gold?' and '+rw.gold+' gold more':'';
+  if(side===0){if(!DUN.sk)addGold(NET.me,v);DUN.gold+=v;DUN.found=(DUN.found||[]).concat(v+' gold'+rt);sfx('lvlup');showBanner(`Treasure! ${v} gold${rt}`);if(rw&&rw.id)clog('A hidden vault in '+DUN.D.name+' held the '+relN(rw.id)+'. It goes to your vault.');}
   else{if(!DUN.sk)addGold(DUN.rivNat,v);if(DUN.R.riv)DUN.R.riv.gold=(DUN.R.riv.gold||0)+v;if(dRoomOf(dAct().x,dAct().z)===dRoomOf(o.x,o.z))showBanner(NATIONS[DUN.rivNat].name+' loots the chest!',true);}}
 function dunClaimAltar(o,side,asked){const e=o.e,S=DUN.D.encs.find(c=>c.boss);if(S&&!DUN.st.dead[S.id]){if(asked)showBanner('The guardians still stand',true);return;}
   if(DUN.st.cleared){if(asked)showBanner(DUN.st.cleared===1?'The altar is bare':'The altar is bare: '+NATIONS[DUN.st.cleared].name+' got here first');return;}const v=e.gold||100;
-  if(side===0){DUN.st.cleared=1;if(!DUN.sk){addGold(NET.me,v);clog(`Your expedition claims the sanctum of ${DUN.D.name}.`);}DUN.gold+=v;DUN.found=(DUN.found||[]).concat(v+' gold (sanctum)');sfx('fanfare');showBanner(`Sanctum claimed: ${v} gold. Return to the stairs to leave.`);}
+  const bw=!DUN.sk?relBossReward(side===0?NET.me:DUN.rivNat,DUN.D.diff||1):null,bt=bw&&bw.id?' and the '+relN(bw.id)+' ('+RARN[REL[bw.id].rar]+')':bw&&bw.gold?' and '+bw.gold+' gold':'';
+  if(side===0){DUN.st.cleared=1;if(!DUN.sk){addGold(NET.me,v);clog(`Your expedition claims the sanctum of ${DUN.D.name}${bt}.`);}DUN.gold+=v;DUN.found=(DUN.found||[]).concat(v+' gold (sanctum)'+bt);sfx('fanfare');showBanner(`Sanctum claimed: ${v} gold${bt}. Return to the stairs to leave.`);}
   else{DUN.st.cleared=DUN.rivNat;if(!DUN.sk){addGold(DUN.rivNat,v);clog(`${NATIONS[DUN.rivNat].name} plunders the sanctum of ${DUN.D.name}.`);}if(DUN.R.riv)DUN.R.riv.gold=(DUN.R.riv.gold||0)+v;showBanner(NATIONS[DUN.rivNat].name+' has plundered the sanctum!',true);sfx('horn');}}
 function dunKeys(){const near=(x,z,r)=>{let side=-1;for(const g of DUN.allG)if(!g.down&&Math.hypot(g.x-x,g.z-z)<r){side=g.side;if(side===0)return 0;}for(const u of DUN.us)if(u.side!==1&&u.st==='alive'&&Math.hypot(u.x-x,u.z-z)<r){side=u.side;if(side===0)return 0;}return side;};
   for(const o of DUN.ents){const k=o.e.k;if(k==='key'&&!DUN.st.open[o.e.id]){const s=near(o.x,o.z,DT*0.8);if(s>=0)dunTakeKey(o,s);}
@@ -4964,7 +5343,7 @@ function dunRivClaim(rec,D,S){const c={x:S.x,z:S.z,n:dunSiteName(S).replace(/^th
   rec.riv={nat:n,claim:1,gens:gs.map(r=>{const b=Math.min(r.troops,D.troopCap);r.troops-=b;r.rest=Math.max(r.rest||0,1);return{gi:GENS.indexOf(r),bring:b,men:b,home:r.troops};}),floor:rec.rivFl||0,room:0,keys:0,seen:[0],wk:CAMP.week,gold:0};
   rec.claims=(rec.claims||0)+1;
   clog(`${NATIONS[n].name} marches on ${dunSiteName(S)} to claim it: ${gs.map(r=>r.d.short).join(', ')} go down into ${D.name}.`);if(state==='kingdom')showBanner(NATIONS[n].name+' moves in to claim '+dunSiteName(S),true);}
-weekEconomy=(f=>()=>{const r=f();try{dunWeek();if(DUN&&!DUN.sk){dunHud(true);showBanner('Above ground, week '+CAMP.week+' begins');}}catch(e){DE4LOG.err(e,'dunWeek');}return r;})(weekEconomy);
+weekEconomy=(f=>()=>{const r=f();try{if(!GUEST()){relStockTick();relSweep();relAIWeek();for(const g of GENS)if(g.alive)relSync(g);}}catch(e){DE4LOG.err(e,'relicWeek');}try{dunWeek();if(DUN&&!DUN.sk){dunHud(true);showBanner('Above ground, week '+CAMP.week+' begins');}}catch(e){DE4LOG.err(e,'dunWeek');}return r;})(weekEconomy);
 function dunRivLaunch(rec,D,S){S=S||dunSite();for(const n of NATS.slice().sort(()=>Math.random()-0.5)){if(isHum(n)||!natLives(n)||!hostile(n,NET.me))continue;
   const near=S?dunNatNear(S,n):CASTLES.filter(c=>c.o===n);if(!near||!near.length)continue;/* only nations holding the dungeon's castle or one next to it */
   const pool=[];for(const c of near)for(const r of garrison(c))if(canMarchGen(r)&&r.d.key!==NATIONS[n].ruler&&r.troops>=r.troopsMax*0.5)pool.push(r);if(!pool.length)continue;
@@ -4982,9 +5361,9 @@ function dunRivWeek(rec,D0){const R=rec.riv,FL=R.floor||0,D=D0.floors?D0.floors[
   for(const en of D.encs){if(st.dead[en.id]||!Rr.has(en.room))continue;const th=en.units.reduce((a,u)=>a+(u.pw||u.men),0),ratio=men()/Math.max(1,th);if(ratio<1&&ps.A<0.3&&!R.claim)continue;
     fought=true;if(ratio>=1){st.dead[en.id]=1;lose(th*0.45/ratio);R.room=en.room;}else{lose(men()*0.35);R.ret=1;}break;}
   const guarded=id=>D.encs.some(en=>en.room===id&&!st.dead[en.id]);
-  for(const e of D.ents)if(e.k==='chest'&&!st.open[e.id]&&Rr.has(e.room)&&!guarded(e.room)){st.open[e.id]=1;addGold(R.nat,e.gold||20);R.gold+=e.gold||20;R.room=e.room;}
+  for(const e of D.ents)if(e.k==='chest'&&!st.open[e.id]&&Rr.has(e.room)&&!guarded(e.room)){st.open[e.id]=1;addGold(R.nat,e.gold||20);if(e.rr)relHiddenReward(R.nat,e.rr);R.gold+=e.gold||20;R.room=e.room;}
   const S=D.nodes.find(n=>n.role==='sanctum'),boss=D.encs.find(c=>c.boss),alt=D.ents.find(e=>e.k==='altar');
-  if(S&&!st.cleared&&Rr.has(S.id)&&(!boss||st.dead[boss.id])){st.cleared=R.nat;addGold(R.nat,alt.gold||100);R.gold+=alt.gold||100;R.room=S.id;clog(`Rumour: ${NATIONS[R.nat].name} has plundered the sanctum of ${D.name}.`);}
+  if(S&&!st.cleared&&Rr.has(S.id)&&(!boss||st.dead[boss.id])){st.cleared=R.nat;addGold(R.nat,alt.gold||100);relBossReward(R.nat,D.diff||1);R.gold+=alt.gold||100;R.room=S.id;clog(`Rumour: ${NATIONS[R.nat].name} has plundered the sanctum of ${D.name}.`);}
   R.seen=[...new Set([...(R.seen||[]),...Rr])];
   {const SR=D.nodes.find(n=>n.role==='stairs');if(SR&&Rr.has(SR.id)&&!R.ret&&D0.floors&&FL<D0.nfl-1&&men()>=bring*(R.claim?0.2:0.5)){R.floor=FL+1;R.room=0;R.keys=0;R.seen=[0];R.wk=CAMP.week;return;}}
   if(R.claim&&!R.ret&&!st.cleared&&men()>=bring*0.2){/* keeps going */}else if(R.ret||men()<bring*(0.35-0.15*ps.A)||st.cleared||(!fought&&!acts&&CAMP.week-R.wk>=2)){if(R.claim&&!st.cleared)rec.rivFl=FL;for(const x of G)dunRivHome(GENS[x.gi],x.home,x.men);clog(`${NATIONS[R.nat].name}'s expedition returns from ${D.name}${R.gold?' with '+R.gold+' gold':''}.`);rec.riv=null;}}
@@ -5103,7 +5482,7 @@ function shopItems(){const S=CAMP.sel,out=[];if(!S||state!=='kingdom'||CAMP.over
     if(m)add('merc','Sellswords for '+m.d.short,'+'+(Math.min(mercCap(m),m.troops+Math.round(m.troopsMax*0.25))-m.troops)+' troops, above the usual limit',PRICE.merc,{c:c.id,g:GENS.indexOf(m)});
     const rf=pk.find(needsRefill)||Gn.filter(needsRefill).sort((a,b)=>a.troops/a.troopsMax-b.troops/b.troopsMax)[0];
     if(rf)add('refill','Reinforce '+rf.d.short,'full troops and health, ready to march now',refillCost(rf),{c:c.id,g:GENS.indexOf(rf)});
-    const M=CAMP.merch;if(M&&M.c===c.id&&!(M.to>=0))M.items.forEach((k,i)=>{const r=pk.find(x=>!x.relic)||Gn.find(x=>!x.relic);add('relic','Merchant: '+RELICS[k].n,relDesc(k)+(r?' (for '+r.d.short+')':' (to the vault)'),PRICE.relic,{c:c.id,i,g:r?GENS.indexOf(r):-1});});}
+    const M=CAMP.merch;if(M&&M.c===c.id&&!(M.to>=0)){const ST=relStock();ST.items.forEach((id,i)=>{if(!id)return;const R=REL[id],can=relCanGain(NET.me,id,'merchant');add('relic','Merchant: '+R.n+' ('+RARN[R.rar]+(R.cls==='A'?' Active':' Passive')+')',R.d+(can?' · goes to the vault':' · you already hold the limit'),RCFG.buy[R.rar],{c:c.id,i},can);});}}
   return out;}
 function buy(nat,k,arg){arg=arg||{};const g=goldOf(nat),me=nat===NET.me||NET.actor===nat,say=t=>{if(me)clog(t);};
   const pay=c=>{if(g<c){say('Not enough gold: that costs '+c+'.');return false;}addGold(nat,-c);return true;};
@@ -5114,9 +5493,7 @@ function buy(nat,k,arg){arg=arg||{};const g=goldOf(nat),me=nat===NET.me||NET.act
     if(k==='merc'){if(r.troops>=mercCap(r)||!pay(PRICE.merc))return false;r.troops=Math.min(mercCap(r),r.troops+Math.round(r.troopsMax*0.25));say('Sellswords join '+r.d.short+': '+r.troops+' troops.');}
     else{if(!needsRefill(r)||!pay(refillCost(r)))return false;r.troops=Math.max(r.troops,r.troopsMax);r.hp=r.d.hp;r.rest=0;say(r.d.short+' is reinforced and ready to march.');}
     refreshCastle(c);return true;}
-  if(k==='relic'){const M=CAMP.merch;if(!M||M.c!==c.id||M.to>=0||!M.items[arg.i]||!pay(PRICE.relic))return false;const rk=M.items.splice(arg.i,1)[0],r=GENS[arg.g];
-    if(r&&r.alive&&r.nat===nat&&r.loc===c.id&&!r.relic){giveRelic(r,rk);say(r.d.short+' buys the '+RELICS[rk].n+': '+relDesc(rk)+'.');}else{(CAMP.vault=CAMP.vault||[]).push(rk);say('The '+RELICS[rk].n+' goes to your vault.');}
-    if(!M.items.length){clog('The merchant has sold out and moves on.');merchLeave();}return true;}
+  if(k==='relic')return relBuy(nat,arg.i);
   return false;}
 function actBuy(k,arg){if(GUEST()){netAct('buy',{k,arg});sfx('lock');return;}if(buy(NET.me,k,arg))sfx('lvlup');else sfx('blip',200);shopHash='';castHash='';NET.panelH='';updateCampPanel();}
 let merchSp=null;
@@ -5144,8 +5521,8 @@ function merchTick(sdt){const M=CAMP.merch;if(!M)return;
 function merchLeave(){CAMP.merch=null;merchMark();}
 function weekEconomy(){ensureGold();ransomWeek();const aiK={squire:0.6,knight:0.85,warlord:1.1}[diffKey]||0.85;
   for(const n of NATS){const cs=CASTLES.filter(c=>c.o===n);if(cs.length)addGold(n,cs.reduce((a,c)=>a+8+(c.cap?6:0),0)*(isHum(n)?1:aiK));}
-  const M=CAMP.merch;if(!M&&CAMP.week>=3&&Math.random()<0.3){const cs=CASTLES.filter(c=>c.o!=='none');if(cs.length){const c=cs[(Math.random()*cs.length)|0],ks=Object.keys(RELICS).sort(()=>Math.random()-0.5).slice(0,2);CAMP.merch={c:c.id,to:-1,t:0,from:-1,wait:WEEK*1.2,items:ks,until:CAMP.week+6};
-      clog(`A wandering merchant arrives at ${c.n} (${NATIONS[c.o].name}) and will walk the roads for a few weeks, selling ${ks.map(k=>RELICS[k].n).join(' and ')}.`);merchMark();if(c.o===NET.me)showBanner('A merchant has come to '+c.n);}}
+  const M=CAMP.merch;if(!M&&CAMP.week>=3&&Math.random()<0.3){const cs=CASTLES.filter(c=>c.o!=='none');if(cs.length){const c=cs[(Math.random()*cs.length)|0],ST=relStock(),ks=ST.items.filter(Boolean);CAMP.merch={c:c.id,to:-1,t:0,from:-1,wait:WEEK*1.2,items:ST.items,until:CAMP.week+6};
+      clog(`A wandering merchant arrives at ${c.n} (${NATIONS[c.o].name}) and will walk the roads for a few weeks, selling ${ks.length?ks.map(k=>relN(k)).join(', '):'nothing just now'}.`);merchMark();if(c.o===NET.me)showBanner('A merchant has come to '+c.n);}}
   for(const n of NATS)if(!isHum(n)&&!(NET.dead&&NET.dead.has(n))&&CASTLES.some(c=>c.o===n))aiSpend(n);}
 /* ---------- prisoners who would not change sides: the captor either executes them or demands a ransom. If the ransom is refused (or never answered) the prisoner is executed. ---------- */
 let offerSeq=1;const OFSEEN={id:0,t:0};
@@ -5166,7 +5543,7 @@ function offerRecheck(){let re=false;for(const o of myOffers()){const w=OFWAIT.g
   for(const id of [...OFWAIT.keys()])if(!myOffers().some(o=>o.id===id))OFWAIT.delete(id);if(re){sfx('fanfare');offerPrompt();}}
 function offerText(o,plain){const r=GENS[o.g];if(!r)return'';return o.k==='fate'?`${r.d.short} of ${NATIONS[o.pay].name} refuses to serve you. Demand ${o.gold} gold for the prisoner, or execute?`+(plain?'':` (${NATIONS[o.pay].name} has ${Math.floor(goldOf(o.pay))} gold.)`):`${NATIONS[o.get].name} demands ${o.gold} gold for ${r.d.short}. Refuse and ${r.d.short} is executed`+(!plain&&goldOf(o.pay)<o.gold?` (you have ${goldOf(o.pay)}).`:'.');}
 function freeGeneral(r){const c=CASTLES.find(c=>c.o===r.nat&&c.cap)||CASTLES.find(c=>c.o===r.nat);if(!c)return false;r.alive=true;delete r.prisonerOf;delete r.scattered;delete r.capWk;r.loc=c.id;r.hp=Math.max(8,Math.round(r.d.hp*0.5));r.troops=Math.round((r.troopsMax||100)*0.25);r.rest=2;refreshCastle(c);return c;}
-function executeGeneral(r,by){r.alive=false;r.executed=true;delete r.prisonerOf;clog(`${r.d.short} of ${NATIONS[r.nat].name} is executed by ${NATIONS[by].name}.`);if(r.nat===NET.me){showBanner(r.d.short+' has been executed',true);sfx('defeat');}else if(by===NET.me)sfx('boom');}
+function executeGeneral(r,by){r.alive=false;r.executed=true;r.execBy=by;setTimeout(relSweep,0);delete r.prisonerOf;clog(`${r.d.short} of ${NATIONS[r.nat].name} is executed by ${NATIONS[by].name}.`);if(r.nat===NET.me){showBanner(r.d.short+' has been executed',true);sfx('defeat');}else if(by===NET.me)sfx('boom');}
 function payRansom(o,r){addGold(o.pay,-o.gold);addGold(o.get,o.gold);const c=freeGeneral(r);clog(`${NATIONS[o.pay].name} pays ${o.gold} gold and ${r.d.short} returns to ${c?c.n:'his people'}.`);if(o.pay===NET.me||o.get===NET.me){sfx('lvlup');showBanner(o.get===NET.me?`Ransom paid: +${o.gold} gold`:`${r.d.short} is free!`);}}
 function offerAnswer(nat,id,yes){const O=CAMP.offers||[],i=O.findIndex(o=>o.id===id);if(i<0)return false;const o=O[i],r=GENS[o.g];if(o.dec!==nat)return false;
   if(!r||r.alive||r.prisonerOf!==o.get){O.splice(i,1);updateModeUI();return false;}
@@ -5194,7 +5571,7 @@ function ransomWeek(){const O=CAMP.offers||(CAMP.offers=[]);
   offerRecheck();updateModeUI();}
 function aiSpend(n){const M=CAMP.merch;
   for(const a of CAMP.armies){if(a.nat===n)continue;const c=CASTLES[a.path[a.path.length-1]];if(c&&c.o===n&&(c.oil||0)<1&&goldOf(n)>=PRICE.oil+20&&garrison(c).length)buy(n,'oil',{c:c.id});}
-  if(M&&!(M.to>=0)&&CASTLES[M.c].o===n&&goldOf(n)>=PRICE.relic&&Math.random()<0.5){const r=garrison(CASTLES[M.c]).find(x=>!x.relic);if(r)buy(n,'relic',{c:M.c,i:0,g:GENS.indexOf(r)});}
+  if(M&&!(M.to>=0)&&CASTLES[M.c].o===n&&Math.random()<0.5){const ST=relStock(),i=ST.items.findIndex(id=>id&&relCanGain(n,id,'merchant')&&goldOf(n)>=RCFG.buy[REL[id].rar]*1.5);if(i>=0)relBuy(n,i);}
   if(goldOf(n)>=120){const r=GENS.filter(x=>x.alive&&x.nat===n&&typeof x.loc==='number'&&x.troops<x.troopsMax*0.6).sort((a,b)=>a.troops/a.troopsMax-b.troops/b.troopsMax)[0];if(r&&goldOf(n)>=refillCost(r)+40)buy(n,'refill',{c:r.loc,g:GENS.indexOf(r)});}}
 function aiGear(n,a,t){if(!a||!t||(t.o==='none'&&!garrison(t).length))return;const p={squire:0.3,knight:0.6,warlord:0.9}[diffKey]||0.6;
   if(goldOf(n)>=PRICE.ram&&Math.random()<p)buy(n,'ram',{a:a.id});if((t.fort||0)>=1&&goldOf(n)>=PRICE.lad+30&&Math.random()<p*0.6)buy(n,'lad',{a:a.id});if(diffKey==='warlord'&&goldOf(n)>=PRICE.cat+60&&Math.random()<0.5)buy(n,'cat',{a:a.id});}
@@ -5417,7 +5794,7 @@ function actDispatch(nat,gens,from,to){if(GUEST()){netAct('dispatch',{g:gens.map
 function actRedirect(a,to){if(GUEST()){netAct('redirect',{a:a.id,to});CAMP.target=false;clog('Your army changes course for '+CASTLES[to].n+'.');sfx('lock');updateCampPanel();return;}redirect(a,to);}
 function actHalt(a,v){a.halt=v;if(GUEST())netAct('halt',{a:a.id,v});}
 function actTask(c,k){c.task=k;if(GUEST())netAct('task',{c:c.id,k});}
-function actVault(c,i,r){if(GUEST()){netAct('vault',{c:c.id,i,r:GENS.indexOf(r)});return true;}return false;}
+
 const STEER=[{x:0,z:0},{x:0,z:0}];
 function steerFor(s){if(SIM&&s===0)return{x:0,z:0};if(s===0&&(!NET.on||NET.ctl[0]==='local'))return steer;if(NET.on&&NET.ctl[s]==='remote')return STEER[s];return{x:0,z:0};}
 const storm1={on:false,left:0,t:0,gap:0,tot:0,kind:'thunder'};
@@ -5456,7 +5833,7 @@ function netHostAct(c,m){const nat=netNatOf(c);if(!nat||state!=='kingdom')return
     case 'redirect':{const a=CAMP.armies.find(x=>x.id===d.a);if(a&&a.nat===nat&&CASTLES[d.to])redirect(a,d.to);break;}
     case 'halt':{const a=CAMP.armies.find(x=>x.id===d.a);if(a&&a.nat===nat)a.halt=!!d.v;break;}
     case 'task':{const cs=CASTLES[d.c];if(cs&&cs.o===nat&&TASKS[d.k])cs.task=d.k;break;}
-    case 'vault':{const cs=CASTLES[d.c],r=GENS[d.r],V=CAMP.vault||[];if(cs&&cs.o===nat&&r&&r.nat===nat&&r.loc===cs.id&&!r.relic&&V[d.i]){const k=V.splice(d.i,1)[0];giveRelic(r,k);clog(`${r.d.short} takes up the ${RELICS[k].n}.`);}break;}
+    case 'rel':{const r=GENS[d.g];if(r&&r.nat===nat)relOp(nat,d.op,r,d.id);break;}
     case 'buy':buy(nat,d.k,d.arg);break;
     case 'offer':offerAnswer(nat,d.id,!!d.y);break;
     case 'pause':CAMP.paused=!CAMP.paused;clog(CAMP.paused?NATIONS[nat].name+' paused the war.':'The war resumes.');break;
@@ -5475,19 +5852,19 @@ function persuadeS(s,r){if(s===0){persuade(r);return;}if(phase!=='select'||r.tri
   else{showBanner(r.d.short+' refuses',false);sfx('defeat');}renderSelect();hudAcc=1;}
 /* ---------- host → guests: the war table ---------- */
 const r3=v=>Math.round(v*1000)/1000,r2=v=>Math.round(v*100)/100;
-function serRec(r){return[r.d.key,r.nat,r.lvl,r2(r.xp||0),r2(r.hp),r.troops,r.troopsMax,r.loc===null||r.loc===undefined?null:r.loc,r.alive?1:0,r.rest||0,r.loy===undefined?null:r2(r.loy),r.relic||null,r2(r.d.hp),r2(r.d.atk),r2(r.d.def),r.absent?1:0];}
+function serRec(r){return[r.d.key,r.nat,r.lvl,r2(r.xp||0),r2(r.hp),r.troops,r.troopsMax,r.loc===null||r.loc===undefined?null:r.loc,r.alive?1:0,r.rest||0,r.loy===undefined?null:r2(r.loy),(relAct(r)||'')+'|'+(relPas(r)||''),r2(r.d.hp),r2(r.d.atk),r2(r.d.def),r.absent?1:0];}
 const GDEF={};function gdef(k){if(!GDEF[k]){const d=GENDEFS.find(x=>x.key===k);GDEF[k]=d;}return GDEF[k];}
 function deserRec(r,a){const D=gdef(a[0]);if(!r||r.d.key!==a[0]){r=mkRec(D);r.d=Object.assign({},D);}
-  r.nat=a[1];r.lvl=a[2];r.xp=a[3];r.hp=a[4];r.troops=a[5];r.troopsMax=a[6];r.loc=a[7];r.alive=!!a[8];r.rest=a[9];r.loy=a[10]===null?undefined:a[10];r.relic=a[11]||undefined;r.d.hp=a[12];r.d.atk=a[13];r.d.def=a[14];r.absent=!!a[15];return r;}
+  r.nat=a[1];r.lvl=a[2];r.xp=a[3];r.hp=a[4];r.troops=a[5];r.troopsMax=a[6];r.loc=a[7];r.alive=!!a[8];r.rest=a[9];r.loy=a[10]===null?undefined:a[10];{const q=(a[11]||'|').split('|');r.rel={a:q[0]||null,p:q[1]||null};}r.d.hp=a[12];r.d.atk=a[13];r.d.def=a[14];r.absent=!!a[15];return r;}
 let netLastG='';
 function netCampSend(full){if(!HOSTMP()||!NTX.conns.size)return;const G=JSON.stringify(GENS.map(serRec)),sendG=full||G!==netLastG;netLastG=G;
-  netBcast({t:'camp',w:CAMP.week,ct:r2(CAMP.t),ov:CAMP.over?1:0,win:CAMP.winner||null,pa:CAMP.paused?1:0,sp:CAMP.speed,va:CAMP.vault||[],dead:[...(NET.dead||[])],
-    go:(ensureGold(),CAMP.gold),me:CAMP.merch||null,tac:TAC.on?1:0,ru:[NATIONS.aldmere.ruler,NATIONS.ashen.ruler,NATIONS.dusk.ruler],fx:(CAMP.fx||[]).map(f=>[f.x,f.z,f.txt,f.col,Math.round(f.ms-(performance.now()-f.at))]),of:CAMP.offers||[],C:CASTLES.map(c=>[c.o,c.fort||0,c.task||'rest',c.oil||0]),G:sendG?JSON.parse(G):null,
+  netBcast({t:'camp',w:CAMP.week,ct:r2(CAMP.t),ov:CAMP.over?1:0,win:CAMP.winner||null,pa:CAMP.paused?1:0,sp:CAMP.speed,va:CAMP.rv||{},ms:CAMP.mstock||null,dead:[...(NET.dead||[])],
+    go:(ensureGold(),CAMP.gold),me:CAMP.merch||null,ru:[NATIONS.aldmere.ruler,NATIONS.ashen.ruler,NATIONS.dusk.ruler],fx:(CAMP.fx||[]).map(f=>[f.x,f.z,f.txt,f.col,Math.round(f.ms-(performance.now()-f.at))]),of:CAMP.offers||[],C:CASTLES.map(c=>[c.o,c.fort||0,c.task||'rest',c.oil||0]),G:sendG?JSON.parse(G):null,
     A:CAMP.armies.map(a=>[a.id,a.nat,a.gens.map(r=>GENS.indexOf(r)),a.path,a.seg,r3(a.t),a.from,a.halt?1:0,a.retreat?1:0,a.dir||0,a.gear||null,a.bsg!=null?a.bsg:-1])});}
 function netClog(t){if(!HOSTMP()||!NTX.conns.size)return;if(NET.actor){const c=netPeerOf(NET.actor);if(c)netSendTo(c,{t:'clog',s:t});return;}netBcast({t:'clog',s:t});}
 function netApplyCamp(m){
-  if(m.go)CAMP.gold=m.go;if(m.tac!=null)TAC.on=!!m.tac;if(m.ru){NATIONS.aldmere.ruler=m.ru[0];NATIONS.ashen.ruler=m.ru[1];NATIONS.dusk.ruler=m.ru[2];}if(m.fx){const pn=performance.now(),old=CAMP.fx||[];CAMP.fx=m.fx.map(f=>{const o=old.find(q=>q.x===f[0]&&q.z===f[1]&&q.txt===f[2]);return o||{x:f[0],z:f[1],txt:f[2],col:f[3],ms:6000,at:pn-(6000-f[4])};});}{const had=myOffer();CAMP.offers=m.of||[];offerRecheck();const now=openOffer();if(now&&(!had||had.id!==now.id)){showBanner(now.k==='fate'?'A prisoner awaits your judgement':'A ransom demand has arrived');sfx('fanfare');}}{const o=CAMP.merch;CAMP.merch=m.me||null;if(CAMP.merch&&o&&o.px!==undefined){CAMP.merch.px=o.px;CAMP.merch.pz=o.pz;}merchMark();}
-  CAMP.week=m.w;CAMP.t=m.ct;CAMP.paused=!!m.pa;CAMP.speed=m.sp||1;CAMP.vault=m.va||[];NET.dead=new Set(m.dead||[]);
+  if(m.go)CAMP.gold=m.go;if(m.ru){NATIONS.aldmere.ruler=m.ru[0];NATIONS.ashen.ruler=m.ru[1];NATIONS.dusk.ruler=m.ru[2];}if(m.fx){const pn=performance.now(),old=CAMP.fx||[];CAMP.fx=m.fx.map(f=>{const o=old.find(q=>q.x===f[0]&&q.z===f[1]&&q.txt===f[2]);return o||{x:f[0],z:f[1],txt:f[2],col:f[3],ms:6000,at:pn-(6000-f[4])};});}{const had=myOffer();CAMP.offers=m.of||[];offerRecheck();const now=openOffer();if(now&&(!had||had.id!==now.id)){showBanner(now.k==='fate'?'A prisoner awaits your judgement':'A ransom demand has arrived');sfx('fanfare');}}{const o=CAMP.merch;CAMP.merch=m.me||null;if(CAMP.merch&&o&&o.px!==undefined){CAMP.merch.px=o.px;CAMP.merch.pz=o.pz;}merchMark();}
+  CAMP.week=m.w;CAMP.t=m.ct;CAMP.paused=!!m.pa;CAMP.speed=m.sp||1;CAMP.rv=m.va&&!Array.isArray(m.va)?m.va:{};if(m.ms)CAMP.mstock=m.ms;if(typeof relChanged==='function')relChanged();NET.dead=new Set(m.dead||[]);
   if(m.G){const n=m.G.length;for(let i=0;i<n;i++)GENS[i]=deserRec(GENS[i],m.G[i]);GENS.length=n;}
   const gc=new Map();for(const r of GENS)if(r.alive&&typeof r.loc==='number')gc.set(r.loc,(gc.get(r.loc)||0)+1);
   m.C.forEach((a,i)=>{const c=CASTLES[i],g=gc.get(i)||0;const ch=c.o!==a[0]||c._g!==g;c.o=a[0];c.fort=a[1];c.task=a[2];c.oil=a[3]||0;c._g=g;if(ch)refreshCastle(c);});
@@ -5500,7 +5877,7 @@ function netApplyCamp(m){
   for(const a of CAMP.armies.slice())if(!seen.has(a.id))removeArmy(a);
   if(CAMP.sel&&CAMP.sel.army&&!CAMP.armies.includes(CAMP.sel.army)){CAMP.sel=null;CAMP.target=false;}
   for(const r of [...CAMP.picked])if(!GENS.includes(r)||!r.alive)CAMP.picked.delete(r);
-  const S=CAMP.sel,h=S?(S.castle?'c'+S.castle.id+':'+S.castle.o+':'+S.castle.task+':'+garrison(S.castle).map(r=>r.d.key+r.troops+'/'+(r.rest||0)+'/'+Math.round(r.hp)+'/'+(r.relic||'')).join(','):'a'+S.army.id+':'+S.army.halt+':'+S.army.path.join('.'))+':'+CAMP.target+':'+(CAMP.vault||[]).length+':'+goldOf(NET.me)+':'+(CAMP.merch?CAMP.merch.c+'/'+(CAMP.merch.to>=0)+'/'+CAMP.merch.items.join():0)+':'+(S.castle?S.castle.oil:JSON.stringify(S.army.gear||0)):'';
+  const S=CAMP.sel,h=S?(S.castle?'c'+S.castle.id+':'+S.castle.o+':'+S.castle.task+':'+garrison(S.castle).map(r=>r.d.key+r.troops+'/'+(r.rest||0)+'/'+Math.round(r.hp)+'/'+relEq(r).join('+')).join(','):'a'+S.army.id+':'+S.army.halt+':'+S.army.path.join('.'))+':'+CAMP.target+':'+relRev+':'+goldOf(NET.me)+':'+(CAMP.merch?CAMP.merch.c+'/'+(CAMP.merch.to>=0)+'/'+CAMP.merch.items.join():0)+':'+(S.castle?S.castle.oil:JSON.stringify(S.army.gear||0)):'';
   if(h!==NET.panelH){NET.panelH=h;if(state==='kingdom')updateCampPanel();}
   if(m.ov&&!CAMP.over){CAMP.over=true;CAMP.winner=m.win;campaignOver(m.win===NET.me);}}
 function netGuestCamp(dt){if(CAMP.paused)return;const sdt=dt*(CAMP.speed||1);for(const a of CAMP.armies){const A=CASTLES[a.path[a.seg]],B=CASTLES[a.path[a.seg+1]];if(!A||!B)continue;const L=Math.hypot(B.x-A.x,B.z-A.z)||1;
@@ -5526,7 +5903,7 @@ function netWrapSpawn(orig){return function(o){if(NET.probe)return _dummyP;const
   return p;};}
 function netWrap(name,orig,ev){return function(...a){const r=orig.apply(this,a);if(!NET.hi)netEv(ev(a));return r;};}
 function netWrapHi(orig,ev){return function(...a){if(NET.fwd&&!NET.hi)netEv(ev(a));NET.hi=true;try{return orig.apply(this,a);}finally{NET.hi=false;}};}
-const netBRec=r=>r?[r.d.key,r.lvl||1,r2(r.hp),r2(r.d.hp),r.troops,r.troopsMax||0,r.out?1:0,r.captor===null||r.captor===undefined?-1:r.captor,r.turned?1:0,r.tried,r.relic||null,r2(r.d.atk),r2(r.d.def),r.nat,r2(r.xp||0)]:null;
+const netBRec=r=>r?[r.d.key,r.lvl||1,r2(r.hp),r2(r.d.hp),r.troops,r.troopsMax||0,r.out?1:0,r.captor===null||r.captor===undefined?-1:r.captor,r.turned?1:0,r.tried,(relAct(r)||'')+'|'+(relPas(r)||''),r2(r.d.atk),r2(r.d.def),r.nat,r2(r.xp||0)]:null;
 let netLastR='';
 function netBattleStart(seed){if(!HOSTMP())return;const B=pendingBattle;NET.cont=new Set();netLastR='';NEV.length=0;
   netBcast({t:'bst',seed,type:lastType,mod:MOD,siege:SIEGE?[SIEGE.def,SIEGE.fort]:null,pNat:B.pNat,eNat:B.eNat,pal:[sidePal[0],sidePal[1]],kind:B.ctx.kind,castle:B.ctx.kind==='castle'?B.ctx.castle.id:-1,attN:B.ctx.attN,px:PASS.x,pz:PASS.z,bio:BIO.name,gear:SIEGE&&SIEGE.gear?{ram:SIEGE.gear.ram,lad:SIEGE.gear.lad,cat:SIEGE.gear.cat,oil:SIEGE.gear.oil}:null});}
@@ -5580,7 +5957,7 @@ function netGuestBS(m){const M=NET.mir,S=a=>M?[a[1],a[0]]:a,X=x=>M?-x:x,hs=ls=>M
   if(m.rl){const rlS=S(m.rl);for(let s=0;s<2;s++){const a=rlS[s];rel[s].used=!!a[0];rel[s].t=a[1];rel[s].k=a[2]||null;rel[s].rk=a[3]||'';}}
   squadCD=NET.bs>=0?m.sq[NET.bs]:0;
   if(m.R){const capMap=c=>c<0?null:M?1-c:c;for(let ls=0;ls<2;ls++){const L=m.R[hs(ls)],out=[];L.forEach((a,i)=>{let r=NG.rost[ls][i];const D=gdef(a[0]);
-      if(!r||r.d.key!==a[0])r={d:Object.assign({},D,{side:ls})};r.lvl=a[1];r.hp=a[2];r.d.hp=a[3];r.troops=a[4];r.troopsMax=a[5];r.out=!!a[6];r.captor=capMap(a[7]);r.turned=!!a[8];r.tried=a[9];r.relic=a[10]||undefined;r.d.atk=a[11];r.d.def=a[12];r.nat=a[13];r.xp=a[14];out.push(r);});
+      if(!r||r.d.key!==a[0])r={d:Object.assign({},D,{side:ls})};r.lvl=a[1];r.hp=a[2];r.d.hp=a[3];r.troops=a[4];r.troopsMax=a[5];r.out=!!a[6];r.captor=capMap(a[7]);r.turned=!!a[8];r.tried=a[9];{const q=(a[10]||'|').split('|');r.rel={a:q[0]||null,p:q[1]||null};}r.d.atk=a[11];r.d.def=a[12];r.nat=a[13];r.xp=a[14];out.push(r);});
       NG.rost[ls]=out;roster[ls]=out;}if(phase==='select'&&!$('selp').hidden)renderSelect();}
   const ac=S(m.ac);for(let s=0;s<2;s++)active[s]=ac[s]>=0?roster[s][ac[s]]||null:null;
   for(let ls=0;ls<2;ls++){const d=m.fg[hs(ls)],g=fg[ls];if(!d){g.rec=null;g.sp.visible=false;NG.fgT[ls]=null;continue;}g.rec=active[ls];
