@@ -740,7 +740,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 201';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 202';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -1892,7 +1892,7 @@ function initCampaign(){if(CAMP){CAMP.gold=null;CAMP.merch=null;CAMP.offers=[];C
   CAMP.armies.forEach(a=>{kingdom.remove(a.tok);kingdom.remove(a.pick);dropLabel(a);const i=pickables.indexOf(a.pick);if(i>=0)pickables.splice(i,1);});
   if(endCard){kingdom.remove(endCard);endCard=null;}
   Object.assign(CAMP,{dunSites:null,dunRoadWk:0,dunNextWk:null,dunLastC:null,dungeons:{},dunPick:undefined,dunSeed:0,/* a new campaign starts with a fresh dungeon, not the last campaign's */rv:{},mstock:null,lastTaker:{},feed:[],endShown:false,won:null,on:true,week:1,t:0,speed:1,paused:false,armies:[],aiT:0,log:'',sel:null,target:false,picked:new Set(),over:false});
-  CASTLES.forEach(c=>{c.o=c.o0;c.fort=c.cap?1:0;c.task='rest';});
+  CASTLES.forEach(c=>{c.o=c.o0;c.fort=c.cap?1:0;c.task='rest';c.rsv={};c.rsvUp=0;});
   GENS=GENDEFS.map(mkRec);const at=(k,cn)=>{GENS.find(r=>r.d.key===k).loc=CASTLES.findIndex(c=>c.n===cn);};
   for(const r of GENS){r.loy=r.d.key==='kaelen'?100:70;if(r.nat==='wander'){r.alive=false;r.loc=null;}}
   const SLOTS={aldmere:['Highmere','Thornwick','Greenhollow','Saltmarsh','Thornwick','Saltmarsh'],ashen:['Cindervault','Emberfall','Blackmoor','Scorchgate','Duneholt','Cindervault'],dusk:['Greywatch','Coldbrook','Ravenspire','Ravenspire','Coldbrook']};
@@ -2025,10 +2025,10 @@ const AGE_TXT={2:['The Embers Wake','A hundred years have passed. The realm Kael
 function ageText(a){return AGE_TXT[a]||['The Wheel Turns','Age '+ROMAN(a)+'. The banners rise again, as they always do. The enemy is stronger than ever.'];}
 function lvlTo(r,L){L=Math.min(10,L);while(r.lvl<L){r.lvl++;r.d.hp+=5;r.d.atk+=0.7;r.d.def+=0.5;}r.hp=r.d.hp;r.mp=mpCap(r);r.troopsMax=capOf(r);r.troops=r.troopsMax;}
 function ageDiff(){DIFF=Object.assign({},DIFFS[diffKey]);if(AGE>1){DIFF.eDmg*=1+0.06*(AGE-1);DIFF.eMP=Math.max(0.75,DIFF.eMP-0.08*(AGE-1));DIFF.counter=Math.min(0.85,DIFF.counter+0.08*(AGE-1));DIFF.name=DIFFS[diffKey].name+' · Age '+ROMAN(AGE);}}
-function snapshotAge(){const gens={};for(const r of GENS)if(r.alive&&r.nat==='aldmere')gens[r.d.key]=Object.assign({lvl:r.lvl,xp:r.xp,loy:r.loy},relSnapGen(r));return{age:AGE,gens,vault:Object.assign({},relV('aldmere'))};}
+function snapshotAge(){const gens={};for(const r of GENS)if(r.alive&&r.nat==='aldmere')gens[r.d.key]=Object.assign({lvl:r.lvl,xp:r.xp,loy:r.loy},relSnapGen(r));const rsv={};for(const c of CASTLES)if(c.o==='aldmere')for(const[t,n]of Object.entries(c.rsv||{}))if(n>0)rsv[t]=(rsv[t]||0)+n;return{age:AGE,gens,vault:Object.assign({},relV('aldmere')),rsv};}
 function saveAge(d){try{localStorage.setItem('de4-ngp',JSON.stringify(d));}catch(e){}}
 function loadAge(){try{const v=JSON.parse(localStorage.getItem('de4-ngp')||'null');return v&&v.age>1?v:null;}catch(e){return null;}}
-function applyAge(save){const hq=CASTLES.findIndex(c=>c.n==='Highmere'),aiS=[];
+function applyAge(save){const hq=CASTLES.findIndex(c=>c.n==='Highmere'),aiS=[];if(save&&save.rsv&&hq>=0){/* every reserve troop comes along, even past the starting castle's capacity */const R=rsvOf(CASTLES[hq]);for(const[t,n]of Object.entries(save.rsv))if(TROOP[t]&&n>0)R[t]=(R[t]||0)+Math.floor(n);}
   if(save&&save.gens){const home=['Highmere','Thornwick','Greenhollow','Saltmarsh'].map(n=>CASTLES.findIndex(c=>c.n===n));let hi=0;
     const mine=GENS.filter(r=>r.nat==='aldmere'&&r.d.key!=='kaelen');for(const r of mine){if(save.gens[r.d.key]){if(!r.alive||r.absent){r.alive=true;r.absent=false;r.loc=home[(hi++)%home.length];}}else{r.alive=false;r.loc=null;r.absent=true;}}
     const have=GENS.filter(r=>r.nat==='aldmere'&&r.alive&&r.d.key!=='kaelen').length;const extra=mine.filter(r=>r.absent&&!save.gens[r.d.key]).sort(()=>Math.random()-0.5).slice(0,Math.max(0,4-have));
@@ -2145,7 +2145,7 @@ function updateCampPanel(){
   if(s.castle){const c=s.castle,own=c.o===NET.me,G=garrison(c);selRing.visible=true;selRing.position.set(c.x,c.y+0.1,c.z);
     $('cpName').textContent=c.n;$('cpName').style.color=NATIONS[c.o].col;$('cpSub').textContent=`${NATIONS[c.o].name}${c.cap?' capital':''} · ${BIOMES[c.b].name}`;
     html=G.length?G.map(r=>genRow(r,own,CAMP.picked.has(r))).join(''):'<p class="cpnote">No generals stationed here.</p>';
-    html=`<p class="cpnote">Walls: level ${c.fort||0}${own?' · Task this week:':''}</p>`+(own?`<div class="tasks">${Object.keys(TASKS).map(k=>`<button data-task="${k}" class="${(c.task||'rest')===k?'on':''}" title="${TASKD[k]}">${TASKS[k]}</button>`).join('')}</div><p class="cpnote">${TASKD[c.task||'rest']}</p>`:'')+html;
+    html=`<p class="cpnote">Walls: level ${c.fort||0} · Reserve: ${rsvTxt(c)}${rsvTot(c)>rsvCap(c)?' (over capacity: draw only)':''}${own?' · Task this week:':''}</p>`+(own?`<div class="tasks">${Object.keys(TASKS).map(k=>`<button data-task="${k}" class="${(c.task||'rest')===k?'on':''}" title="${TASKD[k]}">${TASKS[k]}</button>`).join('')}</div><p class="cpnote">${TASKD[c.task||'rest']}</p>`:'')+html;
     if(own&&G.length){const V=relV(NET.me),n=Object.values(V).reduce((a,b)=>a+b,0);html+=`<p class="cpnote">Relic vault: ${n} unequipped relic${n===1?'':'s'} · press <b>Equip</b> beside a general to manage his Active and Passive relics</p>`;}
     if(own&&G.length>0)html=`<p class="cpnote"><b style="color:var(--gold)">Marching party: ${CAMP.picked.size}/5</b> · tick the generals who should go</p>`+html;
     if(own&&G.length)btns=CAMP.picked.size?`<span class="cpnote">Click any castle on the map to march there with ${CAMP.picked.size} general${CAMP.picked.size>1?'s':''}.</span>`:'<span class="cpnote">Tick at least one general with troops to march.</span>';}
@@ -2153,7 +2153,7 @@ function updateCampPanel(){
     $('cpName').textContent=own?'Your army':NATIONS[a.nat].name+' army';$('cpName').style.color=NATIONS[a.nat].col;$('cpSub').textContent=(a.halt?'Halted · heading for ':'Marching to ')+CASTLES[a.path[a.path.length-1]].n;
     html=a.gens.map(r=>genRow(r,false,false)).join('');
     if(own)btns=CAMP.target?'<span class="cpnote">Click the castle to march to instead.</span><button id="cpCancel">Cancel</button>':`<span class="cpnote">${a.halt?'Halted on the road. ':''}Click an enemy castle to redirect, or Change course for any castle.</span><button id="cpRedirect">Change course</button><button id="cpHalt">${a.halt?'March on':'Halt'}</button><button id="cpBack">Turn back</button>${TAC.on&&!GUEST()?`<button id="cpBlk">${a.bsg!=null?'Storm the castle':a.blk?'Blockade: on':'Blockade: off'}</button>`:''}`;}
-  const SH=shopItems();if(SH.length)html+=`<p class="cpnote"><b style="color:var(--gold)">Market · you have ${goldOf(NET.me)} gold</b></p><div class="shop">${SH.map((it,i)=>`<button data-shop="${i}" ${it.ok?'':'disabled'}>${it.label} · ${it.cost} gold<small>${it.desc}</small></button>`).join('')}</div>`;
+  const SH=shopItems();if(SH.length)html+=`<p class="cpnote"><b style="color:var(--gold)">Market · you have ${goldOf(NET.me)} gold</b></p><div class="shop">${SH.map((it,i)=>`<button data-shop="${i}" ${it.ok?'':'disabled'}>${it.label} · ${it.cost?it.cost+' gold':'free'}<small>${it.desc}</small></button>`).join('')}</div>`;
   $('cpList').innerHTML=html;$('cpBtns').innerHTML=btns+'<button id="cpClose">Close</button>';if(EQ.open)eqRefresh();
   $('cpList').querySelectorAll('input[data-g]').forEach(i=>i.addEventListener('change',e=>{const r=GENS[+e.target.dataset.g];if(!r)return;if(e.target.checked){if(CAMP.picked.size>=5||r.rest>0){e.target.checked=false;if(r.rest>0)clog(r.d.short+' is resting for '+r.rest+' more week'+(r.rest>1?'s':'')+'.');return;}CAMP.picked.add(r);}else CAMP.picked.delete(r);updateCampPanel();}));
   $('cpList').querySelectorAll('[data-task]').forEach(b=>b.addEventListener('click',()=>{actTask(s.castle,b.dataset.task);sfx('blip',400);updateCampPanel();}));
@@ -2177,11 +2177,11 @@ function updateCastBoard(){const S=CAMP.sel,c=S&&S.castle,show=xrActive&&state==
   if(!show){if(castBoard)castBoard.visible=false;castHover=-1;return;}
   if(!castBoard){castBoard=new THREE.Mesh(new THREE.PlaneGeometry(56,35),new THREE.MeshBasicMaterial({map:castT,transparent:true,depthTest:false}));castBoard.renderOrder=13;world.add(castBoard);}
   castBoard.visible=true;castBoard.position.set(-60,20,-18);castBoard.rotation.set(0,0.75,0);
-  const G=garrison(c).slice(0,8);castRows=G;const h=c.id+'|'+G.map(r=>r.d.key+(CAMP.picked.has(r)?1:0)+r.troops+'r'+(r.rest||0)+relEq(r).join('')).join(',')+'|'+castHover+'|'+castEqHov+'|'+(c.task||'');if(h===castHash)return;castHash=h;
+  const G=garrison(c).slice(0,8);castRows=G;const h=c.id+'|'+G.map(r=>r.d.key+(CAMP.picked.has(r)?1:0)+r.troops+'r'+(r.rest||0)+relEq(r).join('')).join(',')+'|'+castHover+'|'+castEqHov+'|'+(c.task||'')+'|'+rsvTxt(c);if(h===castHash)return;castHash=h;
   const x=castX,W=1024,H=640;x.clearRect(0,0,W,H);x.fillStyle='rgba(16,12,26,0.94)';x.fillRect(0,0,W,H);x.strokeStyle='#4a3d63';x.lineWidth=4;x.strokeRect(2,2,W-4,H-4);
   x.textBaseline='top';x.textAlign='left';x.font='900 38px Silkscreen, monospace';x.fillStyle='#5b8cff';x.fillText(c.n.toUpperCase(),32,24);
   x.font='700 20px Silkscreen, monospace';x.fillStyle='#f0c055';x.textAlign='right';x.fillText('PARTY '+CAMP.picked.size+'/5',W-32,34);x.textAlign='left';
-  x.font='16px Silkscreen, monospace';x.fillStyle='#a99fb8';x.fillText('Task: '+TASKS[c.task||'rest']+' (Y to change) · walls level '+(c.fort||0),32,72);
+  x.font='16px Silkscreen, monospace';x.fillStyle='#a99fb8';x.fillText('Task: '+TASKS[c.task||'rest']+' (Y to change) · walls level '+(c.fort||0),32,68);x.font='14px Silkscreen, monospace';x.fillStyle=rsvTot(c)>rsvCap(c)?'#ffb347':'#7fe8c8';x.fillText(('Reserve: '+rsvTxt(c)).slice(0,110),32,88);
   G.forEach((r,i)=>{const y=110+i*58,on=CAMP.picked.has(r),hv=i===castHover;x.fillStyle=hv?'rgba(240,192,85,0.18)':i%2?'rgba(255,255,255,0.03)':'rgba(0,0,0,0)';x.fillRect(20,y-4,W-40,54);
     x.strokeStyle=on?'#f0c055':'#6a5e86';x.lineWidth=4;x.strokeRect(36,y+8,30,30);if(on){x.fillStyle='#f0c055';x.fillRect(43,y+15,16,16);}
     x.imageSmoothingEnabled=false;x.drawImage(GCV[r.d.key][0],84,y,34,46);
@@ -2335,7 +2335,7 @@ const LAB_MAN=[
   ['mer','Merchant at your castle: buy a relic and sell one; when it has moved on, the relic rows are gone'],
   ['bat','Win a campaign battle: the results screen lists the relic (or treasure gold) in the spoils, and it is in the vault'],
   ['dun','Dungeon: the boss altar gives an Uncommon-or-better relic the first time; a vault chest behind a gate can hold a relic'],
-  ['act','In battle, the relic button (T / right stick click) on an Active relic says it arrives in a later stage'],
+  ['act','In battle, the relic button (T, the HUD button, or B on the right controller in VR) uses the Active relic; one that can not work right now says why and stays unused'],
   ['age','Win the campaign and start the next Age: equipped relics and the vault carry over'],
   ['bc','Battle check: every line on the readout turns green']];
 
@@ -2465,6 +2465,43 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
       return{ok:relPas(k)==='stormglass_orb'&&relV(me).heartwood_charm===1&&relV(me).wyrmheart===1,got:'Kaelen '+relLabel(k)+', vault '+JSON.stringify(relV(me))};});
     T('Your Legendaries stay yours: no computer general starts the Age with one',()=>{let bad=0,N=0;for(let i=0;i<6;i++){AGE=5;initCampaign();applyAge({age:5,gens:{kaelen:{lvl:5,xp:0,rel:{a:null,p:'wyrmheart'},loy:80}},vault:{}});N++;
       const holders=GENS.filter(r=>r.alive&&relHas(r,'wyrmheart')).length+Object.values(CAMP.rv).filter(v=>v.wyrmheart).length;if(holders!==1||!relHas(GENS.find(x=>x.d.key==='kaelen'),'wyrmheart'))bad++;}return{ok:!bad,got:N+' Ages started, '+bad+' with a problem'};});
+    S('Castle reserves');
+    const rsvSet=()=>{initCampaign();for(const k of CASTLES){k.rsv={};k.rsvUp=0;}ensureGold();const c=CASTLES.find(k=>k.o===me&&garrison(k).filter(r=>r.nat===me).length>=2),G=garrison(c).filter(r=>r.nat===me);return{c,G,a:G[0],b:G[1]};};
+    const allTroops=nat=>GENS.filter(r=>r.alive&&r.nat===nat).reduce((s,r)=>s+r.troops,0)+CASTLES.reduce((s,k)=>s+rsvTot(k),0);
+    T('Capacity follows the castle: capitals hold more, each wall level and future upgrade adds room',()=>{const{c}=rsvSet();const cap=CASTLES.find(k=>k.cap),plain=CASTLES.find(k=>!k.cap);const f0=plain.fort;plain.fort=0;const p0=rsvCap(plain);plain.fort=2;const p2=rsvCap(plain);plain.rsvUp=1;const p3=rsvCap(plain);plain.fort=f0;plain.rsvUp=0;cap.fort=0;const c0=rsvCap(cap);
+      return{ok:p0===RSV.base&&p2===RSV.base+2*RSV.perFort&&p3===p2+RSV.perUp&&c0===RSV.capital,got:'plain '+p0+', walls 2 '+p2+', +1 upgrade '+p3+', capital '+c0};});
+    T('Storing and drawing is free, instant and loses or creates nothing',()=>{const{c,a}=rsvSet();a.troops=a.troopsMax;const g0=goldOf(me),t0=allTroops(me),s=rsvIn(me,c,a,30),mid=allTroops(me),d=rsvOut(me,c,a);
+      return{ok:s===30&&d===30&&a.troops===a.troopsMax&&mid===t0&&allTroops(me)===t0&&goldOf(me)===g0&&rsvTot(c)===0,got:'stored '+s+', drew '+d+', troops '+t0+'→'+mid+'→'+allTroops(me)+', gold unchanged '+(goldOf(me)===g0)};});
+    T('A general draws only his own troop type, never mixed',()=>{const{c,a}=rsvSet();const other=Object.keys(TROOP).find(t=>t!==a.d.troop);c.rsv={[other]:80};a.troops=Math.floor(a.troopsMax/2);const n=rsvOut(me,c,a);c.rsv[a.d.troop]=40;const m=rsvOut(me,c,a);
+      return{ok:n===0&&m===Math.min(40,a.troopsMax-Math.floor(a.troopsMax/2))&&c.rsv[other]===80,got:TROOP[other]+' drawn '+n+', '+TROOP[a.d.troop]+' drawn '+m+', '+TROOP[other]+' left '+c.rsv[other]};});
+    T('Drawing stops at the general\'s troop limit',()=>{const{c,a}=rsvSet();a.troops=a.troopsMax-10;c.rsv={[a.d.troop]:200};const n=rsvOut(me,c,a);return{ok:n===10&&a.troops===a.troopsMax&&c.rsv[a.d.troop]===190,got:'drew '+n+', '+a.troops+'/'+a.troopsMax+', reserve left '+c.rsv[a.d.troop]};});
+    T('Only generals stationed at the castle can use it (not elsewhere, not in a dungeon, not in battle)',()=>{const{c,a}=rsvSet();const far=CASTLES.find(k=>k.o===me&&k!==c);a.troops=a.troopsMax;c.rsv={[a.d.troop]:50};
+      const L=a.loc;a.loc=far.id;const x1=rsvIn(me,c,a,10)+rsvOut(me,c,a);a.loc=L;a.inDun=true;const x2=rsvIn(me,c,a,10);a.inDun=false;const st=state;state='battle';const x3=rsvIn(me,c,a,10);state=st;
+      return{ok:!x1&&!x2&&!x3&&c.rsv[a.d.troop]===50,got:'away '+x1+', dungeon '+x2+', battle '+x3};});
+    T('Capacity holds: storing and recruiting stop when the reserve is full',()=>{const{c,a}=rsvSet();const cap=rsvCap(c),other=Object.keys(TROOP).find(t=>t!==a.d.troop);c.rsv={[other]:cap-5};a.troops=a.troopsMax;addGold(me,500);
+      const s=rsvIn(me,c,a,25),g0=goldOf(me),r=rsvRecruit(me,c,a.d.troop,25);return{ok:s===5&&r===0&&goldOf(me)===g0&&rsvTot(c)===cap,got:'stored '+s+' of 25, recruited '+r+', reserve '+rsvTot(c)+'/'+cap};});
+    T('Recruiting into the reserve costs the normal price and only in a type you lead there',()=>{const{c,a}=rsvSet();addGold(me,200);const g0=goldOf(me),n=rsvRecruit(me,c,a.d.troop,25),paid=g0-goldOf(me);const led=rsvTypes(me,c),stranger=Object.keys(TROOP).find(t=>!led.includes(t));const m=stranger?rsvRecruit(me,c,stranger,25):0;
+      CAMP.gold[me]=2;const p=rsvRecruit(me,c,a.d.troop,25);return{ok:n===25&&paid===rsvPrice(25)&&paid===Math.ceil(25/RSV.per)&&!m&&!p,got:'25 for '+paid+' gold; unled type '+m+'; with 2 gold '+p};});
+    T('A conqueror inherits the reserve; the old owner loses it',()=>{const{c,a}=rsvSet();c.rsv={[a.d.troop]:70};const foe=Object.keys(NATIONS).find(n=>n!==me&&n!=='wander'&&GENS.some(r=>r.alive&&r.nat===n&&r.d.troop===a.d.troop))||Object.keys(NATIONS).find(n=>n!==me);
+      const e=GENS.find(r=>r.alive&&r.nat===foe&&r.d.troop===a.d.troop)||GENS.find(r=>r.alive&&r.nat===foe);const eL=e.loc;c.o=foe;e.loc=c.id;e.troops=0;const mine=rsvOut(me,c,a),theirs=rsvOut(foe,c,e);e.loc=eL;
+      return{ok:mine===0&&(e.d.troop===a.d.troop?theirs>0:theirs===0)&&rsvTot(c)+theirs===70,got:'old owner drew '+mine+', '+NATIONS[foe].name+' drew '+theirs+', left '+rsvTot(c)};});
+    T('A new Age moves every reserve troop to your starting castle, past capacity; drawing still works, storing waits for room',()=>{const{c}=rsvSet();const mine=CASTLES.filter(k=>k.o===me);let tot=0;mine.forEach((k,i)=>{k.rsv={inf:400,arc:150+i};tot+=550+i;});
+      const snap=snapshotAge();AGE=2;initCampaign();applyAge(snap);const hq=CASTLES.find(k=>k.n==='Highmere');const got=rsvTot(hq),over=got>rsvCap(hq);
+      const g=GENS.find(r=>r.alive&&r.nat===me&&r.loc===hq.id&&r.d.troop==='inf')||GENS.find(r=>r.alive&&r.nat===me&&r.loc===hq.id);let drew=0,stored=1;if(g){g.troops=0;hq.rsv[g.d.troop]=(hq.rsv[g.d.troop]||0)+0;drew=hq.rsv[g.d.troop]?rsvOut(me,hq,g):-1;stored=rsvIn(me,hq,g,5);}AGE=AGE0;
+      return{ok:got===tot&&over&&drew!==0&&stored===0,got:'carried '+got+' of '+tot+' (capacity '+rsvCap(hq)+'), drew '+drew+', stored '+stored};});
+    T('A new campaign starts with empty reserves',()=>{const{c}=rsvSet();c.rsv={inf:99};initCampaign();return{ok:CASTLES.every(k=>!rsvTot(k)),got:CASTLES.filter(k=>rsvTot(k)).length+' castles still hold troops'};});
+    T('Troops won in battle: his own type joins him up to his limit, the rest go to the nearest friendly reserve, none lost',()=>{const{c,a}=rsvSet();a.troops=a.troopsMax-20;const other=Object.keys(TROOP).find(t=>t!==a.d.troop);
+      const r1=rsvAward(me,a,a.d.troop,50),r2=rsvAward(me,a,other,30);return{ok:r1.join===20&&r1.rsv===30&&r2.join===0&&r2.rsv===30&&a.troops===a.troopsMax&&rsvTot(c)===60,got:'own type joined '+r1.join+', reserve '+r1.rsv+'; other type reserve '+r2.rsv+' at '+(r2.c&&r2.c.n)};});
+    T('The market lists reserve actions and buying them works (same list on desktop, phone and VR)',()=>{const{c,a}=rsvSet();a.troops=a.troopsMax-30;c.rsv={[a.d.troop]:100};addGold(me,100);const st=state;state='kingdom';CAMP.sel={castle:c};CAMP.picked=new Set([a]);let L,ok1,ok2,ok3;
+      try{L=shopItems().filter(i=>i.k.startsWith('rsv'));const t=L.find(i=>i.k==='rsvOut'),s=L.find(i=>i.k==='rsvIn'),r=L.find(i=>i.k==='rsvRec');ok1=t&&buy(me,t.k,t.arg)&&a.troops===a.troopsMax;ok2=s&&buy(me,s.k,s.arg);ok3=r&&buy(me,r.k,r.arg);}finally{state=st;CAMP.sel=null;CAMP.picked=new Set();}
+      return{ok:!!(ok1&&ok2&&ok3),got:L.length+' rows: '+L.map(i=>i.label).join(' | ')};});
+    T('The computer draws from reserves before paying, and stockpiles at its border castles',()=>{rsvSet();const foe=Object.keys(NATIONS).find(n=>n!==me&&GENS.some(r=>r.alive&&r.nat===n&&typeof r.loc==='number'));const e=GENS.find(r=>r.alive&&r.nat===foe&&typeof r.loc==='number'),k=CASTLES[e.loc];
+      e.troops=Math.floor(e.troopsMax/3);k.rsv={[e.d.troop]:e.troopsMax};CAMP.gold[foe]=0;rsvAI(foe);const drew=e.troops===e.troopsMax;
+      const front=CASTLES.find(q=>q.o===foe&&garrison(q).some(r=>r.nat===foe)&&q.adj.some(i=>CASTLES[i].o!==foe));let piled=false;let spent=0,pile=0;if(front){const before=CASTLES.map(q=>rsvTot(q));CAMP.gold[foe]=1000;rsvAI(foe);CASTLES.forEach((q,i)=>{const d=rsvTot(q)-before[i];if(d>0){pile+=d;spent+=rsvPrice(d);}});piled=rsvTot(front)>0&&goldOf(foe)===1000-spent;}
+      return{ok:drew&&piled,got:NATIONS[foe].name+': drew to '+e.troops+'/'+e.troopsMax+' with 0 gold; stockpile at '+(front?front.n+' '+rsvTot(front):'no front castle')};});
+    T('Reserves travel with the castle state to other players',()=>{const{c}=rsvSet();c.rsv={inf:12,arc:3};c.rsvUp=1;const sent=JSON.parse(JSON.stringify({C:CASTLES.map(k=>[k.o,k.fort||0,k.task||'rest',k.oil||0,k.rsv||{},k.rsvUp||0])}));
+      const sendOk=/c\.rsv\|\|\{\},c\.rsvUp/.test(netCampSend.toString()),recvOk=/c\.rsv=Object\.assign\(\{\},a\[4\]/.test(netApplyCamp.toString());c.rsv={};c.rsvUp=0;const a4=sent.C[c.id];c.rsv=Object.assign({},a4[4]);c.rsvUp=a4[5];
+      return{ok:sendOk&&recvOk&&rsvTot(c)===15&&c.rsvUp===1,got:'host sends '+sendOk+', guest applies '+recvOk+', restored '+rsvTxt(c)};});
   }finally{relForce=F0;AGE=AGE0;try{initCampaign();}catch(e){}CAMP.on=false;}
   const ok=R.filter(x=>x.ok).length;LAB.res=R;DE4LOG.info('relic lab: '+ok+'/'+R.length+' checks pass'+R.filter(x=>!x.ok).map(x=>' | FAIL '+x.name+': '+x.got).join(''));return R;}
 
@@ -3076,7 +3113,7 @@ function relMimicUse(s){if(!relW(s,'mimics_eye')||!active[1-s])return;const et=a
 const relMimDmg=s=>R3S.mimT[s]>0&&R3S.mimic[s]?(ABIL[R3S.mimic[s]].dmg||1)-1:0;
 const relMimSpd=s=>R3S.mimT[s]>0&&R3S.mimic[s]?(ABIL[R3S.mimic[s]].spd||1)-1:0;
 
-/* the relic button (T, right stick click in VR, the HUD button) and the computer's use of it */
+/* the relic button (T, the HUD button, B or right stick click in VR) and the computer's use of it */
 function useRelic(s){if(state!=='battle'||!(phase==='fight'||phase==='pursuit')||!active[s])return;const k=relKey(s),r=active[s];
   if(!k){if(s===0){showBanner(r.d.short+' carries no Active relic');sfx('blip',200);}return;}
   const R=REL[k];if(!R||!R.impl||!RACT[k]){if(s===0){showBanner((R?R.n:'This relic')+': its power arrives in a later stage');sfx('blip',200);}return;}
@@ -4104,8 +4141,8 @@ const TUT_PAGES=[
  {h:'Squads',q:['a','lt'],b:'Your army fights as several <b>squads</b>, each with its own <b>cohesion</b> (how well it holds together) and <b>morale</b> (the bar over its banner). Squads hit in the <b>flank or rear</b> lose both fast, a squad whose morale breaks <b>routs</b> and can shake its neighbours, and a squad near your <b>general</b> holds steadier. Cavalry charges build <b>momentum</b> before they hit. Orders take a moment to reach the squads, and a squad locked in melee cannot simply walk away. Orders go to the whole army unless you <b>select a squad</b>: point at it and press A (or Tab on the keyboard), then point at the ground to send just that squad there. Select it again to give orders back to the whole army.',
   d:[['Tab / Shift+Tab','Select the next or previous squad'],['0','Orders to the whole army'],['Click a squad','Select it; click the ground to send it']],v:[['A on a squad','Select it (again: whole army)'],['A on the ground','Send the selected squad there'],['L trigger','Order for the selected squad or the army']]},
  {h:'Battle tactics',q:['y','ls','rs'],b:'<b>Formations</b>: Wedge smashes Line and Spread but breaks on a Square; Square stops Wedges but is slow and soaks magic; Spread halves magic damage but hits softer. Each general also has an <b>ability</b> on a timer (War Cry, Thunder Charge, Eagle Eye). Fight Vorgrath and his <b>Ashen Wyrm</b> joins the battle as a boss: it swoops with fire and lands to stomp, and while it is down your troops and spells can wound it. Queen Ysolde can cast <b>Eclipse</b>, darkening the sun and weakening your troops. Castle battles are <b>sieges</b>: the defender sits behind a wall, and attackers must batter down the gate first (knights and dragonriders hit it hardest; flyers just fly over). <b>Power-up crystals</b> appear between the armies and nearby soldiers rush for them: the first side to touch one gets it (a Thundercloud, a Meteor Shower, a Cyclone that hurls soldiers into the sky, Berserk Rage, a Dread Horn that frightens enemies to death, a Holy Nova, a charge of Reinforcements, a Mana Surge, or a red Resurrection). Rarely a huge gold <b>legendary</b> crystal appears with a pillar of light: grab it and a dragon burns a path through the enemy army. Nearly wiped out armies make a <b>last stand</b>, routed troops can <b>rally</b> if their general survives, and some battles roll <b>fog, night or a storm</b>.',
-  d:[['F / buttons','Change formation'],['R','General ability'],['T','Relic power (once per round)'],['G, then click','Send a squad of 12 (e.g. to a crystal)']],v:[['Y','Cycle formation'],['L stick click','General ability'],['R stick click','Relic power (once per round)'],['A (tap)','Send a squad where you point; point at your own gate to open or shut it']]},
- {h:'Magic',q:['rt','rs'],b:'Each general has a spell. Charges fill up over time and faster when your troops land kills. <b>Archer generals get the most charges</b>; cavalry recharge slowest. Spells hit hard against packed troops, so aim where the enemy is thickest. <b>Thunder Lance</b> (cavalry) and <b>Arrow Storm</b> (archers) are aimed by hand: one charge gives you a run of bolts or tight arrow volleys, and every click or trigger pull lands one exactly where you aim. Snipe the enemy general or pick apart his clumps. Anything unused fires on its own after 10 seconds.',
+  d:[['F / buttons','Change formation'],['R','General ability'],['T','Relic power (once per round)'],['G, then click','Send a squad of 12 (e.g. to a crystal)']],v:[['Y','Cycle formation'],['L stick click','General ability'],['B','Active relic (once per battle)'],['R stick click','Active relic too'],['A (tap)','Send a squad where you point; point at your own gate to open or shut it']]},
+ {h:'Magic',q:['rt','rs'],b:'Each general has a spell. A cast needs a <b>charge</b> and <b>MP</b> (most spells 10 MP, Dragon\'s Breath and Eclipse 20). Charges fill up during the fight and faster when your troops land kills; <b>archer generals get the most charges</b>, cavalry recharge slowest. MP refills slowly in battle and carries over between battles like HP, so a general who casts a lot arrives at his next fight low until he rests at a castle. Spells hit hard against packed troops, so aim where the enemy is thickest. <b>Thunder Lance</b> (cavalry) and <b>Arrow Storm</b> (archers) are aimed by hand: one charge gives you a run of bolts or tight arrow volleys, and every click or trigger pull lands one exactly where you aim. Snipe the enemy general or pick apart his clumps. Anything unused fires on its own after 10 seconds.',
   d:[['Space','Aim the spell'],['Click','Fire (Thunder/Arrows: one per click)'],['Esc','Cancel aim / release the storm']],v:[['Point R hand','Aim at the field'],['R trigger','Fire (Thunder/Arrows: one per pull)'],['R stick','Turn and zoom to find a target']]},
  {h:'Duels',q:['a','rt','lt','x'],b:'Generals only duel when they <b>meet on the field</b>. Press Seek duel to send yours after his rival; a strong enemy will hunt you too. In the duel, pick a move before the <b>centre timer</b> runs out. A <b>LOCKED IN</b> tag shows when either fighter commits, and both moves are revealed together. A <b>gold glow</b> means he is charging Power, so Strike him.',art:()=>TRI('Strike','Power','Guard','#ffb09a','#f0c055','#9ab8ff'),
   d:[['5','Seek duel / stop seeking'],['J  K  L','Strike · Guard · Power']],v:[['Hold A','Seek duel / stop seeking'],['R trigger','Strike'],['L trigger','Guard'],['A or X','Power']]},
@@ -4744,7 +4781,7 @@ function vrPointAct(){if(SIM&&(state==='battle'||state==='end'))return;if(!aim.v
 function xrSelect(hand){DE4LOG.trace(6000);DE4LOG.mark('trigger '+hand+' '+state+'/'+phase+(storm.on?' storm':'')+' mp'+(mp[0]||0).toFixed(1));audioInit();if(SIM&&(state==='battle'||state==='end'||state==='transition')){if(simHover>=0){simBtn(simHover);return;}if(state!=='end')return;}/* on the results screen a trigger anywhere else works as usual: skip the tally, then leave */
   if(TUT.open){tutGo(hand==='left'?-1:1);return;}
   if(storyVR&&storyVR!=='sticky'){closeStoryBoard();return;}
-  if(state==='title'){if(hand==='left'){const K=Object.keys(DIFFS);setDiff(K[(K.indexOf(diffKey)+1)%K.length]);drawVrHud();}else startGame();}else if(state==='kingdom'){if(CAMP.over){if(!CAMP.won&&hand!=='left'&&performance.now()-(CAMP.endAt||0)>2500){closeStoryBoard();fightAgain();}return;}if(hand==='left'){if(openOffer())actWait();else togglePause();}else if(shopHover>=0){const it=shopRows[shopHover];if(it&&it.ok)actBuy(it.k,it.arg);else sfx('blip',200);shopHash='';}else if(eqHover)eqVrPick();else if(castHover>=0){if(castEqHov&&castRows[castHover])eqOpen(castRows[castHover]);else castToggle(castHover);}else if(EQ.open&&eqBoard&&eqBoard.visible)sfx('blip',200);/* the equipment board is open: a stray trigger must not order armies about */else campClick(vrHover);drawVrHud();}
+  if(state==='title'){if(hand==='left'){const K=Object.keys(DIFFS);setDiff(K[(K.indexOf(diffKey)+1)%K.length]);drawVrHud();}else startGame();}else if(state==='kingdom'){if(CAMP.over){if(!CAMP.won&&hand!=='left'&&performance.now()-(CAMP.endAt||0)>2500){closeStoryBoard();fightAgain();}return;}if(hand==='left'){if(openOffer())actWait();else togglePause();}else if(shopHover>=0){const it=shopRows[shopHover];if(it&&it.k==='_more'){shopPage++;sfx('blip');}else if(it&&it.ok)actBuy(it.k,it.arg);else sfx('blip',200);shopHash='';}else if(eqHover)eqVrPick();else if(castHover>=0){if(castEqHov&&castRows[castHover])eqOpen(castRows[castHover]);else castToggle(castHover);}else if(EQ.open&&eqBoard&&eqBoard.visible)sfx('blip',200);/* the equipment board is open: a stray trigger must not order armies about */else campClick(vrHover);drawVrHud();}
   else if(state==='battle'){
     if(phase==='taunt'){endTaunt();return;}
     if(phase==='plan'){if(planMine()){if(hand==='left')planHover(PLN.idx+1);else planAct(PLN.idx);drawVrHud();}return;}
@@ -4841,7 +4878,7 @@ function vrInput(dt){
       else{const sp=dt*1.1;vr.pos.addScaledVector(f,ay*sp).addScaledVector(rt,-ax*sp);}}
     else{if(ax){const th=ax*dt*1.2;aroundHead(o=>o.applyAxisAngle(UPV,th));vr.yaw+=th;}
       if(ay){const ns=clamp(vr.scale*(1-ay*dt*1.3),0.0015,1.5),r=ns/vr.scale;aroundHead(o=>o.multiplyScalar(r));vr.scale=ns;}}
-    const b=gp.buttons[5]&&gp.buttons[5].pressed;if(b&&!btnPrev.get(gp)){if(state==='dungeon'&&DUN){if(DUN.sel){if(DUN.swap)dunSelClose();}else dunSwapOpen();}else if(src.handedness==='left'&&state==='battle'&&phase==='fight')cycleForm();else if(src.handedness==='left'&&state==='kingdom'&&TAC.on&&CAMP.sel&&CAMP.sel.army&&CAMP.sel.army.nat===NET.me){tacBlkBtn(CAMP.sel.army);updateCampPanel();drawVrHud();}else if(src.handedness==='left'&&state==='kingdom'&&CAMP.sel&&CAMP.sel.castle&&CAMP.sel.castle.o===NET.me){const c=CAMP.sel.castle,K=Object.keys(TASKS);actTask(c,K[(K.indexOf(c.task||'rest')+1)%K.length]);clog(`${c.n}: ${TASKS[c.task]}. ${TASKD[c.task]}.`);drawVrHud();}else{vrReset();grabbing.clear();g1=g2=null;}}btnPrev.set(gp,!!b);
+    const b=gp.buttons[5]&&gp.buttons[5].pressed;if(b&&!btnPrev.get(gp)){if(state==='dungeon'&&DUN){if(DUN.sel){if(DUN.swap)dunSelClose();}else dunSwapOpen();}else if(src.handedness==='left'&&state==='battle'&&phase==='fight')cycleForm();else if(src.handedness!=='left'&&state==='battle'&&(phase==='fight'||phase==='pursuit')&&!SIM){useRelic(0);buzz(0.5,120);}else if(src.handedness==='left'&&state==='kingdom'&&TAC.on&&CAMP.sel&&CAMP.sel.army&&CAMP.sel.army.nat===NET.me){tacBlkBtn(CAMP.sel.army);updateCampPanel();drawVrHud();}else if(src.handedness==='left'&&state==='kingdom'&&CAMP.sel&&CAMP.sel.castle&&CAMP.sel.castle.o===NET.me){const c=CAMP.sel.castle,K=Object.keys(TASKS);actTask(c,K[(K.indexOf(c.task||'rest')+1)%K.length]);clog(`${c.n}: ${TASKS[c.task]}. ${TASKD[c.task]}.`);drawVrHud();}else{vrReset();grabbing.clear();g1=g2=null;}}btnPrev.set(gp,!!b);
     const sc=gp.buttons[3]&&gp.buttons[3].pressed,scWas=btnPrevS.get(gp),stickAct=()=>{if(state==='dungeon'&&DUN){if(src.handedness!=='left')dunMapToggle();return;}if(state==='battle'&&phase==='fight'&&!SIM){if(src.handedness==='left')useAbility(0);else useRelic(0);}};
     if(VCH.on){const tn=performance.now();if(sc&&!scWas){stickT.set(gp,tn);stickL.set(gp,false);}else if(sc&&scWas&&!stickL.get(gp)&&tn-(stickT.get(gp)||tn)>450){stickL.set(gp,true);if(src.handedness==='left')voiceMute();else voiceCycle();buzz(0.5,80);}else if(!sc&&scWas&&!stickL.get(gp))stickAct();}
     else if(sc&&!scWas)stickAct();btnPrevS.set(gp,!!sc);
@@ -4867,7 +4904,7 @@ function vrAim(now){
   let rc=null;for(const c of ctrls){c.userData.laser.visible=false;if((c.userData.hand||'right')==='right')rc=c;}
   hoverRing.visible=false;
   if(state==='kingdom'&&rc){world.updateMatrixWorld(true);rc.updateMatrixWorld(true);const o=new THREE.Vector3().setFromMatrixPosition(rc.matrixWorld),d=new THREE.Vector3(0,0,-1).transformDirection(rc.matrixWorld);
-    ray.set(o,d);castHover=-1;if(eqBoard&&eqBoard.visible){const eh=ray.intersectObject(eqBoard,false)[0];if(eh&&eh.uv){eqVrHit(eh.uv);const L0=rc.userData.laser;L0.visible=true;L0.scale.z=eh.distance;L0.material.color.set(0xf0c055);vrHover=null;hoverRing.visible=false;return;}if(eqHover){eqHover=null;eqBoardDraw();}}{const was=shopHover;shopHover=-1;if(shopBoard&&shopBoard.visible){const sh=ray.intersectObject(shopBoard,false)[0];if(sh&&sh.uv){const py=(1-sh.uv.y)*512,row=Math.floor((py-80)/64);if(row>=0&&row<shopRows.length)shopHover=row;const L0=rc.userData.laser;L0.visible=true;L0.scale.z=sh.distance;L0.material.color.set(0xf0c055);vrHover=null;hoverRing.visible=false;updateShopBoard();return;}}if(was!==shopHover)shopHash='';}if(castBoard&&castBoard.visible){const bh=ray.intersectObject(castBoard,false)[0];if(bh&&bh.uv){const py=(1-bh.uv.y)*640,row=Math.floor((py-106)/58);castEqHov=bh.uv.x*1024>W_EQX;if(row>=0&&row<castRows.length)castHover=row;const L0=rc.userData.laser;L0.visible=true;L0.scale.z=bh.distance;L0.material.color.set(0xf0c055);vrHover=null;hoverRing.visible=false;updateCastBoard();return;}}
+    ray.set(o,d);castHover=-1;if(eqBoard&&eqBoard.visible){const eh=ray.intersectObject(eqBoard,false)[0];if(eh&&eh.uv){eqVrHit(eh.uv);const L0=rc.userData.laser;L0.visible=true;L0.scale.z=eh.distance;L0.material.color.set(0xf0c055);vrHover=null;hoverRing.visible=false;return;}if(eqHover){eqHover=null;eqBoardDraw();}}{const was=shopHover;shopHover=-1;if(shopBoard&&shopBoard.visible){const sh=ray.intersectObject(shopBoard,false)[0];if(sh&&sh.uv){const py=(1-sh.uv.y)*512,row=Math.floor((py-76)/52);if(row>=0&&row<shopRows.length)shopHover=row;const L0=rc.userData.laser;L0.visible=true;L0.scale.z=sh.distance;L0.material.color.set(0xf0c055);vrHover=null;hoverRing.visible=false;updateShopBoard();return;}}if(was!==shopHover)shopHash='';}if(castBoard&&castBoard.visible){const bh=ray.intersectObject(castBoard,false)[0];if(bh&&bh.uv){const py=(1-bh.uv.y)*640,row=Math.floor((py-106)/58);castEqHov=bh.uv.x*1024>W_EQX;if(row>=0&&row<castRows.length)castHover=row;const L0=rc.userData.laser;L0.visible=true;L0.scale.z=bh.distance;L0.material.color.set(0xf0c055);vrHover=null;hoverRing.visible=false;updateCastBoard();return;}}
     const h=pickFirst(ray.intersectObjects(pickables,false));vrHover=h?h.object:null;const L=rc.userData.laser;L.visible=true;L.scale.z=h?h.distance:3;L.material.color.set(CAMP.target?0xf0c055:0xd8d0e8);
     if(vrHover){hoverRing.visible=true;hoverRing.position.copy(vrHover.position);hoverRing.position.y+=0.12;}return;}
   if(SIM&&rc&&(state==='battle'||state==='end'||state==='transition')){reticle.visible=false;aim.valid=false;const was=simHover;simHover=-1;const L=rc.userData.laser;L.visible=true;L.scale.z=4;L.material.color.set(0x7a6f98);
@@ -6166,11 +6203,61 @@ function addGold(n,v){ensureGold();if(n in CAMP.gold)CAMP.gold[n]=Math.max(0,CAM
 const mercCap=r=>Math.min(NPS,Math.round(r.troopsMax*1.25));
 const needsRefill=r=>r.troops<r.troopsMax||r.rest>0||r.hp<r.d.hp||mpNow(r)<mpCap(r);
 const refillCost=r=>Math.max(10,Math.ceil(Math.max(0,r.troopsMax-r.troops)/5)+(r.rest>0?10:0)+(r.hp<r.d.hp*0.6?10:0));
+/* ================= CASTLE RESERVES =================
+   Every castle keeps its own reserve of troops, by type. Generals stationed at the castle store troops in it and draw from it,
+   free and at once, but a general only ever draws troops of his own type (no mixed armies). Troops can be recruited straight into a
+   reserve at the normal price (5 troops a gold piece), in types that one of your generals there leads. Capacity grows with the
+   castle (capitals and higher walls hold more; c.rsvUp is there for future upgrades). The castle's owner owns its reserve, so a
+   conqueror inherits it. Temporary troops never enter. A new Age carries all your reserves to your starting castle, even past its
+   capacity; until it has room again you can draw from it but not store or recruit. */
+const RSV={base:300,capital:600,perFort:100,perUp:200,batch:[25,100],per:5,ai:{gold:220,fill:0.5,keep:60}};
+const rsvOf=c=>c.rsv||(c.rsv={});
+const rsvTot=c=>Object.values(c.rsv||{}).reduce((a,b)=>a+b,0);
+const rsvCap=c=>RSV.base+(c.cap?RSV.capital-RSV.base:0)+(c.fort||0)*RSV.perFort+(c.rsvUp||0)*RSV.perUp;
+const rsvRoom=c=>Math.max(0,rsvCap(c)-rsvTot(c));
+const rsvPrice=n=>Math.max(1,Math.ceil(n/RSV.per));
+const rsvTxt=c=>{const R=c.rsv||{},K=Object.keys(R).filter(k=>R[k]>0);return(K.length?K.map(k=>TROOP[k]+' '+R[k]).join(', '):'empty')+' · '+rsvTot(c)+'/'+rsvCap(c);};
+const rsvHere=(nat,c,r)=>!!(c&&c.o===nat&&r&&r.alive&&r.nat===nat&&r.loc===c.id&&!r.inDun&&state!=='battle');
+/* store n of a stationed general's troops (permanent troops only exist on the war table, so nothing temporary can get in) */
+function rsvIn(nat,c,r,n){if(!rsvHere(nat,c,r))return 0;n=Math.floor(Math.min(n,r.troops,rsvRoom(c)));if(n<=0)return 0;r.troops-=n;const R=rsvOf(c);R[r.d.troop]=(R[r.d.troop]||0)+n;return n;}
+/* draw troops of the general's own type, up to his limit (n omitted: fill him up) */
+function rsvOut(nat,c,r,n){if(!rsvHere(nat,c,r))return 0;const R=rsvOf(c),t=r.d.troop;n=Math.floor(Math.min(n==null?1e9:n,R[t]||0,Math.max(0,r.troopsMax-r.troops)));if(n<=0)return 0;R[t]-=n;if(R[t]<=0)delete R[t];r.troops+=n;return n;}
+const rsvTypes=(nat,c)=>[...new Set(garrison(c).filter(r=>r.nat===nat).map(r=>r.d.troop))];
+function rsvRecruit(nat,c,type,n){if(!c||c.o!==nat||!rsvTypes(nat,c).includes(type))return 0;n=Math.floor(Math.min(n,rsvRoom(c)));if(n<=0)return 0;const cost=rsvPrice(n);if(goldOf(nat)<cost)return 0;addGold(nat,-cost);const R=rsvOf(c);R[type]=(R[type]||0)+n;return n;}
+/* permanent troops won in battle: those of the general's own type join him up to his limit; the rest go to the nearest friendly castle's
+   reserve, even past its capacity, so none are lost. Returns what happened. */
+function rsvAward(nat,r,type,n,nearId){n=Math.floor(n);if(n<=0)return{join:0,rsv:0,c:null};let join=0;if(r&&r.alive&&r.nat===nat&&type===r.d.troop){join=Math.min(n,Math.max(0,r.troopsMax-r.troops));r.troops+=join;}
+  const left=n-join;let c=null;if(left>0){const from=nearId!=null?nearId:typeof r.loc==='number'?r.loc:null;let id=from!=null&&CASTLES[from]&&CASTLES[from].o===nat?from:from!=null?nearestOwned(nat,from):null;if(id==null){const any=CASTLES.find(k=>k.o===nat);id=any?any.id:null;}
+    if(id!=null){c=CASTLES[id];const R=rsvOf(c);R[type]=(R[type]||0)+left;}}return{join,rsv:c?left:0,c};}
+/* the computer: draw from reserves before paying to reinforce, and stockpile at border castles (next to any castle it does not hold) when it has gold to spare */
+function rsvAI(n){if(isHum(n))return;for(const c of CASTLES){if(c.o!==n)continue;const G=garrison(c).filter(r=>r.nat===n&&r.alive);
+  for(const r of G)if(r.troops<r.troopsMax)rsvOut(n,c,r);
+  const front=c.adj.some(i=>CASTLES[i].o!==n),types=rsvTypes(n,c);
+  if(front&&types.length&&goldOf(n)>=RSV.ai.gold&&rsvTot(c)<rsvCap(c)*RSV.ai.fill){const t=types.slice().sort((a,b)=>((c.rsv||{})[a]||0)-((c.rsv||{})[b]||0))[0];rsvRecruit(n,c,t,RSV.batch[0]);}}}
+/* the market list (desktop, phone and the VR shop board all read it) gets the reserve actions for the selected castle */
+function rsvShop(out,pk){const S=CAMP.sel;if(!S||!S.castle||state!=='kingdom'||CAMP.over)return;const c=S.castle,me=NET.me;if(c.o!==me)return;const g=goldOf(me),R=c.rsv||{},room=rsvRoom(c);
+  const add=(k,label,desc,cost,arg,ok=true)=>out.push({k,label,desc,cost,arg,ok:ok&&g>=cost});pk=(pk||[]).filter(r=>r.nat===me);
+  const G=garrison(c).filter(x=>x.nat===me),need=r=>Math.max(0,r.troopsMax-r.troops);
+  /* draw: the ticked generals, or else the two that need it most */
+  const takers=(pk.length?pk:G.slice().sort((a,b)=>need(b)/b.troopsMax-need(a)/a.troopsMax)).filter(r=>(R[r.d.troop]||0)>0&&need(r)>0).slice(0,pk.length?5:2);
+  for(const r of takers)add('rsvOut',r.d.short+': take '+Math.min(R[r.d.troop],need(r))+' '+TROOP[r.d.troop]+' from the reserve','Free. Fills his army from this castle\'s reserve, up to his limit.',0,{c:c.id,g:GENS.indexOf(r)});
+  /* store: only for generals you have ticked, so it is always deliberate */
+  for(const r of pk.filter(r=>r.troops>0).slice(0,2)){const n=Math.min(RSV.batch[0],r.troops,room);add('rsvIn',r.d.short+': store '+(n||RSV.batch[0])+' '+TROOP[r.d.troop]+' in the reserve',room>0?'Free. Leaves troops here for later or for another '+TROOP[r.d.troop]+' general.':'The reserve is full.',0,{c:c.id,g:GENS.indexOf(r),n:RSV.batch[0]},room>0);}
+  const T=[...new Set((pk.length?pk:G).map(r=>r.d.troop))];
+  for(const t of T){const bs=T.length===1?RSV.batch:[RSV.batch[0]];for(const b of bs){const n=Math.min(b,room);if(n<=0){add('rsvRec','Recruit '+TROOP[t]+' into the reserve','The reserve is full ('+rsvTot(c)+'/'+rsvCap(c)+').',rsvPrice(b),{c:c.id,t,n:b},false);break;}
+    add('rsvRec','Recruit '+n+' '+TROOP[t]+' into the reserve','Normal price, '+RSV.per+' troops a gold piece. They wait here for a '+TROOP[t]+' general.',rsvPrice(n),{c:c.id,t,n});if(n<b)break;}}}
+function rsvBuy(nat,k,arg){const c=CASTLES[arg.c],me=nat===NET.me||NET.actor===nat,say=t=>{if(me)clog(t);};let n=0;
+  if(k==='rsvOut'){const r=GENS[arg.g];n=rsvOut(nat,c,r);if(n)say(r.d.short+' draws '+n+' '+TROOP[r.d.troop]+' from the '+c.n+' reserve ('+r.troops+'/'+r.troopsMax+').');}
+  else if(k==='rsvIn'){const r=GENS[arg.g];n=rsvIn(nat,c,r,arg.n||RSV.batch[0]);if(n)say(r.d.short+' leaves '+n+' '+TROOP[r.d.troop]+' in the '+c.n+' reserve.');else if(c&&rsvRoom(c)<=0)say('The '+c.n+' reserve is full.');}
+  else if(k==='rsvRec'){n=rsvRecruit(nat,c,arg.t,arg.n||RSV.batch[0]);if(n)say(n+' '+TROOP[arg.t]+' recruited into the '+c.n+' reserve.');}
+  if(n&&c){refreshCastle(c);updateCampPanel();}return n>0;}
+
 function shopItems(){const S=CAMP.sel,out=[];if(!S||state!=='kingdom'||CAMP.over)return out;const g=goldOf(NET.me);
   const add=(k,label,desc,cost,arg,ok=true)=>out.push({k,label,desc,cost,arg,ok:ok&&g>=cost});
   if(S.army&&S.army.nat===NET.me&&!S.army.retreat){const a=S.army,G=a.gear||{};for(const k of['ram','lad','cat'])add(k,GEARN[k]+(G[k]?' (bought)':''),GEARD[k],PRICE[k],{a:a.id},!G[k]);}
   else if(S.castle&&S.castle.o===NET.me){const c=S.castle,Gn=garrison(c),pk=[...CAMP.picked].filter(r=>Gn.includes(r));
     add('oil','Boiling oil ('+(c.oil||0)+'/2)','three pours on attackers at your gate',PRICE.oil,{c:c.id},(c.oil||0)<2);
+    rsvShop(out,pk);/* free reserve actions come before paid reinforcement */
     const m=pk.find(r=>r.troops<mercCap(r))||Gn.filter(r=>r.troops<mercCap(r)).sort((a,b)=>b.lvl-a.lvl)[0];
     if(m)add('merc','Sellswords for '+m.d.short,'+'+(Math.min(mercCap(m),m.troops+Math.round(m.troopsMax*0.25))-m.troops)+' troops, above the usual limit',PRICE.merc,{c:c.id,g:GENS.indexOf(m)});
     const rf=pk.find(needsRefill)||Gn.filter(needsRefill).sort((a,b)=>a.troops/a.troopsMax-b.troops/b.troopsMax)[0];
@@ -6180,6 +6267,7 @@ function shopItems(){const S=CAMP.sel,out=[];if(!S||state!=='kingdom'||CAMP.over
 function buy(nat,k,arg){arg=arg||{};const g=goldOf(nat),me=nat===NET.me||NET.actor===nat,say=t=>{if(me)clog(t);};
   const pay=c=>{if(g<c){say('Not enough gold: that costs '+c+'.');return false;}addGold(nat,-c);return true;};
   if(k==='ram'||k==='lad'||k==='cat'){const a=CAMP.armies.find(x=>x.id===arg.a);if(!a||a.nat!==nat||a.retreat)return false;a.gear=a.gear||{};if(a.gear[k]||!pay(PRICE[k]))return false;a.gear[k]=1;say(GEARN[k]+' bought: '+GEARD[k]+'. Used up in the next siege.');return true;}
+  if(k==='rsvOut'||k==='rsvIn'||k==='rsvRec')return rsvBuy(nat,k,arg);
   const c=CASTLES[arg.c];if(!c||c.o!==nat)return false;
   if(k==='oil'){if((c.oil||0)>=2||!pay(PRICE.oil))return false;c.oil=(c.oil||0)+1;say('Boiling oil is hauled up over the gate of '+c.n+'.');return true;}
   if(k==='merc'||k==='refill'){const r=GENS[arg.g];if(!r||!r.alive||r.nat!==nat||r.loc!==c.id)return false;
@@ -6262,7 +6350,7 @@ function ransomWeek(){const O=CAMP.offers||(CAMP.offers=[]);
     if(Math.random()<RW.exec*(1+RW.execAgg*pc.A)){executeGeneral(r,cap);return;}
     O.push({id:offerSeq++,k:'pay',g,pay:own,get:cap,gold:Math.round(price*RW.price*(1+RW.priceOpp*pc.O)),dec:own,until:CAMP.week+3});clog(offerText(O[O.length-1],true));if(own===NET.me){showBanner('A ransom demand has arrived');sfx('fanfare');offerPrompt();}});
   offerRecheck();updateModeUI();}
-function aiSpend(n){const M=CAMP.merch;
+function aiSpend(n){const M=CAMP.merch;rsvAI(n);
   for(const a of CAMP.armies){if(a.nat===n)continue;const c=CASTLES[a.path[a.path.length-1]];if(c&&c.o===n&&(c.oil||0)<1&&goldOf(n)>=PRICE.oil+20&&garrison(c).length)buy(n,'oil',{c:c.id});}
   if(M&&!(M.to>=0)&&CASTLES[M.c].o===n&&Math.random()<0.5){const ST=relStock(),i=ST.items.findIndex(id=>id&&relCanGain(n,id,'merchant')&&goldOf(n)>=RCFG.buy[REL[id].rar]*1.5);if(i>=0)relBuy(n,i);}
   if(goldOf(n)>=120){const r=GENS.filter(x=>x.alive&&x.nat===n&&typeof x.loc==='number'&&x.troops<x.troopsMax*0.6).sort((a,b)=>a.troops/a.troopsMax-b.troops/b.troopsMax)[0];if(r&&goldOf(n)>=refillCost(r)+40)buy(n,'refill',{c:r.loc,g:GENS.indexOf(r)});}}
@@ -6328,16 +6416,16 @@ function toggleGate(s=0){if(state!=='battle'||phase!=='fight')return;if(s===0&&n
 function siegeOpen(){const S=SIEGE;if(!S||S.open)return;S.open=true;if(S.hp>0){for(const k of S.gate)NAV[k]=0;if(S.gateMesh)S.gateMesh.visible=false;}fillRB();PTF.clear();efOk=false;fieldT=0;}
 function siegeClose(){const S=SIEGE;if(!S||!S.open)return;S.open=false;S.sally=false;if(S.hp>0){for(const k of S.gate)NAV[k]=1;if(S.gateMesh)S.gateMesh.visible=true;}fillRB();PTF.clear();efOk=false;fieldT=0;}
 /* ---------- the market board in VR ---------- */
-const shopC=cv(1024,512),shopX=shopC.getContext('2d'),shopT=tex(shopC,true);let shopBoard=null,shopHash='',shopHover=-1,shopRows=[];
+const shopC=cv(1024,512),shopX=shopC.getContext('2d'),shopT=tex(shopC,true);let shopBoard=null,shopHash='',shopHover=-1,shopRows=[],shopPage=0;
 function updateShopBoard(){const it=xrActive&&state==='kingdom'&&!storyVR&&!TUT.open?shopItems():[];if(!it.length){if(shopBoard)shopBoard.visible=false;shopHover=-1;shopRows=[];return;}
   if(!shopBoard){shopBoard=new THREE.Mesh(new THREE.PlaneGeometry(48,24),new THREE.MeshBasicMaterial({map:shopT,transparent:true,depthTest:false}));shopBoard.renderOrder=13;world.add(shopBoard);}
-  shopBoard.visible=true;shopBoard.position.set(60,16,-18);shopBoard.rotation.set(0,-0.75,0);shopRows=it.slice(0,6);
+  shopBoard.visible=true;shopBoard.position.set(60,16,-18);shopBoard.rotation.set(0,-0.75,0);{const PP=7,np=it.length>8?Math.ceil(it.length/PP):1;if(shopPage>=np)shopPage=0;shopRows=np>1?it.slice(shopPage*PP,shopPage*PP+PP).concat([{k:'_more',label:'More… (page '+(shopPage+1)+'/'+np+')',desc:'Show the next page of the market.',cost:0,arg:{},ok:true}]):it.slice(0,8);}
   const h=goldOf(NET.me)+'|'+shopRows.map(r=>r.label+r.cost+r.ok).join(',')+'|'+shopHover;if(h===shopHash)return;shopHash=h;
   const x=shopX,W=1024,H=512;x.clearRect(0,0,W,H);x.fillStyle='rgba(16,12,26,0.94)';x.fillRect(0,0,W,H);x.strokeStyle='#4a3d63';x.lineWidth=4;x.strokeRect(2,2,W-4,H-4);x.textBaseline='top';
   x.textAlign='left';x.font='900 34px Silkscreen, monospace';x.fillStyle='#f0c055';x.fillText('MARKET',32,22);x.textAlign='right';x.font='700 26px Silkscreen, monospace';x.fillText('GOLD '+goldOf(NET.me),W-32,28);
-  shopRows.forEach((r,i)=>{const y=84+i*64,hv=i===shopHover;x.fillStyle=hv&&r.ok?'rgba(240,192,85,0.2)':i%2?'rgba(255,255,255,0.03)':'rgba(0,0,0,0)';x.fillRect(20,y-4,W-40,60);x.textAlign='left';
-    x.font='700 22px Silkscreen, monospace';x.fillStyle=r.ok?'#ffffff':'#7a7190';x.fillText(r.label,36,y+2);x.font='15px Silkscreen, monospace';x.fillStyle=r.ok?'#a99fb8':'#5f5873';x.fillText(r.desc.slice(0,84),36,y+30);
-    x.textAlign='right';x.font='700 24px Silkscreen, monospace';x.fillStyle=r.ok?'#f0c055':'#7a5a3a';x.fillText(r.cost+' G',W-36,y+12);});
+  shopRows.forEach((r,i)=>{const y=80+i*52,hv=i===shopHover;x.fillStyle=hv&&r.ok?'rgba(240,192,85,0.2)':i%2?'rgba(255,255,255,0.03)':'rgba(0,0,0,0)';x.fillRect(20,y-4,W-40,50);x.textAlign='left';
+    x.font='700 22px Silkscreen, monospace';x.fillStyle=r.ok?'#ffffff':'#7a7190';x.fillText(r.label,36,y+2);x.font='15px Silkscreen, monospace';x.fillStyle=r.ok?'#a99fb8':'#5f5873';x.fillText(r.desc.slice(0,84),36,y+27);
+    x.textAlign='right';x.font='700 24px Silkscreen, monospace';x.fillStyle=r.ok?'#f0c055':'#7a5a3a';if(r.k!=='_more')x.fillText(r.cost?r.cost+' G':'FREE',W-36,y+10);});
   x.textAlign='center';x.font='700 16px Silkscreen, monospace';x.fillStyle='#f0c055';x.fillText('POINT + TRIGGER TO BUY',W/2,H-30);shopT.needsUpdate=true;}
 /* ================= MULTIPLAYER =================
    One player hosts: their game runs the war table and every battle. The other two get a live feed
@@ -6552,7 +6640,7 @@ function deserRec(r,a){const D=gdef(a[0]);if(!r||r.d.key!==a[0]){r=mkRec(D);r.d=
 let netLastG='';
 function netCampSend(full){if(!HOSTMP()||!NTX.conns.size)return;const G=JSON.stringify(GENS.map(serRec)),sendG=full||G!==netLastG;netLastG=G;
   netBcast({t:'camp',w:CAMP.week,ct:r2(CAMP.t),ov:CAMP.over?1:0,win:CAMP.winner||null,pa:CAMP.paused?1:0,sp:CAMP.speed,va:CAMP.rv||{},ms:CAMP.mstock||null,dead:[...(NET.dead||[])],
-    go:(ensureGold(),CAMP.gold),me:CAMP.merch||null,ru:[NATIONS.aldmere.ruler,NATIONS.ashen.ruler,NATIONS.dusk.ruler],fx:(CAMP.fx||[]).map(f=>[f.x,f.z,f.txt,f.col,Math.round(f.ms-(performance.now()-f.at))]),of:CAMP.offers||[],C:CASTLES.map(c=>[c.o,c.fort||0,c.task||'rest',c.oil||0]),G:sendG?JSON.parse(G):null,
+    go:(ensureGold(),CAMP.gold),me:CAMP.merch||null,ru:[NATIONS.aldmere.ruler,NATIONS.ashen.ruler,NATIONS.dusk.ruler],fx:(CAMP.fx||[]).map(f=>[f.x,f.z,f.txt,f.col,Math.round(f.ms-(performance.now()-f.at))]),of:CAMP.offers||[],C:CASTLES.map(c=>[c.o,c.fort||0,c.task||'rest',c.oil||0,c.rsv||{},c.rsvUp||0]),G:sendG?JSON.parse(G):null,
     A:CAMP.armies.map(a=>[a.id,a.nat,a.gens.map(r=>GENS.indexOf(r)),a.path,a.seg,r3(a.t),a.from,a.halt?1:0,a.retreat?1:0,a.dir||0,a.gear||null,a.bsg!=null?a.bsg:-1])});}
 function netClog(t){if(!HOSTMP()||!NTX.conns.size)return;if(NET.actor){const c=netPeerOf(NET.actor);if(c)netSendTo(c,{t:'clog',s:t});return;}netBcast({t:'clog',s:t});}
 function netApplyCamp(m){
@@ -6560,7 +6648,7 @@ function netApplyCamp(m){
   CAMP.week=m.w;CAMP.t=m.ct;CAMP.paused=!!m.pa;CAMP.speed=m.sp||1;CAMP.rv=m.va&&!Array.isArray(m.va)?m.va:{};if(m.ms)CAMP.mstock=m.ms;if(typeof relChanged==='function')relChanged();NET.dead=new Set(m.dead||[]);
   if(m.G){const n=m.G.length;for(let i=0;i<n;i++)GENS[i]=deserRec(GENS[i],m.G[i]);GENS.length=n;}
   const gc=new Map();for(const r of GENS)if(r.alive&&typeof r.loc==='number')gc.set(r.loc,(gc.get(r.loc)||0)+1);
-  m.C.forEach((a,i)=>{const c=CASTLES[i],g=gc.get(i)||0;const ch=c.o!==a[0]||c._g!==g;c.o=a[0];c.fort=a[1];c.task=a[2];c.oil=a[3]||0;c._g=g;if(ch)refreshCastle(c);});
+  m.C.forEach((a,i)=>{const c=CASTLES[i],g=gc.get(i)||0;const ch=c.o!==a[0]||c._g!==g;c.o=a[0];c.fort=a[1];c.task=a[2];c.oil=a[3]||0;c.rsv=Object.assign({},a[4]||{});c.rsvUp=a[5]||0;c._g=g;if(ch)refreshCastle(c);});
   const seen=new Set();
   for(const A of m.A){seen.add(A[0]);let a=CAMP.armies.find(x=>x.id===A[0]);const gens=A[2].map(i=>GENS[i]).filter(Boolean);if(!gens.length)continue;
     if(!a){const nid=CAMP.nextId;a=makeArmy(A[1],gens,A[3]);CAMP.nextId=nid;a.id=A[0];gens.forEach(r=>r.loc='army'+A[0]);}

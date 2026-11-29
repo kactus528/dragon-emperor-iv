@@ -145,6 +145,39 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Castle reserves (Build 202):** every castle now keeps a reserve of troops.
+  - **Storing and drawing:** a general stationed at the castle can store his troops there or draw from it. Both are free and instant.
+    - A general only draws troops of his own type, so there are no mixed armies.
+    - Drawing stops at his troop limit.
+    - Temporary troops never enter a reserve.
+  - **Recruiting:** you can recruit straight into a reserve at the normal price (5 troops per gold piece), in any type that one of your generals at that castle leads.
+  - **Capacity:** 300 troops, or 600 at a capital, plus 100 for each wall level. A slot for future upgrades adds 200 each. All of these numbers are in `RSV`.
+  - **Conquest:** the reserve belongs to the castle, so whoever takes the castle takes the troops.
+  - **New Age:** every reserve troop you hold moves to Highmere, even past its capacity. Drawing still works there, but storing and recruiting wait until there is room.
+  - **No upkeep** for now.
+  - **Where to find it:** the reserve actions are in the castle market on desktop, phone and VR.
+    - Actions to draw troops are listed first, for the generals you have ticked or else the two who need troops most.
+    - Actions to store troops appear only for the generals you have ticked.
+    - The castle panel and the VR castle board show what the reserve holds against its capacity.
+    - The VR market now shows 8 rows and adds a "More…" row when there are more items.
+  - **Computer kingdoms:** they follow the same rules.
+    - They draw from reserves before paying to reinforce.
+    - When they have gold to spare, they stockpile at border castles (castles next to one they don't hold).
+  - **Multiplayer:** reserves are synced to guests along with the rest of the castle state.
+  - **Troops won in battle:** a shared function, ready for Treason Stone and Conqueror's Debt, handles them. Troops of the general's own type join him up to his limit, and the rest go to the nearest friendly castle's reserve. They go there even past its capacity, so no troops are lost.
+  - **Relic Lab:** 14 new automatic checks (86 in all), covering:
+    - capacity;
+    - that no troops are created or lost;
+    - that generals draw only their own type, and only at their limit;
+    - that only stationed generals can use a reserve;
+    - capacity limits, recruit price, and conquest;
+    - carrying reserves into a new Age past capacity;
+    - a new campaign starting empty;
+    - troops won in battle;
+    - the market rows;
+    - the computer's use of reserves;
+    - multiplayer sync.
+- **VR B button:** B on the right controller now uses your active relic. The trigger still casts magic, and clicking the right stick still works too.
 - **Relic system hardening (Build 201):** checks and fixes before Stage 4.
   - **Battle tests in the Relic Lab:** a new "Run battle tests" button runs 36 scripted tests (about a minute), each in its own short watched battle with random events and the computers' relic use switched off. Results go in the Lab panel and Copy results.
     - The 16 interaction tests: relics with spells, crystals, temporary troops and how rounds end.
