@@ -740,7 +740,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 205';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 206';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -2539,6 +2539,8 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
       return{ok:wentElse&&r1.rsv===40&&r2.over===30&&tot1===tot0+30&&!st&&!rc,got:'with room elsewhere: '+JSON.stringify(r1.to)+', over capacity 0; all full: '+r2.over+' past capacity at '+(r2.c&&r2.c.n)+'; then store '+st+', recruit '+rc};});
     T('Overflow cannot be farmed: a full or over-capacity reserve refuses stores and recruits, drawing out and storing back gains nothing',()=>{const{c,a,b}=rsvSet();const t=a.d.troop;c.rsv={[t]:rsvCap(c)+50};a.troops=0;const t0=allTroops(me);
       const d=rsvOut(me,c,a),s1=rsvIn(me,c,a,a.troops),s2=rsvIn(me,c,a,a.troops),t1=allTroops(me);return{ok:d>0&&s1===Math.min(d,Math.max(0,rsvCap(c)-rsvTot(c)+s1))&&t1===t0&&rsvTot(c)<=rsvCap(c)+50,got:'drew '+d+', stored back '+s1+'+'+s2+', reserve '+rsvTot(c)+'/'+rsvCap(c)+', troops '+t0+'→'+t1};});
+    T('Troops won by conversion in the campaign: his type joins him up to his limit, the rest go to reserves with room; nothing is duplicated or lost',()=>{const{c,a}=rsvSet();const pb=pendingBattle,a0=active[0];try{pendingBattle={ctx:{kind:'field'},eNat:'ashen'};active[0]=a;a.troops=a.troopsMax-15;const other=Object.keys(TROOP).find(t=>t!==a.d.troop);
+      const t0=allTroops(me);CAMP.on=true;relAwardRound(0,{[a.d.troop]:40,[other]:25},'test');const t1=allTroops(me);return{ok:a.troops===a.troopsMax&&t1===t0+65&&CASTLES.every(k=>rsvTot(k)<=rsvCap(k)),got:'troops '+t0+'→'+t1+' (+65 won); he is at '+a.troops+'/'+a.troopsMax+'; no reserve over capacity '+CASTLES.every(k=>rsvTot(k)<=rsvCap(k))};}finally{pendingBattle=pb;active[0]=a0;CAMP.on=false;}});
     S('Ascension');
     const ascSet=(id)=>{initCampaign();const g=GENS.find(r=>r.alive&&r.nat===me);g.rel={a:null,p:null};g.relAp={};g.relAsc={lv:{},pr:{}};g.ascAp=undefined;relSync(g);ascSync(g);if(id)relWear(g,id);relSync(g);g.xp=0;if(g.lvl>=9){g.lvl=3;}return g;};
     T('A level counts only when the relic was worn for at least half of its XP',()=>{const g=ascSet('titans_blood'),L0=g.lvl,need=xpNeed(g.lvl),mul=isHum(g.nat)?DIFF.xp:1;
@@ -2730,9 +2732,9 @@ const LABT=[
  ['Safeguards','A temporary squad takes its own orders',async()=>{await lbBattle({a:'phantom_legion'},{});useRelic(0);await lsec(0.2);const k=TAC.sq[0].findIndex(q=>q.temp);const pend0=TAC.sq[0].filter(q=>!q.temp&&q.pend&&q.pend.o==='hold').length;lbSel(0,k);tacSetOrder(0,'hold');lbSel(0,-1);
    const queued=k>=0&&TAC.sq[0][k].pend&&TAC.sq[0][k].pend.o==='hold',others=TAC.sq[0].filter(q=>!q.temp&&q.pend&&q.pend.o==='hold').length;await lw(()=>k>=0&&TAC.sq[0][k].ord==='hold',5);
    return[queued&&others===pend0&&TAC.sq[0][k].ord==='hold','temporary squad '+(k+1)+': order queued '+!!queued+', now '+(k>=0?TAC.sq[0][k].ord:'none')+'; other squads given it too: '+(others-pend0)];}],
- ['Safeguards','The computer commands its temporary squad like any other',async()=>{await lbBattle({},{});const L=relSpawnTemp(1,active[1].d.troop,30,fg[1].x-4,fg[1].z,5,40,true);const q=TAC.sq[1].find(x=>x.temp),o0=q.ord;
-   const got=await lw(()=>q.ai||q.pend||q.ord!==o0,25);const what=q.pend?q.pend.o:q.ord;await lw(()=>!q.pend,6);const x0=q.cx,z0=q.cz;await lsec(4);const tg=L.filter(u=>u.state==='alive'&&u.target).length,mv=Math.hypot(q.cx-x0,q.cz-z0);
-   /* with no squad task of its own it must be among the squads the computer commands (tacAI's list) and follow the army order like the regular squads do (an order change can be pending, or refused for a moment while a squad is locked in a charge) */const same=!got&&TAC.sq[1].filter(x=>!x.dead&&x.na>0&&x.st!=='rout').includes(q)&&(q.ord===orders[1]||!!q.pend||TAC.sq[1].some(x=>!x.temp&&!x.dead&&!x.ai&&x.ord===q.ord));return[(got&&(mv>1.5||q.ord==='hold')||same)&&tg>0,got?'the computer gave its temporary squad an order: '+what+' ('+(q.ai?'a squad task':'the army order')+'); it moved '+mv.toFixed(1)+', '+tg+' soldiers have targets':'no new orders in 25 s; the temporary squad keeps the army order ('+q.ord+') like the rest, '+tg+' soldiers have targets'+(same?'':' [army '+orders[1]+', squad '+q.ord+(q.pend?' pend '+q.pend.o:'')+' st '+q.st+' na '+q.na+' dead '+q.dead+'; others '+TAC.sq[1].filter(x=>!x.temp).map(x=>x.ord+(x.ai?'*':'')+(x.dead?'x':'')).join(',')+']')];}],
+ ['Safeguards','The computer commands its temporary squad like any other',async()=>{await lbBattle({},{});const sp0=(TAC.ao&&TAC.ao[1])+'/'+orders[1]+'/'+phase;const L=relSpawnTemp(1,active[1].d.troop,30,fg[1].x-4,fg[1].z,5,40,true);const q=TAC.sq[1].find(x=>x.temp),o0=q.ord;
+   const got=await lw(()=>q.ai||q.pend||q.ord!==o0,25);const what=q.pend?q.pend.o:q.ord;/* judged at the 25 s mark, before the computer may change its mind */const same0=!got&&TAC.sq[1].filter(x=>!x.dead&&x.na>0&&x.st!=='rout').includes(q)&&(q.ord===orders[1]||!!q.pend||TAC.sq[1].some(x=>!x.temp&&!x.dead&&!x.ai&&x.ord===q.ord));await lw(()=>!q.pend,6);const x0=q.cx,z0=q.cz;await lsec(4);const tg=L.filter(u=>u.state==='alive'&&u.target).length,mv=Math.hypot(q.cx-x0,q.cz-z0);
+   /* with no squad task of its own it must be among the squads the computer commands (tacAI's list) and follow the army order like the regular squads do (an order change can be pending, or refused for a moment while a squad is locked in a charge) */const same=same0;return[(got&&(mv>1.5||q.ord==='hold')||same)&&tg>0,got?'the computer gave its temporary squad an order: '+what+' ('+(q.ai?'a squad task':'the army order')+'); it moved '+mv.toFixed(1)+', '+tg+' soldiers have targets':'no new orders in 25 s; the temporary squad keeps the army order ('+q.ord+') like the rest, '+tg+' soldiers have targets'+(same?'':' [army '+orders[1]+', squad '+q.ord+(q.pend?' pend '+q.pend.o:'')+' st '+q.st+' na '+q.na+' dead '+q.dead+'; at spawn ao/orders/phase '+sp0+', now ao '+TAC.ao[1]+'; others '+TAC.sq[1].filter(x=>!x.temp).map(x=>x.ord+(x.ai?'*':'')+(x.dead?'x':'')).join(',')+']')];}],
  /* ---- Legendary relics (Stage 4a) ---- */
  ['Legendary','Kills by temporary troops give no XP, charges, berserk meter or kill streaks',async()=>{await lbBattle({},{});const L=relSpawnTemp(0,'inf',10,fg[0].x,fg[0].z,3,30,false);const E=alive[1].filter(u=>!u.temp).slice(0,10);const m0=mp[0],x0=active[0].xp,b0=berserk[0],s0=streak[0],k0=killTally[0];
    E.forEach((T,i)=>hit(T,999,L[i],false));const dead=E.filter(u=>u.state!=='alive').length;return[dead===10&&mp[0]===m0&&active[0].xp===x0&&berserk[0]===b0&&streak[0]===s0,dead+' killed by summoned troops; charges '+m0.toFixed(2)+'→'+mp[0].toFixed(2)+', XP '+x0+'→'+active[0].xp+', berserk '+b0+'→'+berserk[0]+', streak '+s0+'→'+streak[0]];}],
@@ -2808,6 +2810,36 @@ const LABT=[
  ['Legendary','Interactions: Hourglass of Reversal never revives undead or spectral troops; Worldbreaker kills raise no undead',async()=>{await lbBattle({a:'necromancers_bell',p:'reapers_scythe'},{p:'worldbreaker_seal'});const L=alive[0].filter(u=>!u.temp).slice(0,20);for(const u of L)kill(u,u.x,u.z,1,0);await lsec(1);useRelic(0);
    const U=units.filter(u=>u.side===0&&u.und&&u.state==='alive');for(const u of U)kill(u,u.x,u.z,1,0);await lsec(0.5);const ok1=R4S.dead[0].every(D=>!D.u.und);const B=alive[1].filter(u=>!u.temp);for(const u of B.slice(0,Math.ceil(B.length*0.92))){NOREW++;try{kill(u,u.x,u.z,1,0);}finally{NOREW--;}}await lsec(0.3);
    const und=units.filter(u=>u.side===0&&u.und&&u.state==='alive').length;return[ok1&&und===0,'undead kept off the list of the dead '+ok1+'; undead raised by Worldbreaker kills: '+und];}],
+ /* ---- Legendary relics (Stage 4c) ---- */
+ ["Legendary","Puppetmaster's Crown (used on the computer): its army holds, it can't cast or use relics, its general walks into your army; it ends after 10 s",async()=>{await lbBattle({a:'puppetmasters_crown'},{a:'black_sun'});const e=fg[1],c=()=>centroid(alive[0],fg[0]),d0=Math.hypot(e.x-c().x,e.z-c().z);useRelic(0);
+   const P=R6S.pup,t0=P&&P.t;mp[1]=mpMax[1];active[1].mp=mpCap(active[1]);spellCD[1]=0;const cs=castSpell(1);aiRelic(1);const rs=active[1].relSpent;await lsec(2.5);const d1=Math.hypot(e.x-c().x,e.z-c().z);
+   const held=orders[1]==='hold'&&(TAC.sq[1]||[]).filter(q=>!q.dead).every(q=>q.ord==='hold'||q.pend&&q.pend.o==='hold');if(R6S.pup)R6S.pup.t=0.3;await lsec(1);
+   return[t0===10&&cs===false&&!rs&&d1<d0-1&&held&&!R6S.pup,'10 s spell '+(t0===10)+'; spell refused '+(cs===false)+', relic kept '+!rs+'; general walked '+(d0-d1).toFixed(1)+' toward your army; army holds '+held+'; ended (timer shortened) '+!R6S.pup];}],
+ ["Legendary","Puppetmaster's Crown on you: orders, spells, relics and duels are blocked, with a countdown on screen; your own crown lets you order their army",async()=>{await lbBattle({},{a:'puppetmasters_crown'});const sv=SIM;let o0,blocked,bar,txt,red;try{SIM=false;useRelic(1);o0=orders[0];setOrder(o0==='charge'?'hold':'charge');
+     const a=orders[0]===o0;spellPress();const b=!aim.mode;requestDuel();const c=!seekDuel[0];relPupUI();bar=R6S.pupEl&&!R6S.pupEl.hidden;txt=R6S.pupEl?R6S.pupEl.textContent:'';blocked=a&&b&&c;R6S.pup=null;relPupUI();
+     RACT.puppetmasters_crown(0);const w0=orders[0];setOrder('retreat');red=orders[1]==='retreat'&&orders[0]===w0;R6S.pup=null;orders[1]='hold';}finally{SIM=sv;}
+   return[blocked&&bar&&/lost control/.test(txt)&&red,'blocked '+blocked+'; on screen: "'+txt+'"; your order went to their army '+red];}],
+ ["Legendary","Thief's Hand: the relic button casts your spell with the enemy's MP; your MP stays, charges and cooldown apply; normal casting still works",async()=>{await lbBattle({a:'thiefs_hand'},{});useRelic(0);const r=active[0],e=active[1];const sv=SIM;let ok=false,em0,em1,own0,own1,ch0,ch1,cd;
+   try{SIM=false;r.mp=0;e.mp=mpCap(e);mp[0]=mpMax[0];spellCD[0]=0;em0=mpNow(e);own0=mpNow(r);ch0=mp[0];useRelic(0);const armed=R6S.thiefArm&&aim.mode;aim.valid=true;aim.x=fg[1].x;aim.z=fg[1].z;castSpell(0,{x:aim.x,z:aim.z});em1=mpNow(e);own1=mpNow(r);ch1=mp[0];cd=spellCD[0];ok=armed;
+     storm.on=false;stormEnd&&stormEnd(false);r.mp=mpCap(r);spellCD[0]=0;mp[0]=mpMax[0];spellPress();const normal=!R6S.thiefArm;ok=ok&&normal;}finally{SIM=sv;aim.mode=false;}
+   return[ok&&Math.abs(em0-em1-manaCost(0))<0.6&&own1===own0&&ch1<ch0&&cd>0,'enemy MP '+em0.toFixed(0)+'→'+em1.toFixed(0)+', yours '+own0+'→'+own1+', charges '+ch0.toFixed(1)+'→'+ch1.toFixed(1)+', cooldown '+cd+'; the spell button still works normally '+ok];}],
+ ["Legendary","Thief's Hand for the computer: it casts with your MP while its own is empty",async()=>{await lbBattle({},{a:'thiefs_hand'});const r=active[1],me=active[0];useRelic(1);r.mp=0;me.mp=mpCap(me);mp[1]=mpMax[1];spellCD[1]=0;const m0=mpNow(me);R6S.thiefAI[1]=0;await lsec(1.5);
+   return[mpNow(me)<m0&&mpNow(r)<1,'your MP '+m0.toFixed(0)+'→'+mpNow(me).toFixed(0)+', its own '+mpNow(r).toFixed(0)];}],
+ ["Legendary","Crystal Usurper: a crystal the enemy takes works for you (a Mana Surge fills your charges, not theirs)",async()=>{await lbBattle({a:'crystal_usurper'},{});useRelic(0);mp[0]=0;mp[1]=0;const P=lbCrystal('mana',fg[1].x,fg[1].z,0);claimPU(P,1);
+   return[mp[0]===mpMax[0]&&mp[1]===0&&R6S.usurpLast&&R6S.usurpLast.s===1,'your charges '+mp[0].toFixed(1)+'/'+mpMax[0]+', theirs '+mp[1].toFixed(1)];}],
+ ["Legendary","Void Mirror: an enemy spell is paid by them but lands on their own army",async()=>{await lbBattle({a:'void_mirror'},{},[['kaelen'],['hask']]);useRelic(0);const e=active[1];mp[1]=mpMax[1];e.mp=mpCap(e);spellCD[1]=0;const m0=mpNow(e),c0=mp[1];const IM=impact,DM=dropMeteor;let v0=0,v1=0;
+   dropMeteor=function(x,z,V){if(V===0)v0++;else v1++;return DM.apply(this,arguments);};try{castSpell(1);await lsec(4);}finally{dropMeteor=DM;}return[mpNow(e)<m0&&mp[1]<c0&&v1>0&&v0===0,'enemy paid '+(m0-mpNow(e)).toFixed(0)+' MP and a charge; meteors on them '+v1+', on you '+v0];}],
+ ["Legendary","Tyrant's Mirror copies the enemy's Active relic once, at full strength",async()=>{await lbBattle({p:'tyrants_mirror'},{a:'black_sun'});useRelic(1);return[relT(1,'bsun')&&relT(0,'bsun')&&active[0].relO&&active[0].relO.tyrant,'enemy eclipse '+relT(1,'bsun')+', copied for you '+relT(0,'bsun')];}],
+ ["Legendary","Chaos Prism: a lucky spell brings a free bonus spell that cannot chain",async()=>{await lbBattle({p:'chaos_prism'},{});const r=active[0];mp[0]=mpMax[0];r.mp=mpCap(r);spellCD[0]=0;R6S.chaosLast=null;const c0=mp[0],a0=mpNow(r);const MR=Math.random;let n=0;
+   const CS=castSpell;castSpell=function(){n++;return CS.apply(this,arguments);};try{Math.random=()=>0.05;castSpell(0,null);Math.random=MR;await lsec(1.2);}finally{Math.random=MR;castSpell=CS;}
+   return[!!R6S.chaosLast&&n<=3&&mp[0]>=c0-spellCost(0)-0.01&&Math.abs(a0-mpNow(r)-manaCost(0))<0.6,'bonus '+(R6S.chaosLast?SPELL[R6S.chaosLast]:'none')+'; casts '+n+'; charges '+c0.toFixed(1)+'→'+mp[0].toFixed(1)+', MP '+a0.toFixed(0)+'→'+mpNow(r).toFixed(0)+' (only the first spell paid)'];}],
+ ['Legendary','Treason Stone: refused in the first 20 s; then 20% of the enemy change sides where they stand',async()=>{await lbBattle({a:'treason_stone'},{});engT=5;const a=RACT.treason_stone(0);const sp=active[0].relSpent;engT=25;const n1=permN(1);useRelic(0);const conv=units.filter(u=>u.side===0&&u.conv&&u.state==='alive').length;
+   return[!a.ok&&!sp&&Math.abs(conv-Math.round(n1*0.2))<=1,'early: '+a.why+'; then '+conv+' of '+n1+' changed sides'];}],
+ ['Legendary','Treason Stone at the end of the round: turned soldiers are counted once; in a skirmish his own type joins him up to his limit and the rest are let go',async()=>{await lbBattle({a:'treason_stone'},{},[['kaelen'],['odric']]);engT=25;const r=active[0];useRelic(0);const conv=units.filter(u=>u.side===0&&u.conv&&u.state==='alive').length;
+   for(const u of alive[0].filter(u=>!u.conv).slice(0,60))kill(u,u.x,u.z,1,0);await lsec(0.3);for(const u of units)if(u.state==='alive')u.frzT=99;const p=units.filter(u=>u.side===0&&u.state==='alive'&&!u.temp&&!u.conv).length,cv=units.filter(u=>u.side===0&&u.state==='alive'&&u.conv&&u.type===r.d.troop).length;for(const u of alive[1].slice())kill(u,u.x,u.z,1,0);await lw(()=>phase!=='fight',10);
+   const want=Math.min(r.troopsMax,p+cv);return[conv>0&&r.troops<=r.troopsMax&&Math.abs(r.troops-want)<=3&&!units.some(u=>u.conv&&u.state==='alive'),conv+' turned ('+cv+' of his type still standing at the end); '+p+' of his own left; he now has '+r.troops+' of '+r.troopsMax+' (expected '+want+')'];}],
+ ["Legendary","Conqueror's Debt: winning a duel wins over half the enemy's surviving troops",async()=>{await lbBattle({p:'conquerors_debt'},{},[['kaelen'],['odric']]);const n=units.filter(u=>u.side===1&&u.state==='alive'&&!u.temp).length;const r=active[0];r.troops=0;finishDuel(0);const left=units.filter(u=>u.side===1&&u.state==='alive'&&!u.temp).length;const D=R6S.debt;
+   await lw(()=>phase!=='fight'&&phase!=='duel',8);return[D&&D.n===Math.floor(n*0.5)&&left===n-D.n&&!R6S.debt&&r.troops>0&&r.troops<=r.troopsMax,(D?D.n:0)+' of '+n+' won over; the enemy keeps '+left+'; '+r.d.short+' now '+r.troops+'/'+r.troopsMax+' · '+R6S.lastAward];}],
  ['Safeguards','Killing temporary troops gives no charges, XP, berserk or relic counts; illusions cannot kill',async()=>{await lbBattle({p:'gravekeepers_tally'},{p:'last_laugh'});const L=relSpawnTemp(1,'inf',20,0,0,4,20,true);const m0=mp[0],x0=active[0].xp,b0=berserk[0],g0=R3S.grave[0];relSpellCast(0);
    for(const u of L)hit(u,99,alive[0][0],false);for(const u of L)if(u.state==='alive')kill(u,u.x,u.z,1,0);const I=relSpawnTemp(1,'inf',1,0,0,1,20,true)[0],T=alive[0][5],h=T.hp;hit(T,99,I,false);
    return[mp[0]===m0&&active[0].xp===x0&&berserk[0]===b0&&R3S.grave[0]===g0&&!relT(1,'laugh')&&T.hp===h,'charges '+m0.toFixed(2)+'→'+mp[0].toFixed(2)+', XP '+x0+'→'+active[0].xp+', berserk '+b0+'→'+berserk[0]+', Gravekeeper '+g0+'→'+R3S.grave[0]+', Last Laugh '+relT(1,'laugh')+', an illusion\'s blow: HP '+h+'→'+T.hp];}]];
@@ -3488,6 +3520,80 @@ const R5_AI={necromancers_bell:(s)=>R4S.dead[s].length>=12&&relEngaged(s)>0.1?0.
   doppelgangers_gambit:(s)=>{const pw=q=>alive[q].reduce((a,u)=>a+STATS[u.type].hp*STATS[u.type].dmg/STATS[u.type].cd,0)/Math.max(1,alive[q].length);return alive[s].length>10&&pw(1-s)>pw(s)*1.3?0.85:0;},
   pandoras_box:(s,r)=>relEngaged(s)>0.15&&r.hp>R5.pandora.hp*1.5?0.75:0};
 Object.assign(R3_AI,R5_AI);
+/* ================= RELICS · STAGE 4c: Legendary control, spells and conversion (Build 206) =================
+   Every number lives in R6. */
+const R6={puppet:{t:10,spd:2.4},thief:{t:15},usurp:{t:20},void:{t:10},chaos:{p:0.20},treason:{after:20,share:0.20},debt:{share:0.50}};
+const R4C_IDS=['puppetmasters_crown','thiefs_hand','crystal_usurper','void_mirror','treason_stone','tyrants_mirror','chaos_prism','conquerors_debt'];
+for(const id of R4C_IDS)if(REL[id])REL[id].impl=true;
+const R6S={pup:null,thiefArm:false,thiefAI:[0,0],debt:null,pupEl:null};
+let THIEF=0,CHAOS=0,VOID=0,USURP=0;
+const pupVictim=s=>!!(R6S.pup&&R6S.pup.t>0&&R6S.pup.o===s);
+const pupCaster0=()=>!!(R6S.pup&&R6S.pup.t>0&&R6S.pup.s===0&&!SIM);
+/* cast a spell for side s as if it were free: given key, no MP, no charge, no cooldown; everything put back afterwards */
+function relCastFree(s,key,tgt){const g=fg[s],r=active[s];if(!g||!g.rec||!r)return false;const sv={sp:g.rec.d.spell,mp:mp[s],rmp:mpNow(r),cd:spellCD[s],bz:berserk[s]};
+  g.rec.d.spell=key;mp[s]=Math.max(mp[s],mpMax[s])+5;r.mp=mpCap(r);spellCD[s]=0;berserk[s]=0;let ok=false;
+  try{castSpell(s,tgt);ok=spellCD[s]>0;}finally{g.rec.d.spell=sv.sp;mp[s]=sv.mp;r.mp=sv.rmp;spellCD[s]=sv.cd;berserk[s]=sv.bz;}return ok;}
+/* ---------- Active relics ---------- */
+Object.assign(RACT,{
+  puppetmasters_crown(s){const o=1-s,g=fg[o];if(!okGen(g))return{ok:false,why:'the enemy general is not on the field'};if(R6S.pup&&R6S.pup.t>0)return{ok:false,why:'a general is already under a Puppetmaster\'s spell'};
+    R6S.pup={s,o,t:R6.puppet.t,ord0:orders[o],shown:-1};for(const q of TAC.sq[o]||[])if(!q.dead)q.ai=false;if(!pupCaster0()){orders[o]='hold';for(const q of TAC.sq[o]||[])if(!q.dead)tacQueue(q,'hold');}if(o===0){aim.mode=false;R6S.thiefArm=false;}
+    sfx('charge');showBanner(o===0?'The Puppetmaster seizes '+active[o].d.short+'! You have lost control':s===0&&!SIM?'You command '+active[o].d.short+' and his army for '+R6.puppet.t+' s! Your order buttons now move them':active[s].d.short+' seizes '+active[o].d.short+'!',o===0);
+    return{ok:true,msg:active[o].d.short+' and his army obey '+active[s].d.short+' for '+R6.puppet.t+' s'};},
+  thiefs_hand(s){const e=active[1-s];if(!e)return{ok:false,why:'there is no enemy general'};RT[s].thief=R6.thief.t;if(s===0&&!SIM)showBanner(xrActive?'Thief\'s Hand: B now casts your spell with the enemy\'s MP':'Thief\'s Hand: the relic button (T) now casts your spell with the enemy\'s MP');
+    return{ok:true,msg:'for '+R6.thief.t+' s your general can cast with '+e.d.short+'\'s MP ('+mpNow(e).toFixed(0)+' MP left) using the relic button'};},
+  crystal_usurper(s){RT[s].usurp=R6.usurp.t;return{ok:true,msg:'for '+R6.usurp.t+' s every crystal the enemy takes turns on their own army'};},
+  void_mirror(s){RT[s].void=R6.void.t;return{ok:true,msg:'for '+R6.void.t+' s every enemy general spell is reflected'};},
+  treason_stone(s){const o=1-s;if(engT<R6.treason.after)return{ok:false,why:'it can only be used after the first '+R6.treason.after+' s of the round ('+Math.ceil(R6.treason.after-engT)+' s to go)'};
+    const L=alive[o].filter(u=>u.state==='alive'&&!u.temp&&!u.illu&&!u.wall&&!(u.discT>0));const n=Math.round(L.length*R6.treason.share);if(n<1)return{ok:false,why:'no enemy soldiers to turn'};L.sort(()=>Math.random()-0.5);const T=L.slice(0,n);
+    for(const q of TAC.sq[o]||[])q.m=q.m.filter(u=>!T.includes(u));for(const u of T){u.oSide=u.side;u.side=s;u.conv=true;u.target=null;u.retarget=0;u.hs=-1;u.discT=0;u.retal=null;u.reaped=true;if(Math.random()<0.3)spawn({x:u.x,y:Hb(u.x,u.z)+1,z:u.z,tex:T_SPARK,w:0.6,h:0.6,life:0.6,vy:1.5,blink:true});}
+    const c=centroid(T,fg[s]);relNewSquad(s,T,c.x,c.z,false);tacLayout();sfx('horn');return{ok:true,msg:n+' enemy soldiers change sides where they stand; they will stay with you'};}});
+/* the second spell button: the relic button while Thief's Hand runs (desktop T or the HUD button, VR B or right stick click) */
+function relThiefCast(s,tgt){const r=active[s],e=active[1-s];if(!relT(s,'thief')||!r||!e)return false;const need=manaCost(s);if(mpNow(e)<need){if(s===0)showBanner(e.d.short+' has too little MP to steal ('+mpNow(e).toFixed(0)+' of '+need+')');return false;}
+  if(mp[s]<spellCost(s)){if(s===0)showBanner('No spell charge');return false;}if(spellCD[s]>0){if(s===0)showBanner('Spell recharging');return false;}
+  const a0=mpNow(r);r.mp=mpCap(r);const b0=r.mp;THIEF++;let ok=false;try{castSpell(s,tgt);ok=spellCD[s]>0;}finally{THIEF--;}const spent=ok?b0-mpNow(r):0;r.mp=a0;
+  if(ok){const m=mpNow(e);e.mp=Math.max(0,m-spent);showBanner(active[s].d.short+' casts with '+e.d.short+'\'s MP (-'+spent.toFixed(0)+')',s===1);if(LAB.on)labNote(r,'p4thief','Stolen MP',true,spent.toFixed(1)+' MP paid by '+e.d.short+', own MP unchanged');}return ok;}
+function thiefPress(){if(!relT(0,'thief'))return false;const sp=active[0]&&active[0].d.spell;if(xrActive||sp==='mend'){relThiefCast(0,aim.valid&&sp!=='mend'?{x:aim.x,z:aim.z}:null);return true;}
+  if(R6S.thiefArm&&aim.mode&&aim.valid){R6S.thiefArm=false;relThiefCast(0,{x:aim.x,z:aim.z});return true;}R6S.thiefArm=true;aim.mode=true;hudAcc=1;showBanner('Thief\'s Hand: click where the stolen spell should land');return true;}
+/* Void Mirror: called inside castSpell once the caster has paid */
+function relVoidRedirect(side,tgt){if(VOID>0||CHAOS>0||!relT(1-side,'void'))return false;const o=1-side,key=fg[side].rec.d.spell;VOID++;let ok=false;try{ok=relCastFree(o,key,null);}finally{VOID--;}
+  showBanner(active[o].d.short+"'s Void Mirror turns "+SPELL[key]+' back on '+active[side].d.short+'!',o===1);sfx('charge');if(LAB.on)labNote(active[o],'p4void','Spell reflected',ok,SPELL[key]+' reflected; '+active[side].d.short+' still paid');return true;}
+/* Chaos Prism: after a spell, sometimes a free bonus spell (never from a bonus or a reflection) */
+function relChaos(s){if(CHAOS>0||VOID>0||!relW(s,'chaos_prism')||Math.random()>=R6.chaos.p)return;const keys=Object.keys(SPELL).sort(()=>Math.random()-0.5);
+  schedule(0.6,()=>{if(state!=='battle'||!castPhase(s))return;CHAOS++;try{for(const k of keys){if(k==='breath'&&dragon.mode!=='idle')continue;if((k==='thunder'||k==='volley')&&(s===0&&storm.on||s===1&&storm1.on))continue;
+      if(relCastFree(s,k,null)){showBanner(active[s].d.short+"'s Chaos Prism adds "+SPELL[k]+'!',s===1);if(LAB.on)labNote(active[s],'p4chaos','Bonus spell',true,SPELL[k]+' for free');R6S.chaosLast=k;break;}}}finally{CHAOS--;}});}
+/* Tyrant's Mirror: copy the enemy's Active relic once per battle, at full strength, keeping your own */
+function relTyrant(user,k){const s=1-user,r=active[s];if(!relW(s,'tyrants_mirror')||!r||(r.relO&&r.relO.tyrant)||!RACT[k])return;const sv=SIM;let o;SIM=true;try{o=RACT[k](s);}catch(e){o={ok:false};}finally{SIM=sv;}
+  if(o&&o.ok){relOnce(r,'tyrant');showBanner(r.d.short+"'s Tyrant's Mirror copies "+REL[k].n+'!',s===1);sfx('charge');if(LAB.on)labNote(r,'p4tyrant','Copied relic',true,REL[k].n+': '+(o.msg||''));}}
+/* Crystal Usurper: the crystal works for the other side, but looks like the taker got it */
+const relUsurped=s=>USURP===0&&relT(1-s,'usurp');
+/* Treason Stone and Conqueror's Debt at the end of a round: troops of the general's own type join him up to his limit; the rest go to
+   friendly reserves (campaign only; a skirmish has no castles, so they are let go) */
+function relAwardRound(s,byType,why){const r=active[s];if(!r)return'';const camp=CAMP.on&&pendingBattle&&pendingBattle.ctx&&pendingBattle.ctx.kind!=='skirmish';let join=0,rsv=0,gone=0;const where=new Set();
+  for(const t in byType){const n=byType[t];if(n<=0)continue;if(camp){const A=rsvAward(r.nat,r,t,n);join+=A.join;rsv+=A.rsv;for(const[c]of A.to)where.add(c);}
+    else{const j=t===r.d.troop?Math.min(n,Math.max(0,r.troopsMax-r.troops)):0;r.troops+=j;join+=j;gone+=n-j;}}
+  const msg=why+': '+join+' join '+r.d.short+(rsv?', '+rsv+' go to the reserves at '+[...where].join(', '):'')+(gone?', '+gone+' are let go (no castle reserves in a skirmish)':'');if(join+rsv+gone)schedule(1.2,()=>showBanner(msg,s===1));DE4LOG.info(msg);R6S.lastAward=msg+' (now '+r.troops+'/'+r.troopsMax+')';return msg;}
+const typeCount=L=>{const m={};for(const u of L){const t=u.dgType||u.mtType||u.oType||u.type;m[t]=(m[t]||0)+1;}return m;};
+/* ---------- the tick ---------- */
+function relTick4c(dt){if(state!=='battle')return;const P=R6S.pup;
+  if(P&&P.t>0){if(phase==='duel'||phase==='between'||phase==='over'||!okGen(fg[P.o]))P.t=0;else P.t-=dt;
+    const sec=Math.ceil(Math.max(0,P.t));if(sec!==P.shown){P.shown=sec;relPupUI();}
+    if(P.t<=0){relPupEnd();}}
+  /* the computer casts with stolen MP whenever it can */
+  for(let s=0;s<2;s++){if(!relT(s,'thief'))continue;const ai=s===1&&NET.ctl[1]==='ai'||SIM;if(!ai||!castPhase(s))continue;R6S.thiefAI[s]-=dt;if(R6S.thiefAI[s]>0)continue;R6S.thiefAI[s]=1;
+    const e=active[1-s];if(e&&mpNow(e)>=manaCost(s)&&mp[s]>=spellCost(s)&&spellCD[s]<=0&&!(s===1&&storm1.on)&&!(s===0&&storm.on))relThiefCast(s,null);}}
+function relPupUI(){const P=R6S.pup;let el=R6S.pupEl;if(!el){el=document.createElement('div');el.id='pupBar';el.style.cssText='position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:40;padding:8px 16px;border:3px solid #b04aff;background:rgba(40,8,60,0.9);color:#f1e8d4;font:700 16px Silkscreen,monospace;pointer-events:none;text-align:center';document.body.appendChild(el);R6S.pupEl=el;}
+  if(!P||P.t<=0){el.hidden=true;return;}const sec=Math.ceil(P.t),me=!SIM&&(P.o===0||P.s===0);el.hidden=!me&&!SIM;
+  el.textContent=P.o===0&&!SIM?'PUPPETMASTER\'S CROWN · you have lost control · '+sec+' s':P.s===0&&!SIM?'PUPPETMASTER\'S CROWN · your orders go to '+active[P.o].d.short+'\'s army · '+sec+' s':active[P.s].d.short+' controls '+active[P.o].d.short+' · '+sec+' s';
+  if(xrActive&&me){vrMsg=el.textContent;vrMsgT=vrMsgD=1.2;vrMsgLong=false;}hudAcc=1;}
+function relPupEnd(){const P=R6S.pup;if(!P)return;R6S.pup=null;relPupUI();if(state==='battle'&&(phase==='fight'||phase==='pursuit')){const o=P.o;if(o===0&&!SIM)showBanner('You are free of the Puppetmaster');else if(P.s===0&&!SIM)showBanner(active[o].d.short+' breaks free',true);
+    if(o===1&&NET.ctl[1]==='ai'||SIM){for(const q of TAC.sq[o]||[])if(!q.dead)q.ai=false;}}}
+function relReset4c(){if(R6S.pup)relPupEnd();R6S.pup=null;R6S.thiefArm=false;R6S.thiefAI=[0,0];R6S.debt=null;THIEF=CHAOS=VOID=USURP=0;if(R6S.pupEl)R6S.pupEl.hidden=true;/* turned soldiers' slots go back to their own army's pool */for(const u of units){u.conv=false;if(u.oSide!=null){if(u.state!=='gone'){u.state='gone';u.vis=false;writeUnit(u,0);}u.side=u.oSide;u.oSide=null;u.hs=-1;}}}
+const R6_AI={puppetmasters_crown:(s)=>okGen(fg[1-s])&&relEngaged(s)>0.1&&alive[s].length>=10?0.85:0,
+  thiefs_hand:(s,r,e)=>e&&mpNow(e)>=MPCFG.cost*2&&mp[s]>=spellCost(s)?0.85:0,
+  crystal_usurper:(s)=>pups.some(p=>{let a=1e9,b=1e9;for(const u of alive[s])a=Math.min(a,Math.hypot(u.x-p.x,u.z-p.z));for(const u of alive[1-s])b=Math.min(b,Math.hypot(u.x-p.x,u.z-p.z));return b<a&&b<10;})?0.85:0,
+  void_mirror:(s,r,e)=>e&&mp[1-s]>=spellCost(1-s)&&mpNow(e)>=manaCost(1-s)&&spellCD[1-s]<1.5?0.8:0,
+  treason_stone:(s)=>engT>=R6.treason.after&&alive[1-s].length>=20?0.9:0};
+Object.assign(R3_AI,R6_AI);
 function relReset4(){R4S.dead=[[],[]];for(const W of R4S.walls)if(W.mesh)battle.remove(W.mesh);R4S.walls=[];R4S.cfkM=[0,0];R4S.thorn=[null,null];R4S.aegisUsed=[false,false];
   for(const u of units){if(u.mtType)relUntransmute(u);u.discT=0;u.dT=null;u.retal=null;u.mtT=0;}KBYT=false;NOREW=0;}
 
@@ -4265,7 +4371,7 @@ function castSpell(side,tgt){if(side===0)DE4LOG.mark('castSpell '+(active[0]&&ac
   if(state!=='battle'||!castPhase(side)||!canCast(side)||spellCD[side]>0||!fg[side].rec||(side===0&&storm.on)||(side===1&&storm1.on))return false;
   const g=fg[side],sp=g.rec.d.spell;if(sp==='breath'&&dragon.mode!=='idle')return false;
   const sup=bzReady(side),K=sup?bzPw(side):1;
-  {const mc=manaCost(side);active[side].mp=Math.max(0,mpNow(active[side])-mc);}mp[side]-=spellCost(side);spellCD[side]=4;if(side===0)aim.mode=false;g.cast=1.6;hudAcc=1;if(sp==='thunder')lanceBud[1-side]=LANCE_GEN_CAP*(sup?1.5:1);
+  {const mc=manaCost(side);active[side].mp=Math.max(0,mpNow(active[side])-mc);}mp[side]-=spellCost(side);spellCD[side]=4;if(side===0)aim.mode=false;g.cast=1.6;hudAcc=1;if(relVoidRedirect(side,tgt))return true;if(sp==='thunder')lanceBud[1-side]=LANCE_GEN_CAP*(sup?1.5:1);
   if(sup){berserk[side]=0;flash(0.6);shake=Math.max(shake,1);slowMo(0.5);sfx('roar');cheer(side,1.2);DE4LOG.info('berserk cast side '+side+' '+sp+' x'+K);}
   showBanner((sup?'BERSERK ':'')+SPELL[sp]+(sup?'!':''),side===1);sfx(sp==='breath'?'roar':'chant');
   morale[side]=clamp(morale[side]+0.08,0,1);morale[1-side]=clamp(morale[1-side]-0.05,0,1);
@@ -4522,7 +4628,7 @@ const TUT_PAGES=[
  {h:'Squads',q:['a','lt'],b:'Your army fights as several <b>squads</b>, each with its own <b>cohesion</b> (how well it holds together) and <b>morale</b> (the bar over its banner). Squads hit in the <b>flank or rear</b> lose both fast, a squad whose morale breaks <b>routs</b> and can shake its neighbours, and a squad near your <b>general</b> holds steadier. Cavalry charges build <b>momentum</b> before they hit. Orders take a moment to reach the squads, and a squad locked in melee cannot simply walk away. Orders go to the whole army unless you <b>select a squad</b>: point at it and press A (or Tab on the keyboard), then point at the ground to send just that squad there. Select it again to give orders back to the whole army.',
   d:[['Tab / Shift+Tab','Select the next or previous squad'],['0','Orders to the whole army'],['Click a squad','Select it; click the ground to send it']],v:[['A on a squad','Select it (again: whole army)'],['A on the ground','Send the selected squad there'],['L trigger','Order for the selected squad or the army']]},
  {h:'Battle tactics',q:['y','ls','rs'],b:'<b>Formations</b>: Wedge smashes Line and Spread but breaks on a Square; Square stops Wedges but is slow and soaks magic; Spread halves magic damage but hits softer. Each general also has an <b>ability</b> on a timer (War Cry, Thunder Charge, Eagle Eye). Fight Vorgrath and his <b>Ashen Wyrm</b> joins the battle as a boss: it swoops with fire and lands to stomp, and while it is down your troops and spells can wound it. Queen Ysolde can cast <b>Eclipse</b>, darkening the sun and weakening your troops. Castle battles are <b>sieges</b>: the defender sits behind a wall, and attackers must batter down the gate first (knights and dragonriders hit it hardest; flyers just fly over). <b>Power-up crystals</b> appear between the armies and nearby soldiers rush for them: the first side to touch one gets it (a Thundercloud, a Meteor Shower, a Cyclone that hurls soldiers into the sky, Berserk Rage, a Dread Horn that frightens enemies to death, a Holy Nova, a charge of Reinforcements, a Mana Surge, or a red Resurrection). Rarely a huge gold <b>legendary</b> crystal appears with a pillar of light: grab it and a dragon burns a path through the enemy army. Nearly wiped out armies make a <b>last stand</b>, routed troops can <b>rally</b> if their general survives, and some battles roll <b>fog, night or a storm</b>.',
-  d:[['F / buttons','Change formation'],['R','General ability'],['T','Relic power (once per round)'],['G, then click','Send a squad of 12 (e.g. to a crystal)']],v:[['Y','Cycle formation'],['L stick click','General ability'],['B','Active relic (once per battle)'],['R stick click','Active relic too'],['A (tap)','Send a squad where you point; point at your own gate to open or shut it']]},
+  d:[['F / buttons','Change formation'],['R','General ability'],['T','Relic power (once per battle); while Thief\'s Hand runs, casts your spell with the enemy\'s MP (V too)'],['G, then click','Send a squad of 12 (e.g. to a crystal)']],v:[['Y','Cycle formation'],['L stick click','General ability'],['B','Active relic (once per battle); while Thief\'s Hand runs, casts your spell with the enemy\'s MP'],['R stick click','Active relic too'],['A (tap)','Send a squad where you point; point at your own gate to open or shut it']]},
  {h:'Magic',q:['rt','rs'],b:'Each general has a spell. A cast needs a <b>charge</b> and <b>MP</b> (most spells 10 MP, Dragon\'s Breath and Eclipse 20). Charges fill up during the fight and faster when your troops land kills; <b>archer generals get the most charges</b>, cavalry recharge slowest. MP refills slowly in battle and carries over between battles like HP, so a general who casts a lot arrives at his next fight low until he rests at a castle. Spells hit hard against packed troops, so aim where the enemy is thickest. <b>Thunder Lance</b> (cavalry) and <b>Arrow Storm</b> (archers) are aimed by hand: one charge gives you a run of bolts or tight arrow volleys, and every click or trigger pull lands one exactly where you aim. Snipe the enemy general or pick apart his clumps. Anything unused fires on its own after 10 seconds.',
   d:[['Space','Aim the spell'],['Click','Fire (Thunder/Arrows: one per click)'],['Esc','Cancel aim / release the storm']],v:[['Point R hand','Aim at the field'],['R trigger','Fire (Thunder/Arrows: one per pull)'],['R stick','Turn and zoom to find a target']]},
  {h:'Duels',q:['a','rt','lt','x'],b:'Generals only duel when they <b>meet on the field</b>. Press Seek duel to send yours after his rival; a strong enemy will hunt you too. In the duel, pick a move before the <b>centre timer</b> runs out. A <b>LOCKED IN</b> tag shows when either fighter commits, and both moves are revealed together. A <b>gold glow</b> means he is charging Power, so Strike him.',art:()=>TRI('Strike','Power','Guard','#ffb09a','#f0c055','#9ab8ff'),
@@ -5022,7 +5128,7 @@ function updateHud(dt){
     $('objLbl').textContent='BERSERK '+(berserk[0]>=BZMAX?'READY: NEXT SPELL FREE ×2':Math.round(berserk[0]/BZMAX*100)+'%')+' · '+(ecl[0]>0?'YOUR ECLIPSE '+Math.ceil(ecl[0])+' · ':'')+(ecl[1]>0?'ECLIPSE '+Math.ceil(ecl[1])+' · ':'')+(SIEGE?(SIEGE.hp>0?'GATE '+Math.ceil(SIEGE.hp/SIEGE.max*100)+'% · ':'GATE BROKEN · '):'')+(pups.length?pups.length+' POWER-UP'+(pups.length>1?'S':''):'')+(fury[0]>0?' · BERSERK '+Math.ceil(fury[0]):'')+(tcloud[0].t>0?' · STORM '+Math.ceil(tcloud[0].t):'')+(MOD!=='none'?' · '+MODN[MOD].toUpperCase():'');
     {const qb=$('squadBtn');qb.disabled=phase!=='fight'||squadCD>0;qb.textContent=squadAim?'Click a spot':'G Send squad'+(squadCD>0?' '+Math.ceil(squadCD):'');}
     {const ab=$('abilBtn'),A=abil[0],AB=ABIL[active[0].d.troop];ab.textContent='R '+AB.n+(A.t>0?' ON':A.cd>0?' '+Math.ceil(A.cd):'');ab.disabled=phase!=='fight'||A.cd>0;ab.classList.toggle('ready',phase==='fight'&&A.cd<=0);}
-    {const rb=$('relicBtn'),k=relKey(0),Q=rel[0];rb.hidden=!k;if(k&&REL[k]){rb.textContent='T '+REL[k].n+(REL[k].impl?(active[0].relSpent?' (spent)':''):' (later)');rb.disabled=!!(REL[k].impl&&active[0].relSpent);rb.title=REL[k].n+': '+REL[k].d+' Once per battle.';}}
+    {const rb=$('relicBtn'),k=relKey(0),Q=rel[0];rb.hidden=!k;if(k&&REL[k]){rb.textContent='T '+REL[k].n+(REL[k].impl?(active[0].relSpent?' (spent)':''):' (later)');rb.disabled=!!(REL[k].impl&&active[0].relSpent);rb.title=REL[k].n+': '+REL[k].d+' Once per battle.';}if(relT(0,'thief')&&!SIM){rb.hidden=false;rb.textContent='T Steal-cast · '+Math.ceil(RT[0].thief)+' s';rb.disabled=false;rb.title="Thief's Hand: cast your spell paid with the enemy general's MP";}}
     const sp=$('spell'),ready=(phase==='pursuit'&&pursuit&&pursuit.L===0&&fg[0].sta>=STA.min&&fg[0].burst<=0)||storm.on||(canCast(0)&&spellCD[0]<=0&&castPhase(0)&&state==='battle');sp.disabled=!ready;sp.classList.toggle('ready',ready);
     sp.textContent=phase==='pursuit'&&pursuit&&pursuit.L===0?'Space Sprint · '+Math.round(fg[0].sta*100)+'%':storm.on?'Click or hold to '+(storm.kind==='volley'?'loose · '+storm.left+' volleys · ':'strike · '+storm.left+' bolts · ')+Math.ceil(storm.t)+'s':aim.mode?'Click the field · Esc':'Space '+SPELL[active[0].d.spell]+' ×'+Math.floor(mp[0])+' · '+Math.floor(mpNow(active[0]))+' MP';
     if(chal)$('chalTime').style.width=(100*chal.t/chal.max)+'%';
@@ -5152,7 +5258,7 @@ addEventListener('keydown',e=>{const k=e.key.toLowerCase();
     if(chal){if(k==='y')answerChallenge(true);else if(k==='n')answerChallenge(false);}
     if(phase==='pursuit'){if(k===' '){e.preventDefault();spellPress();}return;}
     if(k==='g'){if(phase==='fight'){squadAim=!squadAim;aim.mode=false;if(squadAim)showBanner('Click where the squad should go');hudAcc=1;}return;}
-    if(k==='f'){cycleForm();return;}if(k==='r'){useAbility(0);return;}if(k==='t'){useRelic(0);return;}
+    if(k==='f'){cycleForm();return;}if(k==='r'){useAbility(0);return;}if(k==='t'){useRelic(0);return;}if(k==='v'){if(!thiefPress())showBanner("V casts with Thief's Hand while it is active");return;}
     if(k>='1'&&k<='4')setOrder(ORDERS[+k-1]);else if(k==='5')requestDuel();else if(k==='6')withdraw();else if(k==='o')toggleGate();else if(k==='tab'&&TAC.on){e.preventDefault();tacCycleSel(e.shiftKey?-1:1);}else if(k==='0'&&TAC.on)tacSelect(0,-1);
     else if(k===' '){e.preventDefault();spellPress();}else if(k==='escape'){if(storm.on&&!netIn('stormEnd',{}))stormEnd(true);aim.mode=false;hudAcc=1;}
   }else if(state==='dungeon'){if(DUN&&DUN.alarm){if(k==='enter'||k===' '||k==='e'){e.preventDefault();dunAlarmGo();}return;}if(DUN)dunKey(k,e);}
@@ -7943,6 +8049,44 @@ updateUnits=(f=>dt=>{f(dt);try{relTick4b(dt);}catch(e){DE4LOG.err(e,'relTick4b')
 deploy=(f=>()=>{try{relReset4b();}catch(e){}return f();})(deploy);
 endBattle=(f=>(win,why)=>{try{relReset4b();}catch(e){}return f(win,why);})(endBattle);
 backToTitle=(f=>function(){try{relReset4b();}catch(e){}return f.apply(this,arguments);})(backToTitle);
+/* Stage 4c relic hooks */
+castSpell=(f=>function(side,tgt){if(state==='battle'&&pupVictim(side)&&CHAOS===0&&VOID===0){if(side===0&&!SIM)showBanner('The Puppetmaster holds your general: no spells');return false;}
+  if(side===0&&R6S.thiefArm&&THIEF===0&&CHAOS===0&&VOID===0){R6S.thiefArm=false;return relThiefCast(0,tgt);}
+  const c0=spellCD[side];const v=f.apply(this,arguments);if(state==='battle'&&c0<=0&&spellCD[side]>0){try{relChaos(side);}catch(e){DE4LOG.err(e,'chaos');}}return v;})(castSpell);
+spellPress=(f=>function(){R6S.thiefArm=false;if(state==='battle'&&pupVictim(0)&&!SIM){showBanner('The Puppetmaster holds your general');return;}return f.apply(this,arguments);})(spellPress);
+useRelic=(f=>function(s){if(state==='battle'&&s===0&&!SIM&&relT(0,'thief')&&(phase==='fight'||phase==='pursuit')){thiefPress();return;}
+  if(state==='battle'&&pupVictim(s)){if(s===0&&!SIM)showBanner('The Puppetmaster holds your general: no relics');return;}const r=active[s],sp0=r&&r.relSpent,k=relKey(s);const v=f.apply(this,arguments);
+  if(r&&!sp0&&r.relSpent&&k){try{relTyrant(s,k);}catch(e){DE4LOG.err(e,'tyrant');}}return v;})(useRelic);
+useAbility=(f=>s=>{if(state==='battle'&&pupVictim(s)){if(s===0&&!SIM)showBanner('The Puppetmaster holds your general');return;}return f(s);})(useAbility);
+setOrder=(f=>function(o){if(state==='battle'&&pupVictim(0)&&!SIM){showBanner('The Puppetmaster holds your army');return;}
+  if(state==='battle'&&pupCaster0()&&ORDERS.includes(o)){orders[1]=o;showBanner(active[1].d.short+"'s army: "+o.toUpperCase());sfx('blip',420);return;}return f.apply(this,arguments);})(setOrder);
+setOrder1=(f=>function(o){if(pupVictim(1))return;return f.apply(this,arguments);})(setOrder1);
+requestDuel=(f=>function(){if(state==='battle'&&pupVictim(0)&&!SIM){showBanner('The Puppetmaster holds your general');return;}return f.apply(this,arguments);})(requestDuel);
+withdraw=(f=>function(){if(state==='battle'&&pupVictim(0)&&!SIM){showBanner('The Puppetmaster holds your army');return;}return f.apply(this,arguments);})(withdraw);
+sprint=(f=>function(g,auto){if(g&&pupVictim(g.side)&&!auto)return false;return f.apply(this,arguments);})(sprint);
+aiRelic=(f=>function(s=1){if(pupVictim(s))return;return f.apply(this,arguments);})(aiRelic);
+tacAI=(f=>function(s){if(pupVictim(s))return;return f.apply(this,arguments);})(tacAI);
+aiThink=(f=>function(){if(pupVictim(1)){if(!pupCaster0())orders[1]='hold';return;}return f.apply(this,arguments);})(aiThink);
+/* the puppet general walks toward the army of the one who holds him */
+updateGenerals=(f=>function(dt){const P=R6S.pup,on=P&&P.t>0&&state==='battle'&&(phase==='fight'||phase==='pursuit'),g=on?fg[P.o]:null,x0=g&&g.x,z0=g&&g.z;const v=f.apply(this,arguments);
+  if(on&&okGen(g)&&!g.captured){g.x=x0;g.z=z0;const c=centroid(alive[P.s],fg[P.s]),dx=c.x-g.x,dz=c.z-g.z,d=Math.hypot(dx,dz);if(d>1){const m=R6.puppet.spd*dt;moveSlide(g,dx/d*m,dz/d*m);g.moving=true;}
+    if(Math.random()<dt*8)spawn({x:g.x+R(-0.6,0.6),y:Hb(g.x,g.z)+R(1.8,2.8),z:g.z+R(-0.6,0.6),tex:T_SPARK,w:0.4,h:0.4,life:0.5,vy:0.6,blink:true});}return v;})(updateGenerals);
+claimPU=(f=>function(p,s){if(state==='battle'&&relUsurped(s)&&PU[p.k]){const sb=showBanner,o=1-s;showBanner=()=>{};let v;USURP++;try{v=f.call(this,p,o);}finally{USURP--;showBanner=sb;}
+    const who=s?active[1].d.short+"'s troops grab":'Your troops seize';showBanner(PU[p.k].g+' '+who+' the '+PU[p.k].n+'!',s===1);schedule(1.6,()=>showBanner("The Crystal Usurper turns the "+PU[p.k].n+' against '+active[s].d.short+'!',s===0));
+    if(LAB.on)labNote(active[o],'p4usurp','Crystal turned',true,PU[p.k].n+' taken by '+active[s].d.short+' worked for '+active[o].d.short);R6S.usurpLast={k:p.k,s};return v;}return f.apply(this,arguments);})(claimPU);
+finishDuel=(f=>function(w){try{if(relW(w,'conquerors_debt')){const L=1-w,P=units.filter(u=>u.side===L&&u.state==='alive'&&!u.temp&&!u.illu&&!u.wall).sort(()=>Math.random()-0.5),T=P.slice(0,Math.floor(P.length*R6.debt.share));
+    const types=typeCount(T);for(const u of T){u.state='gone';u.vis=false;writeUnit(u,0);if(Math.random()<0.2)spawn({x:u.x,y:Hb(u.x,u.z)+1,z:u.z,tex:T_SPARK,w:0.5,h:0.5,life:0.6,vy:1.5,blink:true});}
+    R6S.debt={w,types,n:T.length};if(T.length)schedule(0.5,()=>showBanner(T.length+' of '+active[L].d.short+"'s soldiers swear to "+active[w].d.short+"! (Conqueror's Debt)",w===1));
+    if(LAB.on)labNote(active[w],'p4debt','Won over',true,T.length+' of '+P.length+' enemy soldiers');}}catch(e){DE4LOG.err(e,'debt');}return f.apply(this,arguments);})(finishDuel);
+endEngagement=(f=>function(w,reason){if(state!=='battle'||phase==='between'||phase==='over'||phase==='select'||phase==='pursuit')return f.apply(this,arguments);
+  const C=[0,1].map(q=>units.filter(u=>u.side===q&&u.conv&&u.state==='alive'&&!u.temp)),N=C.map(typeCount);for(const L of C)for(const u of L){u.state='gone';u.vis=false;u.conv=false;writeUnit(u,0);}
+  const v=f.apply(this,arguments);const L=1-w;
+  try{if(C[w].length)relAwardRound(w,N[w],'Turned soldiers');if(C[L].length&&(reason==='withdraw'||reason==='retreat')){const k=reason==='retreat'?0.6:1,M={};for(const t in N[L])M[t]=Math.round(N[L][t]*k);relAwardRound(L,M,'Turned soldiers');}
+    if(R6S.debt&&R6S.debt.w===w)relAwardRound(w,R6S.debt.types,"Conqueror's Debt");}catch(e){DE4LOG.err(e,'award');}R6S.debt=null;return v;})(endEngagement);
+updateUnits=(f=>dt=>{f(dt);try{relTick4c(dt);}catch(e){DE4LOG.err(e,'relTick4c');}})(updateUnits);
+deploy=(f=>()=>{try{relReset4c();}catch(e){}return f();})(deploy);
+endBattle=(f=>(win,why)=>{try{relReset4c();}catch(e){}return f(win,why);})(endBattle);
+backToTitle=(f=>function(){try{relReset4c();}catch(e){}return f.apply(this,arguments);})(backToTitle);
 /* relic lab hooks (wrapping last, so they see what every other deploy step set) */
 deploy=(f=>()=>{const r=f();try{labDeploy();}catch(e){DE4LOG.err(e,'lab');}return r;})(deploy);
 useAbility=(f=>s=>{const c0=abil[s]?abil[s].cd:1;const r=f(s);try{labAbil(s,c0);}catch(e){}return r;})(useAbility);

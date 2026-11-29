@@ -145,6 +145,32 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Legendary relics, batch 3 (Build 206):** control, spells and conversion. 119 of 120 relics now work; only Viper's Crown waits for the summoning spells. Every number is in `R6`.
+  - **Puppetmaster's Crown:** for 10 s the enemy general and army obey the user.
+    - The victim can't give orders, cast, use relics, ability, sprint, duel or withdraw.
+    - Its computer stops commanding it, and its general walks into the user's army.
+    - If you use it, your order buttons command their army. If the computer uses it, their army holds.
+    - A purple bar shows the countdown on desktop and phone, and the VR HUD shows the same message.
+    - It ends early in a duel.
+  - **Thief's Hand:** for 15 s the relic button becomes a second spell button that casts your own spell paid with the enemy general's MP.
+    - It's T or the HUD button (now labelled "Steal-cast" with a countdown) on desktop and phone, V on the keyboard, and B or the right stick click in VR.
+    - Your charges and cooldown apply, your MP is untouched, and the normal spell button still casts as usual.
+    - The computer casts with stolen MP whenever it can.
+  - **Crystal Usurper:** for 20 s each crystal the enemy takes works for you (attacks land on them, boons go to you). The banner first shows the normal claim, and the truth comes 1.6 s later.
+  - **Void Mirror:** for 10 s each enemy general spell is paid by them but cast back from your side: attacks hit their own army, and blessings and summons serve you.
+  - **Tyrant's Mirror:** once per battle, copies the enemy's Active relic at full strength (targeted ones aim for you), without spending your own.
+  - **Chaos Prism:** each spell has a 20% chance of a free bonus random spell. It ignores cooldowns, costs nothing and can't chain.
+  - **Treason Stone:** after the first 20 s of a round, 20% of the surviving permanent enemy troops change sides where they stand, in their own squad.
+    - At the end of the round, troops of your general's type join him up to his limit, and the rest go to friendly reserves (rooms first).
+    - In a skirmish there are no castles, so the rest are let go.
+    - The soldiers are counted once, and their slots return to their own army afterwards.
+  - **Conqueror's Debt:** winning a duel wins over 50% of the enemy's surviving permanent troops, with the same rule for joining and reserves.
+  - **Relic Lab:**
+    - 11 new battle tests (76 in all), including your inputs being blocked under the Crown with the on-screen countdown, and the redirect of your orders.
+    - 1 new automatic check (98 in all): troops won by conversion in the campaign are neither duplicated nor lost, and no reserve goes over capacity while there's room.
+  - **Fixes:**
+    - Turned soldiers no longer leave an extra unit slot on the other side in later battles.
+    - The temporary-squad test now judges the squad at the moment it means to.
 - **Legendary relics, batch 2 (Build 205):** summons, undead and transformations. Every number is in `R5`.
   - **Rules for these relics:**
     - Undead are temporary, keep the type they had in life, last until the round ends and count toward the general's troop limit.
