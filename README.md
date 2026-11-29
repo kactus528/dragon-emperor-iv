@@ -145,6 +145,16 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Relic tests in Skirmish (Build 193):** a quick way to check the whole Stage 1 relic system.
+  - **Relic tests button** (Skirmish screen) opens the Relic Lab:
+    - **Run automatic checks:** builds a throwaway campaign in memory (nothing is saved), runs 40 checks and marks each pass or fail with what was measured. The checks cover the registry, equipping, loyalty, limits, reward odds, dungeon rewards, the merchant, captured and fallen kingdoms' relics, computer kingdoms, the battle formulas and next-Age carry-over.
+    - **Battle check (watch):** AI-vs-AI battles at 4x where each general wears a different built Passive. It keeps rematching until every built relic has been measured in a real battle (usually 3–5 battles).
+    - **Relic test campaign:** every built relic in your vault (Commons twice), 5000 extra gold, the merchant waiting at Highmere and relics for the computer kingdoms, for trying the Equip panel by hand on desktop, phone and VR.
+    - **Check by hand:** a list for the things only a person can judge, with remembered ticks, and Copy results for sharing.
+  - **Skirmish relics:** now Random, None or Choose. Choose gives every general an Active and a Passive picker, plus "Spread built Passives".
+  - **Relic check readout:** an optional box (and a board in VR) that measures each relic live as the battle code uses it: stats, spell max and start, morale, troop damage, spell cost, ability cooldown, spell power, stamina, duel time and damage, Ward of Ash saves and the relic button.
+  - **Fix:** carrying a relic into the next Age no longer gives the +20 first-time loyalty bonus again.
+  - **Fix:** a new Age now loads your carried-over relics and vault before handing out the computer kingdoms' starting relics, so a Legendary you carry can't also go to them.
 - **Relics, Stage 1 of 4 (Build 192):** the foundation of the new relic system.
   - **Registry:** all 120 relics are defined as data (60 Active, 60 Passive; 10 Common, 10 Uncommon, 20 Rare, 20 Legendary of each), with a self-check that runs at start-up.
   - **What works in this stage:** 14 relics. The 13 old relics became their matching Passive relics, plus Witchfinder's Eye. Wyrmheart and Ward of Ash have their new effects.
