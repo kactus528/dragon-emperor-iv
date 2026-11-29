@@ -145,6 +145,30 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Relics, Stage 3 of 4 (Build 200):** 37 Rare relics now work, so 79 of the 120 are built. Every Common, Uncommon and Rare relic works except Viper's Crown, which waits for summoning spells (planned to come with the perk system).
+  - **Temporary troops:** the game now tells permanent troops from temporary ones (illusions now; summons, spectral and undead troops later).
+    - Temporary troops are never kept after a battle, never counted as the general's troops, and can't be sacrificed.
+    - Their deaths don't lower morale or count for casualty relics.
+    - They form their own squad under the army's orders.
+    - A round goes on while any of them are still fighting.
+  - **New Actives:**
+    - Blood Pact, Echoing Blade, Spellbreaker's Seal and Harbinger's Hourglass
+    - Berserker's Heart: no retreat or withdrawal while it lasts, and stamina is lost afterwards
+    - Iron Maiden: the caged general can't move, cast, use his ability, give orders, duel or be hurt
+    - King's Ransom: sacrifices permanent troops only
+    - Crown of Winter and Crystal Ward: Crystal Ward also guards against hazards next to a crystal
+    - Jester's Coin, and Hourglass of Ruin: the next spell freezes the whole enemy army
+    - Phantom Legion: 40 illusions that spells pass through; three hits make one vanish
+    - Gravity Well: opens where you point
+    - Widow's Veil: veiled soldiers can't be targeted, attacking reveals them, and blasts still land
+    - Gorgon's Eye: stone soldiers can't be hurt
+    - Siren's Lyre, Stallion's Crest, Trickster's Hourglass and Doppelgänger Mask
+  - **New Passives:** Gambler's Dice, Coward's Gambit, Mirror of Vengeance, Martyr's Ring, Gravekeeper's Tally, Carrion King's Crown, Phoenix Standard, Bloodied Crown, Prism of Fortune, Hourglass of the Undying, Dread Sovereign's Crown, Crown of the Eclipse, Resonance Bell, Usurper's Signet, Plaguebearer's Ring, Sovereign's Edict, Mimic's Eye and Traitor's Dagger.
+  - **Mimic's Eye:** when you use your troop ability, the enemy's ability bonuses apply to your troops as well.
+  - **Traitor's Dagger:** a 25% chance after a duel win that the beaten general joins you, just as a persuaded general does.
+  - **The computer** uses every new Active at sensible moments, and aims Gravity Well at the thickest enemy cluster.
+  - **Testing:** 72 automatic checks, and 74 effects measured correctly in 18 battles. 16 new interaction tests in real battles cover relics with spells, crystals, temporary troops and how rounds end.
+  - **Fix:** an Iron Maiden cage no longer carries into the next battle.
 - **MP balance (Build 199):**
   - **Spellthief's Lantern** steals up to 6 MP.
   - **Ashen Hourglass** stops the enemy general's MP refill completely for 30 s.
