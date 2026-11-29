@@ -422,6 +422,18 @@ html.phone #dunHud .dhkeys{display:none}html.phone #dunHud button{padding:10px 1
 #dlOut{width:100%;height:90px;box-sizing:border-box;background:#0e0a16;color:var(--term);border:1px solid var(--line);font:11px monospace}
 .dlkey i{display:inline-block;width:9px;height:9px;margin:0 3px 0 8px;vertical-align:middle}
 @media (max-width:760px){.dlmain{grid-template-columns:1fr}}
+#labP{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-start;justify-content:center;overflow:auto;background:rgba(6,4,12,.6);padding:24px 10px}
+#labP .labp{max-width:880px;width:100%;background:#120e1c;border:1px solid #4a3d63;padding:14px 16px;box-shadow:0 10px 40px rgba(0,0,0,.6)}#labP h4{margin:14px 0 6px;color:var(--gold);font-size:12px;letter-spacing:.08em}#labP h4 small{color:var(--dim);font-weight:400}
+.labbtns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.labsum{margin:10px 0;padding:8px 10px;border:1px solid var(--line);font-weight:700}.labsum.ok{color:#7fe39a;border-color:#3c7a4c}.labsum.bad{color:#ff7a5a;border-color:#8a3c2c}
+.labres div{display:flex;gap:10px;justify-content:space-between;padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.05);font-size:12px}.labres em{color:var(--dim);font-style:normal;text-align:right;max-width:55%}
+.labres .ok span{color:#7fe39a}.labres .bad span{color:#ff7a5a}.labres .wait span{color:var(--dim)}.labnote{color:var(--dim);font-size:12px}
+.labman{display:grid;gap:6px;font-size:12px}.labman label{display:flex;gap:8px;align-items:flex-start}.labman input{accent-color:var(--gold);margin-top:2px}
+#labRO{position:fixed;top:96px;right:10px;z-index:30;width:340px;max-height:60vh;overflow:auto;background:rgba(16,12,26,.9);border:1px solid #4a3d63;padding:8px;font-size:11px;color:#f1e8d4;pointer-events:none}
+#labRO b{color:#f0c055;display:block;margin-bottom:4px}#labRO .lw{color:#b9a8ff;margin-top:6px}#labRO div{display:flex;justify-content:space-between;gap:6px}#labRO em{font-style:normal;color:#a99fb8;text-align:right}
+#labRO .ok span{color:#7fe39a}#labRO .bad span{color:#ff7a5a}#labRO .wait span{color:#a99fb8}html.phone #labRO{top:auto;bottom:120px;right:6px;width:62vw;max-height:30vh;font-size:10px}
+#skRelPick{margin:8px 0;border:1px solid var(--line);padding:8px;display:grid;gap:6px;font-size:11px}#skRelPick[hidden]{display:none}.skrhead{display:flex;gap:8px;align-items:center;color:var(--gold)}.skrhead span{flex:1}
+.skrrow{display:grid;grid-template-columns:28px 130px 1fr 1fr;gap:6px;align-items:center}.skrrow img{width:28px;height:28px;image-rendering:pixelated}.skrrow select{background:#1c1730;color:var(--ink);border:1px solid var(--line);padding:4px;font:inherit;min-width:0}
+html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{grid-column:1/-1;min-height:36px}
 </style>
 </head>
 <body>
@@ -593,9 +605,11 @@ html.phone #dunHud .dhkeys{display:none}html.phone #dunHud button{padding:10px 1
       <label>Level <select id="skLvl"><option value="0">As written</option><option value="5">All Lv 5</option><option value="10">All Lv 10</option></select></label>
       <label>Battle <select id="skSiege"><option value="">Open field</option><option value="att">Siege: you attack</option><option value="def">Siege: you defend</option></select></label>
       <label>Army ratio <select id="skRatio"><option value="1">1 : 1</option><option value="1.5">You 1 : 1.5 enemy</option><option value="2">You 1 : 2 enemy</option><option value="3">You 1 : 3 enemy</option></select></label>
-      <label class="skchk"><input type="checkbox" id="skRel" checked> Random relics</label>
+      <label>Relics <select id="skRelM"><option value="random">Random</option><option value="none">None</option><option value="choose">Choose…</option></select></label>
+      <label class="skchk" title="Show a box that measures every relic effect as it happens"><input type="checkbox" id="skLab"> Relic check readout</label>
     </div>
-    <div class="row skbtns"><button id="skBack">Back</button><button id="skRand" title="Pick random armies, battlefield, conditions and battle type">Randomize</button><button id="skWatch" title="The computer commands both armies; sit back and watch">Watch AI vs AI</button><button id="skGo" class="go">To battle</button></div>
+    <div id="skRelPick" hidden></div>
+    <div class="row skbtns"><button id="skBack">Back</button><button id="skLabB" title="Automatic relic checks, a battle check and a test campaign">Relic tests</button><button id="skRand" title="Pick random armies, battlefield, conditions and battle type">Randomize</button><button id="skWatch" title="The computer commands both armies; sit back and watch">Watch AI vs AI</button><button id="skGo" class="go">To battle</button></div>
   </div>
 </div>
 <div id="story" hidden>
@@ -726,7 +740,7 @@ html.phone #dunHud .dhkeys{display:none}html.phone #dunHud button{padding:10px 1
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 192';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 193';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -1834,7 +1848,7 @@ function relAIWeek(){for(const n of NATS){if(isHum(n)||!natLives(n))continue;con
       if(best){relEquip(r,slot,best);DE4LOG.info('AI relic: '+r.d.short+' ('+n+') equips '+best);}}}}
 /* ---------- carried into the next Age ---------- */
 const relSnapGen=r=>({rel:{a:relAct(r),p:relPas(r)},seen:(r.relSeen||[]).slice(),asc:r.relAsc?JSON.parse(JSON.stringify(r.relAsc)):undefined});
-function relLoadGen(r,c){if(c.rel){for(const s of['a','p']){const id=relFromOld(c.rel[s]);if(id&&REL[id]&&!relHolderExcept(id,r))relWear(r,id);}}else if(c.relic){const id=relFromOld(c.relic);if(id)relWear(r,id);}
+function relLoadGen(r,c){if(c.seen)r.relSeen=c.seen.slice();if(c.rel){for(const s of['a','p']){const id=relFromOld(c.rel[s]);if(id&&REL[id]&&!relHolderExcept(id,r))relWear(r,id);}}else if(c.relic){const id=relFromOld(c.relic);if(id)relWear(r,id);}
   if(c.seen)r.relSeen=c.seen.slice();if(c.asc)r.relAsc=c.asc;if(r.loy!==undefined&&c.loy!=null)r.loy=Math.max(r.loy,c.loy);}
 function relHolderExcept(id,r){if(REL[id].rar!=='L')return false;const h=relHolder(id);return!!h&&!relHas(r,id);}
 function relLoadVault(v){const out={};if(Array.isArray(v)){for(const k of v){const id=relFromOld(k);if(id)out[id]=(out[id]||0)+1;}}else if(v)for(const [k,c] of Object.entries(v)){const id=relFromOld(k);if(id)out[id]=(out[id]||0)+c;}return out;}
@@ -2014,15 +2028,16 @@ function ageDiff(){DIFF=Object.assign({},DIFFS[diffKey]);if(AGE>1){DIFF.eDmg*=1+
 function snapshotAge(){const gens={};for(const r of GENS)if(r.alive&&r.nat==='aldmere')gens[r.d.key]=Object.assign({lvl:r.lvl,xp:r.xp,loy:r.loy},relSnapGen(r));return{age:AGE,gens,vault:Object.assign({},relV('aldmere'))};}
 function saveAge(d){try{localStorage.setItem('de4-ngp',JSON.stringify(d));}catch(e){}}
 function loadAge(){try{const v=JSON.parse(localStorage.getItem('de4-ngp')||'null');return v&&v.age>1?v:null;}catch(e){return null;}}
-function applyAge(save){const hq=CASTLES.findIndex(c=>c.n==='Highmere');
+function applyAge(save){const hq=CASTLES.findIndex(c=>c.n==='Highmere'),aiS=[];
   if(save&&save.gens){const home=['Highmere','Thornwick','Greenhollow','Saltmarsh'].map(n=>CASTLES.findIndex(c=>c.n===n));let hi=0;
     const mine=GENS.filter(r=>r.nat==='aldmere'&&r.d.key!=='kaelen');for(const r of mine){if(save.gens[r.d.key]){if(!r.alive||r.absent){r.alive=true;r.absent=false;r.loc=home[(hi++)%home.length];}}else{r.alive=false;r.loc=null;r.absent=true;}}
     const have=GENS.filter(r=>r.nat==='aldmere'&&r.alive&&r.d.key!=='kaelen').length;const extra=mine.filter(r=>r.absent&&!save.gens[r.d.key]).sort(()=>Math.random()-0.5).slice(0,Math.max(0,4-have));
     for(const r of extra){r.alive=true;r.absent=false;r.loc=home[(hi++)%home.length];lvlTo(r,r.d.lvl+AGE-1);}}
   for(const r of GENS){const c=save&&save.gens[r.d.key];
     if(c){if(r.nat==='wander'){r.alive=true;r.nat='aldmere';r.loc=hq;}if(r.nat==='aldmere'){lvlTo(r,c.lvl);r.xp=c.xp||0;r.loy=Math.max(60,c.loy??70);relLoadGen(r,c);}}
-    if(r.nat==='ashen'||r.nat==='dusk'){lvlTo(r,r.d.lvl+2*(AGE-1));if(Math.random()<Math.min(0.8,0.3*(AGE-1)))relAIStart(r);}}
+    if(r.nat==='ashen'||r.nat==='dusk'){lvlTo(r,r.d.lvl+2*(AGE-1));if(Math.random()<Math.min(0.8,0.3*(AGE-1)))aiS.push(r);}}
   if(save&&save.vault)relV('aldmere');if(save&&save.vault)CAMP.rv.aldmere=Object.assign(relLoadVault(save.vault),CAMP.rv.aldmere);
+  for(const r of aiS)relAIStart(r);/* after the player's relics and vault, so a carried Legendary is never handed out again */
   for(const c of CASTLES)if(c.o!=='aldmere'&&c.o!=='none')c.fort=Math.min(3,(c.fort||0)+Math.floor(AGE/2));
   buildLabels();updateCampPanel();}
 let storyVR=false;
@@ -2293,6 +2308,214 @@ function relDevOpen(){let P=$('relDevP');if(!P){P=document.createElement('div');
   $('rdF').value=relForce||'';$('rdF').onchange=()=>relDev.force($('rdF').value);$('rdSim').onclick=()=>{$('rdOut').textContent=JSON.stringify(relDev.sim($('rdRank').value,+$('rdRat').value||1));};}
 if(DEV){const b=document.createElement('button');b.id='relDevB';b.textContent='Relic dev';b.onclick=relDevOpen;document.body.appendChild(b);}
 {const E=relValidate();if(E.length)DE4LOG.err(new Error('relic registry: '+E.join('; ')),'relics');}
+
+/* ================= RELIC LAB (Skirmish → Relic tests) =================
+   Three ways to check the relic system before building on it:
+   1. Automatic checks: a throwaway campaign is set up in memory (nothing is saved), every Stage 1 rule is exercised and each one is
+      marked pass or fail with what was measured. The campaign is wiped afterwards.
+   2. Battle check: a watched AI-vs-AI skirmish where every general wears a different built Passive. A readout (screen and VR) measures
+      each effect live as it happens in the real battle code: spell max and start, morale, troop damage, spell cost, ability cooldown,
+      spell power, stamina, duel time and damage, Ward of Ash saves, and the relic button for Actives not built yet.
+   3. Relic test campaign: a normal campaign with a stocked vault, spare gold, the merchant parked at Highmere and relics for the
+      computer kingdoms, for trying the Equip panel, merchant and rewards by hand (desktop, phone and VR). */
+const LAB={on:false,chk:{},last:null,res:null,set:0,man:{},acc:{},chain:0,nb:0};
+try{LAB.man=JSON.parse(localStorage.getItem('de4-lab-man')||'{}')||{};}catch(e){LAB.man={};}
+const LAB_MAN=[
+  ['eqd','Desktop: the Equip button on a general opens the relic panel beside the castle panel'],
+  ['eqp','Phone: the relic panel opens over the castle panel and the HIDE button can still be pressed'],
+  ['eqv','VR: the EQUIP button on the castle board opens the relic board; pointing and pulling the trigger on it never moves armies'],
+  ['eqo','Equip, unequip, swap, "take from" another general and sell all work from the panel; tabs, rarity filters and sorting work'],
+  ['eqs','The panel shows current → projected stats, and the castle row shows both slot icons'],
+  ['eql','A general away from a friendly castle (marching) cannot change relics'],
+  ['mer','Merchant at your castle: buy a relic and sell one; when it has moved on, the relic rows are gone'],
+  ['bat','Win a campaign battle: the results screen lists the relic (or treasure gold) in the spoils, and it is in the vault'],
+  ['dun','Dungeon: the boss altar gives an Uncommon-or-better relic the first time; a vault chest behind a gate can hold a relic'],
+  ['act','In battle, the relic button (T / right stick click) on an Active relic says it arrives in a later stage'],
+  ['age','Win the campaign and start the next Age: equipped relics and the vault carry over'],
+  ['bc','Battle check: every line on the readout turns green']];
+
+/* ---------- 1. automatic checks ---------- */
+function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce;let sec='';const near=(a,b,e)=>Math.abs(a-b)<=(e??0.011);
+  const T=(name,fn)=>{let o;try{o=fn();}catch(e){o={ok:false,got:'error: '+e.message};DE4LOG.err(e,'relic lab: '+name);}R.push({sec,name,ok:!!(o&&o.ok),got:(o&&o.got)||''});};
+  const S=t=>{sec=t;};
+  try{relForce=null;initCampaign();const me=NET.me;
+    const c=CASTLES.find(k=>k.o===me&&garrison(k).length>=2),G=garrison(c),g0=G[0],g1=G[1];for(const r of GENS){r.rel={a:null,p:null};r.relAp={};r.relSeen=[];}
+    const temp=(id)=>{const r=mkRec(GENDEFS.find(d=>d.troop==='inf')||GENDEFS[0]);r.rel={a:null,p:null};if(id)r.rel[REL[id].cls==='A'?'a':'p']=id;return r;};
+    const builtP=REL_LIST.filter(x=>x.impl&&x.cls==='P'),builtC=REL_LIST.filter(x=>x.impl&&x.rar==='C'&&x.src!=='dragon');
+    S('Registry');
+    T('120 relics defined and the self-check passes',()=>{const E=relValidate();return{ok:REL_LIST.length===120&&!E.length,got:REL_LIST.length+' relics'+(E.length?'; '+E.join('; '):', no problems')};});
+    T('60 Active and 60 Passive, 10/10/20/20 of each rarity',()=>{const n=(c,r)=>REL_LIST.filter(x=>x.cls===c&&x.rar===r).length,a=['A','P'].map(c=>RAR.map(r=>n(c,r)).join('/'));return{ok:a[0]==='10/10/20/20'&&a[1]==='10/10/20/20',got:'Active '+a[0]+', Passive '+a[1]};});
+    T('The 13 old relics map to their new Passives',()=>{const k=Object.keys(REL_OLD),bad=k.filter(o=>!REL[REL_OLD[o]]||REL[REL_OLD[o]].cls!=='P');return{ok:k.length===13&&!bad.length,got:k.length+' old keys'+(bad.length?', broken: '+bad.join(','):', all map to built Passives')};});
+    T('Relics not built yet can never drop or be sold',()=>{const un=REL_LIST.filter(x=>!x.impl),ways=['battle','search','merchant','boss','hidden','dragon'];const leak=un.filter(x=>ways.some(w=>relCanGain(me,x.id,w)));let rolled=0;
+      for(let i=0;i<400;i++){const id=relPick(me,RAR[i%4],'battle');if(id&&!REL[id].impl)rolled++;}for(let i=0;i<60;i++){const id=relStockPick();if(id&&!REL[id].impl)rolled++;}
+      return{ok:!leak.length&&!rolled,got:un.length+' not built; '+(leak.length+rolled?'leaked: '+leak.map(x=>x.n).slice(0,3).join(', ')+' '+rolled:'none can be gained')};});
+    S('Equipping');
+    T('Equip from the vault: the vault copy moves into the slot',()=>{relGive(me,'sunsteel_blade','grant');const v0=relV(me).sunsteel_blade||0,a0=g0.d.atk;const ok=relEquip(g0,'p','sunsteel_blade');return{ok:!!ok&&relPas(g0)==='sunsteel_blade'&&(relV(me).sunsteel_blade||0)===v0-1&&near(g0.d.atk,a0+2),got:'vault '+v0+'→'+(relV(me).sunsteel_blade||0)+', atk '+a0.toFixed(1)+'→'+g0.d.atk.toFixed(1)};});
+    T('Unequip puts it back and removes the bonus exactly',()=>{const a1=g0.d.atk;relUnequip(g0,'p');return{ok:!relPas(g0)&&(relV(me).sunsteel_blade||0)===1&&near(g0.d.atk,a1-2),got:'atk '+a1.toFixed(1)+'→'+g0.d.atk.toFixed(1)+', vault '+(relV(me).sunsteel_blade||0)};});
+    T('Loyalty +'+RCFG.loyalty+' only the first time a general gets a relic',()=>{g0.loy=50;g0.relSeen=[];relEquip(g0,'p','sunsteel_blade');const l1=g0.loy;relUnequip(g0,'p');relEquip(g0,'p','sunsteel_blade');const l2=g0.loy;return{ok:l1===50+RCFG.loyalty&&l2===l1,got:'50 → '+l1+' → '+l2+' (second time)'};});
+    T('Swapping returns the old relic to the vault',()=>{relGive(me,'aegis_of_highmere','grant');const d0=g0.d.def,a0=g0.d.atk;relEquip(g0,'p','aegis_of_highmere');return{ok:relPas(g0)==='aegis_of_highmere'&&(relV(me).sunsteel_blade||0)===1&&near(g0.d.atk,a0-2)&&near(g0.d.def,d0+2),got:g0.d.short+' wears '+relLabel(g0)+'; Sunsteel Blade copies in the vault: '+(relV(me).sunsteel_blade||0)};});
+    T('Heartwood Charm adds 12 max HP, War Standard adds troop capacity',()=>{relGive(me,'heartwood_charm','grant');relGive(me,'war_standard','grant');const h0=g1.d.hp;relEquip(g1,'p','heartwood_charm');const h1=g1.d.hp,c0=g1.troopsMax;
+      const pv=relPreview(g1,'p','war_standard');relEquip(g1,'p','war_standard');const c1=g1.troopsMax;return{ok:h1===h0+12&&c1>c0&&c1===pv.then.cap&&g1.d.hp===h0,got:'HP '+h0+'→'+h1+'→'+g1.d.hp+' (charm off), troops max '+c0+'→'+c1+' (preview said '+pv.then.cap+')'};});
+    T('The preview matches what equipping actually does',()=>{relGive(me,'sunsteel_blade','grant');const pv=relPreview(g0,'p','sunsteel_blade').then;relEquip(g0,'p','sunsteel_blade');const ok=near(pv.atk,g0.d.atk)&&near(pv.def,g0.d.def)&&pv.hp===g0.d.hp&&pv.cap===g0.troopsMax;return{ok,got:'preview atk/def/hp/cap '+[pv.atk.toFixed(1),pv.def.toFixed(1),pv.hp,pv.cap].join('/')+' actual '+[g0.d.atk.toFixed(1),g0.d.def.toFixed(1),g0.d.hp,g0.troopsMax].join('/')};});
+    T('"Take from" moves a relic between two generals at castles',()=>{const v=relV(me).sunsteel_blade||0,ok=relTake(g0,g1,'p');return{ok:!!ok&&relPas(g0)==='war_standard'&&!relPas(g1)&&(relV(me).sunsteel_blade||0)===v+1,got:g0.d.short+' now '+relLabel(g0)+', '+g1.d.short+' empty: '+!relPas(g1)+', '+g0.d.short+"'s old relic back in the vault: "+((relV(me).sunsteel_blade||0)===v+1)};});
+    T('A Passive cannot go in the Active slot',()=>{relGive(me,'lion_banner','grant');const ok=relEquip(g0,'a','lion_banner');return{ok:!ok&&!relAct(g0),got:ok?'it went in':'refused'};});
+    T('A marching general cannot change relics',()=>{const L=g0.loc;g0.loc='army9';const ok=relEquip(g0,'p','lion_banner');g0.loc=L;return{ok:!ok,got:ok?'changed while marching':'refused while marching'};});
+    T('No copy is ever created or lost by equipping',()=>{const count=()=>Object.values(relV(me)).reduce((a,b)=>a+b,0)+GENS.filter(r=>r.nat===me).reduce((a,r)=>a+relEq(r).length,0);const n0=count();
+      for(let i=0;i<40;i++){const r=[g0,g1][i%2],ids=Object.keys(relV(me)).filter(id=>REL[id].cls==='P');if(i%3===0)relUnequip(r,'p');else if(ids.length)relEquip(r,'p',ids[i%ids.length]);else relTake(r,[g1,g0][i%2],'p');}return{ok:count()===n0,got:n0+' copies before, '+count()+' after 40 random changes'};});
+    S('Limits');
+    T('Common: '+RCFG.limit.C+' per kingdom; extras become '+RCFG.sell.C+' gold',()=>{const id=builtC.find(x=>!relOwned(me,x.id)).id,g=goldOf(me);let got=0;for(let i=0;i<6;i++){const o=relGive(me,id,'battle');if(o&&o.id)got++;}
+      return{ok:got===RCFG.limit.C&&relOwned(me,id)===RCFG.limit.C&&goldOf(me)-g===2*RCFG.sell.C,got:relN(id)+': kept '+got+', owned '+relOwned(me,id)+', gold +'+(goldOf(me)-g)};});
+    T('Rare: '+RCFG.limit.R+' per kingdom',()=>{const id='mana_pearl';let got=0;for(let i=0;i<4;i++){const o=relGive(me,id,'battle');if(o&&o.id)got++;}return{ok:got===RCFG.limit.R&&relOwned(me,id)===RCFG.limit.R,got:'kept '+got+' of 4'};});
+    T('Legendary: one in the whole world',()=>{const L=REL_LIST.find(x=>x.rar==='L'&&x.id!=='wyrmheart').id;const a=relGive(me,L,'grant'),b=relGive(me,L,'grant'),c2=relGive('ashen',L,'grant');return{ok:!!(a&&a.id)&&!(b&&b.id)&&!(c2&&c2.id)&&relHolder(L)===me,got:relN(L)+': first '+JSON.stringify(a)+', second '+JSON.stringify(b)+', other kingdom '+JSON.stringify(c2)};});
+    T('Wyrmheart comes only from the wild dragon',()=>{const b=relCanGain(me,'wyrmheart','battle'),m=relCanGain(me,'wyrmheart','merchant'),d=relCanGain(me,'wyrmheart','dragon');return{ok:!b&&!m&&d,got:'battle '+b+', merchant '+m+', dragon '+d};});
+    S('Rewards');
+    T('Battle odds match the rank table (S at ×2 strength)',()=>{const t=RCFG.battle.S,m=relStrMult(2);let p=t.slice(1).map(x=>x*m);const tot=p.reduce((a,b)=>a+b,0);if(tot>RCFG.maxDrop)p=p.map(x=>x*RCFG.maxDrop/tot);
+      const N=20000,c={C:0,U:0,R:0,L:0};for(let i=0;i<N;i++){const r=relRoll(t,m);if(r)c[r]++;}const got=RAR.map(r=>100*c[r]/N),ok=got.every((v,i)=>Math.abs(v-p[i])<1.5);return{ok,got:'expected '+p.map(x=>x.toFixed(1)).join('/')+'%, rolled '+got.map(x=>x.toFixed(1)).join('/')+'% (C/U/R/L)'};});
+    T('Better grades and stronger enemies give better odds; never over '+RCFG.maxDrop+'%',()=>{const share=(k,x)=>{const s=RCFG.battle[k].slice(1).map(v=>v*relStrMult(x)).reduce((a,b)=>a+b,0);return Math.min(RCFG.maxDrop,s);};
+      const ks=Object.keys(RCFG.battle),gr=ks.map(k=>share(k,1)),mono=gr.every((v,i)=>!i||v<=gr[i-1]),st=[0.2,1,3].map(x=>share('B',x));let cap=0;for(let i=0;i<20000;i++)if(relRoll(RCFG.battle.S,relStrMult(50)))cap++;
+      return{ok:mono&&st[0]<=st[1]&&st[1]<=st[2]&&100*cap/20000<RCFG.maxDrop+1.2,got:ks.join('>')+': '+gr.map(v=>v.toFixed(0)).join('/')+'% · B vs weak/even/strong: '+st.map(v=>v.toFixed(0)).join('/')+'% · S at ×50: '+(100*cap/20000).toFixed(1)+'%'};});
+    T('A won battle puts the relic in the vault',()=>{relForce='U';const v=relV(me),n0=Object.values(v).reduce((a,b)=>a+b,0);const s=relBattleReward(me,'A',1);relForce=null;const n1=Object.values(relV(me)).reduce((a,b)=>a+b,0);return{ok:/Relic found/.test(s||'')&&n1===n0+1,got:s};});
+    T('An empty rarity steps down, never up; nothing left pays gold',()=>{relForce='L';const s1=relBattleReward('dusk','S',1);const id=Object.keys(relV('dusk'))[0],r1=id&&REL[id].rar;
+      for(const x of builtC)while(relCanGain('dusk',x.id,'battle'))relGive('dusk',x.id,'battle');relForce='C';const g=goldOf('dusk'),s2=relBattleReward('dusk','S',1);relForce=null;
+      return{ok:!!r1&&r1!=='L'&&/Treasure/.test(s2||'')&&goldOf('dusk')>g,got:'forced Legendary gave '+(r1?RARN[r1]:'nothing')+' ('+s1+') · forced Common with all Commons full: '+s2};});
+    T('Castle Search uses the '+RCFG.search+' table',()=>({ok:RCFG.search==='C'&&!!RCFG.battle[RCFG.search],got:'table '+RCFG.search}));
+    T('Dungeon tiers by danger',()=>{const t=[1,2,3,4,5,7,8,10,11,15].map(relTier);return{ok:t.join(',')==='easy,easy,normal,normal,hard,hard,expert,expert,legendary,legendary',got:t.join(',')};});
+    T('A dungeon boss always gives Uncommon or better',()=>{let low=0,rel=0,gold=0;relForce=null;for(let i=0;i<60;i++){const o=relBossReward('ashen',3);if(o&&o.id){rel++;if(REL[o.id].rar==='C')low++;}else gold++;}return{ok:!low&&rel>0,got:rel+' relics, '+gold+' gold, '+low+' Commons'};});
+    T('Hidden vault chests roll their rarity when the dungeon is made',()=>{let tot=0;const c3=[0,0,0,0,0];for(let s=1;s<=60;s++){const D=dunGen(s*977);if(!D)continue;for(const F of D.floors)for(const e of F.ents)if(e.k==='chest'&&e.vault){tot++;c3[e.rr|0]++;}}
+      const o=relHiddenReward('ashen',2);return{ok:tot>0&&c3.slice(1).reduce((a,b)=>a+b,0)>0&&!!o,got:tot+' vault chests in 60 maps; none/C/U/R/L '+c3.join('/')+' · an Uncommon chest gave '+(o&&o.id?relN(o.id):o&&o.gold+' gold')};});
+    S('Merchant');
+    T('Stock: '+RCFG.merch.min+'–'+RCFG.merch.max+' built Commons and Uncommons, kept between visits',()=>{CAMP.mstock=null;const M=relStock(),L=M.items.slice(),M2=relStock();const ok=L.length>=RCFG.merch.min&&L.length<=RCFG.merch.max&&L.every(id=>id&&REL[id].impl&&(REL[id].rar==='C'||REL[id].rar==='U'))&&M2.items.join()===L.join();return{ok,got:L.map(relN).join(', ')};});
+    T('No trading while the merchant is elsewhere',()=>{CAMP.merch=null;addGold(me,2000);const b=relBuy(me,0),id=Object.keys(relV(me))[0],s=relSell(me,id);return{ok:!b&&!s,got:'buy '+b+', sell '+s};});
+    T('Buy at your castle: price paid, relic to the vault, slot restocks after a week',()=>{CAMP.merch={c:c.id,to:-1,t:0,from:-1,wait:999,items:relStock().items,until:CAMP.week+6};const M=relStock();const i=M.items.findIndex(id=>id&&relCanGain(me,id,'merchant'));if(i<0)return{ok:false,got:'nothing buyable'};
+      const id=M.items[i],g=goldOf(me),v=relV(me)[id]||0,ok=relBuy(me,i),paid=g-goldOf(me);const empty=M.items[i]===null;CAMP.week+=1;relStockTick();const back=!!M.items[i];CAMP.week-=1;
+      return{ok:ok&&paid===RCFG.buy[REL[id].rar]&&(relV(me)[id]||0)===v+1&&empty&&back,got:relN(id)+' for '+paid+' G; slot empty '+empty+', refilled next week '+back+' ('+relN(M.items[i])+')'};});
+    T('Sell prices: '+RAR.map(r=>RCFG.sell[r]).join(' / ')+' gold',()=>{const out=[];for(const id of ['heartwood_charm','mana_pearl']){if(!(relV(me)[id]>0))relGive(me,id,'grant');const g=goldOf(me);relSell(me,id);out.push(RARN[REL[id].rar]+' +'+(goldOf(me)-g));}return{ok:out[0].endsWith('+'+RCFG.sell.C)&&out[1].endsWith('+'+RCFG.sell.R),got:out.join(', ')};});
+    S('Spoils of war');
+    const ash=GENS.filter(r=>r.alive&&r.nat==='ashen');
+    T('A captured general\'s relics go to his captor\'s vault',()=>{const v=ash[0];relGive('ashen','swiftmail','grant');v.rel={a:null,p:null};v.relAp={};relSlots(v).p='swiftmail';relSync(v);relV('ashen').swiftmail--;
+      const n0=relV(me).swiftmail||0;v.alive=false;v.prisonerOf=me;relSweep();return{ok:(relV(me).swiftmail||0)===n0+1&&!relPas(v),got:'our Swiftmail '+n0+'→'+(relV(me).swiftmail||0)};});
+    T('An executed general\'s relics go to the executioner',()=>{const v=ash[1];v.rel={a:null,p:'ember_ring'};v.relAp={};relSync(v);const n0=relV(me).ember_ring||0;v.alive=false;v.prisonerOf=null;v.execBy=me;relSweep();return{ok:(relV(me).ember_ring||0)===n0+1,got:'our Ember Ring '+n0+'→'+(relV(me).ember_ring||0)};});
+    T('A fallen kingdom\'s vault goes to its conqueror',()=>{const own=CASTLES.filter(k=>k.o==='dusk');relV('dusk').crown_of_echoes=1;const n0=relV(me).crown_of_echoes||0;own.forEach(k=>k.o=me);CAMP.lastTaker.dusk=me;relSweep();const n1=relV(me).crown_of_echoes||0;own.forEach(k=>k.o='dusk');
+      return{ok:n1===n0+1&&!Object.keys(relV('dusk')).length,got:'Crown of Echoes '+n0+'→'+n1+', dusk vault now '+JSON.stringify(relV('dusk'))};});
+    S('Computer kingdoms');
+    T('They equip their generals from their vault each week, within the limits',()=>{['sunsteel_blade','aegis_of_highmere','stormglass_orb','witchfinders_eye'].forEach(id=>relGive('ashen',id,'grant'));relAIWeek();const eq=GENS.filter(r=>r.alive&&r.nat==='ashen'&&relEq(r).length);
+      const over=REL_LIST.filter(x=>x.rar!=='L'&&relOwned('ashen',x.id)>RCFG.limit[x.rar]);return{ok:eq.length>=2&&!over.length,got:eq.map(r=>r.d.short+': '+relLabel(r)).join(', ')};});
+    S('Battle numbers (worked out without a battle; the Battle check measures them in a real one)');
+    T('Ember Ring: troops +10% damage, spells unchanged',()=>{const a0=active[0],r=temp('ember_ring');active[0]=temp(null);const b=fMul(0,1,false,'inf'),bs=fMul(0,1,true,'inf');active[0]=r;const w=fMul(0,1,false,'inf'),ws=fMul(0,1,true,'inf');active[0]=a0;return{ok:near(w/b,1.1,0.001)&&near(ws,bs,0.0001),got:'troops ×'+(w/b).toFixed(3)+', spells ×'+(ws/bs).toFixed(3)};});
+    T("Witchfinder's Eye: spells cost 20% less",()=>{const a0=active[0];active[0]=temp(null);const b=spellCost(0);active[0]=temp('witchfinders_eye');const w=spellCost(0);active[0]=a0;return{ok:b>0&&near(w/b,0.8,0.001),got:b.toFixed(2)+' → '+w.toFixed(2)};});
+    T('Mana Pearl: +1 spell max; Wyrmheart: +20% spell max (preview)',()=>{const r=temp(null),pf=MPPROF[r.d.troop],a=relPreview(r,'p','mana_pearl').then.mp,b=relPreview(r,'p','wyrmheart').then.mp;return{ok:near(a,pf.max+1,0.06)&&near(b,pf.max*1.2,0.06),got:'base '+pf.max+', pearl '+a+', wyrmheart '+b};});
+    S('Next Age');
+    T('Equipped relics, the vault and loyalty history carry over (no second loyalty bonus)',()=>{for(const r of GENS)if(r.nat===me){r.rel={a:null,p:null};r.relAp={};r.relSeen=[];}relV(me);CAMP.rv[me]={};
+      relGive(me,'heartwood_charm','grant');relGive(me,'lion_banner','grant');relEquip(g0,'p','heartwood_charm');g0.loy=65;const key=g0.d.key,snap=snapshotAge(),hp=g0.d.hp;
+      AGE=2;initCampaign();applyAge(snap);const r2=GENS.find(x=>x.d.key===key&&x.alive&&x.nat===me);
+      return{ok:!!r2&&relPas(r2)==='heartwood_charm'&&(relV(me).lion_banner||0)===1&&r2.loy===65&&(r2.relSeen||[]).includes('heartwood_charm'),got:r2?r2.d.short+': '+relLabel(r2)+', loyalty 65→'+r2.loy+', vault '+JSON.stringify(relV(me)):'general missing'};});
+    T('Saves from older builds convert (one-slot relic and list vault)',()=>{AGE=2;initCampaign();applyAge({age:2,gens:{kaelen:{lvl:5,xp:0,relic:'storm',loy:80}},vault:['heart','wyrm']});const k=GENS.find(x=>x.d.key==='kaelen'&&x.alive);
+      return{ok:relPas(k)==='stormglass_orb'&&relV(me).heartwood_charm===1&&relV(me).wyrmheart===1,got:'Kaelen '+relLabel(k)+', vault '+JSON.stringify(relV(me))};});
+    T('Your Legendaries stay yours: no computer general starts the Age with one',()=>{let bad=0,N=0;for(let i=0;i<6;i++){AGE=5;initCampaign();applyAge({age:5,gens:{kaelen:{lvl:5,xp:0,rel:{a:null,p:'wyrmheart'},loy:80}},vault:{}});N++;
+      const holders=GENS.filter(r=>r.alive&&relHas(r,'wyrmheart')).length+Object.values(CAMP.rv).filter(v=>v.wyrmheart).length;if(holders!==1||!relHas(GENS.find(x=>x.d.key==='kaelen'),'wyrmheart'))bad++;}return{ok:!bad,got:N+' Ages started, '+bad+' with a problem'};});
+  }finally{relForce=F0;AGE=AGE0;try{initCampaign();}catch(e){}CAMP.on=false;}
+  const ok=R.filter(x=>x.ok).length;LAB.res=R;DE4LOG.info('relic lab: '+ok+'/'+R.length+' checks pass'+R.filter(x=>!x.ok).map(x=>' | FAIL '+x.name+': '+x.got).join(''));return R;}
+
+/* ---------- 2. battle check: live measurements in a real battle ---------- */
+function labNote(r,key,label,ok,got){if(!LAB.on||!r)return;const k=r.d.key+'|'+key,o=LAB.chk[k];if(o&&o.ok&&!ok&&o.n>3)return;/* one bad reading after many good ones still shows */
+  LAB.chk[k]={who:r.d.short,side:r.d.side|0,rel:relLabel(r),label,ok:!!ok,got,n:(o?o.n:0)+1,t:performance.now()};labHash='';}
+const labStrip=(r,f)=>{const s=r.rel;r.rel={a:null,p:null};try{return f();}finally{r.rel=s;}};
+function labDeploy(){if(!LAB.on)return;for(let s=0;s<2;s++){const r=active[s];if(!r||!relEq(r).length)continue;const fx=k=>relFx(r,k),pf=MPPROF[r.d.troop]||MPPROF.inf;
+  labNote(r,'worn','Wearing',true,relEq(r).map(id=>relN(id)+(REL[id].impl?'':' (later stage)')).join(' + '));
+  const ap=r.relAp||{},m={};for(const id in ap)for(const k in ap[id])m[k]=(m[k]||0)+ap[id][k];
+  if(m.atk||m.def||m.hp)labNote(r,'stat','Stats',true,['atk','def','hp'].filter(k=>m[k]).map(k=>k.toUpperCase()+' '+(+r.d[k].toFixed(1))+' ('+(+(r.d[k]-m[k]).toFixed(1))+' +'+m[k]+')').join(', '));
+  if(m.cap)labNote(r,'cap','Troop capacity',r.troopsMax===capOf(r),r.troopsMax+' max (+'+m.cap+' from the relic)');
+  if(fx('charges')||fx('mpPct')){const want=(pf.max+fx('charges'))*(1+fx('mpPct'));labNote(r,'mpmax','Spell max',Math.abs(mpMax[s]-want)<0.01&&mpMax[s]>pf.max,mpMax[s].toFixed(1)+' (base '+pf.max+', want '+want.toFixed(1)+')');}
+  if(fx('startFull'))labNote(r,'full','Starts with full spells',Math.abs(mp[s]-mpMax[s])<0.01,mp[s].toFixed(1)+' of '+mpMax[s].toFixed(1));
+  if(fx('morale')){const base=0.5+0.15*(r.hp/r.d.hp);labNote(r,'mor','Starting morale',Math.abs(morale[s]-(base+fx('morale')))<0.01,'+'+(morale[s]-base).toFixed(2)+' (want +'+fx('morale').toFixed(2)+')');}
+  if(fx('troopDmg')){const w=fMul(s,1-s,false,r.d.troop),b=labStrip(r,()=>fMul(s,1-s,false,r.d.troop));labNote(r,'dmg','Troop damage',Math.abs(w/b-(1+fx('troopDmg')))<0.002,'×'+(w/b).toFixed(3));}
+  if(fx('mpCost')){const w=spellCost(s),b=labStrip(r,()=>spellCost(s));labNote(r,'cost','Spell cost',b>0&&Math.abs(w/b-(1-fx('mpCost')))<0.002,b.toFixed(2)+' → '+w.toFixed(2));}
+  if(fx('abilCd'))labNote(r,'cd','Ability cooldown',false,'waiting for the troop ability');
+  if(fx('spPct'))labNote(r,'sp','Spell power',false,'waiting for a spell');
+  if(fx('staRegen'))labNote(r,'sta','Stamina recovery',false,'waiting for the general to tire');
+  if(fx('duelTime')&&s===0)labNote(r,'dt','Duel choice time',false,'waiting for a duel');
+  if(fx('duelDmg'))labNote(r,'dd','Duel damage',false,'waiting for a duel');
+  if(fx('spellSurvive'))labNote(r,'ward','Survive killing spells',false,'waiting for enemy spells');
+  if(relAct(r))labNote(r,'act','Relic button',false,'waiting for the relic button');}}
+function labAbil(s,cd0){const r=active[s];if(!LAB.on||!r||!relFx(r,'abilCd'))return;const A=abil[s],base=ABIL[r.d.troop].cd,want=base/(1+relFx(r,'abilCd'));if(A.cd>0&&cd0<=0)labNote(r,'cd','Ability cooldown',Math.abs(A.cd-want)<0.01,A.cd.toFixed(1)+' s (base '+base+' s)');}
+function labSp(r,mul){if(!LAB.on||!r||!relFx(r,'spPct'))return;const k=r.d.key+'|sp',n=LAB.chk[k]&&LAB.chk[k].ok?LAB.chk[k].casts||1:0;labNote(r,'sp','Spell power',Math.abs(mul-(1+relFx(r,'spPct')))<0.001,'×'+mul.toFixed(2)+' on '+(n+1)+' cast'+(n?'s':''));LAB.chk[k].casts=n+1;}
+const LABW={};
+function labWard(side,saved){const r=active[side];if(!LAB.on||!r||!relFx(r,'spellSurvive'))return;const w=LABW[r.d.key]||(LABW[r.d.key]={n:0,s:0});w.n++;if(saved)w.s++;const p=w.s/w.n,want=relFx(r,'spellSurvive');
+  labNote(r,'ward','Survive killing spells',w.n<15?w.s>=0:Math.abs(p-want)<Math.max(0.12,2.5*Math.sqrt(want*(1-want)/w.n)),w.s+' of '+w.n+' saved ('+Math.round(100*p)+'%, want '+Math.round(100*want)+'%)');}
+function labSta(g,before,after,dt){const r=g.rec;if(!LAB.on||!r||!relFx(r,'staRegen')||after>=1||after<=before)return;const k=r.d.key+'|sta';if(LAB.chk[k]&&LAB.chk[k].ok&&performance.now()-LAB.chk[k].t<2000)return;
+  const mul=(after-before)/(STA.regen*dt);labNote(r,'sta','Stamina recovery',Math.abs(mul-(1+relFx(r,'staRegen')))<0.01,'×'+mul.toFixed(2)+' (want ×'+(1+relFx(r,'staRegen')).toFixed(2)+')');}
+function labDuelT(){const r=active[0];if(!LAB.on||!r||!relFx(r,'duelTime'))return;const base=Math.max(1.8,DIFF.duelWin*0.6);labNote(r,'dt','Duel choice time',Math.abs(duel.win-base-relFx(r,'duelTime'))<0.01,duel.win.toFixed(1)+' s (base '+base.toFixed(1)+' s)');}
+function labDuelD(A,mulA,B,mulB){for(const [r,m] of [[A,mulA],[B,mulB]])if(LAB.on&&r&&relFx(r,'duelDmg'))labNote(r,'dd','Duel damage',Math.abs(m-(1+relFx(r,'duelDmg')))<0.001,'×'+m.toFixed(2)+' on each blow');}
+function labRelicBtn(s){const r=active[s];if(!LAB.on||!r)return;const id=relAct(r);if(id)labNote(r,'act','Relic button',!REL[id].impl,REL[id].impl?'used '+relN(id):'says it arrives in a later stage');}
+/* the readout: a box on screen, and a board in VR beside the battle HUD */
+let labHash='',labBoard=null;const labC=cv(768,560),labX=labC.getContext('2d'),labT=tex(labC,true);
+function labRows(){return Object.values(LAB.chk).sort((a,b)=>a.side-b.side||a.who.localeCompare(b.who));}
+function labTick(){const show=LAB.on&&state==='battle',P=$('labRO');if(P)P.hidden=!show||xrActive;if(labBoard)labBoard.visible=show&&xrActive;if(!show)return;
+  const L=labRows(),h=L.map(o=>o.who+o.label+o.ok+o.got).join('|')+xrActive;if(h===labHash)return;labHash=h;const pend=L.filter(o=>!o.ok&&/^waiting/.test(o.got)).length,bad=L.filter(o=>!o.ok&&!/^waiting/.test(o.got)).length;
+  const head=`Relic check · ${L.filter(o=>o.ok).length} ok · ${pend} waiting · ${bad} wrong`+(LAB.chain?` · battle ${LAB.chain}`:'');
+  if(!xrActive){let D=P;if(!D){D=document.createElement('div');D.id='labRO';document.body.appendChild(D);}D.hidden=false;
+    let who='';D.innerHTML=`<b>${head}</b>`+L.map(o=>{const w=o.who!==who?`<div class="lw">${o.side?'Enemy':'Yours'} · ${o.who}</div>`:'';who=o.who;return w+`<div class="${o.ok?'ok':/^waiting/.test(o.got)?'wait':'bad'}"><span>${o.ok?'✓':/^waiting/.test(o.got)?'…':'✗'} ${o.label}</span><em>${o.got}</em></div>`;}).join('');return;}
+  if(!labBoard){labBoard=new THREE.Mesh(new THREE.PlaneGeometry(33,24),new THREE.MeshBasicMaterial({map:labT,transparent:true,depthTest:false}));labBoard.renderOrder=13;world.add(labBoard);labBoard.position.set(-42,34,-30);labBoard.rotation.set(-0.15,0.62,0);}
+  labBoard.visible=true;const x=labX,W=768,H=560;x.clearRect(0,0,W,H);x.fillStyle='rgba(16,12,26,0.9)';x.fillRect(0,0,W,H);x.fillStyle='#4a3d63';x.fillRect(0,0,W,3);x.textBaseline='top';
+  x.font='700 20px Silkscreen, monospace';x.fillStyle='#f0c055';x.fillText(head,16,10);let y=42,who='';
+  for(const o of L){if(y>H-24)break;if(o.who!==who){who=o.who;x.font='700 16px Silkscreen, monospace';x.fillStyle='#b9a8ff';x.fillText((o.side?'ENEMY · ':'YOURS · ')+o.who,16,y);y+=22;}
+    x.font='14px Silkscreen, monospace';x.fillStyle=o.ok?'#7fe39a':/^waiting/.test(o.got)?'#a99fb8':'#ff7a5a';x.fillText(((o.ok?'OK ':/^waiting/.test(o.got)?'.. ':'XX ')+o.label+': '+o.got).slice(0,74),26,y);y+=20;}
+  labT.needsUpdate=true;}
+setInterval(()=>{try{labTick();}catch(e){}},400);
+const labWait=o=>!o.ok&&/^waiting/.test(o.got);
+function labBattleEnd(){if(!LAB.on)return;const L=labRows();LAB.nb++;
+  for(const o of L){if(o.label==='Wearing')continue;const k=o.rel+'|'+o.label,a=LAB.acc[k];if(!a||labWait(a)||(a.ok&&!o.ok&&!labWait(o)))LAB.acc[k]=Object.assign({},o);}
+  LAB.last={at:new Date().toLocaleTimeString(),rows:Object.values(LAB.acc).sort((a,b)=>a.rel.localeCompare(b.rel))};
+  if(LAB.chain&&SIM){const left=labLeft();if(left.length&&LAB.chain<LAB_MAXB){LAB.chain++;setTimeout(()=>{if(state==='end'&&SIM&&LAB.chain){labAssign(left);showBanner('Battle check '+LAB.chain+': '+left.length+' relics still to measure');rematch();SIMC.spd=4;}},3500);}
+    else{const n=LAB.chain;LAB.chain=0;setTimeout(()=>{if(state==='end')showBanner('Battle check done after '+n+' battles: '+labSum());},3500);}}DE4LOG.info('relic battle check: '+L.map(o=>(o.ok?'OK ':/^waiting/.test(o.got)?'.. ':'XX ')+o.who+' '+o.label+': '+o.got).join(' | '));}
+/* the battle check keeps rematching until every built Passive has been measured (or LAB_MAXB battles) */
+const LAB_MAXB=8;
+function labLeft(){const P=REL_LIST.filter(R=>R.impl&&R.cls==='P'),A=Object.values(LAB.acc);return P.filter(R=>{const rows=A.filter(o=>o.rel.split(' + ').includes(R.n));return!rows.length||rows.some(labWait);}).map(R=>R.id);}
+function labSum(){const A=Object.values(LAB.acc),ok=A.filter(o=>o.ok).length,bad=A.filter(o=>!o.ok&&!labWait(o)).length;return ok+' ok, '+bad+' wrong, '+(A.length-ok-bad)+' never came up';}
+function labAssign(ids){const keys=skSel[0].concat(skSel[1]);for(const k in skRelSel)delete skRelSel[k];keys.forEach((k,i)=>{skRelSel[k]={a:null,p:ids[i%ids.length]};});}
+/* six generals, each with a different built Passive; pressing again moves on to the next set */
+function labSpread(){const P=REL_LIST.filter(R=>R.impl&&R.cls==='P'),A=REL_LIST.filter(R=>R.cls==='A'),keys=skSel[0].concat(skSel[1]),sets=Math.ceil(P.length/Math.max(1,keys.length)),k0=(LAB.set%sets)*keys.length;
+  keys.forEach((k,i)=>{skRelSel[k]={a:i===0?A[0].id:null,p:P[(k0+i)%P.length].id};});LAB.set++;return{set:(LAB.set-1)%sets+1,of:sets};}
+function labBattle(){if(state!=='title')return;if(skSel[0].length<3||skSel[1].length<3){const K=GENDEFS.map(d=>d.key).filter(k=>k!=='kaelen');skSel[0]=['kaelen',K[0],K[1]];skSel[1]=[K[2],K[3],K[4]];}
+  LAB.acc={};LAB.nb=0;LAB.chain=1;labAssign(REL_LIST.filter(R=>R.impl&&R.cls==='P').map(R=>R.id));$('skRelM').value='choose';$('skLab').checked=true;renderSkRel();$('labP').hidden=true;startWatch();SIMC.spd=4;
+  showBanner('Battle check: watching at 4x until every relic has been measured');}
+/* ---------- 3. a campaign set up for trying it all by hand ---------- */
+function labCamp(){if(state!=='title')return;$('labP').hidden=true;$('skirm').hidden=true;TUT.done=true;beginCampaign();const me=NET.me;
+  for(const R of REL_LIST)if(R.impl){relGive(me,R.id,'grant');if(R.rar==='C')relGive(me,R.id,'grant');}addGold(me,5000);
+  const hq=CASTLES.find(c=>c.o===me&&c.cap)||CASTLES.find(c=>c.o===me);CAMP.mstock=null;CAMP.merch={c:hq.id,to:-1,t:0,from:-1,wait:999,items:relStock().items,until:CAMP.week+60};
+  for(const n of NATS)if(n!==me){const P=REL_LIST.filter(R=>R.impl&&R.rar!=='L'&&R.cls==='P');for(let i=0;i<4;i++)relGive(n,P[(Math.random()*P.length)|0].id,'grant');}relAIWeek();CAMP.lab=true;relChanged();
+  clog('Relic test campaign: every built relic is in your vault (Commons twice), 5000 gold added, and the merchant waits at '+hq.n+'. The computer kingdoms have relics too.');showBanner('Relic test campaign');}
+/* ---------- the Lab panel ---------- */
+function labOpen(){let P=$('labP');if(!P){P=document.createElement('div');P.id='labP';document.body.appendChild(P);}P.hidden=false;labDraw();}
+function labText(){const L=[];if(LAB.res){L.push('Automatic checks ('+BUILD+'): '+LAB.res.filter(x=>x.ok).length+'/'+LAB.res.length+' pass');let s='';for(const x of LAB.res){if(x.sec!==s){s=x.sec;L.push('['+s+']');}L.push((x.ok?'PASS ':'FAIL ')+x.name+' — '+x.got);}}
+  if(LAB.last){L.push('','Battle check ('+LAB.nb+' battles, last at '+LAB.last.at+'): '+labSum());for(const o of LAB.last.rows)L.push((o.ok?'OK   ':labWait(o)?'WAIT ':'BAD  ')+o.rel+' — '+o.label+': '+o.got+' ('+o.who+')');}
+  L.push('','Checked by hand:');for(const [k,t] of LAB_MAN)L.push((LAB.man[k]?'[x] ':'[ ] ')+t);return L.join('\n');}
+function labDraw(){const P=$('labP');if(!P||P.hidden)return;const R=LAB.res;let html=`<div class="panel labp" role="dialog" aria-labelledby="labH"><div class="selhead"><h2 id="labH">Relic tests</h2><span class="sknote">Stage 1 · ${BUILD}</span></div>
+  <div class="labbtns"><button id="labRunB" class="go">Run automatic checks</button><button id="labBatB" title="Watch AI-vs-AI battles at 4x where each general wears a different relic; it keeps going until every built relic has been measured">Battle check (watch)</button><button id="labCampB" title="A campaign with a stocked vault, gold and the merchant at Highmere">Relic test campaign</button></div>`;
+  if(R){const ok=R.filter(x=>x.ok).length;html+=`<div class="labsum ${ok===R.length?'ok':'bad'}">${ok} of ${R.length} checks pass</div><div class="labres">`;let s='';
+    for(const x of R){if(x.sec!==s){s=x.sec;html+=`<h4>${s}</h4>`;}html+=`<div class="${x.ok?'ok':'bad'}"><span>${x.ok?'✓':'✗'} ${x.name}</span><em>${x.got}</em></div>`;}html+='</div>';}
+  else html+=`<p class="labnote">The automatic checks build a throwaway campaign in memory, try every Stage 1 rule and wipe it again. Nothing is saved.</p>`;
+  if(LAB.last){const L=LAB.last.rows,ok=L.filter(o=>o.ok).length;const left=labLeft().length;html+=`<h4>Battle check (${LAB.nb} battle${LAB.nb===1?'':'s'}, last at ${LAB.last.at}): ${ok} of ${L.length} effects measured ok${left?' · '+left+' relics never came up: run it again':''}</h4><div class="labres">`+L.map(o=>`<div class="${o.ok?'ok':labWait(o)?'wait':'bad'}"><span>${o.ok?'✓':labWait(o)?'…':'✗'} ${o.rel}: ${o.label}</span><em>${o.who}: ${o.got}</em></div>`).join('')+'</div>';}
+  html+=`<h4>Check by hand <small>(ticks are remembered)</small></h4><div class="labman">`+LAB_MAN.map(([k,t])=>`<label><input type="checkbox" data-lm="${k}"${LAB.man[k]?' checked':''}> ${t}</label>`).join('')+`</div>
+  <div class="row skbtns"><button id="labResetB">Clear ticks</button><button id="labCopyB">Copy results</button><button id="labX" class="go">Close</button></div></div>`;P.innerHTML=html;
+  $('labX').onclick=()=>{P.hidden=true;};$('labRunB').onclick=()=>{$('labRunB').textContent='Running…';setTimeout(()=>{labRun();sfx('blip',600);labDraw();},30);};$('labBatB').onclick=labBattle;$('labCampB').onclick=labCamp;
+  $('labResetB').onclick=()=>{LAB.man={};labSaveMan();labDraw();};$('labCopyB').onclick=()=>{const t=labText();const done=()=>{$('labCopyB').textContent='Copied';};try{navigator.clipboard.writeText(t).then(done,()=>{labCopyFallback(t);done();});}catch(e){labCopyFallback(t);done();}};
+  P.querySelectorAll('[data-lm]').forEach(b=>b.onchange=()=>{LAB.man[b.dataset.lm]=b.checked;labSaveMan();});}
+function labSaveMan(){try{localStorage.setItem('de4-lab-man',JSON.stringify(LAB.man));}catch(e){}}
+function labCopyFallback(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}a.remove();}
+/* ---------- Skirmish: choose each general's relics ---------- */
+const skRelSel={};
+function renderSkRel(){const box=$('skRelPick');if(!box)return;const on=$('skRelM').value==='choose';box.hidden=!on;if(!on)return;
+  const A=REL_LIST.filter(R=>R.cls==='A').sort((a,b)=>(b.impl|0)-(a.impl|0)),P=REL_LIST.filter(R=>R.cls==='P').sort((a,b)=>(b.impl|0)-(a.impl|0)||RAR.indexOf(a.rar)-RAR.indexOf(b.rar));
+  const opt=(L,cur,unbuiltOk)=>'<option value="">— none —</option>'+L.map(R=>`<option value="${R.id}"${R.id===cur?' selected':''}${!R.impl&&!unbuiltOk?' disabled':''}>${R.n} (${RARN[R.rar]})${R.impl?'':' · later stage'}</option>`).join('');
+  box.innerHTML=`<div class="skrhead"><span>Relics for each general</span><button id="skSpread" title="Give the six generals six different built Passives; press again for the next set">Spread built Passives</button><button id="skRelClr">Clear</button></div>`+[0,1].map(s=>skSel[s].map(k=>{const d=GENDEFS.find(x=>x.key===k),c=skRelSel[k]||{};
+    return`<div class="skrrow"><img src="${portrait(k)}" alt=""><span>${s?'Enemy':'Yours'} · ${d.short}</span><select data-skra="${k}" title="Active slot">${opt(A,c.a,true)}</select><select data-skrp="${k}" title="Passive slot">${opt(P,c.p,false)}</select></div>`;}).join('')).join('');
+  box.querySelectorAll('[data-skra]').forEach(e=>e.onchange=()=>{(skRelSel[e.dataset.skra]||(skRelSel[e.dataset.skra]={})).a=e.value||null;});
+  box.querySelectorAll('[data-skrp]').forEach(e=>e.onchange=()=>{(skRelSel[e.dataset.skrp]||(skRelSel[e.dataset.skrp]={})).p=e.value||null;});
+  $('skSpread').onclick=()=>{const st=labSpread();renderSkRel();showBanner('Relic set '+st.set+' of '+st.of);};$('skRelClr').onclick=()=>{for(const k in skRelSel)delete skRelSel[k];renderSkRel();};}
+function skApplyRel(P,E){const m=SK.rel;if(m==='none'||!m)return;
+  if(m==='choose'){for(const r of P.concat(E)){const c=skRelSel[r.d.key];if(!c)continue;if(c.a&&REL[c.a])relWear(r,c.a);if(c.p&&REL[c.p]&&REL[c.p].impl)relWear(r,c.p);}return;}
+  const B=REL_LIST.filter(R=>R.impl&&R.src!=='dragon');for(const r of P.concat(E))if(Math.random()<0.6){const R=B[(Math.random()*B.length)|0];relWear(r,R.id);}}
 
 function campClick(hit){
   if(!hit){if(!CAMP.target){CAMP.sel=null;updateCampPanel();}return;}
@@ -2978,7 +3201,7 @@ function hit(T,dmg,att,raw){
   const tm=TAC.on?tacHit(T,att,raw,s):1,hp0=T.hp;
   T.hp-=dmg*tm*(raw?1:TAC.on?tacAtk(att,T,s):MULT[att.type][T.type]*(0.75+0.5*morale[s])*ORD[orders[s]].dmg)*ORD[TAC.on?tacOrdOf(T):orders[T.side]].def*R(0.7,1.2)*(s===1&&NET.ctl[1]==='ai'&&!TAC.on?DIFF.eDmg:1)*fMul(s,T.side,raw,att.type);
   spawn({x:T.x,y:Hb(T.x,T.z)+0.7,z:T.z+0.1,tex:T_SPARK,w:0.35,h:0.35,life:0.12});
-  if(T.hp<=0&&raw&&hp0>0&&Math.random()<relFx(active[T.side],'spellSurvive'))T.hp=hp0;/* Ward of Ash: a soldier shrugs off a killing spell */
+  if(T.hp<=0&&raw&&hp0>0){const sv=Math.random()<relFx(active[T.side],'spellSurvive');if(LAB.on)labWard(T.side,sv);if(sv)T.hp=hp0;}/* Ward of Ash: a soldier shrugs off a killing spell */
   if(T.hp<=0)kill(T,att.x,att.z,att.type==='cav'?5:3,att.type==='cav'?4:1.5);
   sfx('clang');
 }
@@ -3160,7 +3383,7 @@ function castSpell(side,tgt){if(side===0)DE4LOG.mark('castSpell '+(active[0]&&ac
   morale[side]=clamp(morale[side]+0.08,0,1);morale[1-side]=clamp(morale[1-side]-0.05,0,1);
   spawn({x:g.x,y:Hb(g.x,g.z)+1.4,z:g.z+0.3,tex:T_RUNE,w:3.4,h:3.4,life:1.5,grow:0.6,vy:0.8,blink:true});
   for(let i=0;i<14;i++)spawn({x:g.x+R(-1,1),y:Hb(g.x,g.z)+R(0,2),z:g.z+R(-0.5,0.5),vy:R(3,7),vz:R(0,2),tex:T_SPARK,w:0.4,h:0.4,life:R(0.6,1.2),blink:true});
-  const pw=(1+0.06*((g.rec.lvl||1)-1))*(1+relFx(g.rec,'spPct'))*K,V=1-side;let cx,cz;if(tgt){cx=tgt.x;cz=tgt.z;}else{const c=phase==='pursuit'?fg[V]:densest(alive[V])||fg[V];cx=c.x;cz=c.z;}
+  const pw=(1+0.06*((g.rec.lvl||1)-1))*(1+relFx(g.rec,'spPct'))*K,V=1-side;if(LAB.on&&K)labSp(g.rec,pw/((1+0.06*((g.rec.lvl||1)-1))*K));let cx,cz;if(tgt){cx=tgt.x;cz=tgt.z;}else{const c=phase==='pursuit'?fg[V]:densest(alive[V])||fg[V];cx=c.x;cz=c.z;}
   const cl=(x,z)=>[clamp(x,-FW/2+1,FW/2-1),clamp(z,-FD/2+1.5,FD/2-1.5)];
   if(sp==='starfall'||sp==='ashrain'){const chase=phase==='pursuit'&&!tgt;for(let i=0;i<Math.round(12*pw);i++)schedule(0.55+i*(sup?0.11:0.18),()=>{const eg=fg[V],bx=chase&&eg.rec&&!eg.captured?eg.x+eg.x*0.04:cx,bz=chase&&eg.rec&&!eg.captured?eg.z:cz,sp2=chase?3:7;const[x,z]=cl(bx+R(-sp2,sp2),bz+R(-sp2,sp2));dropMeteor(x,z,V);});}
   else if((sp==='thunder'||sp==='volley')&&side===1&&NET.on&&NET.ctl[1]==='remote'){const vol=sp==='volley',n=Math.round((vol?7:8)*pw);Object.assign(storm1,{kind:sp,on:true,left:n,tot:n,t:sup?16:10,gap:0.35});if(tgt)schedule(0.35,()=>{storm1.gap=0;stormStrikeS(1,cx,cz);});}
@@ -3294,7 +3517,7 @@ function sprint(g,auto){if(!auto&&g.side===0&&netIn('sprint',{}))return false;if
 function staTick(g,dt){if(g.burst>0){g.burst-=dt;g.sta=Math.max(0,g.sta-STA.drain*dt);if(g.sta<=0)g.burst=0;
     if(Math.random()<dt*14)spawn({x:g.x+(g.side?0.6:-0.6)*(phase==='pursuit'&&pursuit&&pursuit.L===g.side?-1:1),y:Hb(g.x,g.z)+0.3,z:g.z+R(-0.3,0.3),frames:SMOKE,w:0.8,h:0.8,life:0.5,grow:0.9,vy:0.5});
     return STA.mult;}
-  g.sta=Math.min(1,g.sta+STA.regen*dt*(1+relFx(g.rec,'staRegen')));return 1;}
+  {const b=g.sta;g.sta=Math.min(1,g.sta+STA.regen*dt*(1+relFx(g.rec,'staRegen')));if(LAB.on)labSta(g,b,g.sta,dt);}return 1;}
 function nearestFoe(g){let bd=1e9;for(const u of alive[1-g.side]){if(u.state!=='alive')continue;const d=Math.abs(u.x-g.x)+Math.abs(u.z-g.z);if(d<bd)bd=d;}return bd;}
 function startDuel(){DE4LOG.trace(6000);DE4LOG.mark("startDuel");
   if(phase!=='fight')return;
@@ -3332,11 +3555,11 @@ function enemyPick(){
   if(active[1].hp<active[1].d.hp*0.3)w.guard+=0.15;
   const tot=w.strike+w.guard+w.power;let r=Math.random()*tot;for(const k of['strike','guard','power']){r-=w[k];if(r<=0)return k;}return'strike';
 }
-function beginRound(){duel.round=(duel.round||0)+1;if(duel.round===1)duel.mom=[0,0];if(duel.round===8)showBanner('Sudden death!',true);duel.win=Math.max(1.8,DIFF.duelWin*0.6)+relFx(active[0],'duelTime');duel.stage='choose';duel.t=0;duel.pick=null;duel.reveal=null;duel.eLocked=false;duel.toldFx=false;if(NET.on&&NET.ctl[1]!=='ai'){duel.epick=null;duel.tell=false;duel.elock=1e9;}else{duel.epick=enemyPick();duel.tell=duel.epick==='power'&&Math.random()<DIFF.tell;duel.elock=duel.win*R(0.3,0.75);}if(duel.round===1)showBanner('Fight!');duel.pickT=0;hudAcc=1;}
+function beginRound(){duel.round=(duel.round||0)+1;if(duel.round===1)duel.mom=[0,0];if(duel.round===8)showBanner('Sudden death!',true);duel.win=Math.max(1.8,DIFF.duelWin*0.6)+relFx(active[0],'duelTime');if(LAB.on)labDuelT();duel.stage='choose';duel.t=0;duel.pick=null;duel.reveal=null;duel.eLocked=false;duel.toldFx=false;if(NET.on&&NET.ctl[1]!=='ai'){duel.epick=null;duel.tell=false;duel.elock=1e9;}else{duel.epick=enemyPick();duel.tell=duel.epick==='power'&&Math.random()<DIFF.tell;duel.elock=duel.win*R(0.3,0.75);}if(duel.round===1)showBanner('Fight!');duel.pickT=0;hudAcc=1;}
 function duelPick(a){if(phase!=='duel'||duel.stage!=='choose'||duel.pick)return;if(netIn('duel',{p:a})){if(GUEST()&&NET.bs>=0){duel.pick=a;sfx('lock');hudAcc=1;}return;}duel.pick=a;duel.pickT=duel.t;if(!duel.eLocked)duel.elock=Math.min(duel.elock,duel.t+0.35);sfx('lock');hudAcc=1;}
 function applyClash(){stopHit(0.1);buzz(0.6,120);
   const A=active[0],B=active[1],p=duel.pick||'strike',e=duel.epick;duel.lastP=p;duel.reveal={p,e};
-  const bA=Math.max(2,A.d.atk*R(0.85,1.15)-B.d.def*0.25)*(1+relFx(A,'duelDmg')),bB=Math.max(2,B.d.atk*R(0.85,1.15)-A.d.def*0.25)*(1+relFx(B,'duelDmg'));
+  const bA=Math.max(2,A.d.atk*R(0.85,1.15)-B.d.def*0.25)*(1+relFx(A,'duelDmg')),bB=Math.max(2,B.d.atk*R(0.85,1.15)-A.d.def*0.25)*(1+relFx(B,'duelDmg'));if(LAB.on)labDuelD(A,1+relFx(A,'duelDmg'),B,1+relFx(B,'duelDmg'));
   let dA=0,dB=0,txt='';
   const key=p+'-'+e;
   if(key==='strike-strike'){dA=bB*0.8;dB=bA*0.8;txt='Blades clash';}
@@ -3478,17 +3701,17 @@ function renderSkirm(){for(let s=0;s<2;s++){const box=$(s?'skB':'skA');box.inner
     return `<button data-sk="${s}:${d.key}" class="${on?'on':''}"${taken?' disabled':''}><img src="${portrait(d.key)}" alt=""><span>${d.short} <small>${TROOP[d.troop]} · ${SPELL[d.spell]} · Lv ${d.lvl}</small></span></button>`;}).join('');
     $(s?'skNB':'skNA').textContent=skSel[s].length+'/3';$(s?'skTB':'skTA').textContent=skSel[s].length+'/3';}
   document.querySelectorAll('[data-sk]').forEach(b=>b.addEventListener('click',()=>{const[sd,k]=b.dataset.sk.split(':'),L=skSel[+sd],i=L.indexOf(k);if(i>=0)L.splice(i,1);else if(L.length<3)L.push(k);else{L.shift();L.push(k);}sfx('blip',300);renderSkirm();}));
-  $('skGo').disabled=$('skWatch').disabled=!skSel[0].length||!skSel[1].length;}
+  $('skGo').disabled=$('skWatch').disabled=!skSel[0].length||!skSel[1].length;renderSkRel();}
 /* Randomize: three different random generals a side, and a random battlefield, conditions and battle type (open field most of the time) */
 function randSkirm(){const K=GENDEFS.map(d=>d.key);for(let i=K.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[K[i],K[j]]=[K[j],K[i]];}skSel[0]=K.slice(0,3);skSel[1]=K.slice(3,6);
   const pick=(id,opts)=>{const el=$(id),o=opts||[...el.options].map(x=>x.value).filter(v=>v!=='random');el.value=o[(Math.random()*o.length)|0];};
   pick('skMap');pick('skCond');$('skSiege').value=Math.random()<0.65?'':Math.random()<0.5?'att':'def';sfx('blip',520);renderSkirm();}
 /* one army only: three random generals not already on the other side */
 function randArmy(s){const K=GENDEFS.map(d=>d.key).filter(k=>!skSel[1-s].includes(k));for(let i=K.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[K[i],K[j]]=[K[j],K[i]];}skSel[s]=K.slice(0,3);sfx('blip',520);renderSkirm();}
-function startSkirm(watch){if(!skSel[0].length||!skSel[1].length)return;if(watch!==true)simOff();const lv=+$('skLvl').value,rel=$('skRel').checked;
-  SK={cond:$('skCond').value,map:$('skMap').value,lvl:lv,rel,siege:$('skSiege').value,ratio:+$('skRatio').value||1};launchSkirm();}
+function startSkirm(watch){if(!skSel[0].length||!skSel[1].length)return;if(watch!==true)simOff();const lv=+$('skLvl').value,rel=$('skRelM').value;
+  SK={lab:$('skLab').checked&&rel!=='none',cond:$('skCond').value,map:$('skMap').value,lvl:lv,rel,siege:$('skSiege').value,ratio:+$('skRatio').value||1};launchSkirm();}
 function launchSkirm(){const P=skSel[0].map(k=>skRec(GENDEFS.find(d=>d.key===k),0,SK.lvl)),E=skSel[1].map(k=>skRec(GENDEFS.find(d=>d.key===k),1,SK.lvl));
-  if(SK.rel){const B=REL_LIST.filter(R=>R.impl&&R.src!=='dragon');for(const r of P.concat(E))if(Math.random()<0.6){const R=B[(Math.random()*B.length)|0];relWear(r,R.id);}}
+  skApplyRel(P,E);LAB.on=!!SK.lab;LAB.chk={};for(const k in LABW)delete LABW[k];
   if(SK.ratio>1)for(const r of P)r.troops=Math.max(10,Math.round(r.troops/SK.ratio));
   const eNat=E[0].nat;pendingBattle={ctx:{kind:'skirmish'},p:P,e:E,eNat};sidePal[1]=NATIONS[eNat].pal;
   mapChoice=SK.map==='random'?'random':SK.map;$('skirm').hidden=true;$('title').hidden=true;$('endp').hidden=true;
@@ -3798,7 +4021,7 @@ function simAct0(a){
   else if(a==='1'||a==='2'||a==='4'){SIMC.spd=+a;SIMC.pause=false;showBanner('Speed '+a+'x');}
   else if(a==='report'){const t=repSave(true);if(xrActive)showBanner('Report saved. Open AI report on the title screen');else openReport(true,t);}
   else if(a==='rematch'){if(state==='end')rematch();}
-  else if(a==='exit'){if(state==='battle'||state==='end'||state==='transition'){if(state!=='end')repFinish('exited');simLeave();}else simOff();}
+  else if(a==='exit'){LAB.chain=0;if(state==='battle'||state==='end'||state==='transition'){if(state!=='end')repFinish('exited');simLeave();}else simOff();}
   simHash='';drawSimBoard();hudAcc=1;}
 /* leaving a watched battle: out of VR and back to the Skirmish menu, never on into the campaign */
 function simLeave(){simOff();backToTitle();openSkirm();try{const ses=renderer.xr.getSession&&renderer.xr.getSession();if(ses)ses.end();}catch(e){DE4LOG.err(e,'simLeave');}}
@@ -4004,7 +4227,7 @@ $('chalYes').addEventListener('click',()=>answerChallenge(true));
 $('chalNo').addEventListener('click',()=>answerChallenge(false));
 $('startBtn').addEventListener('click',startGame);
 setBlood(blood);$('bloodR').addEventListener('input',e=>setBlood(+e.target.value/100));$('goreX').checked=goreX;$('goreX').addEventListener('change',e=>{goreX=e.target.checked;try{localStorage.setItem('de4-gore',goreX?'1':'0');}catch(err){}if(goreX)sfx('boom');});$('closeX').checked=closeUps;$('closeX').addEventListener('change',e=>{closeUps=e.target.checked;try{localStorage.setItem('de4-close',closeUps?'1':'0');}catch(err){}DE4LOG.info('VR close-ups '+(closeUps?'on':'off'));});
-$('skBtn').addEventListener('click',openSkirm);
+$('skBtn').addEventListener('click',openSkirm);$('skLabB').addEventListener('click',labOpen);$('skRelM').addEventListener('change',()=>{if($('skRelM').value==='choose')$('skLab').checked=true;if($('skRelM').value==='none')$('skLab').checked=false;renderSkRel();});
 $('mpBtn').addEventListener('click',mpOpen);$('mpBack').addEventListener('click',()=>{$('mpp').hidden=true;});$('mpHost').addEventListener('click',mpHost);$('mpJoin').addEventListener('click',mpJoin);$('mpGo').addEventListener('click',mpStartWar);
 $('mpCode').addEventListener('keydown',e=>{if(e.key==='Enter')mpJoin();});
 $('vMic').addEventListener('click',voiceMute);$('vTo').addEventListener('click',voiceCycle);
@@ -6685,6 +6908,12 @@ fontWait.then(buildLabels,buildLabels);
 updateModeUI();
 renderer.domElement.addEventListener('webglcontextlost',e=>{DE4LOG.add('ERROR','WebGL context lost (GPU reset or out of memory)');DE4LOG.flush();});
 renderer.domElement.addEventListener('webglcontextrestored',()=>DE4LOG.info('WebGL context restored'));
+
+/* relic lab hooks (wrapping last, so they see what every other deploy step set) */
+deploy=(f=>()=>{const r=f();try{labDeploy();}catch(e){DE4LOG.err(e,'lab');}return r;})(deploy);
+useAbility=(f=>s=>{const c0=abil[s]?abil[s].cd:1;const r=f(s);try{labAbil(s,c0);}catch(e){}return r;})(useAbility);
+useRelic=(f=>s=>{const r=f(s);try{labRelicBtn(s);}catch(e){}return r;})(useRelic);
+endBattle=(f=>(win,why)=>{try{labBattleEnd();}catch(e){}return f(win,why);})(endBattle);
 renderer.setAnimationLoop(loop);
 })();
 </script>
