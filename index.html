@@ -740,7 +740,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 207';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 208';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -1282,8 +1282,20 @@ const ATL_C=8,ATL_R=Math.ceil(3*NT*4/8),CELL=32,atlasC=cv(ATL_C*CELL,ATL_R*CELL)
 {const x=atlasC.getContext('2d');for(let s=0;s<3;s++)TYPES.forEach((t,ti)=>UCV[s][t].forEach((c,f)=>{const idx=(s*NT+ti)*4+f,col=idx%ATL_C,row=Math.floor(idx/ATL_C);x.drawImage(c,col*CELL+Math.round((CELL-c.width)/2),row*CELL+CELL-c.height);}));}
 const uGeo=new THREE.PlaneGeometry(1,1);uGeo.translate(0,0.48,0);uGeo.rotateX(-TILT);
 const uMat=new THREE.MeshBasicMaterial({map:tex(atlasC),alphaTest:0.5,side:THREE.DoubleSide});
-uMat.onBeforeCompile=sh=>{sh.vertexShader='attribute vec2 aCell;\n'+sh.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\nvUv=(vUv+aCell)*vec2('+(1/ATL_C).toFixed(6)+','+(1/ATL_R).toFixed(6)+');');};
+/* relic looks per soldier (aFx): 1 undead (desaturated green, faint green aura), 2 spectral (translucent blue-white), 3 illusion (translucent purple),
+   4 mind-controlled (own look, purple marker above the head). Translucency is a pixel dither, so it needs no sorting and suits the pixel art. */
+const UFX_GLSL=`if(vFx>0.5){float g=dot(diffuseColor.rgb,vec3(0.3,0.59,0.11));float chk=mod(floor(gl_FragCoord.x)+floor(gl_FragCoord.y),2.0);
+ if(vFx<1.5){diffuseColor.rgb=vec3(g*0.7,g*0.9+0.05,g*0.66);
+  if(diffuseColor.a<0.5&&vLoc.x>0.04&&vLoc.x<0.96&&vLoc.y>0.04&&vLoc.y<0.96){vec2 d=vec2(${(1.4/(ATL_C*CELL)).toFixed(6)},${(1.4/(ATL_R*CELL)).toFixed(6)});
+   float n=texture2D(map,vUv+vec2(d.x,0.0)).a+texture2D(map,vUv-vec2(d.x,0.0)).a+texture2D(map,vUv+vec2(0.0,d.y)).a+texture2D(map,vUv-vec2(0.0,d.y)).a;
+   if(n>0.5&&chk<0.5)diffuseColor=vec4(0.45,1.0,0.5,1.0);}}
+ else if(vFx<2.5){diffuseColor.rgb=mix(vec3(0.72,0.86,1.0),vec3(1.0),g)*(0.8+0.3*g);if(diffuseColor.a>0.5&&chk>0.5)diffuseColor.a=0.0;}
+ else if(vFx<3.5){diffuseColor.rgb=vec3(0.6+0.4*g,0.3+0.4*g,0.95)*(0.75+0.35*g);if(diffuseColor.a>0.5&&chk>0.5)diffuseColor.a=0.0;}
+ else{vec2 q=vLoc-vec2(0.5,0.9);float dd=abs(q.x)+abs(q.y)*1.2;if(dd<0.09)diffuseColor=vec4(dd<0.05?vec3(0.96,0.62,1.0):vec3(0.6,0.18,0.95),1.0);}}`;
+uMat.onBeforeCompile=sh=>{sh.vertexShader='attribute vec2 aCell;\nattribute float aFx;\nvarying float vFx;\nvarying vec2 vLoc;\n'+sh.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\nvLoc=vUv;vFx=aFx;\nvUv=(vUv+aCell)*vec2('+(1/ATL_C).toFixed(6)+','+(1/ATL_R).toFixed(6)+');');
+  sh.fragmentShader='varying float vFx;\nvarying vec2 vLoc;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n'+UFX_GLSL);};
 const UN=NPS*2,uCellAttr=new THREE.InstancedBufferAttribute(new Float32Array(UN*2),2);uCellAttr.setUsage(THREE.DynamicDrawUsage);uGeo.setAttribute('aCell',uCellAttr);
+const uFxAttr=new THREE.InstancedBufferAttribute(new Float32Array(UN),1);uFxAttr.setUsage(THREE.DynamicDrawUsage);uGeo.setAttribute('aFx',uFxAttr);const UFX=uFxAttr.array;
 const uMesh=new THREE.InstancedMesh(uGeo,uMat,UN);uMesh.frustumCulled=false;uMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);battle.add(uMesh);
 const sidePal=[0,1],UMAT=uMesh.instanceMatrix.array,UCELL=uCellAttr.array,USCL=CELL*PX,TI=Object.fromEntries(TYPES.map((t,i)=>[t,i]));
 const units=[];
@@ -1297,7 +1309,9 @@ function writeUnit(u,f){u.f=f;const o=u.uid*16;UMAT.fill(0,o,o+16);UMAT[o+15]=1;
   /* flyers turn to face the way they fly (they swoop back and forth over the lines), so a dragon never flies tail-first or breathes fire out of the wrong end */
   let sx=USCL;if(FLY[u.type]&&u.state==='alive'){const base=u.side===0?1:-1,vx=u.vx||0;if(Math.abs(vx)>0.35)u.fx=vx>0?1:-1;if(u.fx&&u.fx!==base)sx=-USCL;}
   UMAT[o]=sx;UMAT[o+5]=USCL;UMAT[o+10]=USCL;UMAT[o+12]=u.x;UMAT[o+13]=Hb(u.x,u.z)+u.y+(u.wall||0)+(FLY[u.type]&&u.state!=='dying'?flyAlt(u)+Math.sin(u.walk*2+u.i+performance.now()/1000*2.6)*0.22:0);UMAT[o+14]=u.z;
-  const idx=(sidePal[u.side]*NT+TI[u.type])*4+f;UCELL[u.uid*2]=idx%ATL_C;UCELL[u.uid*2+1]=ATL_R-1-Math.floor(idx/ATL_C);}
+  const idx=(sidePal[u.side]*NT+TI[u.type])*4+f;UCELL[u.uid*2]=idx%ATL_C;UCELL[u.uid*2+1]=ATL_R-1-Math.floor(idx/ATL_C);UFX[u.uid]=state==='battle'?(NET.on&&NET.role==='guest'?(u.fxm||0):unitLook(u)):0;}
+/* which relic look a soldier wears (permanently converted soldiers simply take their new side's colours) */
+function unitLook(u){if(u.und)return 1;if(u.spec)return 2;if(u.illu)return 3;if(u.discT>0||u.lureT>0)return 4;return 0;}
 units.forEach(u=>writeUnit(u,0));
 /* spatial grid for targeting and spacing */
 const GC=2,GW=Math.ceil((FW+10)/GC),GD=Math.ceil((FD+10)/GC),GB=[[],[]],GA=[];
@@ -2869,8 +2883,8 @@ const LABT=[
    const sv=SIM;SIM=false;aim.valid=true;for(let i=0;i<30&&!R4S.walls.length;i++){aim.x=R(-10,10);aim.z=R(-10,10);RACT.labyrinth_stone(0);}SIM=sv;relSpawnAt(0,[{type:'inf',x:fg[0].x,z:fg[0].z}],ROUND_LIFE,'und');await lsec(0.5);
    const before=[units.some(u=>u.oSide!=null),units.some(u=>u.dgType),!!R5S.giant[0],!!R5S.drg[0],!!R6S.pup,R4S.walls.length>0].map(x=>x?1:0).join('');
    for(const u of alive[1].slice())kill(u,u.x,u.z,1,0);await lw(()=>phase==='fight'&&engT<3,40);await lw(()=>phase==='fight',30);
-   const left={turned:units.filter(u=>u.oSide!=null).length,swapped:units.filter(u=>u.dgType||u.mtType||u.oType).length,undead:units.filter(u=>u.state==='alive'&&(u.und||u.spec||u.temp)).length,giant:!!(R5S.giant[0]||R5S.giant[1]),dragon:!!(R5S.drg[0]||R5S.drg[1]),puppet:!!R6S.pup,walls:R4S.walls.length,gambit:R5S.gambT};
-   const ok=!left.turned&&!left.swapped&&!left.undead&&!left.giant&&!left.dragon&&!left.puppet&&!left.walls&&!left.gambit;return[ok&&before==='111111','set up '+before+'; next round leftovers '+JSON.stringify(left)];}],
+   const left={turned:units.filter(u=>u.oSide!=null).length,swapped:units.filter(u=>u.dgType||u.mtType||u.oType).length,undead:units.filter(u=>u.state==='alive'&&(u.und||u.spec||u.temp)).length,giant:!!(R5S.giant[0]||R5S.giant[1]),dragon:!!(R5S.drg[0]||R5S.drg[1]),puppet:!!R6S.pup,walls:R4S.walls.length,gambit:R5S.gambT,looks:units.filter(u=>u.state==='alive'&&unitLook(u)>0).length};
+   const ok=!left.turned&&!left.swapped&&!left.undead&&!left.giant&&!left.dragon&&!left.puppet&&!left.walls&&!left.gambit&&!left.looks;return[ok&&before==='111111','set up '+before+'; next round leftovers '+JSON.stringify(left)];}],
  ['Safeguards','Killing temporary troops gives no charges, XP, berserk or relic counts; illusions cannot kill',async()=>{await lbBattle({p:'gravekeepers_tally'},{p:'last_laugh'});const L=relSpawnTemp(1,'inf',20,0,0,4,20,true);const m0=mp[0],x0=active[0].xp,b0=berserk[0],g0=R3S.grave[0];relSpellCast(0);
    for(const u of L)hit(u,99,alive[0][0],false);for(const u of L)if(u.state==='alive')kill(u,u.x,u.z,1,0);const I=relSpawnTemp(1,'inf',1,0,0,1,20,true)[0],T=alive[0][5],h=T.hp;hit(T,99,I,false);
    return[mp[0]===m0&&active[0].xp===x0&&berserk[0]===b0&&R3S.grave[0]===g0&&!relT(1,'laugh')&&T.hp===h,'charges '+m0.toFixed(2)+'→'+mp[0].toFixed(2)+', XP '+x0+'→'+active[0].xp+', berserk '+b0+'→'+berserk[0]+', Gravekeeper '+g0+'→'+R3S.grave[0]+', Last Laugh '+relT(1,'laugh')+', an illusion\'s blow: HP '+h+'→'+T.hp];}]];
@@ -4124,7 +4138,7 @@ const WALLOPT=[[0,'No archers on the wall','Everyone stays on the ground behind 
 const planWall=()=>!!(SIEGE&&SIEGE.def===0&&SIEGE.hp>0),planOil=()=>!!(SIEGE&&SIEGE.gear&&SIEGE.gear.oil>0);
 function planItems(){return PLN.step?WALLOPT.map((o,i)=>({n:o[1],d:o[2]+(planOil()?(i?' They also pour your boiling oil.':' Your boiling oil will go unused.'):'')})):FORMS.map(f=>({n:FNAME[f]+' formation',d:FDESC[f]}));}
 function planMine(){return !SIM&&state==='battle'&&phase==='plan'&&(GUEST()?NET.bs>=0&&!NG.planned:(!NET.on||NET.ctl[0]==='local')&&!!PLAN&&!PLAN.done[0]);}
-function placeSide(s){for(const u of units){if(u.side!==s||!u.vis||u.state!=='alive'||u.wall)continue;const[x,z]=slotPos(u);u.x=x+R(-0.15,0.15);u.z=z+R(-0.15,0.15);for(let k=0;k<40&&navAt(u.x,u.z)===1;k++)u.x+=(u.side?1:-1)*0.8;u.lx=undefined;writeUnit(u,0);}uMesh.instanceMatrix.needsUpdate=true;uCellAttr.needsUpdate=true;}
+function placeSide(s){for(const u of units){if(u.side!==s||!u.vis||u.state!=='alive'||u.wall)continue;const[x,z]=slotPos(u);u.x=x+R(-0.15,0.15);u.z=z+R(-0.15,0.15);for(let k=0;k<40&&navAt(u.x,u.z)===1;k++)u.x+=(u.side?1:-1)*0.8;u.lx=undefined;writeUnit(u,0);}uMesh.instanceMatrix.needsUpdate=true;uCellAttr.needsUpdate=true;uFxAttr.needsUpdate=true;}
 function planAI(s){const S=SIEGE;return{f:'line',w:S&&S.def===s&&S.hp>0?(diffKey==='squire'?0.1:S.gear&&S.gear.oil>0?0.25:0.2):0};}
 function startPlan(){phase='plan';PLAN={done:[false,false],t:0};PLN.step=0;PLN.f=lastPlan.f;PLN.idx=Math.max(0,FORMS.indexOf(lastPlan.f));
   for(let s=0;s<2;s++){const ai=NET.on?NET.ctl[s]==='ai':s===1||SIM;if(ai||window.__noPlan){const a=planAI(s);planSet(s,a.f,ai?a.w:0);if(phase!=='plan')return;}}
@@ -4372,7 +4386,7 @@ function updateUnits(dt){
     const f=u.state==='dying'?3:u.atk>0?2:FLY[u.type]?flapF(u):(u.moving||u.state==='flee')?(Math.floor(u.walk*3)%2):cheer?(Math.floor((performance.now()/1000+u.i*0.37)*3)%2):0;
     writeUnit(u,f);
   }
-  uMesh.instanceMatrix.needsUpdate=true;uCellAttr.needsUpdate=true;
+  uMesh.instanceMatrix.needsUpdate=true;uCellAttr.needsUpdate=true;uFxAttr.needsUpdate=true;
 }
 function ord2spd(u){if(phase==='duel')return 1;const s=u.side;return(orders[s]==='charge'?1.12:orders[s]==='hold'?0.8:1)*(MOD==='blizzard'&&!FLY[u.type]?0.8:1)*FSPD[form[s]]*(reform[s]>0?0.85:1)*(abil[s].t>0&&active[s]?ABIL[active[s].d.troop].spd:1);}
 /* a duel is only fought where both generals can be seen: not under trees, not tucked against a wall or a castle rampart, not among boulders and not at the very edge of the field */
@@ -6969,7 +6983,7 @@ function manWall(s,frac){const S=SIEGE;if(!S||S.def!==s||S.hp<=0||!(frac>0))retu
   const spots=[],lim=FD/2-2.5,ok=(x,z)=>{const k=gcz(z)*GW+gcx(x);return Math.abs(z)<lim&&SOBH[k]>0&&!CLB[k]&&x>=S.cx-S.thick/2&&x<=S.cx+S.thick/2;};
   for(let k=0;k<60&&spots.length<n;k++)for(const d of k?[-1,1]:[1])for(const xo of[-0.95,0.15]){const z=S.gz+d*k*1.05,x=S.cx+sg*xo;if(spots.length<n&&ok(x,z))spots.push([x,z]);}
   let m=0;for(const [x,z] of spots){const u=L[m++];u.type='arc';u.hp=STATS.arc.hp;u.x=x;u.z=z;u.lx=x;u.lz=z;u.vx=u.vz=0;u.wall=S.H;u.sq=null;u.target=null;writeUnit(u,0);}
-  uMesh.instanceMatrix.needsUpdate=true;uCellAttr.needsUpdate=true;DE4LOG.info('wall manned by '+m+' archers, side '+s);return m;}
+  uMesh.instanceMatrix.needsUpdate=true;uCellAttr.needsUpdate=true;uFxAttr.needsUpdate=true;DE4LOG.info('wall manned by '+m+' archers, side '+s);return m;}
 function toggleGate(s=0){if(state!=='battle'||phase!=='fight')return;if(s===0&&netIn('gate',{}))return;const S=SIEGE,me=s===0&&!NET.remote;
   if(!S||S.def!==s||S.hp<=0){if(me)showBanner('You have no gate to open');return;}const now=performance.now();if(now-(S.gateT||0)<1000)return;
   if(!S.open){S.gateT=now;S.sally=true;siegeOpen();sfx('clang');shake=Math.max(shake,0.3);showBanner('The castle gate swings open!');DE4LOG.info('gate opened by side '+s);}
@@ -7269,7 +7283,7 @@ function netBattleSend(){if(!HOSTMP()||!NTX.conns.size)return;
     pr:pursuit?[pursuit.L,pursuit.w,r2(pursuit.t),pursuit.withdraw?1:0]:null,sh:shrine.on?[r2(shrine.x),r2(shrine.z),shrine.own]:null,
     ch:chal?[r2(chal.t),chal.max]:null,mod:MOD,boss:BOSS.on?[r2(BOSS.hp),BOSS.max,BOSS.dead?1:0]:null,shk:r2(shake),ob:objs,ctl:[NET.ctl[0],NET.ctl[1]],rx:relNetPack(),ev:NEV.splice(0)});
   const vis=units.filter(u=>u.vis);const buf=new Int16Array(2+vis.length*5);buf[0]=7777;buf[1]=vis.length;let o=2;
-  for(const u of vis){buf[o++]=u.uid;buf[o++]=Math.round(u.x*50);buf[o++]=Math.round(u.z*50);buf[o++]=Math.round((u.y+(u.wall||0))*50);buf[o++]=(u.f||0)|(TI[u.type]<<2)|(u.state==='dying'?64:0)|(u.oSide!=null?128:0);}
+  for(const u of vis){buf[o++]=u.uid;buf[o++]=Math.round(u.x*50);buf[o++]=Math.round(u.z*50);buf[o++]=Math.round((u.y+(u.wall||0))*50);buf[o++]=(u.f||0)|(TI[u.type]<<2)|(u.state==='dying'?64:0)|(u.oSide!=null?128:0)|(unitLook(u)<<8);}
   netBcast(buf.buffer);}
 function netFlush(){if(!HOSTMP()||!NTX.conns.size||!NEV.length)return;netBcast({t:'ev',ev:NEV.splice(0)});}
 function netSendResults(){if(!HOSTMP()||!RES)return;
@@ -7293,7 +7307,7 @@ function netGuestBst(m){NET.bs=m.pNat===NET.me?0:m.eNat===NET.me?1:-1;NET.mir=NE
 function netGuestSwap(){const m=NET.gb;kingdom.visible=false;battle.visible=true;roster=[NG.rost[0],NG.rost[1]];round=0;pursuit=null;RES=null;if(resBoard)resBoard.visible=false;lastPor[0]=lastPor[1]='';
   MIRX=NET.mir;mapSeed=m.seed;lastType=m.type;try{buildBattlefield(m.type);}finally{MIRX=false;}clearField();clearBlood();clearSiege();clearPU();for(const p of NG.pu.values()){battle.remove(p.sp);battle.remove(p.pad);}NG.pu.clear();pups.length=0;
   MOD=m.mod;applyMod();if(m.siege){setupSiege(NET.mir?1-m.siege[0]:m.siege[0],m.siege[1]);if(m.gear)gearSetup(Object.assign({},m.gear));}shrine.on=false;shrRing.visible=shrRune.visible=false;
-  for(const o of[dragon.sp,WILD.sp,wr[0].sp,wr[1].sp,cloudSp[0],cloudSp[1],eclSp])if(o)o.visible=false;BOSS.on=false;try{relNetClear();}catch(e){}for(const u of units){const ls=u.uid>=NPS?1:0;u.side=ls;}}
+  for(const o of[dragon.sp,WILD.sp,wr[0].sp,wr[1].sp,cloudSp[0],cloudSp[1],eclSp])if(o)o.visible=false;BOSS.on=false;try{relNetClear();}catch(e){}for(const u of units){const ls=u.uid>=NPS?1:0;u.side=ls;u.fxm=0;}}
 function netEnsureObj(id){if(id==='b0'||id==='b1')return relNetEnsureDrg(id);if(id==='dr')return dragon.sp;if(id==='c0')return cloudSp[0];if(id==='c1')return cloudSp[1];if(id==='ec')return eclSun();
   if(id==='wy'){if(!WILD.sp){WILD.sp=card(new THREE.MeshBasicMaterial({map:DRAG.r[0],alphaTest:0.5,side:THREE.DoubleSide}),0.5,0.5,0);battle.add(WILD.sp);}return WILD.sp;}
   const s=id==='w0'?0:1;if(!wr[s].sp){wr[s].sp=card(new THREE.MeshBasicMaterial({map:DRAG.r[0],alphaTest:0.5,side:THREE.DoubleSide}),0.5,0.5,0);battle.add(wr[s].sp);}return wr[s].sp;}
@@ -7348,14 +7362,14 @@ function netGuestPhase(was,ph){updateModeUI();
 function netGuestBin(b){const a=new Int16Array(b);if(a[0]!==7777)return;const n=a[1],M=NET.mir;NG.bin=performance.now();
   for(const u of units)u._seen=false;let o=2;
   for(let k=0;k<n;k++){const uid=a[o++],x=a[o++]/50,z=a[o++]/50,y=a[o++]/50,c=a[o++];const hs=uid>=NPS?1:0,i=uid%NPS,ls=M?1-hs:hs,u=units[ls*NPS+i];if(!u)continue;
-    const tx=M?-x:x;u._seen=true;u.type=TYPES[(c>>2)&15]||'inf';u.f=c&3;const dying=!!(c&64);{const sd=(c&128)?1-ls:ls;if(u.side!==sd){u.side=sd;u.hs=-1;}}
+    const tx=M?-x:x;u._seen=true;u.type=TYPES[(c>>2)&15]||'inf';u.f=c&3;u.fxm=(c>>8)&7;const dying=!!(c&64);{const sd=(c&128)?1-ls:ls;if(u.side!==sd){u.side=sd;u.hs=-1;}}
     if(!u.vis||u.state==='gone'||Math.hypot(u.x-tx,u.z-z)>6){u.x=tx;u.z=z;u.y=y;u.fa=undefined;}
     if(dying&&u.state!=='dying'){u.t=0;}u.state=dying?'dying':'alive';u.vis=true;u.tx=tx;u.tz=z;u.ty=y;}
-  for(const u of units)if(!u._seen&&u.vis){u.vis=false;u.state='gone';writeUnit(u,0);}}
+  for(const u of units)if(!u._seen&&u.vis){u.vis=false;u.state='gone';u.fxm=0;writeUnit(u,0);}}
 function netGuestUnits(dt){const k=1-Math.exp(-dt*14);alive[0].length=0;alive[1].length=0;
   for(const u of units){if(!u.vis){continue;}const ox=u.x,oz=u.z;u.x+=(u.tx-u.x)*k;u.z+=(u.tz-u.z)*k;u.y+=(u.ty-u.y)*Math.min(1,k*1.4);u.vx=(u.x-ox)/Math.max(dt,1e-3);u.vz=(u.z-oz)/Math.max(dt,1e-3);
     const sp=Math.hypot(u.vx,u.vz);u.walk=(u.walk||0)+sp*dt*0.9;if(u.state==='alive')alive[u.side].push(u);writeUnit(u,FLY[u.type]&&u.state!=='dying'&&(u.f||0)<2?flapF(u):u.f||0);}
-  uMesh.instanceMatrix.needsUpdate=true;uCellAttr.needsUpdate=true;}
+  uMesh.instanceMatrix.needsUpdate=true;uCellAttr.needsUpdate=true;uFxAttr.needsUpdate=true;}
 function netGuestGens(dt){const k=1-Math.exp(-dt*12);for(let s=0;s<2;s++){const g=fg[s],T=NG.fgT[s];if(!g.rec||!T){g.sp.visible=false;continue;}g.t+=dt;g.x+=(T.x-g.x)*k;g.z+=(T.z-g.z)*k;
     const set=GMF[g.rec.d.key]&&GMF[g.rec.d.key][g.side];if(!set)continue;const fr=set[(g.dead||g.captured)?3:g.cast>0?2:g.moving?(Math.floor(g.t*5)%2):(Math.floor(g.t*2)%2)];
     if(g.sp.material!==fr.m)g.sp.material=fr.m;g.sp.scale.set(fr.w,fr.h,1);g.sp.position.set(g.x,Hb(g.x,g.z),g.z);}}
@@ -7574,7 +7588,7 @@ function tacDeploy(){TAC.haz.length=0;TAC.sel=[-1,-1];TAC.duelInit=-1;TAC.mem.cl
       for(const u of m){u.sqd=k;u.hid=false;}}
     TAC.sq[s]=S;TAC.am[s]=morale[s];TAC.ao[s]=orders[s];TAC.ai[s]={t:0,flankRecv:0,chargeRecv:0,formCD:0,res:null,guard:false};}
   tacLayout();for(const u of units)if(u.state==='alive'&&u.sqd!=null){const[x,z]=tacSlot(u);u.x=x+R(-0.15,0.15);u.z=z+R(-0.15,0.15);for(let k=0;k<40&&navAt(u.x,u.z)===1;k++)u.x+=(u.side?1:-1)*0.8;u.lx=undefined;writeUnit(u,0);}
-  uMesh.instanceMatrix.needsUpdate=true;uCellAttr.needsUpdate=true;tacMarkers(true);
+  uMesh.instanceMatrix.needsUpdate=true;uCellAttr.needsUpdate=true;uFxAttr.needsUpdate=true;tacMarkers(true);
   if(active[1]&&!NET.on)DE4LOG.info('tactical: '+TAC.sq[0].length+' vs '+TAC.sq[1].length+' squads; enemy '+active[1].d.key+' is '+persOf(active[1]));}
 function tacLayout(){for(let s=0;s<2;s++)for(const sq of TAC.sq[s]){let j=0;for(const u of sq.m)if(u.state==='alive'&&!u.wall)u.sj=j++;sq.na=j;}}
 /* Spread: on a charge every soldier advances straight ahead in his own lane, keeping the loose spacing, and only turns in on his

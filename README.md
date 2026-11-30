@@ -145,6 +145,21 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Relic looks (Build 208):** special soldiers now look different. The relic system is complete; Viper's Crown waits for summoning spells.
+  - **Undead** (Necromancer's Bell, Reaper's Scythe, Pandora's Box): desaturated green, with a faint dotted green aura around the outline.
+  - **Spectral troops** (Gravedigger's Lantern, Deathless Legion): translucent blue-white.
+  - **Illusions** (Phantom Legion): translucent purple.
+  - **Mind-controlled soldiers** (Chalice of Discord, Siren's Lyre): keep their own look, with a purple diamond above the head while it lasts.
+  - **Permanently converted soldiers** (Treason Stone): wear their new kingdom's colours.
+  - **How it works:**
+    - The looks are drawn in the unit shader through a per-soldier attribute, so it's still one draw call.
+    - Translucency is a pixel dither, so it needs no sorting and suits the pixel art.
+    - Hosts send each soldier's look to guests in the unit packet.
+    - Looks clear with the flags at the end of every round, on every screen.
+  - **Tests:**
+    - The shader code compiles under WebGL 2 and WebGL 1.
+    - The round clean-up test now also checks that no special looks remain.
+    - The two-player check has two new checks (14 in all): guests see the same looks, and they reset after the round.
 - **Relic system completion (Build 207):**
   - **Multiplayer sync:** guests now see and use every Legendary effect.
     - **What guests see:**
