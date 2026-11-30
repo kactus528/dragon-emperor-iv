@@ -145,6 +145,35 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Relic system completion (Build 207):**
+  - **Multiplayer sync:** guests now see and use every Legendary effect.
+    - **What guests see:**
+      - Labyrinth walls;
+      - the Titan's giant;
+      - the Bargain dragon;
+      - turned soldiers in their new colours;
+      - every relic timer;
+      - the Puppetmaster bar and countdown;
+      - the Thief's Hand "Steal-cast" button.
+    - **What guests can do:** a guest's stolen spell is cast on the host and paid with the host general's MP, and a guest holding the Puppetmaster's Crown commands the host's army.
+    - **Blocking:** a puppeted guest is blocked on both screens.
+    - **Mirroring:** everything is mirrored correctly for the guest's side.
+  - **Puppetmaster's Crown:** when the computer uses it, it now actively commands its victim's army instead of holding it.
+    - Every 2.5 s, squads in contact with the user's army retreat and the rest charge in piecemeal.
+    - The bar says what it ordered.
+    - When control returns, a person gets back the army order they had.
+  - **Reaper's Scythe:**
+    - Kills by your undead can raise more undead, still only under the troop limit. Spell and relic kills raise none.
+    - A soldier rises at most once. Risen soldiers leave the list of the dead, so no Hourglass, Phoenix or Raise crystal brings them back too, and soldiers revived by another relic never rise.
+  - **Round end:** giants, Bargain dragons, walls and the puppet now end with the round, on every screen.
+  - **Audit:** 119 relics checked against their descriptions and the configuration numbers.
+    - **Fixed: Second Wind.** It set stamina to an invalid value, because Windwalker's Boots' settings had overwritten its own (both were named `wind`; the boots are now `boots`). Every configuration object was checked for duplicate keys and missing references.
+    - **Fixed: double morale changes.** Rallying Horn, Phoenix Standard, Dread Sovereign's Crown, Crown of the Eclipse and Crown of the Fallen King's morale lock applied their change twice with squads (once to each squad, once more through the army morale). They now apply it once.
+    - **Descriptions updated** to match the approved behaviour: Reaper's Scythe, Conqueror's Debt, Treason Stone, Puppetmaster's Crown, Thief's Hand, Dragon's Bargain, Hourglass of Reversal and Pandora's Box.
+  - **Relic Lab:**
+    - 9 new battle tests (85 in all): 7 audit tests for relics no test measured, a second Reaper test, and a check that every Legendary effect is gone by the next round.
+    - A two-player check runs 12 multiplayer sync checks.
+- **Viper's Crown** stays pending until summoning spells arrive with perks.
 - **Legendary relics, batch 3 (Build 206):** control, spells and conversion. 119 of 120 relics now work; only Viper's Crown waits for the summoning spells. Every number is in `R6`.
   - **Puppetmaster's Crown:** for 10 s the enemy general and army obey the user.
     - The victim can't give orders, cast, use relics, ability, sprint, duel or withdraw.
