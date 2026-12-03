@@ -740,7 +740,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 208';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 209';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -1562,7 +1562,7 @@ function etaOf(a){if(a.halt)return 1e9;let d=0;for(let k=a.seg;k<a.path.length-1
 function weeksToReady(r){const tm=r.troopsMax||NPS,a=Math.max(0,Math.ceil((tm*0.5-r.troops)/(tm*0.4))),b=Math.max(0,Math.ceil((r.d.hp*0.5-r.hp)/(r.d.hp*0.3)));return Math.max(1,a,b);}
 const names=L=>L.length<=2?L.join(' and '):L.slice(0,-1).join(', ')+' and '+L[L.length-1];
 function advise(){
-  if(CAMP.over)return{t:''};{const o=openOffer();if(o)return{t:offerText(o)+(xrActive?(o.k==='fate'?' A: ransom · X: execute · L trig: wait.':' A: pay · X: refuse · L trig: wait.'):''),warn:o.k!=='fate'};}const S=CAMP.sel,T=threats(),sec=n=>Math.max(1,Math.round(n))+'s';
+  if(CAMP.over)return{t:''};{const o=openOffer();if(o)return{t:offerText(o)+(xrActive?(stcOfferBtns(o)?' A: '+stcOfferBtns(o)[0].toLowerCase()+' · X: '+stcOfferBtns(o)[1].toLowerCase()+' · L trig: wait.':o.k==='fate'?' A: ransom · X: execute · L trig: wait.':' A: pay · X: refuse · L trig: wait.'):''),warn:o.k!=='fate'};}const S=CAMP.sel,T=threats(),sec=n=>Math.max(1,Math.round(n))+'s';
   if(S&&S.castle){const c=S.castle;
     if(c.o===NET.me)return CAMP.picked.size?{t:`Now click any castle to march there with ${CAMP.picked.size} general${CAMP.picked.size>1?'s':''}. Castles one road away are ringed white.`}
       :{t:`No one at ${c.n} can march yet. Troops recover every week. Click empty ground to deselect.`};
@@ -1935,7 +1935,7 @@ function nearestOwned(nat,from){const seen=new Set([from]),q=[from];while(q.leng
 function initCampaign(){if(CAMP){CAMP.gold=null;CAMP.merch=null;CAMP.offers=[];CAMP.fx=[];}if(merchSp)merchSp.visible=false;if(merchTok)merchTok.visible=false;
   CAMP.armies.forEach(a=>{kingdom.remove(a.tok);kingdom.remove(a.pick);dropLabel(a);const i=pickables.indexOf(a.pick);if(i>=0)pickables.splice(i,1);});
   if(endCard){kingdom.remove(endCard);endCard=null;}
-  Object.assign(CAMP,{dunSites:null,dunRoadWk:0,dunNextWk:null,dunLastC:null,dungeons:{},dunPick:undefined,dunSeed:0,/* a new campaign starts with a fresh dungeon, not the last campaign's */rv:{},mstock:null,lastTaker:{},feed:[],endShown:false,won:null,on:true,week:1,t:0,speed:1,paused:false,armies:[],aiT:0,log:'',sel:null,target:false,picked:new Set(),over:false});
+  Object.assign(CAMP,{dunSites:null,dunRoadWk:0,dunNextWk:null,dunLastC:null,dungeons:{},dunPick:undefined,dunSeed:0,/* a new campaign starts with a fresh dungeon, not the last campaign's */rv:{},mstock:null,lastTaker:{},coal:null,subAt:{},feed:[],endShown:false,won:null,on:true,week:1,t:0,speed:1,paused:false,armies:[],aiT:0,log:'',sel:null,target:false,picked:new Set(),over:false});
   CASTLES.forEach(c=>{c.o=c.o0;c.fort=c.cap?1:0;c.task='rest';c.rsv={};c.rsvUp=0;});
   GENS=GENDEFS.map(mkRec);const at=(k,cn)=>{GENS.find(r=>r.d.key===k).loc=CASTLES.findIndex(c=>c.n===cn);};
   for(const r of GENS){r.loy=r.d.key==='kaelen'?100:70;if(r.nat==='wander'){r.alive=false;r.loc=null;}}
@@ -1967,7 +1967,7 @@ function campTick(dt,now){
   CAMP.t+=sdt;if(CAMP.t>=WEEK){CAMP.t-=WEEK;CAMP.week++;weekEconomy();
     for(const r of GENS)if(r.alive&&typeof r.loc==='number'){const pl=isHum(r.nat),c=CASTLES[r.loc],tk=pl?c.task:'rest',m=tk==='rest'?1.5:tk==='fortify'?0.6:1;r.hp=Math.min(r.d.hp,r.hp+r.d.hp*(pl?DIFF.recHP:0.3)*m);mpRest(r,(pl?DIFF.recHP:0.3)*m);r.troops=Math.max(r.troops,Math.min(r.troopsMax,Math.round(r.troops+r.troopsMax*(pl?DIFF.recTr:0.4)*m)));}
     let woke=[];for(const r of GENS)if(r.alive&&r.rest>0&&typeof r.loc==='number'){r.rest--;if(!r.rest&&isHum(r.nat))woke.push(r.d.short);}
-    clog('Week '+CAMP.week+'. Garrisons rest and muster fresh troops.'+(woke.length?' '+woke.join(', ')+(woke.length>1?' are':' is')+' rested and ready to march.':''));weekTasks();marchBeat();updateCampPanel();}
+    clog('Week '+CAMP.week+'. Garrisons rest and muster fresh troops.'+(woke.length?' '+woke.join(', ')+(woke.length>1?' are':' is')+' rested and ready to march.':''));weekTasks();stcWeek();marchBeat();updateCampPanel();}
   merchTick(sdt);
   for(const a of CAMP.armies.slice()){
     const A=CASTLES[a.path[a.seg]],B=CASTLES[a.path[a.seg+1]];if(!A||!B){DE4LOG.info('army '+a.id+' had no road left; arriving');if(A)arrive(a,A);else removeArmy(a);if(state!=='kingdom')return;continue;}const L=Math.hypot(B.x-A.x,B.z-A.z);
@@ -1979,7 +1979,7 @@ function campTick(dt,now){
     if(!hostile(a.nat,b.nat)||a.retreat||b.retreat)continue;const ea=[a.path[a.seg],a.path[a.seg+1]],eb=[b.path[b.seg],b.path[b.seg+1]];
     if(!((ea[0]===eb[1]&&ea[1]===eb[0])||(ea[0]===eb[0]&&ea[1]===eb[1])))continue;
     if(Math.hypot(a.x-b.x,a.z-b.z)<0.9){clash({kind:'road',att:a,defArmy:b,x:(a.x+b.x)/2,z:(a.z+b.z)/2,b:CASTLES[ea[1]].b});if(state!=='kingdom')return;}}
-  CAMP.aiT+=sdt;if(CAMP.aiT>DIFF.aiT){CAMP.aiT=0;for(const n of ['aldmere','ashen','dusk'])if(!isHum(n)&&!NET.dead.has(n))aiCampaign(n);}
+  CAMP.aiT+=sdt;if(CAMP.aiT>DIFF.aiT){CAMP.aiT=0;for(const n of ['aldmere','ashen','dusk'])if(!isHum(n)&&!NET.dead.has(n))aiCampaign(n);try{for(const n of humNats())vicTick(n);}catch(e){DE4LOG.err(e,'viceroy');}}
 }
 function arrive(a,c){
   if(a.retreat&&c.o!==a.nat){const h=nearestOwned(a.nat,c.id),p=h===null?null:bfs(c.id,h);if(p&&p.length>1){a.path=p;a.seg=0;a.t=0;a.from=c.id;if(isHum(a.nat))clog(`${a.gens[0].d.short} finds ${c.n} lost and turns toward ${CASTLES[h].n}.`);return;}}
@@ -2060,7 +2060,7 @@ function weekTasks(){
       {const t2=relBattleReward(c.o,RCFG.search,1,'search');if(t2&&c.o===NET.me){clog(`Searchers from ${c.n}: ${t2}.`);sfx('lvlup');}}}}
   for(const r of GENS){if(!r.alive||!isHum(r.nat)||r.d.key===NATIONS[r.nat].ruler||typeof r.loc!=='number')continue;const c=CASTLES[r.loc];if(c.task!=='reward')r.loy=Math.max(0,(r.loy??70)-1.5);
     if(r.loy<40&&r.loy>=38.5)clog(`${r.d.short} grows restless (loyalty ${Math.round(r.loy)}). A Reward week at ${c.n} would help.`);
-    if(r.loy<25&&Math.random()<0.3){const ec=c.adj.map(i=>CASTLES[i]).filter(x=>x.o!==r.nat&&x.o!=='none');if(ec.length){const to=ec[0];r.nat=to.o;r.loc=to.id;r.loy=60;refreshCastle(c);refreshCastle(to);clog(`${r.d.name} has defected to ${NATIONS[to.o].name}!`);showBanner(r.d.short+' defects!',true);sfx('defeat');}}}
+    if(r.loy<25&&!r.vic&&Math.random()<0.3){const ec=c.adj.map(i=>CASTLES[i]).filter(x=>x.o!==r.nat&&x.o!=='none');if(ec.length){const to=ec[0];r.nat=to.o;r.loc=to.id;r.loy=60;refreshCastle(c);refreshCastle(to);clog(`${r.d.name} has defected to ${NATIONS[to.o].name}!`);showBanner(r.d.short+' defects!',true);sfx('defeat');}}}
   updateCampPanel();}
 let AGE=1;const ROMAN=n=>['','I','II','III','IV','V','VI','VII','VIII','IX','X'][n]||String(n);
 const AGE_TXT={2:['The Embers Wake','A hundred years have passed. The realm Kaelen united has cracked along its old fault lines, and from the ash of Cindervault a new Tyrant rises wearing Vorgrath\'s crown. Aldmere\'s heroes carry their forebears\' names and blades into the war once more. The enemy remembers how it lost, and has grown stronger.'],
@@ -2118,9 +2118,9 @@ function aiCampaign(n){
       if(best){dispatch(n,[best[0]],best[1].id,ru.loc);refreshCastle(best[1]);}}}
   for(const c of own){const all=garrison(c),hasRu=all.some(isRuler),G=all.filter(r=>ready(r)&&!isRuler(r)).sort((a,b)=>power(b)-power(a)),keep=hasRu?(all.filter(r=>!isRuler(r)).length>G.length?0:1):(c.cap?1:0);if(G.length<=keep)continue;
     const targeted=new Set(CAMP.armies.filter(a=>a.nat===n).map(a=>a.path[a.path.length-1]));
-    const opts=c.adj.map(i=>CASTLES[i]).filter(t=>t.o!==n&&!targeted.has(t.id));
+    const opts=c.adj.map(i=>CASTLES[i]).filter(t=>t.o!==n&&!targeted.has(t.id)&&!inCoal(n,t.o));
     const send=G.slice(0,Math.min(3,G.length-keep)),my=send.reduce((s,r)=>s+power(r),0);
-    let best=null,bs=0;for(const t of opts){const g=garrison(t).reduce((s,r)=>s+power(r),0);const sc=(t.o==='none'&&!g?3:g?my/(g*1.2):2)+(t.cap?0.6:0)+(isHum(t.o)?DIFF.bias:0)+(!isHum(t.o)&&t.o!=='none'&&t.o!==n?DIFF.rival+0.35:0)+(TAC.on?tacBop(n,t.o):0)+Math.random()*0.5;if(!NET.on&&n==='dusk'&&t.o==='aldmere'&&CAMP.week<=DIFF.peace)continue;if((g===0||my>g*(!isHum(t.o)&&t.o!=='none'?1.05:1.3))&&sc>bs){bs=sc;best=t;}}
+    let best=null,bs=0;for(const t of opts){const g=garrison(t).reduce((s,r)=>s+power(r),0);const sc=(t.o==='none'&&!g?3:g?my/(g*1.2):2)+(t.cap?0.6:0)+(isHum(t.o)?DIFF.bias:0)+(CAMP.coal&&t.o===CAMP.coal.vs&&CAMP.coal.m.includes(n)?STC.coal.bias:0)+(!isHum(t.o)&&t.o!=='none'&&t.o!==n?DIFF.rival+0.35:0)+(TAC.on?tacBop(n,t.o):0)+Math.random()*0.5;if(!NET.on&&n==='dusk'&&t.o==='aldmere'&&CAMP.week<=DIFF.peace)continue;if((g===0||my>g*(!isHum(t.o)&&t.o!=='none'?1.05:1.3))&&sc>bs){bs=sc;best=t;}}
     if(best&&Math.random()<DIFF.aiP){/* the ruler rides along only when capture is unlikely: escorted, against an empty or badly outmatched castle, with no hostile army on either end of the road */
       {const ru=all.find(r=>isRuler(r)&&ready(r)),g=garrison(best).reduce((s,r)=>s+power(r),0),threat=CAMP.armies.some(a=>hostile(a.nat,n)&&(a.path.slice(a.seg).includes(c.id)||a.path.slice(a.seg).includes(best.id)));
         if(ru&&send.length&&send.length<5&&!threat&&(g===0||my>g*2.2)&&Math.random()<0.5)send.push(ru);}
@@ -2181,7 +2181,7 @@ function applyCampaignBattle0(win){
 function genRow(r,own,checked){
   const bar=(f,c)=>`<span class="cb"><i style="width:${clamp(f*100,0,100)}%;background:${c}"></i></span>`;
   return `<label class="grow${own?'':' ro'}">${own?`<input type="checkbox" data-g="${GENS.indexOf(r)}"${checked?' checked':''}${r.rest>0?' disabled':''}>`:''}<img src="${portrait(r.d.key)}" alt="">
-  <span class="gi"><span class="gn">${r.d.short} <em>${rankOf(r.lvl)} · Lv ${r.lvl}</em>${r.rest>0?` <em style="color:#ffb347">· Resting ${r.rest} wk</em>`:''}</span><span class="gt">${TROOP[r.d.troop]} · ${r.troops}/${r.troopsMax} · ${SPELL[r.d.spell]} · MP ${Math.floor(mpNow(r))}/${mpCap(r)}${r.loy!==undefined&&r.nat===NET.me&&r.d.key!==NATIONS[r.nat].ruler?` · <span style="color:${r.loy<30?'#ff7a5a':r.loy<50?'#ffb347':'#7fe39a'}">♥${Math.round(r.loy)}</span>`:''}</span>
+  <span class="gi"><span class="gn">${r.d.short} <em>${rankOf(r.lvl)} · Lv ${r.lvl}</em>${r.rest>0?` <em style="color:#ffb347">· Resting ${r.rest} wk</em>`:''}${r.vic?` <em style="color:#c9a7ff">· ${vicTxt(r)}</em>`:''}</span><span class="gt">${TROOP[r.d.troop]} · ${r.troops}/${r.troopsMax} · ${SPELL[r.d.spell]} · MP ${Math.floor(mpNow(r))}/${mpCap(r)}${r.loy!==undefined&&r.nat===NET.me&&r.d.key!==NATIONS[r.nat].ruler?` · <span style="color:${r.loy<30?'#ff7a5a':r.loy<50?'#ffb347':'#7fe39a'}">♥${Math.round(r.loy)}</span>`:''}</span>
   <span class="eqrow">${eqChips(r)}${own&&r.nat===NET.me?`<button class="eqbtn" data-eqopen="${GENS.indexOf(r)}"${relCanChange(r)?'':' disabled title="Only while stationed at your castle"'}>Equip</button>`:''}</span><span class="gbars">${bar(r.troops/r.troopsMax,'#5b8cff')}${bar(r.hp/r.d.hp,'#7fe39a')}${bar(mpNow(r)/Math.max(1,mpCap(r)),'#6fa8ff')}${bar(r.xp/xpNeed(r.lvl),'#f0c055')}</span><span class="gb">${r.d.bio}</span></span></label>`;}
 function updateCampPanel(){
   const P=$('campPanel');const s=CAMP.sel;if(!s||state!=='kingdom'){P.hidden=true;selRing.visible=false;if(EQ.open)eqClose();return;}if(EQ.open&&(!s.castle||!garrison(s.castle).includes(EQ.r)))eqClose();
@@ -2189,7 +2189,7 @@ function updateCampPanel(){
   if(s.castle){const c=s.castle,own=c.o===NET.me,G=garrison(c);selRing.visible=true;selRing.position.set(c.x,c.y+0.1,c.z);
     $('cpName').textContent=c.n;$('cpName').style.color=NATIONS[c.o].col;$('cpSub').textContent=`${NATIONS[c.o].name}${c.cap?' capital':''} · ${BIOMES[c.b].name}`;
     html=G.length?G.map(r=>genRow(r,own,CAMP.picked.has(r))).join(''):'<p class="cpnote">No generals stationed here.</p>';
-    html=`<p class="cpnote">Walls: level ${c.fort||0} · Reserve: ${rsvTxt(c)}${rsvTot(c)>rsvCap(c)?' (over capacity: draw only)':''}${own?' · Task this week:':''}</p>`+(own?`<div class="tasks">${Object.keys(TASKS).map(k=>`<button data-task="${k}" class="${(c.task||'rest')===k?'on':''}" title="${TASKD[k]}">${TASKS[k]}</button>`).join('')}</div><p class="cpnote">${TASKD[c.task||'rest']}</p>`:'')+html;
+    html=`${(()=>{const v=isHum(c.o)?vicMap(c.o).get(c.id):null;return v?`<p class="cpnote" style="color:#c9a7ff">Governed by viceroy ${v.d.short} (${v.vic.stance}), who sets this castle's task.</p>`:'';})()}<p class="cpnote">Walls: level ${c.fort||0} · Reserve: ${rsvTxt(c)}${rsvTot(c)>rsvCap(c)?' (over capacity: draw only)':''}${own?' · Task this week:':''}</p>`+(own?`<div class="tasks">${Object.keys(TASKS).map(k=>`<button data-task="${k}" class="${(c.task||'rest')===k?'on':''}" title="${TASKD[k]}">${TASKS[k]}</button>`).join('')}</div><p class="cpnote">${TASKD[c.task||'rest']}</p>`:'')+html;
     if(own&&G.length){const V=relV(NET.me),n=Object.values(V).reduce((a,b)=>a+b,0);html+=`<p class="cpnote">Relic vault: ${n} unequipped relic${n===1?'':'s'} · press <b>Equip</b> beside a general to manage his Active and Passive relics</p>`;}
     if(own&&G.length>0)html=`<p class="cpnote"><b style="color:var(--gold)">Marching party: ${CAMP.picked.size}/5</b> · tick the generals who should go</p>`+html;
     if(own&&G.length)btns=CAMP.picked.size?`<span class="cpnote">Click any castle on the map to march there with ${CAMP.picked.size} general${CAMP.picked.size>1?'s':''}.</span>`:'<span class="cpnote">Tick at least one general with troops to march.</span>';}
@@ -2555,6 +2555,47 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
       const d=rsvOut(me,c,a),s1=rsvIn(me,c,a,a.troops),s2=rsvIn(me,c,a,a.troops),t1=allTroops(me);return{ok:d>0&&s1===Math.min(d,Math.max(0,rsvCap(c)-rsvTot(c)+s1))&&t1===t0&&rsvTot(c)<=rsvCap(c)+50,got:'drew '+d+', stored back '+s1+'+'+s2+', reserve '+rsvTot(c)+'/'+rsvCap(c)+', troops '+t0+'→'+t1};});
     T('Troops won by conversion in the campaign: his type joins him up to his limit, the rest go to reserves with room; nothing is duplicated or lost',()=>{const{c,a}=rsvSet();const pb=pendingBattle,a0=active[0];try{pendingBattle={ctx:{kind:'field'},eNat:'ashen'};active[0]=a;a.troops=a.troopsMax-15;const other=Object.keys(TROOP).find(t=>t!==a.d.troop);
       const t0=allTroops(me);CAMP.on=true;relAwardRound(0,{[a.d.troop]:40,[other]:25},'test');const t1=allTroops(me);return{ok:a.troops===a.troopsMax&&t1===t0+65&&CASTLES.every(k=>rsvTot(k)<=rsvCap(k)),got:'troops '+t0+'→'+t1+' (+65 won); he is at '+a.troops+'/'+a.troopsMax+'; no reserve over capacity '+CASTLES.every(k=>rsvTot(k)<=rsvCap(k))};}finally{pendingBattle=pb;active[0]=a0;CAMP.on=false;}});
+    S('Statecraft');
+    const stSet=()=>{initCampaign();ensureGold();CAMP.offers=[];return true;};
+    const giveCastles=(to,k)=>{const L=CASTLES.filter(c=>c.o!==to&&!garrison(c).some(isRuler)).sort((a,b)=>(a.o==='none'?0:1)-(b.o==='none'?0:1));for(const c of L.slice(0,k)){c.o=to;}};
+    T('Coalition: forms at 45% of castles, the two rivals stop fighting each other, breaks below 35%',()=>{stSet();const need=Math.ceil(CASTLES.length*0.45)-castlesOf(me).length;giveCastles(me,need-1);coalWeek();const a=!!CAMP.coal;giveCastles(me,1);coalWeek();const C=CAMP.coal;
+      const peace=!hostile('ashen','dusk')&&hostile('ashen',me)&&hostile('dusk',me);const mine=castlesOf(me);const drop=mine.length-Math.floor(CASTLES.length*0.35)+1;mine.filter(c=>!c.cap&&!garrison(c).some(isRuler)).slice(0,drop).forEach(c=>{c.o='none';});coalWeek();
+      return{ok:!a&&!!C&&peace&&!CAMP.coal,got:'just under 45%: '+a+'; at 45%: '+(C?C.m.join('+'):'none')+'; rivals at peace '+peace+'; below 35%: '+(CAMP.coal?'still allied':'broken')};});
+    T('Coalition members never pick each other\'s castles as targets, and favour yours',()=>{stSet();giveCastles(me,Math.ceil(CASTLES.length*0.45));{const a0=castlesOf('ashen')[0],nb=a0&&a0.adj.map(i=>CASTLES[i]).find(t=>t.o!=='ashen'&&!garrison(t).some(isRuler));if(nb)nb.o='dusk';}coalWeek();const ash=castlesOf('ashen').find(c=>c.adj.some(i=>CASTLES[i].o==='dusk'));
+      const opts=ash?ash.adj.map(i=>CASTLES[i]).filter(t=>t.o!=='ashen'&&!inCoal('ashen',t.o)):[];return{ok:!!CAMP.coal&&opts.every(t=>t.o!=='dusk'),got:ash?ash.n+' targets: '+opts.map(t=>t.n+'('+t.o+')').join(', '):'no Ashen castle borders Duskmarch'};});
+    T('Surrender: a beaten kingdom offers; accepting brings its castles, generals and treasury, its ruler goes into exile, its prisoners go home',()=>{stSet();const n='dusk',ds=castlesOf(n);const ruC=ds.find(c=>garrison(c).some(isRuler));ds.filter(c=>c!==ruC).forEach(c=>{c.o=me;});GENS.filter(r=>r.alive&&r.nat===n).forEach(r=>r.troops=Math.round(r.troopsMax*0.2));/* a kingdom this far gone has lost most of its generals */GENS.filter(r=>r.alive&&r.nat===n&&!isRuler(r)).slice(1).forEach(r=>{r.alive=false;r.prisonerOf=me;});
+      giveCastles(me,6);const mine=GENS.find(r=>r.alive&&r.nat===me&&!isRuler(r));mine.alive=false;mine.prisonerOf=n;relGive(n,'ember_ring','grant');const gens=GENS.filter(r=>r.alive&&r.nat===n&&!isRuler(r)).map(r=>r.d.key);const ru=GENS.find(r=>r.alive&&r.nat===n&&isRuler(r));
+      subWeek();const o=CAMP.offers.find(o=>o.k==='sub'&&o.pay===n);if(!o)return{ok:false,got:'no offer (castles '+castlesOf(n).length+' vs '+castlesOf(me).length+')'};offerAnswer(me,o.id,true);
+      const nowMine=gens.filter(k=>GENS.some(r=>r.alive&&r.nat===me&&r.d.key===k)).length;return{ok:!natLives(n)&&ruC.o===me&&ru.exiled&&!ru.alive&&nowMine===gens.length&&mine.alive&&(relV(me).ember_ring||0)>=1,
+        got:'Duskmarch castles left '+castlesOf(n).length+'; '+nowMine+' of '+gens.length+' generals now yours; ruler exiled '+!!ru.exiled+'; your prisoner home '+mine.alive+'; its vault came to you '+((relV(me).ember_ring||0)>=1)};});
+    T('Surrender refused or ignored: the kingdom fights on and asks again after 8 weeks, not before',()=>{stSet();const n='dusk',ds=castlesOf(n),ruC=ds.find(c=>garrison(c).some(isRuler));ds.filter(c=>c!==ruC).forEach(c=>{c.o=me;});giveCastles(me,6);GENS.filter(r=>r.alive&&r.nat===n).forEach(r=>r.troops=Math.round(r.troopsMax*0.2));/* a kingdom this far gone has lost most of its generals */GENS.filter(r=>r.alive&&r.nat===n&&!isRuler(r)).slice(1).forEach(r=>{r.alive=false;r.prisonerOf=me;});
+      subWeek();const o=CAMP.offers.find(o=>o.k==='sub');offerAnswer(me,o.id,false);const w0=CAMP.week;CAMP.week+=7;subWeek();const early=CAMP.offers.some(o=>o.k==='sub');CAMP.week=w0+8;subWeek();const again=CAMP.offers.find(o=>o.k==='sub');
+      CAMP.week=again.until;subWeek();const lapsed=!CAMP.offers.some(o=>o.k==='sub');return{ok:natLives(n)&&!early&&!!again&&lapsed,got:'still standing '+natLives(n)+'; asked again at week +7 '+early+', at +8 '+!!again+'; unanswered for 3 weeks lapses '+lapsed};});
+    T('A strong rival is not offered as a surrender',()=>{stSet();subWeek();return{ok:!CAMP.offers.some(o=>o.k==='sub'),got:CAMP.offers.length+' offers at the start of the war'};});
+    T('Viceroy: never the ruler or at the capital; governs within 2 roads, never the capital or the ruler\'s castle; the nearest viceroy wins',()=>{stSet();giveCastles(me,6);const ru=GENS.find(r=>r.alive&&r.nat===me&&isRuler(r));const a1=vicAppoint(me,ru,'hold');
+      const g=GENS.find(r=>r.alive&&r.nat===me&&!isRuler(r)&&typeof r.loc==='number'&&!CASTLES[r.loc].cap);const capG=GENS.find(r=>r.alive&&r.nat===me&&!isRuler(r)&&typeof r.loc==='number'&&CASTLES[r.loc].cap);const a2=capG?vicAppoint(me,capG,'hold'):'no general at the capital';
+      const a3=vicAppoint(me,g,'hold');const R=vicRegion(g),D=vicDist(me,g.loc);const okR=R.every(c=>c.o===me&&!c.cap&&c.id!==ru.loc&&D.get(c.id)<=2)&&R.some(c=>c.id===g.loc);
+      return{ok:a1===false&&a2!==true&&a3===true&&okR,got:'ruler '+a1+'; at the capital: '+a2+'; '+g.d.short+' governs '+R.map(c=>c.n).join(', ')};});
+    T('Viceroy sets tasks: Reward where loyalty is low, Fortify under threat, Rest otherwise; budget-capped reinforcement',()=>{stSet();giveCastles(me,6);const g=GENS.find(r=>r.alive&&r.nat===me&&!isRuler(r)&&typeof r.loc==='number'&&!CASTLES[r.loc].cap);vicAppoint(me,g,'hold');
+      const c=CASTLES[g.loc];garrison(c).forEach(r=>r.loy=40);vicTick(me);const t1=c.task;garrison(c).forEach(r=>r.loy=80);vicTick(me);const t2=c.task;
+      g.troops=Math.round(g.troopsMax*0.3);c.rsv={};CAMP.gold[me]=20;let g0=goldOf(me);vicWeek(me);const s1=g0-goldOf(me),t3=g.troops;CAMP.gold[me]=1000;g0=1000;vicWeek(me);const s2=g0-goldOf(me);
+      return{ok:t1==='reward'&&(t2==='rest'||t2==='fortify')&&s1===0&&s2>0&&s2<=300&&g.troops===g.troopsMax,got:'low loyalty → '+t1+'; content → '+t2+'; with 20 gold spent '+s1+' (30% cap 6); with 1000 gold spent '+s2+' (cap 300), '+g.d.short+' '+t3+'→'+g.troops+'/'+g.troopsMax};});
+    T('Viceroy on Attack marches on a weaker neighbour; on Hold he never attacks',()=>{stSet();const front=castlesOf(me).find(c=>!c.cap&&c.adj.some(i=>CASTLES[i].o==='none'));if(!front)return{ok:false,got:'no front castle'};const G=GENS.filter(r=>r.alive&&r.nat===me&&!isRuler(r));
+      G.slice(0,3).forEach(r=>{r.loc=front.id;r.troops=r.troopsMax;r.hp=r.d.hp;r.rest=0;});const v=G[0];vicAppoint(me,v,'hold');const aP=DIFF.aiP;DIFF.aiP=1;let held,att;try{const n0=CAMP.armies.length;for(let i=0;i<5;i++)vicTick(me);held=CAMP.armies.filter(a=>a.vic&&a.path[a.path.length-1]!==front.id&&CASTLES[a.path[a.path.length-1]].o!==me).length;
+        v.vic.stance='attack';for(let i=0;i<5;i++)vicTick(me);att=CAMP.armies.filter(a=>a.vic&&CASTLES[a.path[a.path.length-1]].o!==me);}finally{DIFF.aiP=aP;}
+      return{ok:held===0&&att.length>0&&!att.some(a=>a.gens.includes(v)),got:'Hold: '+held+' attacks; Attack: '+att.length+' ('+att.map(a=>a.gens.map(r=>r.d.short).join('+')+' → '+CASTLES[a.path[a.path.length-1]].n).join('; ')+'); the viceroy stays home'};});
+    T('Rebellion: a defiant viceroy is a warning first; 3 weeks later his castles go over, loyal generals march home',()=>{stSet();giveCastles(me,6);const front=castlesOf(me).find(c=>!c.cap&&c.adj.some(i=>['ashen','dusk'].includes(CASTLES[i].o)))||castlesOf(me).find(c=>!c.cap);
+      const G=GENS.filter(r=>r.alive&&r.nat===me&&!isRuler(r)).slice(0,3);G.forEach(r=>{r.loc=front.id;});const v=G[0];vicAppoint(me,v,'hold');v.loy=20;G[1].loy=80;G[2].loy=30;
+      vicWeek(me);const warned=CAMP.offers.some(o=>o.k==='reb');const w0=CAMP.week;CAMP.week+=2;vicWeek(me);const early=front.o===me;CAMP.week=w0+3;vicWeek(me);
+      const gone=front.o!==me&&!isHum(front.o),loyalOk=G[1].alive&&G[1].nat===me,turned=GENS.some(r=>r.alive&&r.d.key===G[2].d.key&&r.nat===front.o)&&GENS.some(r=>r.alive&&r.d.key===v.d.key&&r.nat===front.o);
+      return{ok:warned&&early&&gone&&loyalOk&&turned,got:'warned '+warned+'; still yours after 2 weeks '+early+'; after 3 weeks '+front.n+' belongs to '+front.o+'; loyal '+G[1].d.short+' stays yours '+loyalOk+'; '+v.d.short+' and '+G[2].d.short+' went over '+turned};});
+    T('Answering the warning: Reward week calms him; dismissing ends the risk (−10 loyalty)',()=>{stSet();giveCastles(me,6);const g=GENS.find(r=>r.alive&&r.nat===me&&!isRuler(r)&&typeof r.loc==='number'&&!CASTLES[r.loc].cap);vicAppoint(me,g,'hold');g.loy=20;vicWeek(me);
+      const o=CAMP.offers.find(o=>o.k==='reb');offerAnswer(me,o.id,true);const task=CASTLES[g.loc].task;weekTasks();vicWeek(me);const calm=g.vicWarn==null&&g.loy>=25;
+      g.loy=20;vicWeek(me);const o2=CAMP.offers.find(o=>o.k==='reb');offerAnswer(me,o2.id,false);return{ok:task==='reward'&&calm&&!g.vic&&g.loy===10,got:'task '+task+', calmed '+calm+'; dismissed: viceroy '+!!g.vic+', loyalty '+g.loy};});
+    T('Viceroys are never lost to the random defection; others still can be',()=>{stSet();const g=GENS.find(r=>r.alive&&r.nat===me&&!isRuler(r)&&typeof r.loc==='number'&&!CASTLES[r.loc].cap);vicAppoint(me,g,'hold');g.loy=5;const MR=Math.random;try{Math.random=()=>0;for(let i=0;i<3;i++)weekTasks();}finally{Math.random=MR;}
+      return{ok:g.alive&&g.nat===me,got:g.d.short+' still yours '+(g.alive&&g.nat===me)};});
+    T('Viceroy and coalition reach other players',()=>{stSet();const g=GENS.find(r=>r.alive&&r.nat===me&&!isRuler(r)&&typeof r.loc==='number'&&!CASTLES[r.loc].cap);vicAppoint(me,g,'attack');g.vicWarn=3;const c=deserRec(null,JSON.parse(JSON.stringify(serRec(g))));
+      const sendOk=/co:CAMP\.coal/.test(netCampSend.toString())&&/CAMP\.coal=m\.co/.test(netApplyCamp.toString());return{ok:c.vic&&c.vic.stance==='attack'&&c.vic.home===g.loc&&c.vicWarn===3&&sendOk,got:'viceroy '+JSON.stringify(c.vic)+', warning week '+c.vicWarn+'; coalition sent '+sendOk};});
     S('Ascension');
     const ascSet=(id)=>{initCampaign();const g=GENS.find(r=>r.alive&&r.nat===me);g.rel={a:null,p:null};g.relAp={};g.relAsc={lv:{},pr:{}};g.ascAp=undefined;relSync(g);ascSync(g);if(id)relWear(g,id);relSync(g);g.xp=0;if(g.lvl>=9){g.lvl=3;}return g;};
     T('A level counts only when the relic was worn for at least half of its XP',()=>{const g=ascSet('titans_blood'),L0=g.lvl,need=xpNeed(g.lvl),mul=isHum(g.nat)?DIFF.xp:1;
@@ -5196,8 +5237,8 @@ function updateModeUI(){
   $('kbar').hidden=!(state==='kingdom'||state==='transition');$('dockKingdom').hidden=state!=='kingdom';
   if(state==='kingdom'||state==='transition'){const cnt=n=>CASTLES.filter(c=>c.o===n).length;
     $('kPlace').textContent=`Week ${CAMP.week}${CAMP.paused?' · Paused':CAMP.ff?' · Fast-forward':''}`;
-    $('kStats').innerHTML=['aldmere','ashen','dusk'].map(n=>`<span style="color:${NATIONS[n].col}">${NATIONS[n].name} ${cnt(n)}</span>`).join(' · ')+` · <span style="color:var(--gold)">Gold ${goldOf(NET.me)}</span>`;
-    {const A=advise(),h=$('kHint');h.textContent=A.t;h.hidden=!A.t;h.className='khint'+(A.warn?' warn':'');$('kFeed').innerHTML=(CAMP.feed||[]).slice(0,3).map(f=>`<span>${f}</span>`).join('');}{const o=myOffer(),k=$('kOffer');k.hidden=!o;if(o){$('kOfferT').textContent=offerText(o);if(OFSEEN.id!==o.id){OFSEEN.id=o.id;OFSEEN.t=performance.now();}$('ofYes').textContent=o.k==='fate'?'Demand '+o.gold+' gold':'Pay '+o.gold+' gold';$('ofNo').textContent=o.k==='fate'?'Execute':'Refuse';$('ofYes').disabled=o.k!=='fate'&&goldOf(o.pay)<o.gold;$('ofWait').hidden=OFWAIT.has(o.id);k.classList.toggle('open',!OFWAIT.has(o.id));}}$('pauseBtn').textContent=CAMP.paused?'Resume':'Pause';$('spdBtn').textContent='Speed '+CAMP.speed+'×';}
+    $('kStats').innerHTML=['aldmere','ashen','dusk'].map(n=>`<span style="color:${NATIONS[n].col}">${NATIONS[n].name} ${cnt(n)}</span>`).join(' · ')+` · <span style="color:var(--gold)">Gold ${goldOf(NET.me)}</span>`+(CAMP.coal?` · <span style="color:#ff7a5a" title="${coalTxt()}">⚔ Coalition</span>`:'');
+    {const A=advise(),h=$('kHint');h.textContent=A.t;h.hidden=!A.t;h.className='khint'+(A.warn?' warn':'');$('kFeed').innerHTML=(CAMP.feed||[]).slice(0,3).map(f=>`<span>${f}</span>`).join('');}{const o=myOffer(),k=$('kOffer');k.hidden=!o;if(o){$('kOfferT').textContent=offerText(o);if(OFSEEN.id!==o.id){OFSEEN.id=o.id;OFSEEN.t=performance.now();}{const sb=stcOfferBtns(o);$('ofYes').textContent=sb?sb[0]:o.k==='fate'?'Demand '+o.gold+' gold':'Pay '+o.gold+' gold';$('ofNo').textContent=sb?sb[1]:o.k==='fate'?'Execute':'Refuse';$('ofYes').disabled=!sb&&o.k!=='fate'&&goldOf(o.pay)<o.gold;}$('ofWait').hidden=OFWAIT.has(o.id);k.classList.toggle('open',!OFWAIT.has(o.id));}}$('pauseBtn').textContent=CAMP.paused?'Resume':'Pause';$('spdBtn').textContent='Speed '+CAMP.speed+'×';}
 }
 let hudAcc=0;const lastPor=['',''];
 function updateHud(dt){
@@ -5243,9 +5284,11 @@ function drawVrHudInner(){
   else if(state==='kingdom'&&CAMP.over){x.font='700 34px Silkscreen, monospace';x.fillStyle=CAMP.won?'#f0c055':'#ff5a3a';x.fillText(CAMP.won?'THE REALM IS YOURS':'ALDMERE FALLS',24,22);
     line(CAMP.won?'Every castle flies the banner of Aldmere.':'The Eternal War goes on without you.',80,'#f1e8d4','18px');line((CAMP.won?'Won':'Lost')+' in week '+CAMP.week,112,'#a99fb8','16px');line(CAMP.won?'A: begin Age '+ROMAN(AGE+1)+' · X: start over':'Right trigger: new campaign',170,'#f0c055','20px');}
   else if(state==='kingdom'||state==='transition'){x.fillText('WEEK '+CAMP.week+' · GOLD '+goldOf(NET.me)+(CAMP.paused?' · PAUSED':CAMP.ff?' · FAST':''),24,16);
-    const cnt=n=>CASTLES.filter(c=>c.o===n).length;line(`Aldmere ${cnt('aldmere')} · Ashen ${cnt('ashen')} · Dusk ${cnt('dusk')}`,56,'#a99fb8','16px');
-    const of=openOffer(),ofr=of&&GENS[of.g];
-    if(ofr){const fate=of.k==='fate',can=goldOf(of.pay)>=of.gold;
+    const cnt=n=>CASTLES.filter(c=>c.o===n).length;line(`Aldmere ${cnt('aldmere')} · Ashen ${cnt('ashen')} · Dusk ${cnt('dusk')}`+(CAMP.coal?' · COALITION':''),56,CAMP.coal?'#ff9a7a':'#a99fb8','16px');
+    const of=openOffer(),ofr=of&&GENS[of.g],sb=of&&stcOfferBtns(of);
+    if(sb){const ws=offerText(of).split(' ');let L=[''];for(const w of ws){if((L[L.length-1]+w).length>58)L.push('');L[L.length-1]+=w+' ';}
+      line(of.k==='sub'?NATIONS[of.pay].name.toUpperCase()+' OFFERS TO SUBMIT':'VICEROY GROWS DEFIANT',82,'#f0c055','18px');L.slice(0,3).forEach((t,i)=>line(t,106+i*20,'#f1e8d4','14px'));line('A: '+sb[0].toUpperCase()+' · X: '+sb[1].toUpperCase()+' · L TRIG: WAIT',166,'#f0c055','15px');}
+    else if(ofr){const fate=of.k==='fate',can=goldOf(of.pay)>=of.gold;
       line(fate?'PRISONER: '+ofr.d.short.toUpperCase()+' ('+NATIONS[of.pay].name+')':'RANSOM DEMAND FOR '+ofr.d.short.toUpperCase(),82,'#f0c055','18px');
       line(fate?ofr.d.short+' refuses to serve you.':NATIONS[of.get].name+' wants '+of.gold+' gold. You have '+Math.floor(goldOf(of.pay))+'.',106,'#f1e8d4','15px');
       line(fate?'Ransom: '+of.gold+' gold. They have '+Math.floor(goldOf(of.pay))+'.':'Refuse, or wait too long: executed.',127,fate&&!can?'#ffb09a':'#f1e8d4','15px');
@@ -6830,12 +6873,130 @@ function rsvBuy(nat,k,arg){const c=CASTLES[arg.c],me=nat===NET.me||NET.actor===n
   else if(k==='rsvRec'){n=rsvRecruit(nat,c,arg.t,arg.n||RSV.batch[0]);if(n)say(n+' '+TROOP[arg.t]+' recruited into the '+c.n+' reserve.');}
   if(n&&c){refreshCastle(c);updateCampPanel();}return n>0;}
 
+/* ================= STATECRAFT (Build 209): coalitions, surrender, viceroys, rebellion =================
+   Coalition: when one person's kingdom holds 45% of all castles, every computer kingdom still standing (at least two) makes common
+   cause against it: they stop fighting each other and favour its castles. It breaks when that kingdom falls back below 35%, or when
+   fewer than two members are left.
+   Surrender: a computer kingdom down to 2 castles or fewer, facing a person's kingdom with 3 times its castles and twice its strength,
+   offers to submit. Accepted: its castles, generals and treasury pass to that kingdom and its ruler goes into exile (he leaves the map
+   with what he carries and returns in a later Age). Refused or left unanswered: it fights on and may ask again after 8 weeks.
+   Viceroys: a general (not the ruler) can govern your castles within 2 roads of his own (not the capital, not where the ruler is, the
+   nearest viceroy wins a shared castle). He sets their weekly tasks, draws from reserves, reinforces within a budget, moves idle
+   generals to the frontier and, on the Attack stance, sends armies against neighbouring castles. Those battles are still yours to fight.
+   Rebellion: a viceroy whose loyalty falls below 25 is a warning first; if it is still below 25 three weeks later he rebels and his
+   castles go to the computer kingdom that borders them most. Generals there with loyalty 50 or more march home instead.
+   Every number lives in STC. */
+const STC={coal:{form:0.45,brk:0.35,bias:0.6},sub:{maxC:2,ratio:3,pow:2,again:8,wait:3},
+  vic:{radius:2,budget:0.3,keep:1,warn:25,grace:3,stay:50,dismiss:10,rewardBelow:55,send:3,odds:1.3}};
+const humNats=()=>NATS.filter(n=>isHum(n)&&natLives(n)),aiNats=()=>NATS.filter(n=>!isHum(n)&&natLives(n));
+const castlesOf=n=>CASTLES.filter(c=>c.o===n);
+const natPower=n=>GENS.reduce((s,r)=>s+(r.alive&&r.nat===n?power(r):0),0);
+/* ---------- coalition ---------- */
+const inCoal=(a,b)=>!!(CAMP.coal&&a!==b&&CAMP.coal.m.includes(a)&&CAMP.coal.m.includes(b));
+function coalWeek(){const C=CAMP.coal;
+  if(C){const sh=castlesOf(C.vs).length/CASTLES.length,mem=C.m.filter(natLives);C.m=mem;
+    if(sh<STC.coal.brk||mem.length<2||!natLives(C.vs)){CAMP.coal=null;const t=sh<STC.coal.brk?`With ${NATIONS[C.vs].name} cut back to ${Math.round(sh*100)}% of the realm, the coalition against it breaks apart.`:'The coalition breaks apart: too few of its members are left.';clog(t);if(C.vs===NET.me){showBanner('The coalition against you breaks apart!');sfx('fanfare');}}return;}
+  let lead=null,lc=0;for(const n of humNats()){const k=castlesOf(n).length;if(k>lc){lc=k;lead=n;}}const A=aiNats();
+  if(lead&&lc/CASTLES.length>=STC.coal.form&&A.length>=2){CAMP.coal={vs:lead,m:A,wk:CAMP.week};
+    clog(`Fearing ${NATIONS[lead].name}, which now holds ${Math.round(lc/CASTLES.length*100)}% of the realm, ${A.map(n=>NATIONS[n].name).join(' and ')} put aside their war and stand together against it.`);
+    if(lead===NET.me){showBanner(A.map(n=>NATIONS[n].name).join(' and ')+' unite against you!',true);sfx('horn');}}}
+const coalTxt=()=>{const C=CAMP&&CAMP.coal;return C?C.m.map(n=>NATIONS[n].name).join(' and ')+' stand together against '+(C.vs===NET.me?'you':NATIONS[C.vs].name):'';};
+/* ---------- surrender ---------- */
+function subWeek(){CAMP.subAt=CAMP.subAt||{};const O=CAMP.offers||(CAMP.offers=[]);
+  for(let i=O.length-1;i>=0;i--){const o=O[i];if(o.k!=='sub')continue;if(!natLives(o.pay)||!natLives(o.get)){O.splice(i,1);continue;}
+    if(CAMP.week>=o.until){O.splice(i,1);clog(`${NATIONS[o.pay].name}'s offer to submit lapses. It fights on.`);}}
+  for(const n of aiNats()){const cs=castlesOf(n);if(cs.length>STC.sub.maxC||(CAMP.subAt[n]&&CAMP.week<CAMP.subAt[n])||O.some(o=>o.k==='sub'&&o.pay===n))continue;
+    const np=natPower(n);let best=null;for(const h of humNats()){const hc=castlesOf(h).length;if(hc>=Math.max(1,cs.length)*STC.sub.ratio&&natPower(h)>=np*STC.sub.pow&&(!best||hc>best.hc))best={h,hc};}
+    if(!best)continue;const ru=GENS.findIndex(r=>r.alive&&r.nat===n&&isRuler(r));CAMP.subAt[n]=CAMP.week+STC.sub.again;
+    const o={id:offerSeq++,k:'sub',g:ru,pay:n,get:best.h,dec:best.h,gold:0,until:CAMP.week+STC.sub.wait};O.push(o);clog(offerText(o,true));
+    if(best.h===NET.me){showBanner(NATIONS[n].name+' offers to submit');sfx('fanfare');offerPrompt();}}}
+function acceptSurrender(o){const n=o.pay,h=o.get,ru=GENS[o.g];const cs=castlesOf(n);(CAMP.lastTaker=CAMP.lastTaker||{})[n]=h;
+  /* armies on the road come home to their new kingdom */
+  for(const a of CAMP.armies.filter(a=>a.nat===n)){const back=a.gens.slice();removeArmy(a);back.forEach(r=>r.loc=a.path[Math.min(a.seg,a.path.length-1)]);}
+  for(const c of cs){c.o=h;refreshCastle(c);}const went=[];
+  for(const r of GENS.slice()){if(!r.alive||r.nat!==n)continue;if(isRuler(r)){r.alive=false;r.exiled=true;r.loc=null;continue;}
+    r.alive=false;const nr=turnRec(r,h==='aldmere'?0:1,h);nr.loy=60;nr.rest=1;GENS.push(nr);joinWith(nr,{loc:typeof r.loc==='number'?r.loc:null},h);if(nr.alive)went.push(nr.d.short);}
+  /* prisoners it held go home */
+  for(const r of GENS)if(!r.alive&&r.prisonerOf===n&&natLives(r.nat)){const c=freeGeneral(r);if(c)clog(`${r.d.short} is released and returns to ${c.n}.`);}
+  relSweep();clog(`${NATIONS[n].name} submits to ${NATIONS[h].name}. ${ru?ru.d.short+' rides into exile. ':''}${cs.length} castle${cs.length>1?'s':''}${went.length?' and '+went.join(', '):''} now answer to ${NATIONS[h].name}.`);
+  if(h===NET.me){showBanner(NATIONS[n].name+' submits!');sfx('fanfare');}checkCampaignEnd();updateCampPanel();}
+/* ---------- viceroys ---------- */
+const vicOf=r=>r&&r.alive&&r.vic?r.vic:null;
+const vicList=n=>GENS.filter(r=>r.alive&&r.vic&&r.nat===n);
+function vicDist(n,from){const D=new Map([[from,0]]),q=[from];while(q.length){const v=q.shift(),d=D.get(v);if(d>=STC.vic.radius)continue;for(const w of CASTLES[v].adj){if(D.has(w)||CASTLES[w].o!==n)continue;D.set(w,d+1);q.push(w);}}return D;}
+/* castle id -> the viceroy who governs it (nearest home wins; capitals and the ruler's castle are never delegated) */
+function vicMap(n){const M=new Map(),best=new Map();const ruLoc=(GENS.find(r=>r.alive&&r.nat===n&&isRuler(r))||{}).loc;
+  for(const r of vicList(n)){const h=r.vic.home;if(!CASTLES[h]||CASTLES[h].o!==n)continue;for(const [c,d] of vicDist(n,h)){if(CASTLES[c].cap||c===ruLoc)continue;if(!best.has(c)||d<best.get(c)){best.set(c,d);M.set(c,r);}}}return M;}
+const vicRegion=r=>{const M=vicMap(r.nat),L=[];for(const [c,v] of M)if(v===r)L.push(CASTLES[c]);return L;};
+const vicTxt=r=>r.vic?(r.vic.stance==='attack'?'Viceroy · Attack':'Viceroy · Hold'):'';
+function vicAppoint(n,r,stance){if(!r||!r.alive||r.nat!==n||isRuler(r)||typeof r.loc!=='number'||CASTLES[r.loc].o!==n)return false;if(CASTLES[r.loc].cap)return'Not at the capital: the crown governs it';
+  const other=vicList(n).find(v=>v!==r&&v.vic.home===r.loc);if(other)return other.d.short+' already governs from here';r.vic={stance:stance==='attack'?'attack':'hold',home:r.loc};delete r.vicWarn;return true;}
+function vicDismiss(r,why){if(!r||!r.vic)return;r.vic=null;delete r.vicWarn;if(CAMP.offers)CAMP.offers=CAMP.offers.filter(o=>!(o.k==='reb'&&GENS[o.g]===r));if(why==='dismiss')r.loy=Math.max(0,(r.loy??70)-STC.vic.dismiss);}
+function vicThreat(c,n){if(CAMP.armies.some(a=>hostile(a.nat,n)&&a.path[a.path.length-1]===c.id))return true;
+  const mine=garrison(c).reduce((s,r)=>s+power(r),0);let foe=0;for(const i of c.adj){const k=CASTLES[i];if(hostile(k.o,n))foe+=garrison(k).reduce((s,r)=>s+power(r),0);}return foe>mine*0.8&&foe>0;}
+/* each computer tick: tasks, moving idle generals up, attacks on the Attack stance */
+function vicTick(n){const M=vicMap(n);if(!M.size)return;const busy=new Set(CAMP.armies.filter(a=>a.nat===n).map(a=>a.path[a.path.length-1]));
+  const byV=new Map();for(const [c,v] of M){if(!byV.has(v))byV.set(v,[]);byV.get(v).push(CASTLES[c]);}
+  for(const [v,R] of byV){
+    for(const c of R){const G=garrison(c).filter(r=>r.nat===n);if(!G.length)continue;const lo=Math.min(...G.map(r=>r.loy??70));
+      const t=lo<STC.vic.rewardBelow?'reward':vicThreat(c,n)&&(c.fort||0)<3?'fortify':'rest';if(c.task!==t)c.task=t;}
+    const front=R.filter(c=>c.adj.some(i=>CASTLES[i].o!==n)),inner=R.filter(c=>!front.includes(c));
+    /* idle generals in quiet castles move up to the weakest front castle */
+    if(front.length){const weak=front.slice().sort((a,b)=>garrison(a).reduce((s,r)=>s+power(r),0)-garrison(b).reduce((s,r)=>s+power(r),0))[0];
+      for(const c of inner){const g=garrison(c).filter(r=>r.nat===n&&ready(r)&&!isRuler(r)&&r!==v&&!CAMP.picked.has(r));if(g.length>STC.vic.keep){const a=dispatch(n,[g[0]],c.id,weak.id);if(a){a.vic=v.d.key;refreshCastle(c);clog(`${v.d.short} (viceroy) sends ${g[0].d.short} up to ${weak.n}.`);}break;}}}
+    if(v.vic.stance!=='attack'||Math.random()>DIFF.aiP+0.2)continue;
+    for(const c of front){const G=garrison(c).filter(r=>r.nat===n&&ready(r)&&!isRuler(r)&&r!==v&&!CAMP.picked.has(r)).sort((a,b)=>power(b)-power(a));if(G.length<=STC.vic.keep)continue;
+      const send=G.slice(0,Math.min(STC.vic.send,G.length-STC.vic.keep)),my=send.reduce((s,r)=>s+power(r),0);let best=null,bs=-1;
+      for(const i of c.adj){const t=CASTLES[i];if(t.o===n||busy.has(t.id))continue;if(t.o!=='none'&&!hostile(n,t.o))continue;if(!NET.on&&t.o==='dusk'&&n==='aldmere'&&CAMP.week<=DIFF.peace)continue;
+        const g=garrison(t).reduce((s,r)=>s+power(r),0);if(g>0&&my<g*STC.vic.odds)continue;const sc=(g?my/g:3)+(t.cap?0.6:0)+Math.random()*0.3;if(sc>bs){bs=sc;best=t;}}
+      if(best){const a=dispatch(n,send,c.id,best.id);if(a){a.vic=v.d.key;busy.add(best.id);refreshCastle(c);clog(`${v.d.short} (viceroy) sends ${send.map(r=>r.d.short).join(', ')} against ${best.n}.`);if(n===NET.me){showBanner(v.d.short+' marches on '+best.n);warDrums(0,1,120);}}break;}}}}
+/* each week: draw from reserves and reinforce within the budget; loyalty warnings and rebellion */
+function vicWeek(n){const M=vicMap(n);let budget=Math.floor(goldOf(n)*STC.vic.budget);
+  for(const [cid] of M){const c=CASTLES[cid];for(const r of garrison(c).filter(r=>r.nat===n&&r.troops<r.troopsMax)){rsvOut(n,c,r);}
+    for(const r of garrison(c).filter(r=>r.nat===n&&needsRefill(r)).sort((a,b)=>a.troops/a.troopsMax-b.troops/b.troopsMax)){const k=refillCost(r);if(k>budget)break;if(buy(n,'refill',{c:c.id,g:GENS.indexOf(r)}))budget-=k;}}
+  for(const v of vicList(n)){const L=v.loy??70;
+    if(L<STC.vic.warn){if(v.vicWarn==null){v.vicWarn=CAMP.week;const o={id:offerSeq++,k:'reb',g:GENS.indexOf(v),pay:n,get:n,dec:n,gold:0,until:CAMP.week+STC.vic.grace};(CAMP.offers=CAMP.offers||[]).push(o);clog(offerText(o,true));if(n===NET.me){showBanner(v.d.short+' grows defiant!',true);sfx('lock');offerPrompt();}}
+      else if(CAMP.week-v.vicWarn>=STC.vic.grace)vicRebel(v);}
+    else if(v.vicWarn!=null){delete v.vicWarn;if(CAMP.offers)CAMP.offers=CAMP.offers.filter(o=>!(o.k==='reb'&&GENS[o.g]===v));clog(`${v.d.short}'s anger cools (loyalty ${Math.round(L)}).`);}}}
+function vicRebel(v){const n=v.nat,R=vicRegion(v),home=CASTLES[v.vic.home];if(home&&home.o===n&&!R.includes(home)&&!home.cap)R.push(home);
+  const score=new Map();for(const c of R)for(const i of c.adj){const o=CASTLES[i].o;if(o!==n&&!isHum(o)&&natLives(o))score.set(o,(score.get(o)||0)+1);}
+  let to=[...score.entries()].sort((a,b)=>b[1]-a[1])[0];to=to?to[0]:aiNats()[0];if(CAMP.offers)CAMP.offers=CAMP.offers.filter(o=>!(o.k==='reb'&&GENS[o.g]===v));
+  if(!to){vicDismiss(v);clog(`${v.d.short} has no one to turn to, and gives up the viceroyalty in anger.`);return;}
+  const turned=[],stayed=[];
+  for(const c of R){const G=garrison(c).filter(r=>r.nat===n);c.o=to;(CAMP.lastTaker=CAMP.lastTaker||{})[n]=to;
+    const goHome=[];for(const r of G){if(r===v||(r.loy??70)<STC.vic.stay){r.alive=false;const nr=turnRec(r,to==='aldmere'?0:1,to);nr.loy=60;nr.vic=null;delete nr.vicWarn;GENS.push(nr);nr.loc=c.id;turned.push(nr.d.short);}else{goHome.push(r);stayed.push(r.d.short);}}
+    if(goHome.length){const h=nearestOwned(n,c.id),p=h===null?null:bfs(c.id,h);if(p&&p.length>1){const a=makeArmy(n,goHome,p);a.retreat=true;}else goHome.forEach(r=>{r.loc=h;});}refreshCastle(c);}
+  if(v.alive){/* away from his castles: he goes over alone */v.alive=false;const nr=turnRec(v,to==='aldmere'?0:1,to);nr.loy=60;nr.vic=null;GENS.push(nr);joinWith(nr,{loc:R[0]?R[0].id:null},to);turned.push(nr.d.short);}
+  relSweep();clog(`${v.d.short} rebels and takes ${R.map(c=>c.n).join(', ')} over to ${NATIONS[to].name}${turned.length>1?', with '+turned.filter(x=>x!==v.d.short).join(', '):''}.${stayed.length?' '+stayed.join(', ')+' stay loyal and march home.':''}`);
+  if(n===NET.me){showBanner(v.d.short+' rebels!',true);sfx('defeat');}checkCampaignEnd();updateCampPanel();}
+/* ---------- the offers this adds ---------- */
+function stcOfferText(o){const r=GENS[o.g];if(o.k==='sub')return`${NATIONS[o.pay].name} offers to submit. Accept: its castles, generals and treasury join you and ${r?r.d.short:'its ruler'} goes into exile. Refuse and it fights on (answer within ${Math.max(0,o.until-CAMP.week)} week${o.until-CAMP.week===1?'':'s'}).`;
+  if(o.k==='reb')return`${r?r.d.short:'Your viceroy'} grows defiant (loyalty ${r?Math.round(r.loy??0):0}). Lift his loyalty to ${STC.vic.warn} within ${Math.max(0,(r&&r.vicWarn!=null?r.vicWarn+STC.vic.grace:o.until)-CAMP.week)} week(s) or he rebels with his castles. Hold a Reward week where he is, or dismiss him.`;return'';}
+const stcOfferBtns=o=>o.k==='sub'?['Accept','Refuse']:o.k==='reb'?['Reward week','Dismiss him']:null;
+function stcOfferAnswer(o,yes,i){const O=CAMP.offers;O.splice(i,1);const r=GENS[o.g];
+  if(o.k==='sub'){if(yes&&natLives(o.pay)&&natLives(o.get))acceptSurrender(o);else clog(`${NATIONS[o.get].name} refuses ${NATIONS[o.pay].name}'s surrender. The war goes on.`);}
+  else if(o.k==='reb'&&r&&r.alive){if(yes){const c=CASTLES[typeof r.loc==='number'?r.loc:r.vic&&r.vic.home];if(c&&c.o===r.nat){c.task='reward';clog(`A Reward week is held at ${c.n} for ${r.d.short}.`);}}else{vicDismiss(r,'dismiss');clog(`${r.d.short} is dismissed as viceroy (loyalty ${Math.round(r.loy)}).`);}}
+  updateCampPanel();updateModeUI();return true;}
+/* ---------- the castle market lists the viceroy actions (desktop, phone and VR read the same list) ---------- */
+function vicShop(out,c,pk){const me=NET.me,M=vicMap(me),gov=M.get(c.id),add=(k,label,desc,arg,ok=true)=>out.push({k,label,desc,cost:0,arg,ok});
+  if(gov)add('vicD','Dismiss '+gov.d.short+' as viceroy','Governs '+vicRegion(gov).map(k=>k.n).join(', ')+' ('+gov.vic.stance+'). Dismissing costs '+STC.vic.dismiss+' loyalty.',{g:GENS.indexOf(gov)});
+  if(gov)add('vicS',gov.d.short+': switch to '+(gov.vic.stance==='attack'?'Hold':'Attack'),gov.vic.stance==='attack'?'Defend and manage only; no new attacks.':'Also send armies against neighbouring castles (you fight the battles).',{g:GENS.indexOf(gov)});
+  if(c.cap)return;for(const r of pk.filter(r=>!isRuler(r)&&!r.vic).slice(0,1)){add('vicH','Make '+r.d.short+' viceroy (Hold)','Governs your castles within '+STC.vic.radius+' roads: tasks, reserves, reinforcement (up to '+Math.round(STC.vic.budget*100)+'% of your gold a week), moving generals up.',{g:GENS.indexOf(r),s:'hold'});
+    add('vicA','Make '+r.d.short+' viceroy (Attack)','As Hold, and he also sends armies against neighbouring castles. You fight those battles.',{g:GENS.indexOf(r),s:'attack'});}}
+function vicBuy(nat,k,arg){const r=GENS[arg.g];if(!r||r.nat!==nat)return false;const say=t=>{if(nat===NET.me||NET.actor===nat)clog(t);};
+  if(k==='vicH'||k==='vicA'){const ok=vicAppoint(nat,r,arg.s);if(ok!==true){if(nat===NET.me)showBanner(ok||'He cannot govern from here');return false;}say(`${r.d.short} is made viceroy (${r.vic.stance}) of ${vicRegion(r).map(c=>c.n).join(', ')||CASTLES[r.loc].n}.`);}
+  else if(k==='vicS'){if(!r.vic)return false;r.vic.stance=r.vic.stance==='attack'?'hold':'attack';say(`${r.d.short} now ${r.vic.stance==='attack'?'may attack neighbouring castles':'holds his castles'}.`);}
+  else if(k==='vicD'){if(!r.vic)return false;vicDismiss(r,'dismiss');say(`${r.d.short} is dismissed as viceroy (loyalty ${Math.round(r.loy)}).`);}
+  refreshCastle(CASTLES[typeof r.loc==='number'?r.loc:0]);updateCampPanel();return true;}
+function stcWeek(){if(!CAMP.on||CAMP.over)return;try{coalWeek();subWeek();for(const n of humNats())vicWeek(n);}catch(e){DE4LOG.err(e,'statecraft');}}
+hostile=(f=>(a,b)=>f(a,b)&&!inCoal(a,b))(hostile);
 function shopItems(){const S=CAMP.sel,out=[];if(!S||state!=='kingdom'||CAMP.over)return out;const g=goldOf(NET.me);
   const add=(k,label,desc,cost,arg,ok=true)=>out.push({k,label,desc,cost,arg,ok:ok&&g>=cost});
   if(S.army&&S.army.nat===NET.me&&!S.army.retreat){const a=S.army,G=a.gear||{};for(const k of['ram','lad','cat'])add(k,GEARN[k]+(G[k]?' (bought)':''),GEARD[k],PRICE[k],{a:a.id},!G[k]);}
   else if(S.castle&&S.castle.o===NET.me){const c=S.castle,Gn=garrison(c),pk=[...CAMP.picked].filter(r=>Gn.includes(r));
     add('oil','Boiling oil ('+(c.oil||0)+'/2)','three pours on attackers at your gate',PRICE.oil,{c:c.id},(c.oil||0)<2);
     rsvShop(out,pk);/* free reserve actions come before paid reinforcement */
+    vicShop(out,c,pk);
     const m=pk.find(r=>r.troops<mercCap(r))||Gn.filter(r=>r.troops<mercCap(r)).sort((a,b)=>b.lvl-a.lvl)[0];
     if(m)add('merc','Sellswords for '+m.d.short,'+'+(Math.min(mercCap(m),m.troops+Math.round(m.troopsMax*0.25))-m.troops)+' troops, above the usual limit',PRICE.merc,{c:c.id,g:GENS.indexOf(m)});
     const rf=pk.find(needsRefill)||Gn.filter(needsRefill).sort((a,b)=>a.troops/a.troopsMax-b.troops/b.troopsMax)[0];
@@ -6846,6 +7007,7 @@ function buy(nat,k,arg){arg=arg||{};const g=goldOf(nat),me=nat===NET.me||NET.act
   const pay=c=>{if(g<c){say('Not enough gold: that costs '+c+'.');return false;}addGold(nat,-c);return true;};
   if(k==='ram'||k==='lad'||k==='cat'){const a=CAMP.armies.find(x=>x.id===arg.a);if(!a||a.nat!==nat||a.retreat)return false;a.gear=a.gear||{};if(a.gear[k]||!pay(PRICE[k]))return false;a.gear[k]=1;say(GEARN[k]+' bought: '+GEARD[k]+'. Used up in the next siege.');return true;}
   if(k==='rsvOut'||k==='rsvIn'||k==='rsvRec')return rsvBuy(nat,k,arg);
+  if(k==='vicH'||k==='vicA'||k==='vicS'||k==='vicD')return vicBuy(nat,k,arg);
   const c=CASTLES[arg.c];if(!c||c.o!==nat)return false;
   if(k==='oil'){if((c.oil||0)>=2||!pay(PRICE.oil))return false;c.oil=(c.oil||0)+1;say('Boiling oil is hauled up over the gate of '+c.n+'.');return true;}
   if(k==='merc'||k==='refill'){const r=GENS[arg.g];if(!r||!r.alive||r.nat!==nat||r.loc!==c.id)return false;
@@ -6898,13 +7060,14 @@ function actWait(){const o=openOffer();if(!o)return;OFWAIT.set(o.id,{wk:CAMP.wee
 function offerRecheck(){let re=false;for(const o of myOffers()){const w=OFWAIT.get(o.id);if(!w)continue;
   if(o.k==='pay'&&!w.gold&&goldOf(o.pay)>=o.gold){w.gold=true;OFWAIT.delete(o.id);re=true;showBanner('You can now afford the ransom for '+(GENS[o.g]?GENS[o.g].d.short:'your general'));}
   else if(o.k==='pay'&&!w.last&&o.until-CAMP.week<=1){w.last=true;OFWAIT.delete(o.id);re=true;showBanner('Last week to pay the ransom!',true);}
-  else if(o.k==='fate'&&CAMP.week-w.wk>=2){OFWAIT.delete(o.id);re=true;}}
+  else if(o.k==='fate'&&CAMP.week-w.wk>=2){OFWAIT.delete(o.id);re=true;}
+  else if((o.k==='sub'||o.k==='reb')&&CAMP.week-w.wk>=1){OFWAIT.delete(o.id);re=true;}}
   for(const id of [...OFWAIT.keys()])if(!myOffers().some(o=>o.id===id))OFWAIT.delete(id);if(re){sfx('fanfare');offerPrompt();}}
-function offerText(o,plain){const r=GENS[o.g];if(!r)return'';return o.k==='fate'?`${r.d.short} of ${NATIONS[o.pay].name} refuses to serve you. Demand ${o.gold} gold for the prisoner, or execute?`+(plain?'':` (${NATIONS[o.pay].name} has ${Math.floor(goldOf(o.pay))} gold.)`):`${NATIONS[o.get].name} demands ${o.gold} gold for ${r.d.short}. Refuse and ${r.d.short} is executed`+(!plain&&goldOf(o.pay)<o.gold?` (you have ${goldOf(o.pay)}).`:'.');}
+function offerText(o,plain){if(o.k==='sub'||o.k==='reb')return stcOfferText(o);const r=GENS[o.g];if(!r)return'';return o.k==='fate'?`${r.d.short} of ${NATIONS[o.pay].name} refuses to serve you. Demand ${o.gold} gold for the prisoner, or execute?`+(plain?'':` (${NATIONS[o.pay].name} has ${Math.floor(goldOf(o.pay))} gold.)`):`${NATIONS[o.get].name} demands ${o.gold} gold for ${r.d.short}. Refuse and ${r.d.short} is executed`+(!plain&&goldOf(o.pay)<o.gold?` (you have ${goldOf(o.pay)}).`:'.');}
 function freeGeneral(r){const c=CASTLES.find(c=>c.o===r.nat&&c.cap)||CASTLES.find(c=>c.o===r.nat);if(!c)return false;r.alive=true;delete r.prisonerOf;delete r.scattered;delete r.capWk;r.loc=c.id;r.hp=Math.max(8,Math.round(r.d.hp*0.5));r.troops=Math.round((r.troopsMax||100)*0.25);r.rest=2;refreshCastle(c);return c;}
 function executeGeneral(r,by){r.alive=false;r.executed=true;r.execBy=by;setTimeout(relSweep,0);delete r.prisonerOf;clog(`${r.d.short} of ${NATIONS[r.nat].name} is executed by ${NATIONS[by].name}.`);if(r.nat===NET.me){showBanner(r.d.short+' has been executed',true);sfx('defeat');}else if(by===NET.me)sfx('boom');}
 function payRansom(o,r){addGold(o.pay,-o.gold);addGold(o.get,o.gold);const c=freeGeneral(r);clog(`${NATIONS[o.pay].name} pays ${o.gold} gold and ${r.d.short} returns to ${c?c.n:'his people'}.`);if(o.pay===NET.me||o.get===NET.me){sfx('lvlup');showBanner(o.get===NET.me?`Ransom paid: +${o.gold} gold`:`${r.d.short} is free!`);}}
-function offerAnswer(nat,id,yes){const O=CAMP.offers||[],i=O.findIndex(o=>o.id===id);if(i<0)return false;const o=O[i],r=GENS[o.g];if(o.dec!==nat)return false;
+function offerAnswer(nat,id,yes){const O=CAMP.offers||[],i=O.findIndex(o=>o.id===id);if(i<0)return false;const o=O[i],r=GENS[o.g];if(o.dec!==nat)return false;if(o.k==='sub'||o.k==='reb')return stcOfferAnswer(o,yes,i);
   if(!r||r.alive||r.prisonerOf!==o.get){O.splice(i,1);updateModeUI();return false;}
   if(o.k==='fate'){O.splice(i,1);
     if(!yes)executeGeneral(r,o.get);
@@ -6917,7 +7080,7 @@ function offerAnswer(nat,id,yes){const O=CAMP.offers||[],i=O.findIndex(o=>o.id==
   updateCampPanel();updateModeUI();return true;}
 function actOffer(yes){const o=myOffer();if(!o)return;OFWAIT.delete(o.id);if(OFSEEN.id!==o.id||performance.now()-OFSEEN.t<1200)return;if(GUEST()){netAct('offer',{id:o.id,y:yes?1:0});sfx('lock');return;}offerAnswer(NET.me,o.id,yes);offerDone();}
 function ransomWeek(){const O=CAMP.offers||(CAMP.offers=[]);
-  for(let i=O.length-1;i>=0;i--){const o=O[i],r=GENS[o.g];if(!r||r.alive||r.prisonerOf!==o.get||!natLives(o.get)){O.splice(i,1);continue;}
+  for(let i=O.length-1;i>=0;i--){const o=O[i],r=GENS[o.g];if(o.k==='sub'||o.k==='reb')continue;if(!r||r.alive||r.prisonerOf!==o.get||!natLives(o.get)){O.splice(i,1);continue;}
     if(o.k==='pay'&&(CAMP.week>=o.until||!natLives(o.pay))){O.splice(i,1);clog(`The ransom for ${r.d.short} goes unpaid.`);executeGeneral(r,o.get);}}
   GENS.forEach((r,g)=>{if(r.alive||!r.prisonerOf||r.prisonerOf===r.nat||r.d.key===NATIONS[r.nat].ruler)return;const own=r.nat,cap=r.prisonerOf;if(!natLives(cap)||O.some(o=>o.g===g))return;const price=ransomPrice(r);
     if(isHum(cap)){O.push({id:offerSeq++,k:'fate',g,pay:own,get:cap,gold:price,dec:cap,until:9999});if(cap===NET.me){showBanner('A prisoner awaits your judgement');sfx('lock');offerPrompt();}return;}
@@ -7213,20 +7376,20 @@ function persuadeS(s,r){if(s===0){persuade(r);return;}if(phase!=='select'||r.tri
   else{showBanner(r.d.short+' refuses',false);sfx('defeat');}renderSelect();hudAcc=1;}
 /* ---------- host → guests: the war table ---------- */
 const r3=v=>Math.round(v*1000)/1000,r2=v=>Math.round(v*100)/100;
-function serRec(r){return[r.d.key,r.nat,r.lvl,r2(r.xp||0),r2(r.hp),r.troops,r.troopsMax,r.loc===null||r.loc===undefined?null:r.loc,r.alive?1:0,r.rest||0,r.loy===undefined?null:r2(r.loy),(relAct(r)||'')+'|'+(relPas(r)||''),r2(r.d.hp),r2(r.d.atk),r2(r.d.def),r.absent?1:0,r.mp==null?-1:r2(r.mp),r.relAsc&&Object.keys(r.relAsc.lv||{}).length?r.relAsc.lv:0];}
+function serRec(r){return[r.d.key,r.nat,r.lvl,r2(r.xp||0),r2(r.hp),r.troops,r.troopsMax,r.loc===null||r.loc===undefined?null:r.loc,r.alive?1:0,r.rest||0,r.loy===undefined?null:r2(r.loy),(relAct(r)||'')+'|'+(relPas(r)||''),r2(r.d.hp),r2(r.d.atk),r2(r.d.def),r.absent?1:0,r.mp==null?-1:r2(r.mp),r.relAsc&&Object.keys(r.relAsc.lv||{}).length?r.relAsc.lv:0,r.vic?[r.vic.stance,r.vic.home,r.vicWarn==null?-1:r.vicWarn]:0];}
 const GDEF={};function gdef(k){if(!GDEF[k]){const d=GENDEFS.find(x=>x.key===k);GDEF[k]=d;}return GDEF[k];}
 function deserRec(r,a){const D=gdef(a[0]);if(!r||r.d.key!==a[0]){r=mkRec(D);r.d=Object.assign({},D);}
-  r.nat=a[1];r.lvl=a[2];r.xp=a[3];r.hp=a[4];r.troops=a[5];r.troopsMax=a[6];r.loc=a[7];r.alive=!!a[8];r.rest=a[9];r.loy=a[10]===null?undefined:a[10];{const q=(a[11]||'|').split('|');r.rel={a:q[0]||null,p:q[1]||null};}r.d.hp=a[12];r.d.atk=a[13];r.d.def=a[14];r.absent=!!a[15];r.mp=a[16]==null||a[16]<0?undefined:a[16];
+  r.nat=a[1];r.lvl=a[2];r.xp=a[3];r.hp=a[4];r.troops=a[5];r.troopsMax=a[6];r.loc=a[7];r.alive=!!a[8];r.rest=a[9];r.loy=a[10]===null?undefined:a[10];{const q=(a[11]||'|').split('|');r.rel={a:q[0]||null,p:q[1]||null};}r.d.hp=a[12];r.d.atk=a[13];r.d.def=a[14];r.absent=!!a[15];r.mp=a[16]==null||a[16]<0?undefined:a[16];r.vic=a[18]?{stance:a[18][0],home:a[18][1]}:null;if(a[18]&&a[18][2]>=0)r.vicWarn=a[18][2];else delete r.vicWarn;
   /* Ascension: the host's stats already include it, so record it as applied */if(a[17]){r.relAsc={lv:Object.assign({},a[17]),pr:{}};r.ascAp={hp:ascLv(r,'hp')*ASC.hp,atk:ascLv(r,'atk')*ASC.atk,def:ascLv(r,'def')*ASC.def};}else if(r.relAsc){r.relAsc=undefined;r.ascAp=undefined;}return r;}
 let netLastG='';
 function netCampSend(full){if(!HOSTMP()||!NTX.conns.size)return;const G=JSON.stringify(GENS.map(serRec)),sendG=full||G!==netLastG;netLastG=G;
   netBcast({t:'camp',w:CAMP.week,ct:r2(CAMP.t),ov:CAMP.over?1:0,win:CAMP.winner||null,pa:CAMP.paused?1:0,sp:CAMP.speed,va:CAMP.rv||{},ms:CAMP.mstock||null,dead:[...(NET.dead||[])],
-    go:(ensureGold(),CAMP.gold),me:CAMP.merch||null,ru:[NATIONS.aldmere.ruler,NATIONS.ashen.ruler,NATIONS.dusk.ruler],fx:(CAMP.fx||[]).map(f=>[f.x,f.z,f.txt,f.col,Math.round(f.ms-(performance.now()-f.at))]),of:CAMP.offers||[],C:CASTLES.map(c=>[c.o,c.fort||0,c.task||'rest',c.oil||0,c.rsv||{},c.rsvUp||0]),G:sendG?JSON.parse(G):null,
+    go:(ensureGold(),CAMP.gold),me:CAMP.merch||null,ru:[NATIONS.aldmere.ruler,NATIONS.ashen.ruler,NATIONS.dusk.ruler],fx:(CAMP.fx||[]).map(f=>[f.x,f.z,f.txt,f.col,Math.round(f.ms-(performance.now()-f.at))]),of:CAMP.offers||[],co:CAMP.coal||null,C:CASTLES.map(c=>[c.o,c.fort||0,c.task||'rest',c.oil||0,c.rsv||{},c.rsvUp||0]),G:sendG?JSON.parse(G):null,
     A:CAMP.armies.map(a=>[a.id,a.nat,a.gens.map(r=>GENS.indexOf(r)),a.path,a.seg,r3(a.t),a.from,a.halt?1:0,a.retreat?1:0,a.dir||0,a.gear||null,a.bsg!=null?a.bsg:-1])});}
 function netClog(t){if(!HOSTMP()||!NTX.conns.size)return;if(NET.actor){const c=netPeerOf(NET.actor);if(c)netSendTo(c,{t:'clog',s:t});return;}netBcast({t:'clog',s:t});}
 function netApplyCamp(m){
-  if(m.go)CAMP.gold=m.go;if(m.ru){NATIONS.aldmere.ruler=m.ru[0];NATIONS.ashen.ruler=m.ru[1];NATIONS.dusk.ruler=m.ru[2];}if(m.fx){const pn=performance.now(),old=CAMP.fx||[];CAMP.fx=m.fx.map(f=>{const o=old.find(q=>q.x===f[0]&&q.z===f[1]&&q.txt===f[2]);return o||{x:f[0],z:f[1],txt:f[2],col:f[3],ms:6000,at:pn-(6000-f[4])};});}{const had=myOffer();CAMP.offers=m.of||[];offerRecheck();const now=openOffer();if(now&&(!had||had.id!==now.id)){showBanner(now.k==='fate'?'A prisoner awaits your judgement':'A ransom demand has arrived');sfx('fanfare');}}{const o=CAMP.merch;CAMP.merch=m.me||null;if(CAMP.merch&&o&&o.px!==undefined){CAMP.merch.px=o.px;CAMP.merch.pz=o.pz;}merchMark();}
-  CAMP.week=m.w;CAMP.t=m.ct;CAMP.paused=!!m.pa;CAMP.speed=m.sp||1;CAMP.rv=m.va&&!Array.isArray(m.va)?m.va:{};if(m.ms)CAMP.mstock=m.ms;if(typeof relChanged==='function')relChanged();NET.dead=new Set(m.dead||[]);
+  if(m.go)CAMP.gold=m.go;if(m.ru){NATIONS.aldmere.ruler=m.ru[0];NATIONS.ashen.ruler=m.ru[1];NATIONS.dusk.ruler=m.ru[2];}if(m.fx){const pn=performance.now(),old=CAMP.fx||[];CAMP.fx=m.fx.map(f=>{const o=old.find(q=>q.x===f[0]&&q.z===f[1]&&q.txt===f[2]);return o||{x:f[0],z:f[1],txt:f[2],col:f[3],ms:6000,at:pn-(6000-f[4])};});}{const had=myOffer();CAMP.offers=m.of||[];offerRecheck();const now=openOffer();if(now&&(!had||had.id!==now.id)){showBanner(now.k==='sub'?NATIONS[now.pay].name+' offers to submit':now.k==='reb'?'Your viceroy grows defiant':now.k==='fate'?'A prisoner awaits your judgement':'A ransom demand has arrived');sfx('fanfare');}}{const o=CAMP.merch;CAMP.merch=m.me||null;if(CAMP.merch&&o&&o.px!==undefined){CAMP.merch.px=o.px;CAMP.merch.pz=o.pz;}merchMark();}
+  CAMP.coal=m.co||null;CAMP.week=m.w;CAMP.t=m.ct;CAMP.paused=!!m.pa;CAMP.speed=m.sp||1;CAMP.rv=m.va&&!Array.isArray(m.va)?m.va:{};if(m.ms)CAMP.mstock=m.ms;if(typeof relChanged==='function')relChanged();NET.dead=new Set(m.dead||[]);
   if(m.G){const n=m.G.length;for(let i=0;i<n;i++)GENS[i]=deserRec(GENS[i],m.G[i]);GENS.length=n;}
   const gc=new Map();for(const r of GENS)if(r.alive&&typeof r.loc==='number')gc.set(r.loc,(gc.get(r.loc)||0)+1);
   m.C.forEach((a,i)=>{const c=CASTLES[i],g=gc.get(i)||0;const ch=c.o!==a[0]||c._g!==g;c.o=a[0];c.fort=a[1];c.task=a[2];c.oil=a[3]||0;c.rsv=Object.assign({},a[4]||{});c.rsvUp=a[5]||0;c._g=g;if(ch)refreshCastle(c);});
