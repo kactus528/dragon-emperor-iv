@@ -145,6 +145,25 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Statecraft (Build 209):** three anti-snowball systems for the campaign. Every number is in `STC`.
+  - **Coalition:** when one player kingdom holds 45% of all castles, the AI kingdoms still standing ally against it.
+    - Partners stop attacking each other and favour targets owned by the leader.
+    - It breaks when the leader drops below 35% or fewer than two members are left.
+    - The kingdom panel shows "Coalition" on desktop and phone, and VR shows it on the stats line.
+  - **Surrender:** a kingdom down to 2 castles may offer to submit. The offer comes when you hold at least 3× its castles and 2× its strength.
+    - If you accept, its castles and generals join you, and the generals start at loyalty 60.
+    - Its ruler goes into exile and leaves the map. Prisoners it held go home, and its relic vault passes to you.
+    - Refused or ignored offers lapse after 3 weeks. A kingdom won't ask again for 8 weeks.
+  - **Viceroys:** you can appoint a general at any castle other than your capital to govern his region (castles within 2 steps). The market has the controls.
+    - **Hold:** he sets weekly tasks, moves idle generals to the threatened front and refills reserves from up to 30% of your gold.
+    - **Attack:** he does the same, and also marches out on weaker neighbours at odds of 1.3 or better, keeping at least one general home. You fight the battles yourself.
+    - Viceroys never defect at random. If a viceroy's loyalty falls below 25, you get a warning with two choices: a Reward week or dismissal.
+    - If nothing is done for 3 weeks, he rebels with his region. Generals below 50 loyalty go with him, and loyal ones march home.
+  - **Multiplayer:** viceroy state, the coalition and the new offers sync to guests. Guests answer offers the same way as ransom offers.
+  - **Tests:**
+    - 12 new automatic checks; 110 pass.
+    - Two long campaign runs, 80 weeks with Attack viceroys and a run where the coalition forms, finished with no errors.
+    - The full regression and multiplayer suites pass.
 - **Relic looks (Build 208):** special soldiers now look different. The relic system is complete; Viper's Crown waits for summoning spells.
   - **Undead** (Necromancer's Bell, Reaper's Scythe, Pandora's Box): desaturated green, with a faint dotted green aura around the outline.
   - **Spectral troops** (Gravedigger's Lantern, Deathless Legion): translucent blue-white.
