@@ -57,7 +57,7 @@ button.on{border-color:var(--gold);color:var(--gold);background:#2a2140}
 #kbar{max-width:560px;margin:0 auto;padding:10px 14px;text-align:center;display:grid;gap:3px}
 #kbar .place{font-family:var(--f-display);font-weight:900;font-size:clamp(18px,4.4vw,26px);color:var(--gold);text-wrap:balance}
 #kbar .line{color:var(--dim);font-size:11px;letter-spacing:.05em;text-wrap:balance}
-#kbar .koffer{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 8px;border:1px solid var(--gold);background:#1d1710;font-size:12px;font-weight:700;color:var(--gold)}.koffer[hidden]{display:none}.koffer.open{box-shadow:0 0 0 2px var(--gold),0 0 22px rgba(240,192,85,.45)}.koffer span{flex:1 1 200px}.koffer button{padding:5px 10px;font-size:11px}
+#kbar .koffer{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 8px;border:1px solid var(--gold);background:#1d1710;font-size:12px;font-weight:700;color:var(--gold)}.koffer[hidden]{display:none}.koffer img{width:34px;height:46px;image-rendering:pixelated;border:1px solid var(--gold);flex:none}.koffer.open{box-shadow:0 0 0 2px var(--gold),0 0 22px rgba(240,192,85,.45)}.koffer span{flex:1 1 200px}.koffer button{padding:5px 10px;font-size:11px}
 .khint{font-size:12px;font-weight:700;color:var(--gold);line-height:1.45;text-wrap:balance;padding:6px 8px;border:1px solid #4a3d63;background:#16121f}
 #kbar .khint.warn{color:#ffb09a;border-color:var(--ember);background:#2a1214}
 #kbar .kfeed{display:grid;gap:2px;font-family:var(--f-term);font-size:15px;line-height:1.15;color:#a99fb8;text-align:left}
@@ -469,7 +469,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
     <div class="place" id="kPlace">The Kingdom of Aldmere</div>
     <div class="line" id="kStats"></div>
     <div class="khint" id="kHint"></div>
-    <div class="koffer" id="kOffer" hidden><span id="kOfferT"></span><button id="ofYes" class="go">Accept</button><button id="ofNo">Decline</button><button id="ofWait">Wait</button></div>
+    <div class="koffer" id="kOffer" hidden><img id="kOfferP" alt="" hidden><span id="kOfferT"></span><button id="ofYes" class="go">Accept</button><button id="ofNo">Decline</button><button id="ofWait">Wait</button></div>
     <div class="kfeed" id="kFeed"></div>
   </div>
 </div>
@@ -740,7 +740,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 211';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 212';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -1562,7 +1562,7 @@ function etaOf(a){if(a.halt)return 1e9;let d=0;for(let k=a.seg;k<a.path.length-1
 function weeksToReady(r){const tm=r.troopsMax||NPS,a=Math.max(0,Math.ceil((tm*0.5-r.troops)/(tm*0.4))),b=Math.max(0,Math.ceil((r.d.hp*0.5-r.hp)/(r.d.hp*0.3)));return Math.max(1,a,b);}
 const names=L=>L.length<=2?L.join(' and '):L.slice(0,-1).join(', ')+' and '+L[L.length-1];
 function advise(){
-  if(CAMP.over)return{t:''};{const o=openOffer();if(o)return{t:offerText(o)+(xrActive?(stcOfferBtns(o)?' A: '+stcOfferBtns(o)[0].toLowerCase()+' · X: '+stcOfferBtns(o)[1].toLowerCase()+' · L trig: wait.':o.k==='fate'?' A: ransom · X: execute · L trig: wait.':' A: pay · X: refuse · L trig: wait.'):''),warn:o.k!=='fate'};}const S=CAMP.sel,T=threats(),sec=n=>Math.max(1,Math.round(n))+'s';
+  if(CAMP.over)return{t:''};{const o=openOffer();if(o)return{t:offerText(o)+(xrActive?(stcOfferBtns(o)?' A: '+stcOfferBtns(o)[0].toLowerCase()+(stcOfferBtns(o)[1]?' · X: '+stcOfferBtns(o)[1].toLowerCase():'')+' · L trig: wait.':o.k==='fate'?' A: ransom · X: execute · L trig: wait.':' A: pay · X: refuse · L trig: wait.'):''),warn:o.k!=='fate'};}const S=CAMP.sel,T=threats(),sec=n=>Math.max(1,Math.round(n))+'s';
   if(S&&S.castle){const c=S.castle;
     if(c.o===NET.me)return CAMP.picked.size?{t:`Now click any castle to march there with ${CAMP.picked.size} general${CAMP.picked.size>1?'s':''}. Castles one road away are ringed white.`}
       :{t:`No one at ${c.n} can march yet. Troops recover every week. Click empty ground to deselect.`};
@@ -1935,7 +1935,7 @@ function nearestOwned(nat,from){const seen=new Set([from]),q=[from];while(q.leng
 function initCampaign(){if(CAMP){CAMP.gold=null;CAMP.merch=null;CAMP.offers=[];CAMP.fx=[];}if(merchSp)merchSp.visible=false;if(merchTok)merchTok.visible=false;
   CAMP.armies.forEach(a=>{kingdom.remove(a.tok);kingdom.remove(a.pick);dropLabel(a);const i=pickables.indexOf(a.pick);if(i>=0)pickables.splice(i,1);});
   if(endCard){kingdom.remove(endCard);endCard=null;}
-  Object.assign(CAMP,{dunSites:null,dunRoadWk:0,dunNextWk:null,dunLastC:null,dungeons:{},dunPick:undefined,dunSeed:0,/* a new campaign starts with a fresh dungeon, not the last campaign's */rv:{},mstock:null,lastTaker:{},coal:null,subAt:{},bonds:[],bondW:{},feed:[],endShown:false,won:null,on:true,week:1,t:0,speed:1,paused:false,armies:[],aiT:0,log:'',sel:null,target:false,picked:new Set(),over:false});
+  Object.assign(CAMP,{dunSites:null,dunRoadWk:0,dunNextWk:null,dunLastC:null,dungeons:{},dunPick:undefined,dunSeed:0,/* a new campaign starts with a fresh dungeon, not the last campaign's */rv:{},mstock:null,lastTaker:{},coal:null,subAt:{},bonds:[],bondW:{},evLast:{},evUsed:[],evWin:null,feed:[],endShown:false,won:null,on:true,week:1,t:0,speed:1,paused:false,armies:[],aiT:0,log:'',sel:null,target:false,picked:new Set(),over:false});
   CASTLES.forEach(c=>{c.o=c.o0;c.fort=c.cap?1:0;c.task='rest';c.rsv={};c.rsvUp=0;});
   GENS=GENDEFS.map(mkRec);const at=(k,cn)=>{GENS.find(r=>r.d.key===k).loc=CASTLES.findIndex(c=>c.n===cn);};
   for(const r of GENS){r.loy=r.d.key==='kaelen'?100:70;if(r.nat==='wander'){r.alive=false;r.loc=null;}}
@@ -1967,7 +1967,7 @@ function campTick(dt,now){
   CAMP.t+=sdt;if(CAMP.t>=WEEK){CAMP.t-=WEEK;CAMP.week++;weekEconomy();
     for(const r of GENS)if(r.alive&&typeof r.loc==='number'){const pl=isHum(r.nat),c=CASTLES[r.loc],tk=pl?c.task:'rest',m=tk==='rest'?1.5:tk==='fortify'?0.6:1;r.hp=Math.min(r.d.hp,r.hp+r.d.hp*(pl?DIFF.recHP:0.3)*m);mpRest(r,(pl?DIFF.recHP:0.3)*m);r.troops=Math.max(r.troops,Math.min(r.troopsMax,Math.round(r.troops+r.troopsMax*(pl?DIFF.recTr:0.4)*m)));}
     let woke=[];for(const r of GENS)if(r.alive&&r.rest>0&&typeof r.loc==='number'){r.rest--;if(!r.rest&&isHum(r.nat))woke.push(r.d.short);}
-    clog('Week '+CAMP.week+'. Garrisons rest and muster fresh troops.'+(woke.length?' '+woke.join(', ')+(woke.length>1?' are':' is')+' rested and ready to march.':''));weekTasks();stcWeek();bondWeek();marchBeat();updateCampPanel();}
+    clog('Week '+CAMP.week+'. Garrisons rest and muster fresh troops.'+(woke.length?' '+woke.join(', ')+(woke.length>1?' are':' is')+' rested and ready to march.':''));weekTasks();stcWeek();bondWeek();evWeek();marchBeat();updateCampPanel();}
   merchTick(sdt);
   for(const a of CAMP.armies.slice()){
     const A=CASTLES[a.path[a.seg]],B=CASTLES[a.path[a.seg+1]];if(!A||!B){DE4LOG.info('army '+a.id+' had no road left; arriving');if(A)arrive(a,A);else removeArmy(a);if(state!=='kingdom')return;continue;}const L=Math.hypot(B.x-A.x,B.z-A.z);
@@ -2221,7 +2221,7 @@ function updateCastBoard(){const S=CAMP.sel,c=S&&S.castle,show=xrActive&&state==
   if(!show){if(castBoard)castBoard.visible=false;castHover=-1;return;}
   if(!castBoard){castBoard=new THREE.Mesh(new THREE.PlaneGeometry(56,35),new THREE.MeshBasicMaterial({map:castT,transparent:true,depthTest:false}));castBoard.renderOrder=13;world.add(castBoard);}
   castBoard.visible=true;castBoard.position.set(-60,20,-18);castBoard.rotation.set(0,0.75,0);
-  const G=garrison(c).slice(0,8);castRows=G;const h=c.id+'|'+G.map(r=>r.d.key+(CAMP.picked.has(r)?1:0)+r.troops+'r'+(r.rest||0)+relEq(r).join('')).join(',')+'|'+castHover+'|'+castEqHov+'|'+(c.task||'')+'|'+rsvTxt(c);if(h===castHash)return;castHash=h;
+  const G=garrison(c).slice(0,8);castRows=G;const h=c.id+'|'+G.map(r=>r.d.key+Math.round(r.loy??0)+bondsOf(r.d.key).fr.length+(CAMP.picked.has(r)?1:0)+r.troops+'r'+(r.rest||0)+relEq(r).join('')).join(',')+'|'+castHover+'|'+castEqHov+'|'+(c.task||'')+'|'+rsvTxt(c);if(h===castHash)return;castHash=h;
   const x=castX,W=1024,H=640;x.clearRect(0,0,W,H);x.fillStyle='rgba(16,12,26,0.94)';x.fillRect(0,0,W,H);x.strokeStyle='#4a3d63';x.lineWidth=4;x.strokeRect(2,2,W-4,H-4);
   x.textBaseline='top';x.textAlign='left';x.font='900 38px Silkscreen, monospace';x.fillStyle='#5b8cff';x.fillText(c.n.toUpperCase(),32,24);
   x.font='700 20px Silkscreen, monospace';x.fillStyle='#f0c055';x.textAlign='right';x.fillText('PARTY '+CAMP.picked.size+'/5',W-32,34);x.textAlign='left';
@@ -2230,7 +2230,7 @@ function updateCastBoard(){const S=CAMP.sel,c=S&&S.castle,show=xrActive&&state==
     x.strokeStyle=on?'#f0c055':'#6a5e86';x.lineWidth=4;x.strokeRect(36,y+8,30,30);if(on){x.fillStyle='#f0c055';x.fillRect(43,y+15,16,16);}
     x.imageSmoothingEnabled=false;x.drawImage(GCV[r.d.key][0],84,y,34,46);
     x.font='700 22px Silkscreen, monospace';x.fillStyle=on?'#ffffff':'#d8d0e8';x.fillText(r.d.short,134,y+2);
-    x.font='15px Silkscreen, monospace';x.fillStyle='#a99fb8';x.fillText(`${rankOf(r.lvl)} Lv ${r.lvl} · ${TROOP[r.d.troop]} · ${r.troops}/${r.troopsMax} troops · HP ${Math.ceil(r.hp)} · MP ${Math.floor(mpNow(r))}`,134,y+28);if(relEq(r).length){const nw=(x.font='700 22px Silkscreen, monospace',x.measureText(r.d.short).width);x.font='14px Silkscreen, monospace';x.fillStyle='#f0c055';x.fillText('◆ '+relLabel(r).slice(0,40),134+nw+16,y+6);}
+    x.font='15px Silkscreen, monospace';x.fillStyle='#a99fb8';x.fillText(`${rankOf(r.lvl)} Lv ${r.lvl} · ${TROOP[r.d.troop]} · ${r.troops}/${r.troopsMax} troops · HP ${Math.ceil(r.hp)} · MP ${Math.floor(mpNow(r))}`,134,y+25);{const bt=bondTxt(r),ly=r.nat===NET.me&&!isRuler(r)&&r.loy!==undefined?'Loyalty '+Math.round(r.loy):'';x.font='12px Silkscreen, monospace';x.fillStyle=r.loy<25&&ly?'#ff7a5a':'#c9b8ff';x.fillText([ly,bt].filter(Boolean).join(' · ').slice(0,92),134,y+41);}if(relEq(r).length){const nw=(x.font='700 22px Silkscreen, monospace',x.measureText(r.d.short).width);x.font='14px Silkscreen, monospace';x.fillStyle='#f0c055';x.fillText('◆ '+relLabel(r).slice(0,40),134+nw+16,y+6);}
     {const hv2=hv&&castEqHov;x.fillStyle=hv2?'rgba(240,192,85,0.35)':'#1c1730';x.fillRect(W-200,y+2,150,40);x.strokeStyle=hv2?'#f0c055':'#4a3d63';x.lineWidth=3;x.strokeRect(W-200,y+2,150,40);x.font='700 18px Silkscreen, monospace';x.fillStyle='#f1e8d4';x.textAlign='center';x.fillText('EQUIP',W-125,y+12);x.textAlign='left';}
     const rdy=ready(r);x.textAlign='right';x.font='700 15px Silkscreen, monospace';x.fillStyle=r.rest>0?'#ff7a5a':rdy?'#7fe39a':'#ffb347';x.fillText(r.rest>0?'RESTING '+r.rest+' WK':rdy?'READY':'RECOVERING',W-214,y+12);x.textAlign='left';});
   x.textAlign='center';x.font='700 17px Silkscreen, monospace';x.fillStyle='#f0c055';x.fillText('POINT + TRIGGER: TICK GENERALS · THEN TRIGGER ANY CASTLE TO MARCH',W/2,604);castT.needsUpdate=true;}
@@ -2628,6 +2628,39 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
       se.loy=50;bondLeft(iv,me);return{ok:lv===50+BND.lvl&&se.loy===50-BND.left,got:'level up 50→'+lv+'; Ivo leaves: Seren 50→'+se.loy};});
     T('Guests get the friendships formed in play and vows of vengeance',()=>{bSet();CAMP.bonds=[['ivo','oriel','f']];const se=GK('seren');se.venge={n:'ashen',u:CAMP.week+4,k:'ivo'};const a=serRec(se),r2=deserRec(Object.assign({},se,{d:Object.assign({},se.d)}),a);
       const pk=JSON.parse(JSON.stringify({bo:CAMP.bonds}));CAMP.bonds=[];CAMP.bonds=pk.bo||[];return{ok:r2.venge&&r2.venge.n==='ashen'&&r2.venge.k==='ivo'&&isFriend('oriel','ivo'),got:'vengeance '+JSON.stringify(r2.venge)+'; bond '+isFriend('oriel','ivo')};});
+    S('Character events');
+    const eSet=()=>{initCampaign();ensureGold();CAMP.offers=[];CAMP.gold[me]=5000;return true;};
+    const eG=k=>{const r=GENS.find(x=>x.alive&&x.d.key===k)||GENS.find(x=>x.d.key===k);if(!r.alive){r.alive=true;delete r.prisonerOf;if(r.nat==='wander')r.nat=me;r.loc=(CASTLES.find(c=>c.o===r.nat)||CASTLES[0]).id;r.troops=r.troopsMax;r.hp=r.d.hp;r.loy=70;}return r;};
+    const ePair=()=>{const g=eG('seren'),h=eG('ivo');const c=CASTLES.find(c=>c.o===me&&!c.cap&&c.adj.some(i=>CASTLES[i].o===me))||CASTLES.find(c=>c.o===me&&!c.cap);g.loc=h.loc=c.id;g.loy=h.loy=50;g.rest=h.rest=0;return[g,h,c];};
+    const eForce=(id,g,h,c,x)=>{const o={id:offerSeq++,k:'ev',e:id,g:GENS.indexOf(g),g2:h?GENS.indexOf(h):null,c:c==null?null:c,x:x==null?null:x,pay:me,get:me,dec:me,gold:0,until:CAMP.week+EVC.wait};CAMP.offers.push(o);return o;};
+    T('Every event ('+EVS.length+') reads correctly and every choice runs without errors and closes it',()=>{const bad=[];let n=0;for(const e of EVS)for(let k=0;k<e.opts.length;k++){eSet();const[g,h,c]=ePair();const to=c.adj.find(i=>CASTLES[i].o===me);
+        const x=e.id==='grief'?'ivo':e.id==='vow'?'ashen':(e.id==='posting'||e.id==='together')?to:null;const o=eForce(e.id,g,h,c.id,x);let txt='',err='';const E=DE4LOG.err;DE4LOG.err=(er,w)=>{err=w+': '+er.message;};
+        try{txt=offerText(o);const b=stcOfferBtns(o);if(!b||!b[0])err='no button';offerAnswer(me,o.id,k===0);}catch(er){err=er.message;}finally{DE4LOG.err=E;}
+        if(err||!txt||/undefined|NaN|null/.test(txt)||CAMP.offers.some(q=>q.id===o.id))bad.push(e.id+'#'+k+': '+(err||txt.slice(0,40)));n++;}
+      return{ok:!bad.length&&EVS.length>=24,got:n+' choices across '+EVS.length+' events; problems: '+(bad.join(' | ')||'none')};});
+    T('Events arrive on their own: one at a time per kingdom, about your own generals, not the same general twice within '+EVC.genCd+' weeks',()=>{eSet();const p0=EVC.p;EVC.p=1;let raised=0,two=false,foreign=false,again=false;const seen={};
+      try{for(let w=0;w<40;w++){CAMP.week++;const before=new Set(CAMP.offers.map(o=>o.id));evWeek();const nw=CAMP.offers.filter(o=>o.k==='ev'&&!before.has(o.id));raised+=nw.length;
+        if(CAMP.offers.filter(o=>o.k==='ev'&&o.dec===me).length>1)two=true;for(const o of nw){const g=GENS[o.g];if(g.nat!==me||isRuler(g))foreign=true;if(seen[o.g]!=null&&CAMP.week-seen[o.g]<EVC.genCd)again=true;seen[o.g]=CAMP.week;}
+        for(const o of CAMP.offers.filter(o=>o.k==='ev').slice())offerAnswer(me,o.id,Math.random()<0.5);}}finally{EVC.p=p0;}
+      return{ok:raised>=8&&!two&&!foreign&&!again,got:raised+' events in 40 weeks; two at once '+two+'; about a foreign or ruling general '+foreign+'; same general too soon '+again};});
+    T('An unanswered event lapses after '+EVC.wait+' weeks with its stated outcome (a quarrel left alone: both −4)',()=>{eSet();const[g,h,c]=ePair();const o=eForce('quarrel',g,h,c.id);CAMP.week+=EVC.wait-1;const p0=EVC.p;EVC.p=0;evWeek();const still=CAMP.offers.some(q=>q.id===o.id);CAMP.week++;evWeek();EVC.p=p0;
+      return{ok:still&&!CAMP.offers.some(q=>q.id===o.id)&&g.loy===46&&h.loy===46,got:'open a week early '+still+'; after: Seren '+g.loy+', Ivo '+h.loy};});
+    T('A choice you cannot afford is refused and the event stays open; paying charges the gold',()=>{eSet();const[g]=ePair();const o=eForce('backpay',g);CAMP.gold[me]=50;const r1=offerAnswer(me,o.id,true);const open=CAMP.offers.some(q=>q.id===o.id);CAMP.gold[me]=200;offerAnswer(me,o.id,true);
+      return{ok:!r1&&open&&CAMP.gold[me]===120&&g.loy===60,got:'with 50 gold: answered '+r1+', still open '+open+'; then gold 200→'+CAMP.gold[me]+', loyalty 50→'+g.loy};});
+    T('Events need their cause: a quarrel needs rivals at one castle, a plea needs a friend in your prison, a feast needs a fresh victory',()=>{eSet();const q0=!!EVBY.quarrel.find(me);const b=eG('brannoch'),m=eG('maelis');m.nat=me;m.loc=b.loc;const q1=EVBY.quarrel.find(me);
+      const v=eG('veyra'),mo=eG('mordrae');mo.nat=me;mo.loc=b.loc;const m0=!!EVBY.mercy.find(me);v.alive=false;v.prisonerOf=me;const m1=EVBY.mercy.find(me);
+      const f0=!!EVBY.feast.find(me);bondBattle([eG('seren')],[eG('seren')]);const f1=EVBY.feast.find(me);CAMP.week+=3;const f2=!!EVBY.feast.find(me);
+      return{ok:!q0&&q1&&!m0&&m1&&m1.g===mo&&!f0&&f1&&!f2,got:'quarrel without/with rivals '+q0+'/'+!!q1+'; plea without/with Veyra in your prison '+m0+'/'+!!(m1&&m1.g===mo)+'; feast before/after/3 weeks after a win '+f0+'/'+!!f1+'/'+f2};});
+    T('Effects do what they say: leave rests 2 weeks +12; sparring gives both experience; befriending makes a bond; the old oath happens once',()=>{eSet();const[g,h,c]=ePair();let o=eForce('leave',g);offerAnswer(me,o.id,true);const lv=[g.rest,g.loy];
+      const x0=[g.xp||0,h.xp||0];o=eForce('spar',g,h,c.id);offerAnswer(me,o.id,true);const xp=(g.xp||0)>x0[0]||g.lvl>1;o=eForce('kinship',g,eG('oriel'));offerAnswer(me,o.id,true);const fr=isFriend('seren','oriel');
+      const al=eG('aldric');al.loy=50;al.evAt=-99;const k=eG('kaelen');const r1=EVBY.oldoath.find(me);evRaise(me,EVBY.oldoath,r1||{g:al,g2:k});CAMP.offers=[];const again=EVS.filter(e=>e.id==='oldoath').some(e=>CAMP.evUsed.includes(me+':oldoath'));
+      return{ok:lv[0]===2&&lv[1]===62&&xp&&fr&&!!r1&&again,got:'leave: rest '+lv[0]+', loyalty '+lv[1]+'; spar experience '+xp+'; now friends '+fr+'; old oath found '+!!r1+', marked used '+again};});
+    T('Desktop and phone: the event shows the general\'s portrait, and a one-choice event shows a single button',()=>{eSet();state='kingdom';const[g]=ePair();CAMP.offers=[];const o=eForce('song',g);try{updateModeUI();}catch(e){}const im=$('kOfferP'),no=$('ofNo');
+      const ok1=!im.hidden&&/^data:/.test(im.src)&&no.hidden;offerAnswer(me,o.id,true);const o2=eForce('nameday',g);updateModeUI();const ok2=!$('ofNo').hidden&&$('ofYes').textContent.includes('Gift');offerAnswer(me,o2.id,false);
+      return{ok:ok1&&ok2,got:'portrait '+(!im.hidden)+', one button '+no.hidden+'; two-choice buttons '+ok2};});
+    T('Guests: an event survives the trip as data and reads the same; the rebellion warning now speaks',()=>{eSet();const[g,h,c]=ePair();const o=eForce('quarrel',g,h,c.id);const j=JSON.parse(JSON.stringify(o));
+      const same=offerText(j)===offerText(o)&&stcOfferBtns(j).join()===stcOfferBtns(o).join();const r=eG('ivo');r.vicWarn=CAMP.week;const rb=offerText({k:'reb',g:GENS.indexOf(r),until:CAMP.week+3});
+      return{ok:same&&/^"/.test(rb),got:'same text and buttons '+same+'; warning: '+rb.slice(0,60)};});
     S('Ascension');
     const ascSet=(id)=>{initCampaign();const g=GENS.find(r=>r.alive&&r.nat===me);g.rel={a:null,p:null};g.relAp={};g.relAsc={lv:{},pr:{}};g.ascAp=undefined;relSync(g);ascSync(g);if(id)relWear(g,id);relSync(g);g.xp=0;if(g.lvl>=9){g.lvl=3;}return g;};
     T('A level counts only when the relic was worn for at least half of its XP',()=>{const g=ascSet('titans_blood'),L0=g.lvl,need=xpNeed(g.lvl),mul=isHum(g.nat)?DIFF.xp:1;
@@ -5279,7 +5312,7 @@ function updateModeUI(){
   if(state==='kingdom'||state==='transition'){const cnt=n=>CASTLES.filter(c=>c.o===n).length;
     $('kPlace').textContent=`Week ${CAMP.week}${CAMP.paused?' · Paused':CAMP.ff?' · Fast-forward':''}`;
     $('kStats').innerHTML=['aldmere','ashen','dusk'].map(n=>`<span style="color:${NATIONS[n].col}">${NATIONS[n].name} ${cnt(n)}</span>`).join(' · ')+` · <span style="color:var(--gold)">Gold ${goldOf(NET.me)}</span>`+(CAMP.coal?` · <span style="color:#ff7a5a" title="${coalTxt()}">⚔ Coalition</span>`:'');
-    {const A=advise(),h=$('kHint');h.textContent=A.t;h.hidden=!A.t;h.className='khint'+(A.warn?' warn':'');$('kFeed').innerHTML=(CAMP.feed||[]).slice(0,3).map(f=>`<span>${f}</span>`).join('');}{const o=myOffer(),k=$('kOffer');k.hidden=!o;if(o){$('kOfferT').textContent=offerText(o);if(OFSEEN.id!==o.id){OFSEEN.id=o.id;OFSEEN.t=performance.now();}{const sb=stcOfferBtns(o);$('ofYes').textContent=sb?sb[0]:o.k==='fate'?'Demand '+o.gold+' gold':'Pay '+o.gold+' gold';$('ofNo').textContent=sb?sb[1]:o.k==='fate'?'Execute':'Refuse';$('ofYes').disabled=!sb&&o.k!=='fate'&&goldOf(o.pay)<o.gold;}$('ofWait').hidden=OFWAIT.has(o.id);k.classList.toggle('open',!OFWAIT.has(o.id));}}$('pauseBtn').textContent=CAMP.paused?'Resume':'Pause';$('spdBtn').textContent='Speed '+CAMP.speed+'×';}
+    {const A=advise(),h=$('kHint');h.textContent=A.t;h.hidden=!A.t;h.className='khint'+(A.warn?' warn':'');$('kFeed').innerHTML=(CAMP.feed||[]).slice(0,3).map(f=>`<span>${f}</span>`).join('');}{const o=myOffer(),k=$('kOffer');k.hidden=!o;if(o){$('kOfferT').textContent=offerText(o);if(OFSEEN.id!==o.id){OFSEEN.id=o.id;OFSEEN.t=performance.now();}{const sb=stcOfferBtns(o);$('ofYes').textContent=sb?sb[0]:o.k==='fate'?'Demand '+o.gold+' gold':'Pay '+o.gold+' gold';$('ofNo').textContent=sb?sb[1]:o.k==='fate'?'Execute':'Refuse';$('ofYes').disabled=o.k==='ev'?goldOf(o.dec)<evCost(o,0):!sb&&o.k!=='fate'&&goldOf(o.pay)<o.gold;$('ofNo').hidden=!!sb&&!sb[1];{const pr=GENS[o.g],im=$('kOfferP');im.hidden=!pr||o.k==='sub';if(pr&&o.k!=='sub')im.src=portrait(pr.d.key);}}$('ofWait').hidden=OFWAIT.has(o.id);k.classList.toggle('open',!OFWAIT.has(o.id));}}$('pauseBtn').textContent=CAMP.paused?'Resume':'Pause';$('spdBtn').textContent='Speed '+CAMP.speed+'×';}
 }
 let hudAcc=0;const lastPor=['',''];
 function updateHud(dt){
@@ -5328,7 +5361,7 @@ function drawVrHudInner(){
     const cnt=n=>CASTLES.filter(c=>c.o===n).length;line(`Aldmere ${cnt('aldmere')} · Ashen ${cnt('ashen')} · Dusk ${cnt('dusk')}`+(CAMP.coal?' · COALITION':''),56,CAMP.coal?'#ff9a7a':'#a99fb8','16px');
     const of=openOffer(),ofr=of&&GENS[of.g],sb=of&&stcOfferBtns(of);
     if(sb){const ws=offerText(of).split(' ');let L=[''];for(const w of ws){if((L[L.length-1]+w).length>58)L.push('');L[L.length-1]+=w+' ';}
-      line(of.k==='sub'?NATIONS[of.pay].name.toUpperCase()+' OFFERS TO SUBMIT':'VICEROY GROWS DEFIANT',82,'#f0c055','18px');L.slice(0,3).forEach((t,i)=>line(t,106+i*20,'#f1e8d4','14px'));line('A: '+sb[0].toUpperCase()+' · X: '+sb[1].toUpperCase()+' · L TRIG: WAIT',166,'#f0c055','15px');}
+      line(of.k==='ev'?evTitle(of):of.k==='sub'?NATIONS[of.pay].name.toUpperCase()+' OFFERS TO SUBMIT':'VICEROY GROWS DEFIANT',82,'#f0c055','18px');L.slice(0,3).forEach((t,i)=>line(t,106+i*20,'#f1e8d4','14px'));if(ofr&&of.k!=='sub'){x.imageSmoothingEnabled=false;x.drawImage(GCV[ofr.d.key][0],W-84,80,48,66);x.strokeStyle='#f0c055';x.lineWidth=2;x.strokeRect(W-84,80,48,66);}line('A: '+sb[0].toUpperCase()+(sb[1]?' · X: '+sb[1].toUpperCase():'')+' · L TRIG: WAIT',166,'#f0c055','15px');}
     else if(ofr){const fate=of.k==='fate',can=goldOf(of.pay)>=of.gold;
       line(fate?'PRISONER: '+ofr.d.short.toUpperCase()+' ('+NATIONS[of.pay].name+')':'RANSOM DEMAND FOR '+ofr.d.short.toUpperCase(),82,'#f0c055','18px');
       line(fate?ofr.d.short+' refuses to serve you.':NATIONS[of.get].name+' wants '+of.gold+' gold. You have '+Math.floor(goldOf(of.pay))+'.',106,'#f1e8d4','15px');
@@ -7012,8 +7045,8 @@ function vicRebel(v){const n=v.nat,R=vicRegion(v),home=CASTLES[v.vic.home];if(ho
   if(n===NET.me){showBanner(v.d.short+' rebels!',true);sfx('defeat');}checkCampaignEnd();updateCampPanel();}
 /* ---------- the offers this adds ---------- */
 function stcOfferText(o){const r=GENS[o.g];if(o.k==='sub')return`${NATIONS[o.pay].name} offers to submit. Accept: its castles, generals and treasury join you and ${r?r.d.short:'its ruler'} goes into exile. Refuse and it fights on (answer within ${Math.max(0,o.until-CAMP.week)} week${o.until-CAMP.week===1?'':'s'}).`;
-  if(o.k==='reb')return`${r?r.d.short:'Your viceroy'} grows defiant (loyalty ${r?Math.round(r.loy??0):0}). Lift his loyalty to ${STC.vic.warn} within ${Math.max(0,(r&&r.vicWarn!=null?r.vicWarn+STC.vic.grace:o.until)-CAMP.week)} week(s) or he rebels with his castles. Hold a Reward week where he is, or dismiss him.`;return'';}
-const stcOfferBtns=o=>o.k==='sub'?['Accept','Refuse']:o.k==='reb'?['Reward week','Dismiss him']:null;
+  if(o.k==='reb')return`"I hold your borders, and still I am passed over." ${r?r.d.short:'Your viceroy'} grows defiant (loyalty ${r?Math.round(r.loy??0):0}). Lift his loyalty to ${STC.vic.warn} within ${Math.max(0,(r&&r.vicWarn!=null?r.vicWarn+STC.vic.grace:o.until)-CAMP.week)} week(s) or he rebels with his castles. Hold a Reward week where he is, or dismiss him.`;return'';}
+const stcOfferBtns=o=>o.k==='ev'?evBtns(o):o.k==='sub'?['Accept','Refuse']:o.k==='reb'?['Reward week','Dismiss him']:null;
 function stcOfferAnswer(o,yes,i){const O=CAMP.offers;O.splice(i,1);const r=GENS[o.g];
   if(o.k==='sub'){if(yes&&natLives(o.pay)&&natLives(o.get))acceptSurrender(o);else clog(`${NATIONS[o.get].name} refuses ${NATIONS[o.pay].name}'s surrender. The war goes on.`);}
   else if(o.k==='reb'&&r&&r.alive){if(yes){const c=CASTLES[typeof r.loc==='number'?r.loc:r.vic&&r.vic.home];if(c&&c.o===r.nat){c.task='reward';clog(`A Reward week is held at ${c.n} for ${r.d.short}.`);}}else{vicDismiss(r,'dismiss');clog(`${r.d.short} is dismissed as viceroy (loyalty ${Math.round(r.loy)}).`);}}
@@ -7058,19 +7091,131 @@ function bondWeek(){for(const n of humNats())for(const r of humGens(n)){if(typeo
     if(!front&&idle>=BND.idleWk){loyAdd(r,-BND.idle);if(idle===BND.idleWk&&n===NET.me)clog(`${r.d.short} has not seen battle in ${idle} weeks and feels forgotten at ${c.n}.`);}
     if(r.venge&&CAMP.week>r.venge.u)delete r.venge;}}
 /* after a battle: everyone who marched is active again; three shared victories make two generals friends */
-function bondBattle(Wn,all){for(const r of all)r.lastAct=CAMP.week;const W=CAMP.bondW||(CAMP.bondW={}),L=Wn.filter(r=>r.d&&!r.d.boss);
+function bondBattle(Wn,all){for(const r of all)r.lastAct=CAMP.week;if(Wn.length)CAMP.evWin={n:Wn[0].nat,w:CAMP.week,g:Wn.map(r=>GENS.indexOf(r))};const W=CAMP.bondW||(CAMP.bondW={}),L=Wn.filter(r=>r.d&&!r.d.boss);
   for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i].d.key,b=L[j].d.key;if(a===b||L[i].nat!==L[j].nat||isFriend(a,b)||isRival(a,b))continue;const k=[a,b].sort().join('|');W[k]=(W[k]||0)+1;
     if(W[k]>=BND.winsToFriend&&bondsOf(a).fr.length<BND.maxFr&&bondsOf(b).fr.length<BND.maxFr){(CAMP.bonds||(CAMP.bonds=[])).push([a,b,'f']);delete W[k];if(isHum(L[i].nat))clog(`${L[i].d.short} and ${L[j].d.short} have become close friends after fighting side by side.`);}}}
 /* executions, ransoms and desertions */
 function bondExec(r,by,ab){const k=r.d.key,wk=CAMP.week||0;
   if(isHum(by)&&by!==r.nat)for(const g of humGens(by)){loyAdd(g,-BND.execAll);if(isFriend(g.d.key,k)){loyAdd(g,-BND.execFr);clog(`${g.d.short} will not forgive the execution of ${r.d.short}.`);}}
-  if(isHum(r.nat)){for(const g of humGens(r.nat)){const f=isFriend(g.d.key,k);if(f&&by!==r.nat){g.venge={n:by,u:wk+BND.vengeWk,k};clog(`${g.d.short} swears vengeance on ${NATIONS[by].name} for ${r.d.short}.`);}
+  if(isHum(r.nat)){for(const g of humGens(r.nat)){const f=isFriend(g.d.key,k);if(f)g.grief={w:wk,k};if(f&&by!==r.nat){g.venge={n:by,u:wk+BND.vengeWk,k};clog(`${g.d.short} swears vengeance on ${NATIONS[by].name} for ${r.d.short}.`);}
       if(ab){loyAdd(g,-BND.abAll);if(f)loyAdd(g,-BND.abFr);}}
     if(ab&&r.nat===NET.me)clog(`Your generals saw ${r.d.short} left to die. Loyalty falls.`);}}
 function bondRansom(o,r){if(!isHum(o.pay)||r.nat!==o.pay)return;for(const g of humGens(o.pay)){if(g===r)continue;loyAdd(g,BND.payAll);if(isFriend(g.d.key,r.d.key))loyAdd(g,BND.payFr);}}
 function bondLeft(r,from){if(!isHum(from))return;for(const g of humGens(from))if(g.d.key!==r.d.key&&isFriend(g.d.key,r.d.key)){loyAdd(g,-BND.left);if(from===NET.me)clog(`${g.d.short} is shaken that ${r.d.short} has gone.`);}}
 executeGeneral=(f=>(r,by)=>{const ab=!!r.abandon;delete r.abandon;f(r,by);try{bondExec(r,by,ab);}catch(e){DE4LOG.err(e,'bondExec');}})(executeGeneral);
 payRansom=(f=>(o,r)=>{f(o,r);try{bondRansom(o,r);}catch(e){DE4LOG.err(e,'bondRansom');}})(payRansom);
+
+/* ---------- Build 212: character events. Generals come to you with requests, quarrels and news; some ask you to choose. Every number is here ---------- */
+const EVC={p:0.35,gap:3,genCd:10,wait:3,xpSpar:40,xpShrine:30,xpBandit:25,xpDuel:40};
+const evNm=r=>r?r.d.short:'someone';
+function evOwnPath(n,a,b){const prev=new Map([[a,-1]]),q=[a];while(q.length){const v=q.shift();if(v===b)break;for(const w of CASTLES[v].adj)if(!prev.has(w)&&CASTLES[w].o===n){prev.set(w,v);q.push(w);}}if(!prev.has(b))return null;const p=[];for(let v=b;v!==-1;v=prev.get(v))p.unshift(v);return p;}
+function evMove(n,r,to){const p=evOwnPath(n,r.loc,to);if(!p||p.length<2)return false;CAMP.picked&&CAMP.picked.delete(r);makeArmy(n,[r],p);return true;}
+const evAt=r=>typeof r.loc==='number'?CASTLES[r.loc]:null;
+const evFront=(n,c)=>c.adj.some(i=>CASTLES[i].o!==n&&CASTLES[i].o!=='none'&&hostile(n,CASTLES[i].o));
+const evPool=n=>humGens(n).filter(r=>typeof r.loc==='number'&&CASTLES[r.loc].o===n&&r.loy!==undefined&&!(CAMP.week-(r.evAt??-99)<EVC.genCd));
+const evPair=(n,test)=>{const P=evPool(n);for(const a of P.sort(()=>Math.random()-0.5))for(const b of P)if(a!==b&&a.loc===b.loc&&test(a,b))return[a,b];return null;};
+const evOne=(n,test)=>{const P=evPool(n).filter(test);return P.length?P[Math.floor(Math.random()*P.length)]:null;};
+const evRest=(r,w)=>{r.rest=Math.max(r.rest||0,w);CAMP.picked&&CAMP.picked.delete(r);};
+const evPris=(n)=>GENS.filter(r=>!r.alive&&r.prisonerOf===n&&r.nat!==n);
+/* Each event: id, title, find(n) → {g,g2?,c?,x?} or null, say(o,g,g2) → what is said, opts [{t label, cost?, fx}], lapse = what happens if you never answer (an option index, or a function) */
+const EVS=[
+ {id:'spar',title:'A sparring match',find:n=>{const p=evPair(n,(a,b)=>isFriend(a.d.key,b.d.key));return p&&{g:p[0],g2:p[1]};},
+  say:(o,g,h)=>`"Iron sharpens iron, sire." ${evNm(g)} and ${evNm(h)} ask leave to train together. Allow: both gain experience and rest a week.`,
+  opts:[{t:'Allow it',fx:(o,g,h)=>{gainXP(g,EVC.xpSpar);gainXP(h,EVC.xpSpar);evRest(g,1);evRest(h,1);}},{t:'Not now',fx:()=>{}}],lapse:1},
+ {id:'quarrel',title:'A quarrel',find:n=>{const p=evPair(n,(a,b)=>isRival(a.d.key,b.d.key));return p&&{g:p[0],g2:p[1]};},
+  say:(o,g,h)=>`${evNm(g)} and ${evNm(h)} came to blows over who leads the next charge. Each wants you on their side: +8 loyalty for one, −8 for the other.`,
+  opts:[{t:o=>'Side with '+evNm(GENS[o.g]),fx:(o,g,h)=>{loyAdd(g,8);loyAdd(h,-8);}},{t:o=>'Side with '+evNm(GENS[o.g2]),fx:(o,g,h)=>{loyAdd(h,8);loyAdd(g,-8);}}],lapse:(o,g,h)=>{loyAdd(g,-4);loyAdd(h,-4);}},
+ {id:'posting',title:'A request for transfer',find:n=>{const p=evPair(n,(a,b)=>isRival(a.d.key,b.d.key));if(!p)return null;const c=evAt(p[0]),to=c.adj.find(i=>CASTLES[i].o===n);return to==null?null:{g:p[0],g2:p[1],x:to};},
+  say:(o,g,h)=>`"I cannot serve beside ${evNm(h)}." ${evNm(g)} asks to be posted to ${CASTLES[o.x].n}. Grant: +5 loyalty. Refuse: −6.`,
+  opts:[{t:o=>'Send to '+CASTLES[o.x].n,fx:(o,g)=>{evMove(g.nat,g,o.x);loyAdd(g,5);}},{t:'Refuse',fx:(o,g)=>loyAdd(g,-6)}],lapse:1},
+ {id:'leave',title:'A request for leave',find:n=>{const g=evOne(n,r=>r.loy>=30&&r.loy<60&&!r.rest&&!evFront(n,evAt(r)));return g&&{g};},
+  say:(o,g)=>`"My family has not seen me in a season." ${evNm(g)} asks for leave. Grant: two weeks' rest, +12 loyalty. Refuse: −6.`,
+  opts:[{t:'Grant leave',fx:(o,g)=>{evRest(g,2);loyAdd(g,12);}},{t:'Refuse',fx:(o,g)=>loyAdd(g,-6)}],lapse:1},
+ {id:'backpay',title:'Back pay',find:n=>{const g=evOne(n,r=>r.loy<70);return g&&{g};},
+  say:(o,g)=>`"My soldiers have not been paid in weeks, and neither have I." ${evNm(g)} asks for 80 gold. Pay: +10 loyalty. Refuse: −8.`,
+  opts:[{t:'Pay 80 gold',cost:80,fx:(o,g)=>loyAdd(g,10)},{t:'Refuse',fx:(o,g)=>loyAdd(g,-8)}],lapse:1},
+ {id:'feast',title:'A victory feast',find:n=>{const W=CAMP.evWin;if(!W||W.n!==n||CAMP.week-W.w>1)return null;const g=evOne(n,r=>W.g.includes(GENS.indexOf(r)));return g&&{g,c:g.loc};},
+  say:(o,g)=>`"The men fought like lions, sire!" ${evNm(g)} asks for a feast at ${CASTLES[o.c].n}. Hold it: every general there +5 loyalty.`,
+  opts:[{t:'Feast (60 gold)',cost:60,fx:(o,g)=>{for(const r of garrison(CASTLES[o.c]))if(r.nat===g.nat)loyAdd(r,5);}},{t:'Not now',fx:()=>{}}],lapse:1},
+ {id:'command',title:'Ambition',find:n=>{const g=evOne(n,r=>r.lvl>=6&&r.loy>=50&&!r.vic&&!CASTLES[r.loc].cap&&!vicList(n).some(v=>v.vic.home===r.loc));return g&&{g};},
+  say:(o,g)=>`"Give me a region to govern, and it will never fall." ${evNm(g)} asks to be made viceroy at ${evAt(g)?evAt(g).n:'the front'}. Appoint: +10 loyalty. Refuse: −5.`,
+  opts:[{t:'Make viceroy (Hold)',fx:(o,g)=>{if(vicAppoint(g.nat,g,'hold')===true)loyAdd(g,10);}},{t:'Refuse',fx:(o,g)=>loyAdd(g,-5)}],lapse:1},
+ {id:'wounded',title:'An old wound',find:n=>{const g=evOne(n,r=>r.hp<r.d.hp*0.4&&!r.rest);return g&&{g};},
+  say:(o,g)=>`"I can still fight." The surgeons disagree about ${evNm(g)}. Order rest: fully healed after two weeks. Let them fight: +4 loyalty.`,
+  opts:[{t:'Order rest',fx:(o,g)=>{evRest(g,2);g.hp=g.d.hp;}},{t:'Let them fight',fx:(o,g)=>loyAdd(g,4)}],lapse:1},
+ {id:'mentor',title:'A mentor',find:n=>{const p=evPair(n,(a,b)=>a.lvl>=b.lvl+3&&!isRival(a.d.key,b.d.key));return p&&{g:p[0],g2:p[1]};},
+  say:(o,g,h)=>`${evNm(g)} offers to take young ${evNm(h)} under their wing. Allow: ${evNm(h)} gains experience, ${evNm(g)} rests a week.`,
+  opts:[{t:'Allow it',fx:(o,g,h)=>{gainXP(h,15*Math.max(1,g.lvl-h.lvl));evRest(g,1);}},{t:'Decline',fx:()=>{}}],lapse:1},
+ {id:'kinship',title:'Brothers in arms',find:n=>{const W=CAMP.bondW||{};const p=evPair(n,(a,b)=>!isFriend(a.d.key,b.d.key)&&!isRival(a.d.key,b.d.key)&&(W[[a.d.key,b.d.key].sort().join('|')]||0)>=1&&bondsOf(a.d.key).fr.length<BND.maxFr&&bondsOf(b.d.key).fr.length<BND.maxFr);return p&&{g:p[0],g2:p[1]};},
+  say:(o,g,h)=>`"${evNm(h)} covered my flank in the last battle. I owe them a drink." Encourage it and ${evNm(g)} and ${evNm(h)} become friends.`,
+  opts:[{t:'Encourage it',fx:(o,g,h)=>{if(!isFriend(g.d.key,h.d.key))(CAMP.bonds||(CAMP.bonds=[])).push([g.d.key,h.d.key,'f']);}},{t:'Keep discipline',fx:()=>{}}],lapse:1},
+ {id:'mercy',title:'A plea for a prisoner',find:n=>{for(const p of evPris(n)){const g=evOne(n,r=>isFriend(r.d.key,p.d.key));if(g)return{g,g2:p};}return null;},
+  say:(o,g,h)=>`"${evNm(h)} is my friend, sire. Treat them well, I beg you." Do it for 40 gold: ${evNm(g)} +10 loyalty. Refuse: −6.`,
+  opts:[{t:'Treat well (40 gold)',cost:40,fx:(o,g)=>loyAdd(g,10)},{t:'A prisoner is a prisoner',fx:(o,g)=>loyAdd(g,-6)}],lapse:1},
+ {id:'whispers',title:'Whispers',find:n=>{const g=evOne(n,r=>r.loy<40);if(!g)return null;const h=humGens(n).find(r=>r!==g&&(r.loy??0)>=80&&!isRuler(r));return h&&{g,g2:h};},
+  say:(o,g,h)=>`${evNm(h)} warns you: "${evNm(g)} speaks against you in the barracks." Reward ${evNm(g)} quietly (70 gold): +12 loyalty.`,
+  opts:[{t:'Reward (70 gold)',cost:70,fx:(o,g)=>loyAdd(g,12)},{t:'Watch and wait',fx:()=>{}}],lapse:1},
+ {id:'cellar',title:'An empty cellar',find:n=>{const p=evPair(n,(a,b)=>isFriend(a.d.key,b.d.key));return p&&{g:p[0],g2:p[1],c:p[0].loc};},
+  say:(o,g,h)=>`${evNm(g)} and ${evNm(h)} drank the cellar of ${CASTLES[o.c].n} dry. Pay the tab: both +6 loyalty. Dock their pay: +20 gold, both −5.`,
+  opts:[{t:'Pay (40 gold)',cost:40,fx:(o,g,h)=>{loyAdd(g,6);loyAdd(h,6);}},{t:'Dock their pay',fx:(o,g,h)=>{addGold(g.nat,20);loyAdd(g,-5);loyAdd(h,-5);}}],lapse:0},
+ {id:'shrine',title:'An old shrine',find:n=>{const g=evOne(n,r=>!r.rest);return g&&{g};},
+  say:(o,g)=>`${evNm(g)}'s scouts found an old shrine in the hills. Pray: experience and a week's rest. Strip its gold: +60 gold, ${evNm(g)} −4 loyalty.`,
+  opts:[{t:'Pray there',fx:(o,g)=>{gainXP(g,EVC.xpShrine);evRest(g,1);}},{t:'Strip its gold',fx:(o,g)=>{addGold(g.nat,60);loyAdd(g,-4);}}],lapse:0},
+ {id:'bandits',title:'Bandits',find:n=>{const g=evOne(n,r=>!r.rest&&!evFront(n,evAt(r)));return g&&{g,c:g.loc};},
+  say:(o,g)=>`Bandits raid the roads near ${CASTLES[o.c].n}. Send ${evNm(g)}: a week away, experience and a 40 gold bounty. Ignore them: they take 30 gold.`,
+  opts:[{t:o=>'Send '+evNm(GENS[o.g]),fx:(o,g)=>{evRest(g,1);gainXP(g,EVC.xpBandit);addGold(g.nat,40);}},{t:'Let the walls hold',fx:(o,g)=>addGold(g.nat,-30)}],lapse:1},
+ {id:'nameday',title:'A nameday',find:n=>{const g=evOne(n,()=>true);return g&&{g};},
+  say:(o,g)=>`Today is ${evNm(g)}'s nameday. Send a gift (30 gold): +8 loyalty. Forget it: −3.`,
+  opts:[{t:'Gift (30 gold)',cost:30,fx:(o,g)=>loyAdd(g,8)},{t:'Forget it',fx:(o,g)=>loyAdd(g,-3)}],lapse:1},
+ {id:'grief',title:'Grief',find:n=>{const g=evOne(n,r=>r.grief&&CAMP.week-r.grief.w<=2);return g&&{g,x:g.grief.k};},
+  say:(o,g)=>`"${(gdef(o.x)||{short:'My friend'}).short} is gone. Give me time." Grant mourning: two weeks' rest, +10 loyalty. Duty calls: −5.`,
+  opts:[{t:'Grant mourning',fx:(o,g)=>{evRest(g,2);loyAdd(g,10);delete g.grief;}},{t:'Duty calls',fx:(o,g)=>{loyAdd(g,-5);delete g.grief;}}],lapse:1},
+ {id:'vow',title:'A vow',find:n=>{const g=evOne(n,r=>r.venge&&CAMP.week<=r.venge.u&&natLives(r.venge.n));return g&&{g,x:g.venge.n};},
+  say:(o,g)=>`"Let me lead the next march on ${NATIONS[o.x].name}." Give your word: +8 loyalty. Not now: −3.`,
+  opts:[{t:'You have my word',fx:(o,g)=>loyAdd(g,8)},{t:'Not now',fx:(o,g)=>loyAdd(g,-3)}],lapse:1},
+ {id:'oath',title:'An oath',find:n=>{const g=evOne(n,r=>r.loy>=90&&r.lvl>=4);return g&&{g};},
+  say:(o,g)=>`"Whatever comes, my sword is yours." ${evNm(g)}'s words steady everyone at ${evAt(g)?evAt(g).n:'the castle'}: +2 loyalty each.`,
+  opts:[{t:'Thank them',fx:(o,g)=>{const c=evAt(g);if(c)for(const r of garrison(c))if(r!==g&&r.nat===g.nat)loyAdd(r,2);}}],lapse:0},
+ {id:'rations',title:'Thin rations',find:n=>{const g=evOne(n,r=>r.troops>0);return g&&{g};},
+  say:(o,g)=>`${evNm(g)}'s soldiers grumble about thin rations. Better rations (50 gold): +6 loyalty. Ignore it: −4.`,
+  opts:[{t:'Rations (50 gold)',cost:50,fx:(o,g)=>loyAdd(g,6)},{t:'Ignore it',fx:(o,g)=>loyAdd(g,-4)}],lapse:1},
+ {id:'song',title:'A song',find:n=>{const W=CAMP.evWin;if(!W||W.n!==n||CAMP.week-W.w>1)return null;const g=evOne(n,r=>W.g.includes(GENS.indexOf(r)));return g&&{g};},
+  say:(o,g)=>`A minstrel's song about ${evNm(g)}'s last victory is sung in every tavern: +5 loyalty for ${evNm(g)}, +2 for the others at ${evAt(g)?evAt(g).n:'the castle'}.`,
+  opts:[{t:'Splendid',fx:(o,g)=>{loyAdd(g,5);const c=evAt(g);if(c)for(const r of garrison(c))if(r!==g&&r.nat===g.nat)loyAdd(r,2);}}],lapse:0},
+ {id:'together',title:'Apart from a friend',find:n=>{for(const g of evPool(n).sort(()=>Math.random()-0.5)){const f=humGens(n).find(r=>r!==g&&typeof r.loc==='number'&&r.loc!==g.loc&&isFriend(g.d.key,r.d.key));if(f){const p=evOwnPath(n,g.loc,f.loc);if(p&&p.length>1)return{g,g2:f,x:f.loc};}}return null;},
+  say:(o,g,h)=>`"Post me beside ${evNm(h)}, sire. We fight better together." Send ${evNm(g)} to ${CASTLES[o.x].n}: +6 loyalty. Refuse: −4.`,
+  opts:[{t:o=>'Send to '+CASTLES[o.x].n,fx:(o,g)=>{if(CASTLES[o.x].o===g.nat&&evMove(g.nat,g,o.x))loyAdd(g,6);}},{t:'Refuse',fx:(o,g)=>loyAdd(g,-4)}],lapse:1},
+ {id:'envy',title:'Envy',find:n=>{const P=evPool(n);for(const g of P){const h=humGens(n).find(r=>r.loc!==g.loc&&isRival(g.d.key,r.d.key)&&r.lvl>g.lvl);if(h)return{g,g2:h};}return null;},
+  say:(o,g,h)=>`"${evNm(h)} is praised while I guard empty walls." Praise ${evNm(g)} before the court (40 gold): +6 loyalty. Ignore it: −4.`,
+  opts:[{t:'Praise (40 gold)',cost:40,fx:(o,g)=>loyAdd(g,6)},{t:'Ignore it',fx:(o,g)=>loyAdd(g,-4)}],lapse:1},
+ {id:'challenge',title:'A challenge',find:n=>{const g=evOne(n,r=>!r.rest&&evFront(n,evAt(r))&&r.hp>=r.d.hp*0.6);return g&&{g};},
+  say:(o,g)=>`"An enemy captain mocks us from across the border. Let me answer." Ride out: likely glory (experience, +6 loyalty) but ${evNm(g)} may come back wounded. Hold: −3.`,
+  opts:[{t:'Ride out',fx:(o,g)=>{if(Math.random()<0.65){gainXP(g,EVC.xpDuel);loyAdd(g,6);clog(`${g.d.short} unhorses the enemy captain.`);}else{g.hp=Math.max(1,Math.round(g.hp*0.6));clog(`${g.d.short} comes back wounded.`);}}},{t:'Hold the walls',fx:(o,g)=>loyAdd(g,-3)}],lapse:1},
+ {id:'oldoath',title:'An old oath',once:true,find:n=>{const k=GENS.find(r=>r.alive&&r.d.key==='kaelen'&&r.nat===n),a=evOne(n,r=>r.d.key==='aldric'&&r.loy<75);return k&&a&&{g:a,g2:k};},
+  say:(o,g,h)=>`Aldric kneels before ${evNm(h)} and renews the oath sworn when they were young: +15 loyalty.`,
+  opts:[{t:'Raise him up',fx:(o,g)=>loyAdd(g,15)}],lapse:0}];
+const EVBY=Object.fromEntries(EVS.map(e=>[e.id,e]));
+const evOpt=(o,i)=>{const e=EVBY[o.e];return e&&e.opts[Math.min(i,e.opts.length-1)];};
+const evLbl=(o,i)=>{const p=evOpt(o,i);return p?typeof p.t==='function'?p.t(o):p.t:'';};
+function evBtns(o){const e=EVBY[o.e];if(!e)return['OK',null];return[evLbl(o,0),e.opts.length>1?evLbl(o,1):null];}
+function evText(o){const e=EVBY[o.e];if(!e)return'';try{return e.say(o,GENS[o.g],GENS[o.g2]);}catch(err){return e.title;}}
+const evTitle=o=>(GENS[o.g]?GENS[o.g].d.short.toUpperCase()+' · ':'')+((EVBY[o.e]||{}).title||'').toUpperCase();
+const evCost=(o,i)=>{const p=evOpt(o,i);return p&&p.cost||0;};
+const evOk=o=>{const g=GENS[o.g];return g&&g.alive&&g.nat===o.dec;};
+function evApply(o,fn){const g=GENS[o.g],h=o.g2!=null?GENS[o.g2]:null;try{fn(o,g,h);}catch(e){DE4LOG.err(e,'event '+o.e);}}
+function evAnswer(o,yes,i){const O=CAMP.offers,e=EVBY[o.e];if(!e||!evOk(o)){O.splice(i,1);updateModeUI();return false;}
+  const k=yes||e.opts.length<2?0:1,p=e.opts[k],cost=p.cost||0;if(cost&&goldOf(o.dec)<cost){if(o.dec===NET.me)showBanner('Not enough gold',true);return false;}
+  O.splice(i,1);if(cost)addGold(o.dec,-cost);evApply(o,p.fx);clog(`${e.title}: ${evLbl(o,k)}.`);updateCampPanel();updateModeUI();return true;}
+function evWeek(){const O=CAMP.offers||(CAMP.offers=[]);
+  for(let i=O.length-1;i>=0;i--){const o=O[i];if(o.k!=='ev')continue;if(!evOk(o)){O.splice(i,1);continue;}
+    if(CAMP.week>=o.until){O.splice(i,1);const e=EVBY[o.e];if(e){const L=e.lapse;if(typeof L==='function')evApply(o,L);else{const p=e.opts[L||0];if(!p.cost||goldOf(o.dec)>=p.cost){if(p.cost)addGold(o.dec,-p.cost);evApply(o,p.fx);}}clog(`${e.title}: no answer came from the throne.`);}}}
+  const last=CAMP.evLast||(CAMP.evLast={}),used=CAMP.evUsed||(CAMP.evUsed=[]);
+  for(const n of humNats()){if(O.some(o=>o.k==='ev'&&o.dec===n)||CAMP.week-(last[n]??-99)<EVC.gap||Math.random()>=EVC.p)continue;
+    const C=[];for(const e of EVS){if(e.once&&used.includes(n+':'+e.id))continue;let x=null;try{x=e.find(n);}catch(err){DE4LOG.err(err,'event find '+e.id);}if(x&&x.g)C.push([e,x]);}
+    if(!C.length)continue;const[e,x]=C[Math.floor(Math.random()*C.length)];evRaise(n,e,x);}}
+function evRaise(n,e,x){const o={id:offerSeq++,k:'ev',e:e.id,g:GENS.indexOf(x.g),g2:x.g2?GENS.indexOf(x.g2):null,c:x.c??null,x:x.x??null,pay:n,get:n,dec:n,gold:0,until:CAMP.week+EVC.wait};
+  CAMP.offers.push(o);(CAMP.evLast||(CAMP.evLast={}))[n]=CAMP.week;x.g.evAt=CAMP.week;if(x.g2&&x.g2.alive)x.g2.evAt=CAMP.week;if(e.once)(CAMP.evUsed||(CAMP.evUsed=[])).push(n+':'+e.id);
+  if(n===NET.me){sfx('lock');showBanner(e.title+': '+x.g.d.short);offerPrompt();}return o;}
 
 function shopItems(){const S=CAMP.sel,out=[];if(!S||state!=='kingdom'||CAMP.over)return out;const g=goldOf(NET.me);
   const add=(k,label,desc,cost,arg,ok=true)=>out.push({k,label,desc,cost,arg,ok:ok&&g>=cost});
@@ -7143,13 +7288,13 @@ function offerRecheck(){let re=false;for(const o of myOffers()){const w=OFWAIT.g
   if(o.k==='pay'&&!w.gold&&goldOf(o.pay)>=o.gold){w.gold=true;OFWAIT.delete(o.id);re=true;showBanner('You can now afford the ransom for '+(GENS[o.g]?GENS[o.g].d.short:'your general'));}
   else if(o.k==='pay'&&!w.last&&o.until-CAMP.week<=1){w.last=true;OFWAIT.delete(o.id);re=true;showBanner('Last week to pay the ransom!',true);}
   else if(o.k==='fate'&&CAMP.week-w.wk>=2){OFWAIT.delete(o.id);re=true;}
-  else if((o.k==='sub'||o.k==='reb')&&CAMP.week-w.wk>=1){OFWAIT.delete(o.id);re=true;}}
+  else if((o.k==='sub'||o.k==='reb'||o.k==='ev')&&CAMP.week-w.wk>=1){OFWAIT.delete(o.id);re=true;}}
   for(const id of [...OFWAIT.keys()])if(!myOffers().some(o=>o.id===id))OFWAIT.delete(id);if(re){sfx('fanfare');offerPrompt();}}
-function offerText(o,plain){if(o.k==='sub'||o.k==='reb')return stcOfferText(o);const r=GENS[o.g];if(!r)return'';return o.k==='fate'?`${r.d.short} of ${NATIONS[o.pay].name} refuses to serve you. Demand ${o.gold} gold for the prisoner, or execute?`+(plain?'':` (${NATIONS[o.pay].name} has ${Math.floor(goldOf(o.pay))} gold.)`):`${NATIONS[o.get].name} demands ${o.gold} gold for ${r.d.short}. Refuse and ${r.d.short} is executed`+(!plain&&goldOf(o.pay)<o.gold?` (you have ${goldOf(o.pay)}).`:'.');}
+function offerText(o,plain){if(o.k==='ev')return evText(o);if(o.k==='sub'||o.k==='reb')return stcOfferText(o);const r=GENS[o.g];if(!r)return'';return o.k==='fate'?`${r.d.short} of ${NATIONS[o.pay].name} refuses to serve you. Demand ${o.gold} gold for the prisoner, or execute?`+(plain?'':` (${NATIONS[o.pay].name} has ${Math.floor(goldOf(o.pay))} gold.)`):`${NATIONS[o.get].name} demands ${o.gold} gold for ${r.d.short}. Refuse and ${r.d.short} is executed`+(!plain&&goldOf(o.pay)<o.gold?` (you have ${goldOf(o.pay)}).`:'.');}
 function freeGeneral(r){const c=CASTLES.find(c=>c.o===r.nat&&c.cap)||CASTLES.find(c=>c.o===r.nat);if(!c)return false;r.alive=true;delete r.prisonerOf;delete r.scattered;delete r.capWk;r.loc=c.id;r.hp=Math.max(8,Math.round(r.d.hp*0.5));r.troops=Math.round((r.troopsMax||100)*0.25);r.rest=2;refreshCastle(c);return c;}
 function executeGeneral(r,by){r.alive=false;r.executed=true;r.execBy=by;setTimeout(relSweep,0);delete r.prisonerOf;clog(`${r.d.short} of ${NATIONS[r.nat].name} is executed by ${NATIONS[by].name}.`);if(r.nat===NET.me){showBanner(r.d.short+' has been executed',true);sfx('defeat');}else if(by===NET.me)sfx('boom');}
 function payRansom(o,r){addGold(o.pay,-o.gold);addGold(o.get,o.gold);const c=freeGeneral(r);clog(`${NATIONS[o.pay].name} pays ${o.gold} gold and ${r.d.short} returns to ${c?c.n:'his people'}.`);if(o.pay===NET.me||o.get===NET.me){sfx('lvlup');showBanner(o.get===NET.me?`Ransom paid: +${o.gold} gold`:`${r.d.short} is free!`);}}
-function offerAnswer(nat,id,yes){const O=CAMP.offers||[],i=O.findIndex(o=>o.id===id);if(i<0)return false;const o=O[i],r=GENS[o.g];if(o.dec!==nat)return false;if(o.k==='sub'||o.k==='reb')return stcOfferAnswer(o,yes,i);
+function offerAnswer(nat,id,yes){const O=CAMP.offers||[],i=O.findIndex(o=>o.id===id);if(i<0)return false;const o=O[i],r=GENS[o.g];if(o.dec!==nat)return false;if(o.k==='ev')return evAnswer(o,yes,i);if(o.k==='sub'||o.k==='reb')return stcOfferAnswer(o,yes,i);
   if(!r||r.alive||r.prisonerOf!==o.get){O.splice(i,1);updateModeUI();return false;}
   if(o.k==='fate'){O.splice(i,1);
     if(!yes)executeGeneral(r,o.get);
@@ -7162,7 +7307,7 @@ function offerAnswer(nat,id,yes){const O=CAMP.offers||[],i=O.findIndex(o=>o.id==
   updateCampPanel();updateModeUI();return true;}
 function actOffer(yes){const o=myOffer();if(!o)return;OFWAIT.delete(o.id);if(OFSEEN.id!==o.id||performance.now()-OFSEEN.t<1200)return;if(GUEST()){netAct('offer',{id:o.id,y:yes?1:0});sfx('lock');return;}offerAnswer(NET.me,o.id,yes);offerDone();}
 function ransomWeek(){const O=CAMP.offers||(CAMP.offers=[]);
-  for(let i=O.length-1;i>=0;i--){const o=O[i],r=GENS[o.g];if(o.k==='sub'||o.k==='reb')continue;if(!r||r.alive||r.prisonerOf!==o.get||!natLives(o.get)){O.splice(i,1);continue;}
+  for(let i=O.length-1;i>=0;i--){const o=O[i],r=GENS[o.g];if(o.k==='sub'||o.k==='reb'||o.k==='ev')continue;if(!r||r.alive||r.prisonerOf!==o.get||!natLives(o.get)){O.splice(i,1);continue;}
     if(o.k==='pay'&&(CAMP.week>=o.until||!natLives(o.pay))){O.splice(i,1);clog(`The ransom for ${r.d.short} goes unpaid.`);r.abandon=true;executeGeneral(r,o.get);}}
   GENS.forEach((r,g)=>{if(r.alive||!r.prisonerOf||r.prisonerOf===r.nat||r.d.key===NATIONS[r.nat].ruler)return;const own=r.nat,cap=r.prisonerOf;if(!natLives(cap)||O.some(o=>o.g===g))return;const price=ransomPrice(r);
     if(isHum(cap)){O.push({id:offerSeq++,k:'fate',g,pay:own,get:cap,gold:price,dec:cap,until:9999});if(cap===NET.me){showBanner('A prisoner awaits your judgement');sfx('lock');offerPrompt();}return;}
@@ -7470,7 +7615,7 @@ function netCampSend(full){if(!HOSTMP()||!NTX.conns.size)return;const G=JSON.str
     A:CAMP.armies.map(a=>[a.id,a.nat,a.gens.map(r=>GENS.indexOf(r)),a.path,a.seg,r3(a.t),a.from,a.halt?1:0,a.retreat?1:0,a.dir||0,a.gear||null,a.bsg!=null?a.bsg:-1])});}
 function netClog(t){if(!HOSTMP()||!NTX.conns.size)return;if(NET.actor){const c=netPeerOf(NET.actor);if(c)netSendTo(c,{t:'clog',s:t});return;}netBcast({t:'clog',s:t});}
 function netApplyCamp(m){
-  if(m.go)CAMP.gold=m.go;if(m.ru){NATIONS.aldmere.ruler=m.ru[0];NATIONS.ashen.ruler=m.ru[1];NATIONS.dusk.ruler=m.ru[2];}if(m.fx){const pn=performance.now(),old=CAMP.fx||[];CAMP.fx=m.fx.map(f=>{const o=old.find(q=>q.x===f[0]&&q.z===f[1]&&q.txt===f[2]);return o||{x:f[0],z:f[1],txt:f[2],col:f[3],ms:6000,at:pn-(6000-f[4])};});}{const had=myOffer();CAMP.offers=m.of||[];offerRecheck();const now=openOffer();if(now&&(!had||had.id!==now.id)){showBanner(now.k==='sub'?NATIONS[now.pay].name+' offers to submit':now.k==='reb'?'Your viceroy grows defiant':now.k==='fate'?'A prisoner awaits your judgement':'A ransom demand has arrived');sfx('fanfare');}}{const o=CAMP.merch;CAMP.merch=m.me||null;if(CAMP.merch&&o&&o.px!==undefined){CAMP.merch.px=o.px;CAMP.merch.pz=o.pz;}merchMark();}
+  if(m.go)CAMP.gold=m.go;if(m.ru){NATIONS.aldmere.ruler=m.ru[0];NATIONS.ashen.ruler=m.ru[1];NATIONS.dusk.ruler=m.ru[2];}if(m.fx){const pn=performance.now(),old=CAMP.fx||[];CAMP.fx=m.fx.map(f=>{const o=old.find(q=>q.x===f[0]&&q.z===f[1]&&q.txt===f[2]);return o||{x:f[0],z:f[1],txt:f[2],col:f[3],ms:6000,at:pn-(6000-f[4])};});}{const had=myOffer();CAMP.offers=m.of||[];offerRecheck();const now=openOffer();if(now&&(!had||had.id!==now.id)){showBanner(now.k==='ev'?evTitle(now):now.k==='sub'?NATIONS[now.pay].name+' offers to submit':now.k==='reb'?'Your viceroy grows defiant':now.k==='fate'?'A prisoner awaits your judgement':'A ransom demand has arrived');sfx('fanfare');}}{const o=CAMP.merch;CAMP.merch=m.me||null;if(CAMP.merch&&o&&o.px!==undefined){CAMP.merch.px=o.px;CAMP.merch.pz=o.pz;}merchMark();}
   CAMP.coal=m.co||null;CAMP.bonds=m.bo||[];CAMP.week=m.w;CAMP.t=m.ct;CAMP.paused=!!m.pa;CAMP.speed=m.sp||1;CAMP.rv=m.va&&!Array.isArray(m.va)?m.va:{};if(m.ms)CAMP.mstock=m.ms;if(typeof relChanged==='function')relChanged();NET.dead=new Set(m.dead||[]);
   if(m.G){const n=m.G.length;for(let i=0;i<n;i++)GENS[i]=deserRec(GENS[i],m.G[i]);GENS.length=n;}
   const gc=new Map();for(const r of GENS)if(r.alive&&typeof r.loc==='number')gc.set(r.loc,(gc.get(r.loc)||0)+1);

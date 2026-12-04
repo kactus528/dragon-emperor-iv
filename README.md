@@ -145,6 +145,27 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Character events (Build 212):** your generals now come to you with requests, quarrels and news. Every number is in `EVC`.
+  - **When:** each week there's a 35% chance of an event, at most one waiting at a time, at least 3 weeks apart. The same general won't come up again for 10 weeks.
+    - An event appears only when its cause is real: rivals posted together, a friend in your prison, a fresh victory, an old wound, a vow of vengeance.
+  - **The 25 events:**
+    - Sparring match, quarrel, request for transfer, leave, back pay.
+    - Victory feast, ambition (asks to be made viceroy), old wound, mentor, brothers in arms (two generals become friends).
+    - Plea for a prisoner, whispers, empty cellar, old shrine, bandits, nameday.
+    - Grief, vow, oath, thin rations, song, apart from a friend, envy, challenge.
+    - The old oath between Aldric and Kaelen, which happens once per campaign.
+  - **Choices:** most events offer two choices, and the text states what each one does. A few are news with a single button. Choices that cost gold are refused if you can't pay.
+  - **Unanswered events:** after 3 weeks the stated default happens. For example, a quarrel left alone costs both generals 4 loyalty.
+  - **No free troops:** events give loyalty, experience, rest, healing, gold, friendships or transfers, never soldiers.
+  - **The rebellion warning** is now a character moment: the viceroy speaks, with his portrait.
+  - **Where they show:**
+    - The event bar on desktop and phone shows the general's portrait; one-choice events show a single button.
+    - In VR the kingdom panel shows the portrait, with A and X for the choices.
+    - The VR castle board now shows each general's loyalty (red below 25), friends and rivals.
+  - **Multiplayer:** guests get their own kingdom's events and answer them like other offers.
+  - **Tests:**
+    - 8 new automatic checks, covering all 47 choices across the 25 events; 127 pass.
+    - An 80-week campaign with events, the battle tests (87/87), the regressions and the multiplayer suites all pass.
 - **Void Mirror fix (Build 211):** the mirror now reflects every enemy general spell for its 10 s, as its text says.
   - Before, if the mirror's holder couldn't cast at that moment (his own Thunder or Volley still falling, caged by Iron Maiden, sealed by Spellbreaker's Seal), the enemy paid but nothing came back. The mirror, not the general, casts the reflection now, so none of those block it.
   - A Thunder or Volley reflected while your own storm is running strikes the enemy army on its own and leaves your storm's bolts untouched.
