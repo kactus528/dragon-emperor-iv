@@ -145,6 +145,26 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Loyalty and bonds (Build 210):** generals now care about how you treat them and about each other. Every number is in `BND`.
+  - **What moves loyalty** (on top of the existing −1.5 a week, Reward weeks +15, a first relic +20, and +6 for a win or −8 for a loss):
+    - **Level up:** +4.
+    - **Executing a prisoner:** −2 to all your generals, and −12 more to any of yours who were his friends.
+    - **Leaving your own general to die** (refusing his ransom or letting it lapse): −3 to all, and −10 more to his friends.
+    - **Paying a ransom:** +2 to all, and +6 more to his friends.
+    - **A friend defects or rebels:** −8 to those he leaves behind.
+    - **Neglect:** a general who hasn't fought for 8 weeks, at a castle away from the front, loses 1 more a week. Battles and Reward weeks reset the count.
+  - **Bonds:** 20 written into the setting, such as Seren and Ivo, Kaelen and Aldric, and Ysolde and Corvin as friends, or Brannoch and Maelis, and Zareth and Vell, as rivals.
+    - Generals who win three battles together become friends, up to three friends each. Rivals never become friends.
+    - **In battle:** a general's army gets +6% morale with a friend in the same army, or +10% instead if that friend has already fallen in this battle, and −5% if a rival is in the army. A banner says which applies.
+    - **Vengeance:** when your general is executed, his friends swear vengeance and get +8% morale against that kingdom for 10 weeks.
+    - **In the week:** friends at the same castle get +0.5 loyalty and rivals get −0.5.
+    - Bonds work for AI generals in battle too. Loyalty only matters for player kingdoms.
+  - **Display:** the general rows on desktop and phone list each general's friends and rivals.
+  - **Multiplayer:** friendships formed in play and vows of vengeance sync to guests.
+  - **Tests:**
+    - 9 new automatic checks; 119 pass.
+    - 80-week campaign run with no errors.
+    - Battle tests 85/85, regressions and multiplayer pass.
 - **Statecraft (Build 209):** three anti-snowball systems for the campaign. Every number is in `STC`.
   - **Coalition:** when one player kingdom holds 45% of all castles, the AI kingdoms still standing ally against it.
     - Partners stop attacking each other and favour targets owned by the leader.
