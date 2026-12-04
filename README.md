@@ -145,6 +145,12 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Void Mirror fix (Build 211):** the mirror now reflects every enemy general spell for its 10 s, as its text says.
+  - Before, if the mirror's holder couldn't cast at that moment (his own Thunder or Volley still falling, caged by Iron Maiden, sealed by Spellbreaker's Seal), the enemy paid but nothing came back. The mirror, not the general, casts the reflection now, so none of those block it.
+  - A Thunder or Volley reflected while your own storm is running strikes the enemy army on its own and leaves your storm's bolts untouched.
+  - **Tests:**
+    - Two new battle tests: reflected when mid-storm, caged or sealed; reflected storm during your own storm.
+    - Battle tests 87, automatic checks 119, multiplayer pass.
 - **Loyalty and bonds (Build 210):** generals now care about how you treat them and about each other. Every number is in `BND`.
   - **What moves loyalty** (on top of the existing −1.5 a week, Reward weeks +15, a first relic +20, and +6 for a win or −8 for a loss):
     - **Level up:** +4.

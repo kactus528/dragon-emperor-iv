@@ -740,7 +740,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 210';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 211';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -2924,6 +2924,14 @@ const LABT=[
    return[mp[0]===mpMax[0]&&mp[1]===0&&R6S.usurpLast&&R6S.usurpLast.s===1,'your charges '+mp[0].toFixed(1)+'/'+mpMax[0]+', theirs '+mp[1].toFixed(1)];}],
  ["Legendary","Void Mirror: an enemy spell is paid by them but lands on their own army",async()=>{await lbBattle({a:'void_mirror'},{},[['kaelen'],['hask']]);useRelic(0);const e=active[1];mp[1]=mpMax[1];e.mp=mpCap(e);spellCD[1]=0;const m0=mpNow(e),c0=mp[1];const IM=impact,DM=dropMeteor;let v0=0,v1=0;
    dropMeteor=function(x,z,V){if(V===0)v0++;else v1++;return DM.apply(this,arguments);};try{castSpell(1);await lsec(4);}finally{dropMeteor=DM;}return[mpNow(e)<m0&&mp[1]<c0&&v1>0&&v0===0,'enemy paid '+(m0-mpNow(e)).toFixed(0)+' MP and a charge; meteors on them '+v1+', on you '+v0];}],
+ ["Legendary","Void Mirror reflects even when its holder could not cast: mid-storm, caged or sealed",async()=>{await lbBattle({a:'void_mirror'},{},[['brannoch'],['hask']]);useRelic(0);const e=active[1],DM=dropMeteor,res=[];let v0=0,v1=0;dropMeteor=function(x,z,V){if(V===0)v0++;else v1++;return DM.apply(this,arguments);};
+   const go=async(lbl,setup,undo)=>{setup();mp[1]=mpMax[1];e.mp=mpCap(e);spellCD[1]=0;v0=v1=0;const m0=mpNow(e);castSpell(1);await lsec(3.5);undo();res.push([lbl,mpNow(e)<m0&&v1>0&&v0===0,v1+'/'+v0]);};
+   try{await go('mid-storm',()=>{storm.on=true;storm.left=5;},()=>{storm.on=false;storm.left=0;});await go('caged',()=>{fg[0].cage=8;},()=>{fg[0].cage=0;});
+     await go('sealed',()=>{RT[1]=RT[1]||{};RT[1].seal=8;},()=>{RT[1].seal=0;});}finally{dropMeteor=DM;}
+   return[res.every(r=>r[1]),res.map(r=>r[0]+': '+(r[1]?'reflected':'NOT reflected')+' (meteors on them/you '+r[2]+')').join('; ')];}],
+ ["Legendary","Void Mirror: an enemy Thunder reflected while your own storm runs strikes their army on its own, and your storm keeps its bolts",async()=>{await lbBattle({a:'void_mirror'},{},[['seren'],['brannoch']]);useRelic(0);const e=active[1],LG=lightning;let l0=0,l1=0,left=-1;lightning=function(x,z,V){if(V===0)l0++;else l1++;return LG.apply(this,arguments);};
+   try{storm.on=true;storm.left=5;storm.kind='volley';mp[1]=mpMax[1];e.mp=mpCap(e);spellCD[1]=0;castSpell(1);left=storm.left;await lsec(3.5);}finally{lightning=LG;}storm.on=false;storm.left=0;
+   return[l1>0&&l0===0&&left===5,'bolts on them '+l1+', on you '+l0+'; your storm still has '+left+' of 5'];}],
  ["Legendary","Tyrant's Mirror copies the enemy's Active relic once, at full strength",async()=>{await lbBattle({p:'tyrants_mirror'},{a:'black_sun'});useRelic(1);return[relT(1,'bsun')&&relT(0,'bsun')&&active[0].relO&&active[0].relO.tyrant,'enemy eclipse '+relT(1,'bsun')+', copied for you '+relT(0,'bsun')];}],
  ["Legendary","Chaos Prism: a lucky spell brings a free bonus spell that cannot chain",async()=>{await lbBattle({p:'chaos_prism'},{});const r=active[0];mp[0]=mpMax[0];r.mp=mpCap(r);spellCD[0]=0;R6S.chaosLast=null;const c0=mp[0],a0=mpNow(r);const MR=Math.random;let n=0;
    const CS=castSpell;castSpell=function(){n++;return CS.apply(this,arguments);};try{Math.random=()=>0.05;castSpell(0,null);Math.random=MR;await lsec(1.2);}finally{Math.random=MR;castSpell=CS;}
@@ -4525,7 +4533,8 @@ function updateGenerals(dt){
 function densest(list){if(!list.length)return null;let best=list[0],bc=-1;const smp=list.length>18?Array.from({length:18},()=>list[(Math.random()*list.length)|0]):list;for(const u of smp){let c=0;for(const v of list)if(Math.abs(v.x-u.x)<3&&Math.abs(v.z-u.z)<3)c++;if(c>bc){bc=c;best=u;}}return best;}
 function castSpell(side,tgt){if(side===0)DE4LOG.mark('castSpell '+(active[0]&&active[0].d.spell));
   if(side===0&&netIn('spell',tgt?{x:tgt.x,z:tgt.z}:{}))return false;
-  if(state!=='battle'||!castPhase(side)||!canCast(side)||spellCD[side]>0||!fg[side].rec||(side===0&&storm.on)||(side===1&&storm1.on))return false;
+  /* a Void Mirror reflection is cast by the mirror, not the general: being caged, sealed, out of phase or mid-storm does not stop it (Build 211) */
+  if(state!=='battle'||!active[side]||(VOID===0&&(!castPhase(side)||!canCast(side)||(side===0&&storm.on)||(side===1&&storm1.on)))||spellCD[side]>0||!fg[side].rec)return false;
   const g=fg[side],sp=g.rec.d.spell;if(sp==='breath'&&dragon.mode!=='idle')return false;
   const sup=bzReady(side),K=sup?bzPw(side):1;
   {const mc=manaCost(side);active[side].mp=Math.max(0,mpNow(active[side])-mc);}mp[side]-=spellCost(side);spellCD[side]=4;if(side===0)aim.mode=false;g.cast=1.6;hudAcc=1;if(relVoidRedirect(side,tgt))return true;if(sp==='thunder')lanceBud[1-side]=LANCE_GEN_CAP*(sup?1.5:1);
@@ -4537,8 +4546,8 @@ function castSpell(side,tgt){if(side===0)DE4LOG.mark('castSpell '+(active[0]&&ac
   const pw=(1+0.06*((g.rec.lvl||1)-1))*(1+relSpP(g.rec))*relSpMul(side)*K,V=1-side;if(LAB.on&&K)labSp(g.rec,pw/((1+0.06*((g.rec.lvl||1)-1))*K));let cx,cz;if(tgt){cx=tgt.x;cz=tgt.z;}else{const c=phase==='pursuit'?fg[V]:densest(alive[V])||fg[V];cx=c.x;cz=c.z;}
   const cl=(x,z)=>[clamp(x,-FW/2+1,FW/2-1),clamp(z,-FD/2+1.5,FD/2-1.5)];
   if(sp==='starfall'||sp==='ashrain'){const chase=phase==='pursuit'&&!tgt;for(let i=0;i<Math.round(12*pw);i++)schedule(0.55+i*(sup?0.11:0.18),()=>{const eg=fg[V],bx=chase&&eg.rec&&!eg.captured?eg.x+eg.x*0.04:cx,bz=chase&&eg.rec&&!eg.captured?eg.z:cz,sp2=chase?3:7;const[x,z]=cl(bx+R(-sp2,sp2),bz+R(-sp2,sp2));dropMeteor(x,z,V);});}
-  else if((sp==='thunder'||sp==='volley')&&side===1&&NET.on&&NET.ctl[1]==='remote'){const vol=sp==='volley',n=Math.round((vol?7:8)*pw);Object.assign(storm1,{kind:sp,on:true,left:n,tot:n,t:sup?16:10,gap:0.35});if(tgt)schedule(0.35,()=>{storm1.gap=0;stormStrikeS(1,cx,cz);});}
-  else if((sp==='thunder'||sp==='volley')&&side===0){const vol=sp==='volley',n=Math.round((vol?7:8)*pw);storm.kind=sp;storm.on=true;storm.left=storm.tot=n;storm.t=sup?16:10;storm.gap=0.35;aim.mode=true;
+  else if((sp==='thunder'||sp==='volley')&&side===1&&NET.on&&NET.ctl[1]==='remote'&&!(VOID>0&&storm1.on)){const vol=sp==='volley',n=Math.round((vol?7:8)*pw);Object.assign(storm1,{kind:sp,on:true,left:n,tot:n,t:sup?16:10,gap:0.35});if(tgt)schedule(0.35,()=>{storm1.gap=0;stormStrikeS(1,cx,cz);});}
+  else if((sp==='thunder'||sp==='volley')&&side===0&&!(VOID>0&&storm.on)){const vol=sp==='volley',n=Math.round((vol?7:8)*pw);storm.kind=sp;storm.on=true;storm.left=storm.tot=n;storm.t=sup?16:10;storm.gap=0.35;aim.mode=true;
     schedule(0.4,()=>showBanner(n+(vol?' volleys':' bolts')+' · aim and '+(vol?'loose!':'strike!')));if(tgt)schedule(0.35,()=>{storm.gap=0;stormStrike0(cx,cz);});}
   else if(sp==='thunder'||sp==='volley'){const vol=sp==='volley',n=Math.round((vol?7:8)*pw);showBanner(vol?active[side].d.short+' looses volley after volley!':active[side].d.short+' calls the storm!',side===1);
     for(let i=0;i<n;i++)schedule(0.45+i*(vol?0.3:0.22)/(sup?1.5:1),()=>{if(!(phase==='fight'||phase==='pursuit'))return;const p=aiStrikePoint(V,cx,cz);if(vol)barrage(p.x,p.z,V,side);else lightning(p.x,p.z,V,true);});}
