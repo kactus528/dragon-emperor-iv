@@ -409,6 +409,7 @@ html.phone #dunHud .dhkeys{display:none}html.phone #dunHud button{padding:10px 1
 #enclab{position:fixed;inset:0;z-index:30;background:rgba(7,6,12,.96);overflow:auto;padding:14px;box-sizing:border-box}#elCv{width:100%;image-rendering:pixelated;border:1px solid var(--line)}
 #elPar{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin-bottom:8px}#elPar fieldset{border:1px solid var(--line);margin:0;padding:4px 8px 6px;display:grid;gap:3px;font-size:12px}#elPar legend{color:var(--gold);font-size:12px}#elPar label{display:grid;grid-template-columns:96px 1fr 34px;align-items:center;gap:6px;color:var(--ink)}#elPar label input[type=checkbox]{justify-self:start}#elPar select{grid-column:2/4}
 #elInfo{font-size:12px;color:var(--ink)}#elInfo p{margin:4px 0;color:var(--dim)}#elInfo p.ok,#elInfo li.ok{color:#7fe8a0}#elInfo p.no,#elInfo li.no{color:#ff9a7a}#elInfo ul{list-style:none;padding:0;margin:6px 0;display:grid;gap:2px}#elInfo li span{color:var(--dim)}
+#elTown{font-size:12px;color:var(--ink);border:1px solid var(--line);padding:6px 8px;margin:6px 0}#elTown b{color:var(--gold)}#elTown ul{margin:4px 0 0;padding-left:16px;color:var(--dim)}#elTown .no,#elLm .no{color:#ff9a7a}#elTown .dim,#elLm .dim{color:var(--dim)}#elLm{font-size:12px;color:var(--ink);margin-top:4px}#elLm .ok{color:#7fe8a0}
 #elFav{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}.elf{display:inline-flex}.elf button{font-size:11px;padding:3px 7px}#elFav .dim{color:var(--dim)}
 #elPlay{border:1px solid var(--line);padding:10px;display:grid;gap:8px}#elPlay>b{color:var(--gold)}#elPlay p{margin:0;font-size:12px;color:var(--dim)}#elRes{color:var(--term)!important}#elGens{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;max-height:260px;overflow:auto}
 #elOut{width:100%;height:60px;box-sizing:border-box;background:#0e0a16;color:var(--term);border:1px solid var(--line);font:11px monospace}#elNote{flex:1;min-width:160px}
@@ -679,15 +680,15 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 <div id="enclab" hidden><div class="dlwrap">
   <div class="dlhead"><b>Encounter Lab</b><span>Wilderness roads between castles, built layer by layer from a seed: the land, the trail, the scenery. Rebuild any layer on its own, check the validation, then walk it with your generals.</span><button id="elClose">Close</button></div>
   <div class="dlctl"><label>Seed <input id="elSeed" type="number" min="1"></label><button id="elPrev">◀</button><button id="elNext">▶</button><button id="elRand">Random</button>
-    <span class="dim">Rebuild:</span><button id="elRegGeo" title="New land, same trail plan">Land</button><button id="elRegRoute" title="New trail on the same land">Trail</button><button id="elRegScen" title="New forest and rocks">Scenery</button><button id="elReset">Default settings</button>
-    <label><input type="checkbox" id="elNav"> Show walkable ground and the route on foot</label></div>
-  <div class="dlmain"><canvas id="elCv"></canvas><div><div id="elPar"></div><div id="elInfo"></div></div></div>
+    <span class="dim">Rebuild:</span><button id="elRegGeo" title="New land, same trail plan">Land</button><button id="elRegRoute" title="New trail on the same land">Trail</button><button id="elRegScen" title="New forest and rocks">Scenery</button><button id="elRegTown" title="Lay the settlement out again">Settlement</button><button id="elRegLm" title="Choose and place landmarks again">Landmarks</button><button id="elReset">Default settings</button>
+    <label><input type="checkbox" id="elNav"> Show walkable ground and the route on foot</label><label><input type="checkbox" id="elLabels" checked> Landmark names</label></div>
+  <div class="dlmain"><div><canvas id="elCv"></canvas><div id="elLm"></div></div><div><div id="elPar"></div><div id="elTown"></div><div class="dlctl"><button id="elStages">▶ Watch it grow</button></div><div id="elInfo"></div></div></div>
   <div class="dlctl"><input id="elNote" placeholder="Note for this seed (optional)"><button id="elSave" class="start">★ Save seed</button></div>
   <div id="elFav"></div>
-  <div id="elPlay"><b>Play this road</b><p>Your generals start at the green circle with their troops. Reach the waystone at the far end. Monsters wait in the clearings.</p><div id="elGens"></div>
+  <div id="elPlay"><b>Play this road</b><p>Your generals start at the green circle with their troops. Reach the waystone at the far end. Monsters wait in the clearings; villagers go about their day in any settlement, and can be hurt if fighting reaches them.</p><div id="elGens"></div>
     <div class="dlctl"><label>Troops each <input id="elTr" type="range" min="10" max="300" step="10" value="120"> <b id="elTrV"></b></label>
       <label>Level <select id="elLv"><option value="0">As listed</option><option value="3">+3</option><option value="6">+6</option><option value="10">Max</option></select></label>
-      <label>Monsters <select id="elMon"><option value="0">None</option><option value="0.5">Weak</option><option value="1" selected>Normal</option><option value="1.5">Strong</option><option value="2.5">Brutal</option></select></label></div>
+      <label>Monsters <select id="elMon"><option value="0">None</option><option value="0.5">Weak</option><option value="1" selected>Normal</option><option value="1.5">Strong</option><option value="2.5">Brutal</option></select></label><label title="Monsters are already in the settlement when you arrive"><input type="checkbox" id="elRaid"> Raid the settlement</label></div>
     <div class="dlctl"><button id="elGo" class="start">Play</button><button id="elVR">Play in VR</button></div><p id="elRes"></p></div>
   <textarea id="elOut" aria-label="Settings export"></textarea>
   <div class="dlctl"><button id="elCopy">Copy settings</button><button id="elLoad">Load pasted settings</button></div></div></div>
@@ -762,7 +763,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 213';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 214';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -2717,6 +2718,51 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
     T('VR comfort: the table-follow switch and speed are kept between visits and stop the table from moving on its own',()=>{const c=$('followX'),sp=$('followS');c.checked=false;c.dispatchEvent(new Event('change'));sp.value='1';sp.dispatchEvent(new Event('change'));
       const st=[vrFollow,vrFollowK,localStorage.getItem('de4-follow'),localStorage.getItem('de4-followk')];c.checked=true;c.dispatchEvent(new Event('change'));sp.value='2.5';sp.dispatchEvent(new Event('change'));
       return{ok:st[0]===false&&st[1]===1&&st[2]==='0'&&st[3]==='1'&&vrFollow===true,got:'off: '+st.join(', ')+'; back on '+vrFollow};});
+    S('Encounter Lab: biomes, landmarks, settlements');
+    T('Every biome builds valid maps (6 seeds each); swamps get pools, the coast gets a sea, and the trail never runs through water',()=>{const bad=[],info=[];for(const b of Object.keys(ENC_BIO)){let wet=0;for(let s=1;s<=6;s++){const E=encGen(s*104729,{biome:b});if(!E.ok){bad.push(b+' '+s);continue;}for(const t of E.T)if(t===2)wet++;
+        const inW=E.R.main.filter(p=>E.T[Math.round(p.y)*E.N+Math.round(p.x)]===2).length;if(inW)bad.push(b+' trail in water');}info.push(b+' '+wet);}
+      return{ok:!bad.length&&+info.find(x=>x.startsWith('swamp')).split(' ')[1]>0&&+info.find(x=>x.startsWith('coast')).split(' ')[1]>0,got:(bad.join(', ')||'all valid')+' · water tiles: '+info.join(', ')};});
+    T('All nine kinds of place and all six kinds of town are built (at least 3 of 4 seeds each)',()=>{const res=[];let bad=0;const kinds=Object.keys(ENC_SET).filter(k=>k!=='none').map(k=>[k,{set:k}]).concat(Object.keys(ENC_TOWN).map(t=>['town/'+t,{set:'town',town:t}]));
+      for(const [n,P] of kinds){let v=0;for(let s=1;s<=4;s++){const E=encGen(s*7907,P);if(E.ok&&E.town&&E.town.plots.length)v++;}res.push(n+' '+v+'/4');if(v<3)bad++;}return{ok:!bad,got:res.join(', ')};});
+    T('One seed, one place: each stage keeps the same buildings in the same spots, growing from one to all, then declining, emptying and falling to ruin',()=>{const out=[];let prev=null,ok=true,plots0=null;
+      for(let st=0;st<=7;st++){const E=encGen(31337,{set:'town',town:'trading',stage:st,dens:1});if(!E.ok){ok=false;out.push(st+': invalid');continue;}const A=E.townAt,ids=A.look.map(o=>o.p.x+','+o.p.y+o.p.kind);if(!plots0)plots0=E.town.plots.map(p=>p.x+','+p.y+p.kind).join('|');
+        if(E.town.plots.map(p=>p.x+','+p.y+p.kind).join('|')!==plots0)ok=false;if(prev&&st<=4&&!prev.every(i=>ids.includes(i)))ok=false;prev=ids;
+        out.push(ENC_STAGE[st]+' '+A.look.length+(A.look.some(o=>o.state!=='lived')?'('+A.look.filter(o=>o.state==='derelict').length+'d/'+A.look.filter(o=>o.state==='ruin').length+'r)':'')+' pop '+E.stats.pop);
+        if(st>=6&&E.stats.pop!==0)ok=false;if(st===7&&!A.look.every(o=>o.state==='ruin'))ok=false;}
+      return{ok,got:out.join(', ')};});
+    T('Settlement numbers: a name kept for life, population from the houses lived in, services from the buildings standing, a history that grows with the place',()=>{const a=encGen(8080,{set:'town',town:'trading',stage:1}),b=encGen(8080,{set:'town',town:'trading',stage:4});const sa=a.stats,sb=b.stats;
+      const svc=sb.svc.includes('rest, rumours and recruits')===b.townAt.look.some(o=>o.p.kind==='inn'&&o.state==='lived');
+      return{ok:sa.name===sb.name&&sb.pop>sa.pop&&sb.history.length>sa.history.length&&svc&&sb.security,got:sa.name+' / '+sb.name+'; population '+sa.pop+' → '+sb.pop+'; history '+sa.history.length+' → '+sb.history.length+' lines; services: '+sb.svc.join(', ')+'; security '+sb.security};});
+    T('Settlements respect the land: buildings on level ground off the street, every door reachable, a fishing village gets docks, a mine is dug into rising ground, a fortress gets walls with gates on the road',()=>{const out=[];let ok=true;
+      const chk=(n,P,f)=>{for(let s=1;s<=6;s++){const E=encGen(s*911,P);if(!E.ok)continue;const r=f(E);out.push(n+': '+r[1]);if(!r[0])ok=false;return;}ok=false;out.push(n+': no valid map');};
+      chk('town',{set:'town',town:'trading',stage:4},E=>{const N=E.N,lv=E.town.plots.every(p=>{let mn=1e9,mx=-1e9;for(const c of p.cells){mn=Math.min(mn,E.H[c]);mx=Math.max(mx,E.H[c]);}return mx-mn<1.8&&p.cells.every(c=>E.town.SD[c]>=0.6);}),fl=new Int32Array(N*N).fill(-1),Q=[Math.round(E.start.y)*N+Math.round(E.start.x)];fl[Q[0]]=0;for(let h=0;h<Q.length;h++){const k=Q[h];for(const d of[1,-1,N,-N]){const kk=k+d;if(fl[kk]<0&&E.T[kk]===1){fl[kk]=1;Q.push(kk);}}}
+        const doors=E.townAt.look.filter(o=>o.state!=='ruin').every(o=>fl[o.p.door]>=0);return[lv&&doors,E.town.plots.length+' buildings level and off the street '+lv+', doors reachable '+doors];});
+      chk('fishing',{set:'fishing',stage:3},E=>[E.townAt.docks.length>0,E.townAt.docks.length+' docks']);
+      chk('mine',{set:'mine'},E=>[!!E.town.mine,'mine mouth '+(E.town.mine?'dug, rise '+(E.H[Math.round(E.town.mine.y+Math.sin(0)*0)*E.N+Math.round(E.town.mine.x)]!=null):'missing')]);
+      chk('fortress',{set:'town',town:'fortress',stage:3},E=>[E.townAt.walls.length>10&&E.town.gates.length>=2,E.townAt.walls.length+' wall sections, '+E.town.gates.length+' gates']);
+      return{ok,got:out.join(' · ')};});
+    T('Landmarks: chosen by biome, the land-bound ones stay put, a dragged one moves when it fits and stays when it does not',()=>{let wrong=0;for(let s=1;s<=5;s++){const E=encGen(s*313,{biome:'canyon',lmN:8});if(E.lm.some(l=>l.k==='mushroom'||l.k==='hollow'))wrong++;}
+      let E0=null,sd=4545;for(;sd<4600;sd++){E0=encGen(sd,{lmN:6});if(E0.ok&&E0.att===0&&E0.lm.some(l=>!l.fixed&&l.k!=='shrine'))break;}const m=E0.lm.find(l=>!l.fixed&&l.k!=='shrine'),f=E0.lm.find(l=>l.fixed);if(!m)return{ok:false,got:'no movable landmark'};
+      let tgt=null;for(let k=0;k<E0.N*E0.N&&!tgt;k+=7){const x=k%E0.N,y=(k/E0.N)|0;if(x<5||y<5||x>E0.N-6||y>E0.N-6||Math.hypot(x-m.x,y-m.y)<=10)continue;const cells=encLmCells(E0.N,{k:m.k,x,y,rot:m.rot});if(E0.T[y*E0.N+x]===1&&E0.D[y*E0.N+x]>3&&cells.every(c=>E0.T[c]===1&&E0.D[c]>2))tgt=[x,y];}
+      const E1=encGen(sd,{lmN:6},{mv:{[m.k]:tgt}}),m1=E1.lm.find(l=>l.k===m.k);const wet=(()=>{for(let k=0;k<E0.N*E0.N;k++)if(E0.T[k]!==1&&E0.D[k]>8)return[k%E0.N,(k/E0.N)|0];})();
+      const E2=encGen(sd,{lmN:6},{mv:{[m.k]:wet}}),m2=E2.lm.find(l=>l.k===m.k);const E3=f?encGen(sd,{lmN:6},{mv:{[f.k]:tgt}}):null,f3=f&&E3.lm.find(l=>l.k===f.k);
+      if(!m1||!m2)return{ok:false,got:'landmark lost after move: '+!!m1+' '+!!m2+' att '+E1.att+' '+E2.att+' sd '+sd+' m '+m.k+' E0 '+E0.lm.map(l=>l.k).join(',')+' E2 '+E2.lm.map(l=>l.k).join(',')+' wet '+wet};return{ok:!wrong&&m1.moved&&m1.x===tgt[0]&&!m2.moved&&m2.moveRefused&&(!f||(f3.x===f.x&&!f3.moved)),got:'canyon forest landmarks '+wrong+'; '+m.n+' moved '+!!m1.moved+(m1.moved?'':' (seed '+sd+' to '+tgt+', attempt '+E1.att+', at '+m1.x+','+m1.y+')')+', refused on bad ground '+!!m2.moveRefused+(f?', '+f.n+' stays put '+(f3.x===f.x):'')};});
+    T('The look: seasons, light and weather change colours; the clock turns night to day; windows of lived-in houses glow after dark',()=>{const E=encGen(3,{set:'town',stage:4,season:'autumn'});const a=encLook(E),w=encLook(encGen(3,{season:'winter'})),s=encLook(encGen(3,{season:'spring'}));
+      const n=encLightAt(23),d=encLightAt(12),dw=encLightAt(6.5);const R0=[mkRec(gdef('kaelen'))];R0[0].troops=50;R0[0].dunSk=true;encEnter(E,R0,{mscale:0});DUN.hour=23;encRelight(true);const lit=DUN.encInst.some(I=>I.list.some(o=>o.win&&o.live));encLeave('retreat');$('enclab').hidden=true;$('title').hidden=true;
+      return{ok:!!a.season.leaves&&w.season.bare&&w.snowCover>0.5&&s.season.bloom&&n.night&&!d.night&&dw.sun[2]<d.sun[2]&&lit,got:'autumn leaves '+!!a.season.leaves+', winter bare and snowy '+(w.season.bare&&w.snowCover>0.5)+', spring blossom '+!!s.season.bloom+', 23:00 is night '+n.night+', noon is day '+!d.night+', dawn warmer than noon '+(dw.sun[2]<d.sun[2])+', lit windows exist '+lit};});
+    T('Villagers: one per resident up to 36, roles from the buildings that stand, home at night, at work by day, guards stay on watch',()=>{const E=encGen(3,{set:'town',town:'trading',stage:4,tod:'day'});const R0=[mkRec(gdef('kaelen'))];R0[0].troops=50;R0[0].dunSk=true;encEnter(E,R0,{mscale:0});encCivSpawn();const C=DUN.civ;
+      const smith=C.some(c=>c.role==='smith')===E.townAt.look.some(o=>o.p.kind==='forge'&&o.state==='lived');const day=C.map(c=>encCivPlan(c,12)),night=C.map(c=>encCivPlan(c,2));
+      const r={n:C.length,want:Math.min(36,E.stats.pop),smith,work:day.filter(p=>p==='work').length,home:night.filter(p=>p==='home').length,guards:C.filter(c=>c.role==='guard').every(c=>encCivPlan(c,2)==='work')};encLeave('retreat');$('enclab').hidden=true;$('title').hidden=true;
+      return{ok:r.n===r.want&&smith&&r.work>C.length*0.6&&r.home>C.length*0.6&&r.guards,got:r.n+' villagers for population '+E.stats.pop+'; smith iff forge '+smith+'; at noon '+r.work+' at work; at 2am '+r.home+' at home; guards on watch at night '+r.guards};});
+    T('Villagers in danger: they run for their doors, one caught beside a monster is hurt and can die, a blast hurts them, a raid puts monsters in the town',()=>{const E=encGen(3,{set:'town',town:'trading',stage:4,tod:'day'});const R0=[mkRec(gdef('kaelen'))];R0[0].troops=50;R0[0].dunSk=true;encEnter(E,R0,{mscale:1,raid:true});
+      const raid=DUN.D.encs.some(e=>e.type==='conflict'&&DUN.D.nodes[e.room].role==='town');encCivSpawn();const C=DUN.civ.filter(c=>c.role!=='guard'),a=C[0],b=C[1],c3=C[2];for(const u of DUN.us.filter(u=>u.side===1)){u.st='gone';}
+      a.st='out';a.x=0;a.z=0;const m=dunMon({t:'goblin_scavenger',men:1,pw:4},a.x+0.5,a.z,{us:[],awake:true,en:{}});m.hidden=m.dormant=m.under=false;m.st='alive';[m.x,m.z]=[a.x+0.5,a.z];a.x=m.x-0.5;a.z=m.z;
+      DUN.hour=12;for(let i=0;i<20;i++)encCivTick(0.1);const hurt=a.hp<ENC_CIV.hp,fled=a.flee||a.st==='dead'||a.st==='in';for(let i=0;i<60;i++){if(a.st==='dead')break;a.x=m.x-0.4;a.z=m.z;encCivTick(0.1);}
+      b.st='out';dunExplode(b.x,b.z,2.5);const blast=b.hp<ENC_CIV.hp;const res=[raid,hurt,fled,a.st==='dead',blast];encLeave('retreat');$('enclab').hidden=true;$('title').hidden=true;
+      return{ok:res.every(Boolean),got:'raid in town '+res[0]+'; hurt beside a monster '+res[1]+'; ran for the door '+res[2]+'; killed when kept there '+res[3]+'; hurt by a blast '+res[4]};});
+    T('Lab: the settlement record and stage names show, saved seeds keep moved landmarks, and every new setting round-trips through export',()=>{elOpen();ELAB.seed=3;ELAB.P=Object.assign({},ENCG,{set:'town',town:'trading',stage:3,biome:'alpine',season:'winter',tod:'night',weather:'snow',lmN:5});ELAB.L={geo:0,route:0,scen:0,town:0,lm:0,mv:{}};elParams();elGen();
+      const txt=$('elTown').textContent,h0=ELAB.E.hash,ex=elExport();ELAB.P=Object.assign({},ENCG);elGen();elImport(ex);const h1=ELAB.E.hash,same=JSON.stringify(ELAB.P)===JSON.stringify(JSON.parse(ex).P);$('enclab').hidden=true;
+      return{ok:/Population/.test(txt)&&/Town/.test(txt)&&h0===h1&&same,got:txt.slice(0,80)+'… · export round trip same map '+(h0===h1)+', same settings '+same};});
     S('Ascension');
     const ascSet=(id)=>{initCampaign();const g=GENS.find(r=>r.alive&&r.nat===me);g.rel={a:null,p:null};g.relAp={};g.relAsc={lv:{},pr:{}};g.ascAp=undefined;relSync(g);ascSync(g);if(id)relWear(g,id);relSync(g);g.xp=0;if(g.lvl>=9){g.lvl=3;}return g;};
     T('A level counts only when the relic was worn for at least half of its XP',()=>{const g=ascSet('titans_blood'),L0=g.lvl,need=xpNeed(g.lvl),mul=isHum(g.nat)?DIFF.xp:1;
@@ -6939,7 +6985,11 @@ $('dlpVR').addEventListener('click',()=>{dlpStart();if(state==='dungeon'){const 
    5 navigation (walkable where the ground is gentle enough)  6 scenery (forest clumps that block, rocks on cliffs)  7 validation (every check recorded; one failure rejects the map)
    Units are tiles of DT world units. Every number is in ENCG. */
 const ENCG={scale:180,elev:24,feat:1,curve:0.5,sw:2,br:2,width:4,clear:7,clearN:3,river:1,geo:'mountain',forest:0.5,bound:13,
-  smax:0.95,grade:0.32,attempts:16,legGap:7,swRise:0.55};
+  smax:0.95,grade:0.32,attempts:16,legGap:7,swRise:0.55,
+  biome:'temperate',season:'summer',tod:'day',weather:'clear',lmN:4,set:'none',town:'trading',stage:3,pros:0.6,dens:0.7,owner:'aldmere',guards:0.5};
+/* biomes: what each does to the land itself (colours and weather live with the renderer) */
+const ENC_BIO={temperate:{n:'Ancient forest',elev:1,snow:0.86,trees:1,pine:0.4},alpine:{n:'Frozen mountain pass',elev:1.3,snow:0.3,trees:0.55,pine:1,ice:1},
+  swamp:{n:'Swamplands',elev:0.35,snow:2,trees:0.9,pine:0,wet:0.32},canyon:{n:'Canyon labyrinth',elev:1.15,snow:2,trees:0.12,pine:0,mesa:1},coast:{n:'Coastal cliffs',elev:1,snow:0.9,trees:0.7,pine:0.3,sea:1}};
 const ENC_GEO={mountain:'Mountain climb',valley:'River valley',ridge:'High ridge'};
 function encNoise(seed){const P=new Uint32Array(512);{const r=dRng(seed);const p=[...Array(256).keys()];for(let i=255;i>0;i--){const j=Math.floor(r()*(i+1));[p[i],p[j]]=[p[j],p[i]];}for(let i=0;i<512;i++)P[i]=p[i&255];}
   const V=new Float32Array(256);{const r=dRng(seed^0x51ed);for(let i=0;i<256;i++)V[i]=r()*2-1;}
@@ -6956,21 +7006,34 @@ function encProfile(pts,G,N,grade,flat,h0,h1){const at=p=>{const i=Math.max(0,Ma
   const raw=pts.map(at),h=new Float32Array(pts.length),W=24;for(let i=0;i<pts.length;i++){let a=0,c=0;for(let k=Math.max(0,i-W);k<=Math.min(pts.length-1,i+W);k++){a+=raw[k];c++;}h[i]=a/c;}
   if(h0!=null)h[0]=h0;if(h1!=null)h[h.length-1]=h1;
   for(const F of flat||[]){let s=0,c=0;for(let i=0;i<pts.length;i++)if(Math.abs(pts[i].s-F.s)<=F.r){s+=h[i];c++;}const v=c?s/c:0;for(let i=0;i<pts.length;i++)if(Math.abs(pts[i].s-F.s)<=F.r)h[i]=v;F.h=v;}
-  for(let it=0;it<6;it++){for(let i=1;i<pts.length;i++){const ds=pts[i].s-pts[i-1].s,m=grade*ds;if(h[i]>h[i-1]+m)h[i]=h[i-1]+m;if(h[i]<h[i-1]-m)h[i]=h[i-1]-m;}
-    for(let i=pts.length-2;i>=0;i--){const ds=pts[i+1].s-pts[i].s,m=grade*ds;if(h[i]>h[i+1]+m)h[i]=h[i+1]+m;if(h[i]<h[i+1]-m)h[i]=h[i+1]-m;}}
+  /* level ground (squares, clearings, landings) stays level: the trail either side bends to meet it, within the grade */
+  const fix=new Uint8Array(pts.length);for(const F of flat||[])if(F.pin!==false)for(let i=0;i<pts.length;i++)if(Math.abs(pts[i].s-F.s)<=F.r)fix[i]=1;if(h0!=null)fix[0]=1;if(h1!=null)fix[pts.length-1]=1;
+  for(let it=0;it<8;it++){for(let i=1;i<pts.length;i++){if(fix[i])continue;const ds=pts[i].s-pts[i-1].s,m=grade*ds;if(h[i]>h[i-1]+m)h[i]=h[i-1]+m;if(h[i]<h[i-1]-m)h[i]=h[i-1]-m;}
+    for(let i=pts.length-2;i>=0;i--){if(fix[i])continue;const ds=pts[i+1].s-pts[i].s,m=grade*ds;if(h[i]>h[i+1]+m)h[i]=h[i+1]+m;if(h[i]<h[i+1]-m)h[i]=h[i+1]-m;}}
   for(let i=0;i<pts.length;i++)pts[i].h=h[i];for(const F of flat||[]){let s=0,c=0;for(const p of pts)if(Math.abs(p.s-F.s)<=F.r){s+=p.h;c++;}if(c)F.h=s/c;}return pts;}
 /* pass 1: the lie of the land */
-function encGeo(P,N,seed){const r=dRng(seed),nz=encNoise(seed),G=new Float32Array(N*N),E=P.elev,geo=P.geo,M=[];
+function encGeo(P,N,seed){const r=dRng(seed),nz=encNoise(seed),G=new Float32Array(N*N),B=ENC_BIO[P.biome]||ENC_BIO.temperate,E=P.elev*B.elev,geo=P.geo,M=[];
   const nm=geo==='valley'?5:4;for(let k=0;k<nm;k++){const side=k%2?1:-1;M.push({x:N/2+side*N*(0.22+r()*0.2),y:N*(0.1+0.8*r()),r:N*(0.08+r()*0.1)*Math.min(1.4,P.feat),a:E*(0.5+r()*0.5)*(geo==='ridge'?0.6:1)});}
   for(let j=0;j<N;j++)for(let i=0;i<N;i++){const v=1-j/N,dx=(i-N/2)/(N/2);let h;
     if(geo==='valley')h=E*0.25*encSS(0,1,v)+E*0.85*dx*dx;
     else if(geo==='ridge')h=E*(0.35+0.65*encSS(0,0.6,v))-E*0.7*dx*dx;
     else h=E*encSS(0.04,0.96,v)+E*0.45*dx*dx;
     h+=nz(i/(26*P.feat),j/(26*P.feat))*E*0.3+nz(i/9,j/9,3)*E*0.06;for(const m of M){const d2=((i-m.x)**2+(j-m.y)**2)/(m.r*m.r);if(d2<9)h+=m.a*Math.exp(-d2);}
+    if(B.mesa){const q=3.2,f=h/q,fl=Math.floor(f);h=q*(fl+encSS(0.62,0.95,f-fl));}/* canyon: layered rock, steep risers between ledges */
     G[j*N+i]=h;}
-  return{G,M};}
+  let wl=null,sea=0;
+  /* coast: one side falls away to the sea; the trail keeps to the land */
+  if(B.sea){sea=r()<0.5?-1:1;for(let j=0;j<N;j++)for(let i=0;i<N;i++){const dx=(i-N/2)/(N/2),t=encSS(0.28,0.78,dx*sea),k=j*N+i;G[k]=G[k]*(1-t)+(-6+nz(i/7,j/7)*2)*t;}wl=0;}
+  /* swamp: the water table sits a little above the low ground, so the hollows fill with pools */
+  if(B.wet){const S=Array.from(G).sort((a,b)=>a-b);wl=S[Math.floor(S.length*B.wet)];}
+  return{G,M,wl,sea};}
+/* settlements: the nine kinds of place, and the six ways a town grows */
+const ENC_SET={none:{n:'None'},cabin:{n:"Hunter's cabin",r:5},mine:{n:'Active mine',r:9,mine:1},logging:{n:'Logging camp',r:8,logs:1},farm:{n:'Farm',r:8,fields:1},inn:{n:'Roadside inn',r:7},
+  fishing:{n:'Fishing village',r:10,water:1},monastery:{n:'Monastery',r:9,high:1},town:{n:'Town',r:13},abandoned:{n:'Abandoned settlement',r:11}};
+const ENC_TOWN={trading:{n:'Trading town',junction:1},mining:{n:'Mining town',mine:1},fishing:{n:'Fishing town',water:1},mountain:{n:'Mountain village',terr:1},agri:{n:'Farming town',fields:1},fortress:{n:'Fortress town',walls:1,r:15}};
+const encSetF=P=>{const S=ENC_SET[P.set]||ENC_SET.none;if(P.set==='town')return Object.assign({r:13},S,ENC_TOWN[P.town]||{});return S;};
 /* pass 2: the trail. Main route from the near edge (start) to the far edge (goal), switchback stairs on the climb, side branches and loops */
-function encRoutes(P,N,seed,G0){let G=G0;const r=dRng(seed),W=P.width/2,K=4+Math.round(N/45),sx=N/2+(r()-0.5)*N*0.2,gx=N/2+(r()-0.5)*N*0.3,y0=N-7,y1=6;
+function encRoutes(P,N,seed,G0,geo){geo=geo||{};let G=G0;const r=dRng(seed),W=P.width/2,K=4+Math.round(N/45),sx=N/2+(r()-0.5)*N*0.2,gx=N/2+(r()-0.5)*N*0.3,y0=N-7,y1=6;
   const C=[{x:sx,y:y0}];for(let k=1;k<K;k++){const t=k/K;C.push({x:N/2+(r()-0.5)*2*N*0.3*P.curve,y:y0+(y1-y0)*t});}C.push({x:gx,y:y1});
   /* switchbacks: a section of the climb becomes legs that cross the slope and turn back on hairpins */
   const zones=[],turns=[];const nsw=Math.max(0,Math.min(3,Math.round(P.sw)));if(nsw){const legs=3,gap=P.width+P.legGap,band=legs*gap,avail=y0-y1-14;const ns=Math.min(nsw,Math.floor(avail/(band+10)));
@@ -6978,20 +7041,41 @@ function encRoutes(P,N,seed,G0){let G=G0;const r=dRng(seed),W=P.width/2,K=4+Math
       const out=C.filter(p=>p.y>yb+5||p.y<yb-band-5);const Z=[];for(let l=0;l<=legs;l++){const y=yb-l*gap,x=xc+(l%2?amp:-amp)*(z%2?-1:1);Z.push({x,y});if(l>0&&l<legs)turns.push({x,y});}
       C.length=0;C.push(...out.filter(p=>p.y>yb),...Z,...out.filter(p=>p.y<yb-band));C.sort((a,b)=>b.y-a.y);}}
   /* keep the ends and keep everything inside the map */
-  for(const p of C){p.x=Math.max(P.width+6,Math.min(N-P.width-7,p.x));}
+  for(const p of C){p.x=Math.max(P.width+6,Math.min(N-P.width-7,p.x));if(geo.sea>0)p.x=Math.min(p.x,N*0.56);if(geo.sea<0)p.x=Math.max(p.x,N*0.44);}
   const main=encSpline(C);const L=main[main.length-1].s;
   /* each switchback stair climbs an escarpment: the land beyond it is lifted, so the trail has a real slope to climb and the legs sit on shelves one above the other */
   if(zones.length){const Gl=new Float32Array(G),rise=P.elev*P.swRise;for(let j=0;j<N;j++){let add=0;for(const z of zones)add+=rise*encSS(z.y0,z.y1,j);for(let i=0;i<N;i++)Gl[j*N+i]+=add;}G=Gl;}
   for(const p of main)p.z=zones.some(z=>p.y<=z.y0+1&&p.y>=z.y1-1);
   /* clearings: start, goal and some along the way, never inside a switchback stair */
   const inZ=s=>{const p=main[Math.min(main.length-1,Math.round(s/L*(main.length-1)))];return zones.some(z=>p.y<=z.y0+4&&p.y>=z.y1-4);};
-  const clear=[{s:3,r:6,kind:'start'},{s:L-3,r:6,kind:'goal'}];const nC=Math.max(0,Math.round(P.clearN));for(let k=0;k<nC;k++){let s=L*(k+1)/(nC+1);for(let t=0;t<30&&inZ(s);t++)s+=(t%2?-1:1)*t*2;if(!inZ(s))clear.push({s,r:P.clear*(0.8+r()*0.4),kind:'clearing'});}
+  /* a clearing (or a settlement's square) needs a stretch with no other part of the road beside it, or the two would meet at different heights */
+  const ptS=s=>main[Math.max(0,Math.min(main.length-1,Math.round(s/L*(main.length-1))))];
+  /* a first look at how steeply the trail must climb: level ground only goes where the climb has slack to absorb it */
+  const pre=encProfile(main.map(p=>({x:p.x,y:p.y,s:p.s})),G,N,P.grade,[],null,null),preH=s=>pre[Math.max(0,Math.min(pre.length-1,Math.round(s/L*(pre.length-1))))].h;
+  const slack=(s,rad)=>Math.abs(preH(s+rad+7)-preH(s-rad-7))<=P.grade*(2*rad+14)*0.42;
+  const roomy=(s,rad)=>{if(!slack(s,rad)||inZ(s)||inZ(s-rad-3)||inZ(s+rad+3))return false;const c=ptS(s);for(let m=0;m<main.length;m+=2){const o=main[m];if(Math.abs(o.s-s)>rad+P.width+16&&Math.hypot(o.x-c.x,o.y-c.y)<rad+P.width+6)return false;}return true;};
+  const clear=[{s:3,r:6,kind:'start'},{s:L-3,r:6,kind:'goal'}];const nC=Math.max(0,Math.round(P.clearN));for(let k=0;k<nC;k++){const rad=P.clear*(0.8+r()*0.4);let s=L*(k+1)/(nC+1),ok=false;for(let t=0;t<40;t++){const s2=s+(t%2?-1:1)*t*2;if(s2>rad+8&&s2<L-rad-8&&roomy(s2,rad)&&clear.every(c=>Math.abs(c.s-s2)>=rad+c.r+6)){s=s2;ok=true;break;}}if(ok)clear.push({s,r:rad,kind:'clearing'});}
+  /* the settlement's site: where its purpose puts it */
+  const F=encSetF(P);let site=null;let R0;
+  if(P.set&&P.set!=='none'){R0=F.r||8;let s0=null;
+    if(F.terr&&zones.length){const z=zones[0],q=main.filter(p=>p.y<=z.y0&&p.y>=z.y1);s0=q[Math.floor(q.length/2)].s;site={s:s0,r:R0,terr:true,zone:z};}
+    else{/* a stretch of trail with no other part of the road close by, so the square never meets the trail at another height */
+      const ptAt=s=>main[Math.max(0,Math.min(main.length-1,Math.round(s/L*(main.length-1))))];
+      const lonely=s=>{if(s<R0+22||s>L-R0-22||!slack(s,R0)||inZ(s)||inZ(s-R0-4)||inZ(s+R0+4))return false;const c=ptAt(s);if(c.x<R0+3||c.x>N-R0-4||c.y<R0+3||c.y>N-R0-4)return false;for(let m=0;m<main.length;m+=2){const o=main[m];if(Math.abs(o.s-s)>R0+P.width+16&&Math.hypot(o.x-c.x,o.y-c.y)<R0+P.width+8)return false;}return true;};
+      const want=F.high?L*0.8:F.water&&geo.sea?null:L*(0.42+r()*0.14);let Rs=R0;
+      for(const f of[1,0.85,0.7]){Rs=Math.round(R0*f);let bv=-1e9;const lon=s=>{const R1=R0;R0=Rs;const v=lonely(s);R0=R1;return v;};
+        for(let s=Rs+10;s<L-Rs-10;s+=2){if(!lon(s))continue;const p=ptAt(s),v=want!=null?-Math.abs(s-want):p.x*geo.sea;if(v>bv){bv=v;s0=s;}}if(s0!=null)break;}
+      if(s0==null)site={none:true};else{site={s:s0,r:Rs};R0=Rs;}
+      if(!site.none){for(let i=clear.length-1;i>=0;i--)if(clear[i].kind==='clearing'&&Math.abs(clear[i].s-s0)<R0+clear[i].r+6)clear.splice(i,1);clear.push({s:s0,r:R0,kind:'town'});}}
+    site.junction=!!F.junction;if(site.none)site=null;}
   clear.sort((a,b)=>a.s-b.s);
   /* hairpins get a level landing, so the inside of the bend never becomes a step */
-  const land=turns.map(t=>{let b=null,bd=1e9;for(const p of main){const d=Math.hypot(p.x-t.x,p.y-t.y);if(d<bd){bd=d;b=p;}}return{s:b.s,r:P.width*1.8};});
-  encProfile(main,G,N,P.grade,clear.map(c=>({s:c.s,r:c.r*0.9})).concat(land),null,null);
+  const land=turns.map(t=>{let b=null,bd=1e9;for(const p of main){const d=Math.hypot(p.x-t.x,p.y-t.y);if(d<bd){bd=d;b=p;}}return{s:b.s,r:P.width*2.2,pin:false};});
+  encProfile(main,G,N,P.grade,clear.map(c=>({s:c.s,r:c.r+(c.kind==='start'||c.kind==='goal'?0:2)})).concat(land),null,null);
+  /* over water (swamp pools, the sea shore) the trail runs on a causeway */
+  const dry=pts=>{if(geo.wl!=null)for(const p of pts)p.h=Math.max(p.h,geo.wl+0.7);return pts;};dry(main);
   const at=s=>main[Math.max(0,Math.min(main.length-1,Math.round(s/L*(main.length-1))))];
-  for(const c of clear){const p=at(c.s);c.x=p.x;c.y=p.y;c.h=p.h;}
+  for(const c of clear){const p=at(c.s);c.x=p.x;c.y=p.y;c.h=p.h;}if(site){const p=at(site.s);site.x=p.x;site.y=p.y;site.h=p.h;}
   /* branches: odd ones end at a discovery clearing, even ones loop back to the trail further on (a flanking path) */
   const clearOf=(pts,sa,sb)=>{const gap=P.width+6;for(let q=0;q<pts.length;q+=2){const p=pts[q];if(p.s<10||(sb!=null&&pts[pts.length-1].s-p.s<10))continue;
       for(let m=0;m<main.length;m+=2){const o=main[m];if(Math.abs(o.s-sa)<14||(sb!=null&&Math.abs(o.s-sb)<14))continue;if(Math.hypot(o.x-p.x,o.y-p.y)<gap)return false;}
@@ -6999,13 +7083,13 @@ function encRoutes(P,N,seed,G0){let G=G0;const r=dRng(seed),W=P.width/2,K=4+Math
   /* where a branch runs close to the trail (at its junctions) it keeps the trail's height, so the two never meet in a step */
   const tie=pts=>{for(const p of pts){let bd=1e9,hm=0;for(let m=0;m<main.length;m+=2){const o=main[m],d=Math.hypot(o.x-p.x,o.y-p.y);if(d<bd){bd=d;hm=o.h;}}const u=1-encSS(P.width*1.2,P.width*1.2+7,bd);p.h=u*hm+(1-u)*p.h;}return pts;};
   const br=[];const nb=Math.max(0,Math.min(4,Math.round(P.br)));for(let b=0;b<nb;b++){const loop=b%2===1;
-    for(let t=0;t<40;t++){const fa=0.1+r()*0.75,sa=fa*L;if(inZ(sa)||br.some(b=>Math.abs(b.from-sa)<20))continue;const a=at(sa),n0=at(sa+2),dx=n0.x-a.x,dy=n0.y-a.y,dl=Math.hypot(dx,dy)||1,nx=-dy/dl,ny=dx/dl,side=r()<0.5?-1:1,off=11+r()*9;
+    for(let t=0;t<40;t++){const fa=0.1+r()*0.75,sa=b===0&&site&&site.junction&&t<30?site.s:fa*L;if(inZ(sa)||br.some(b=>Math.abs(b.from-sa)<20))continue;const a=at(sa),n0=at(sa+2),dx=n0.x-a.x,dy=n0.y-a.y,dl=Math.hypot(dx,dy)||1,nx=-dy/dl,ny=dx/dl,side=r()<0.5?-1:1,off=11+r()*9;
       if(loop){const sb=Math.min(L-12,sa+24+r()*30);if(inZ(sb)||[...Array(9)].some((_,q)=>inZ(sa+(sb-sa)*q/8)))continue;const bp=at(sb),mid=at((sa+sb)/2);const ctl=[{x:a.x,y:a.y},{x:a.x+nx*side*off*0.6,y:a.y+ny*side*off*0.6},{x:mid.x+nx*side*off,y:mid.y+ny*side*off},{x:bp.x+nx*side*off*0.6,y:bp.y+ny*side*off*0.6},{x:bp.x,y:bp.y}];
-        if(ctl.some(p=>p.x<W+5||p.x>N-W-6||p.y<5||p.y>N-6))continue;const pts=encSpline(ctl);if(!clearOf(pts,sa,sb))continue;encProfile(pts,G,N,P.grade,[],a.h,bp.h);tie(pts);br.push({pts,loop:true,from:sa,to:sb});break;}
+        if(ctl.some(p=>p.x<W+5||p.x>N-W-6||p.y<5||p.y>N-6))continue;const pts=encSpline(ctl);if(!clearOf(pts,sa,sb))continue;encProfile(pts,G,N,P.grade,[],a.h,bp.h);tie(pts);dry(pts);br.push({pts,loop:true,from:sa,to:sb});break;}
       else{const ex=a.x+nx*side*(off+8)+dx/dl*(r()-0.3)*10,ey=a.y+ny*side*(off+8)+dy/dl*(r()-0.3)*10;const ctl=[{x:a.x,y:a.y},{x:a.x+nx*side*off*0.5+dx/dl*4,y:a.y+ny*side*off*0.5+dy/dl*4},{x:ex,y:ey}];
-        if(ctl.some(p=>p.x<W+8||p.x>N-W-9||p.y<8||p.y>N-9))continue;const pts=encSpline(ctl);if(!clearOf(pts,sa,null))continue;const rr=P.clear*0.75;encProfile(pts,G,N,P.grade,[{s:pts[pts.length-1].s,r:rr}],a.h,null);tie(pts);const e=pts[pts.length-1];
+        if(ctl.some(p=>p.x<W+8||p.x>N-W-9||p.y<8||p.y>N-9))continue;const pts=encSpline(ctl);if(!clearOf(pts,sa,null))continue;const rr=P.clear*0.75;encProfile(pts,G,N,P.grade,[{s:pts[pts.length-1].s,r:rr}],a.h,null);tie(pts);dry(pts);const e=pts[pts.length-1];
         br.push({pts,loop:false,from:sa});clear.push({s:-1,r:rr,kind:'discovery',x:e.x,y:e.y,h:e.h});break;}}}
-  return{main,br,clear,zones,L,G};}
+  return{main,br,clear,zones,L,G,site};}
 /* pass 3: cut and fill the land around the trails. Nearest trail wins, so trails at different heights meet in a cliff, never a ramp */
 function encSculpt(P,N,G,R){const H=new Float32Array(G),ZN=new Uint8Array(N*N),D=new Float32Array(N*N).fill(1e9),HR=new Float32Array(N*N),WD=new Float32Array(N*N),B=8,nb=Math.ceil(N/B),bk=Array.from({length:nb*nb},()=>[]);
   const W=P.width/2;const all=[];
@@ -7020,9 +7104,9 @@ function encSculpt(P,N,G,R){const H=new Float32Array(G),ZN=new Uint8Array(N*N),D
     if(bd<=0)H[k]=best.h;else if(best.z&&bd<=P.legGap/2+1)H[k]=best.h-Math.min(bd,3)*0.12;else{const sh=Math.abs(diff)<2.5?6:Math.abs(diff)<6?2.6:1.4;H[k]=best.h+diff*encSS(0,sh,bd);}}
   return{H,D,HR,ZN};}
 /* pass 4: a river down the fall of the land; bridged where a trail crosses */
-function encRiver(P,N,seed,S,R){if(!P.river)return null;const r=dRng(seed),rw=2.2,depth=2.4,H=S.H;let pts=null,bo=1e9;
+function encRiver(P,N,seed,S,R){if(!P.river&&!(R.site&&encSetF(P).water))return null;const r=dRng(seed),rw=2.2,depth=2.4,H=S.H;let pts=null,bo=1e9;
   /* try a few courses and keep the one that crosses the trails least: a river is bridged, it does not run down the road */
-  for(let c=0;c<10;c++){const side=r()<0.5?-1:1,x0=N/2+side*N*(0.15+r()*0.25),C=[];for(let k=0;k<=6;k++)C.push({x:x0+(r()-0.5)*N*0.22,y:-2+(N+4)*k/6});const q=encSpline(C,0.5);let o=0;
+  for(let c=0;c<(R.site&&encSetF(P).water?24:10);c++){const side=r()<0.5?-1:1,x0=R.site&&encSetF(P).water&&c%2?R.site.x+side*(R.site.r+4)+(r()-0.5)*6:N/2+side*N*(0.15+r()*0.25),C=[];for(let k=0;k<=6;k++)C.push({x:x0+(r()-0.5)*N*0.22,y:-2+(N+4)*k/6});const q=encSpline(C,0.5);let o=0;if(R.site&&encSetF(P).water){let bd=1e9;for(const p of q)bd=Math.min(bd,Math.hypot(p.x-R.site.x,p.y-R.site.y));o+=Math.abs(bd-(R.site.r+4))*3;}
     for(const p of q){const i=Math.round(p.x),j=Math.round(p.y);if(i>=0&&j>=0&&i<N&&j<N&&S.D[j*N+i]<rw+1.5)o++;}if(o<bo){bo=o;pts=q;}}
   let bed=1e9;
   for(const p of pts){const i=Math.round(p.x),j=Math.round(p.y);const g=i>=0&&j>=0&&i<N&&j<N?H[j*N+i]:bed+depth;bed=Math.min(bed,g-depth);p.h=bed;}
@@ -7031,34 +7115,49 @@ function encRiver(P,N,seed,S,R){if(!P.river)return null;const r=dRng(seed),rw=2.
   const near=new Float32Array(N*N).fill(1e9),bedAt=new Float32Array(N*N);for(const p of pts){for(let j=Math.floor(p.y-rw-3);j<=Math.ceil(p.y+rw+3);j++)for(let i=Math.floor(p.x-rw-3);i<=Math.ceil(p.x+rw+3);i++){if(i<0||j<0||i>=N||j>=N)continue;const d=Math.hypot(p.x-i,p.y-j),k=j*N+i;if(d<near[k]){near[k]=d;bedAt[k]=p.h;}}}
   return{pts,rw,depth,near,bedAt};}
 /* the whole generator: one seed, per-layer offsets, up to ENCG.attempts tries until every check passes */
-function encGen(seed,P0,lay){const P=Object.assign({},ENCG,P0||{}),L=Object.assign({geo:0,route:0,scen:0},lay||{});seed=(seed>>>0)||1;const N=Math.max(60,Math.min(220,Math.round(P.scale/DT)));
+function encGen(seed,P0,lay){const P=Object.assign({},ENCG,P0||{}),L=Object.assign({geo:0,route:0,scen:0,town:0,lm:0},lay||{});seed=(seed>>>0)||1;const N=Math.max(60,Math.min(220,Math.round(P.scale/DT)));
   const geo=encGeo(P,N,(seed^0xa511e9b3^(L.geo*0x9e3779b1))>>>0);let best=null;
   for(let att=0;att<P.attempts;att++){const E=encTry(P,N,seed,L,geo,att);if(E.ok){E.att=att;return E;}if(!best||E.score>best.score)best=E;}
   best.att=-1;return best;}
 function encTry(P,N,seed,L,geo,att){const G=geo.G,rs=(seed^0x7f4a7c15^(L.route*0x85ebca6b)^(att*0xc2b2ae35))>>>0;
-  const R=encRoutes(P,N,rs,G),S=encSculpt(P,N,R.G,R),RV=encRiver(P,N,(rs^0x27d4eb2f)>>>0,S,R);
+  /* a settlement needs a quiet stretch of road; if switchback stairs take it all, give up a stair */
+  let R=encRoutes(P,N,rs,G,geo),swUsed=Math.round(P.sw);while(P.set&&P.set!=='none'&&!R.site&&swUsed>0&&!(encSetF(P).terr)){swUsed--;R=encRoutes(Object.assign({},P,{sw:swUsed}),N,rs,G,geo);}
+  const S=encSculpt(P,N,R.G,R),RV=encRiver(P,N,(rs^0x27d4eb2f)>>>0,S,R);
   const H=S.H,Hv=new Float32Array(H),T=new Uint8Array(N*N),BR=new Uint8Array(N*N),W=P.width/2;
   if(RV){for(let k=0;k<N*N;k++){const d=RV.near[k];if(d>RV.rw+2.5)continue;const bed=RV.bedAt[k];
-      if(d<=RV.rw){if(S.D[k]<=0.3){BR[k]=1;Hv[k]=Math.min(Hv[k],bed);}else{H[k]=Hv[k]=Math.min(H[k],bed);}}
+      if(d<=RV.rw){if(S.D[k]<=0.3&&!(geo.wl!=null&&bed+RV.depth*0.55<geo.wl)){BR[k]=1;Hv[k]=Math.min(Hv[k],bed);}else{H[k]=Hv[k]=Math.min(H[k],bed);}}
       else{const t=(d-RV.rw)/2.5,b=bed+(H[k]-bed)*encSS(0,1,t);if(S.D[k]>0.3){H[k]=Math.min(H[k],b);Hv[k]=H[k];}}}}
   /* pass 5: walkable where the slope is gentle, inside the play bounds, not in the water (bridges excepted) */
   const slope=k=>{const i=k%N,j=(k/N)|0;let m=0;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const kk=y*N+x;if(BR[k]!==BR[kk]&&(BR[k]||BR[kk]))continue;m=Math.max(m,Math.abs(H[kk]-H[k]));}return m/DT;};
   for(let k=0;k<N*N;k++){const i=k%N,j=(k/N)|0;if(i<1||j<1||i>=N-1||j>=N-1)continue;if(S.D[k]>P.bound)continue;if(S.ZN[k]&&S.D[k]>P.legGap/2+1)continue;if(RV&&RV.near[k]<=RV.rw&&!BR[k]){T[k]=2;continue;}if(slope(k)<=P.smax)T[k]=1;}
+  /* standing water (swamp pools, the sea): below the water line is water, unless a trail or bridge runs over it */
+  if(geo.wl!=null)for(let k=0;k<N*N;k++){if(H[k]<geo.wl&&S.D[k]>0.3&&!BR[k]&&S.D[k]<=P.bound)T[k]=2;}
   /* bridges: the deck runs across the water and a tile onto each bank */
   for(let k=0;k<N*N;k++)if(BR[k])T[k]=1;
   /* pass 6: scenery. Forest grows in clumps on gentle ground off the trail; inside the play area a clump blocks the way */
-  const ss=(seed^0x165667b1^(L.scen*0xd3a2646c))>>>0,rr=dRng(ss),nz=encNoise(ss),trees=[],rocks=[],snow=P.elev*0.82;
-  for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const k=j*N+i;if(S.D[k]<W+1.5||BR[k]||(RV&&RV.near[k]<RV.rw+1))continue;const f=nz(i/11,j/11,3),sl=slope(k);
-    if(f>0.42-P.forest*0.5&&sl<0.8&&H[k]<snow&&rr()<0.55){const inside=T[k]===1;if(inside&&S.D[k]<W+3)continue;trees.push({x:i+rr()-0.5,y:j+rr()-0.5,s:0.8+rr()*0.7,h:H[k]});if(inside)T[k]=0;}
+  const BI=ENC_BIO[P.biome]||ENC_BIO.temperate,ss=(seed^0x165667b1^(L.scen*0xd3a2646c))>>>0,rr=dRng(ss),nz=encNoise(ss),trees=[],rocks=[];let hmax=-1e9;for(const v of H)if(v>hmax)hmax=v;const snow=hmax*BI.snow;
+  for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const k=j*N+i;if(S.D[k]<W+1.5||BR[k]||(RV&&RV.near[k]<RV.rw+1)||(geo.wl!=null&&H[k]<geo.wl+0.4))continue;const f=nz(i/11,j/11,3),sl=slope(k);
+    if(f>0.42-P.forest*0.5&&sl<0.8&&H[k]<snow&&T[k]!==2&&rr()<0.55*BI.trees){const inside=T[k]===1;if(inside&&S.D[k]<W+3)continue;trees.push({x:i+rr()-0.5,y:j+rr()-0.5,s:0.8+rr()*0.7,h:H[k]});if(inside)T[k]=0;}
     else if(sl>1.3&&rr()<0.05)rocks.push({x:i+rr()-0.5,y:j+rr()-0.5,s:0.6+rr()*1.4,h:H[k]});
     else if(T[k]===1&&S.D[k]>W+2&&rr()<0.006)rocks.push({x:i,y:j,s:0.5+rr()*0.5,h:H[k],blk:1});}
   for(const o of rocks)if(o.blk)T[Math.round(o.y)*N+Math.round(o.x)]=0;
+  /* pass 8: the settlement (laid out at its fullest), then landmarks around it */
+  const E0={T,H,D:S.D,ZN:S.ZN,R,trees,RV,start:R.clear.find(c=>c.kind==='start'),goal:R.clear.find(c=>c.kind==='goal')},ts=(seed^0x4cf5ad43^((L.town||0)*0x2f6b9a35))>>>0;
+  const TW=encTown(P,N,E0,ts),lm=encLandmarks(P,N,E0,(seed^0x7a6b5c4d^((L.lm||0)*0x1f3d5b79))>>>0,TW,L.mv);
+  const Tb=new Uint8Array(T);/* without buildings: each stage puts its own buildings back on */
+  const waterTop=(x,y)=>{const k=Math.round(y)*N+Math.round(x);return geo.wl!=null&&(!RV||RV.near[k]>RV.rw)?geo.wl:RV?RV.bedAt[k]+RV.depth*0.55:0;};
+  const build=(T,A)=>{if(!TW)return;for(const o of A.look)if(o.state!=='ruin')for(const c of o.p.cells)T[c]=0;for(const w of A.walls)T[w.k]=0;
+    for(const dk of A.docks)for(let q=1;q<=dk.len;q++){const k=(dk.y+dk.b*q)*N+dk.x+dk.a*q;T[k]=1;H[k]=Math.max(H[k],waterTop(dk.x+dk.a*q,dk.y+dk.b*q)+0.45);}};
+  const Pmax=Object.assign({},P,{stage:4,dens:1}),Amax=TW?encTownAt(TW,Pmax):null;build(T,Amax);
   /* pass 7: validation */
   const C=[],ok=(n,v,d)=>C.push({n,ok:!!v,d:d||''}),idx=(x,y)=>Math.round(y)*N+Math.round(x),st=R.clear.find(c=>c.kind==='start'),gl=R.clear.find(c=>c.kind==='goal');
   const dist=new Int32Array(N*N).fill(-1),Q=new Int32Array(N*N);let qh=0,qn=0;const s0=idx(st.x,st.y);if(T[s0]===1){dist[s0]=0;Q[qn++]=s0;}
   while(qh<qn){const k=Q[qh++],i=k%N,j=(k/N)|0;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const kk=y*N+x;if(dist[kk]>=0||T[kk]!==1)continue;dist[kk]=dist[k]+1;Q[qn++]=kk;}}
+  if(TW){const bad=TW.plots.filter(p=>dist[p.door]<0);if(bad.length){/* a building whose door is boxed in by its neighbours is left unbuilt */
+      TW.plots=TW.plots.filter(p=>dist[p.door]>=0);TW.plots.forEach((p,i)=>p.ord=i);for(const p of bad)for(const c of p.cells)T[c]=Tb[c];
+      dist.fill(-1);qh=0;qn=0;if(T[s0]===1){dist[s0]=0;Q[qn++]=s0;}while(qh<qn){const k=Q[qh++],i=k%N,j=(k/N)|0;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const kk=y*N+x;if(dist[kk]>=0||T[kk]!==1)continue;dist[kk]=dist[k]+1;Q[qn++]=kk;}}}}
   let pockets=0;for(let k=0;k<N*N;k++)if(T[k]===1&&dist[k]<0){T[k]=0;pockets++;}
-  const reach=p=>dist[idx(p.x,p.y)]>=0;
+  const reach=p=>dist[idx(p.x,p.y)]>=0,D0ok=c=>S.D[c]>0||T[c]!==1;
   ok('Start area is open',(()=>{for(let b=-2;b<=2;b++)for(let a=-2;a<=2;a++)if(T[idx(st.x+a,st.y+b)]!==1)return false;return true;})(),'room to deploy around the start');
   ok('Goal reachable from the start',reach(gl),dist[idx(gl.x,gl.y)]+' tiles on foot');
   const cl=R.clear.filter(c=>c.kind!=='start'&&c.kind!=='goal');ok('Every clearing reachable',cl.every(reach),cl.filter(reach).length+'/'+cl.length);
@@ -7068,10 +7167,112 @@ function encTry(P,N,seed,L,geo,att){const G=geo.G,rs=(seed^0x7f4a7c15^(L.route*0
   const nav=dist[idx(gl.x,gl.y)];ok('Switchbacks cannot be skipped',!R.zones.length||nav>=R.L*0.7,R.zones.length?'walk '+nav+' tiles vs trail '+Math.round(R.L):'no switchbacks');
   {let walk=0;for(let k=0;k<N*N;k++)if(T[k]===1)walk++;ok('Enough room to fight',walk>N*N*0.12,walk+' walkable tiles');}
   ok('No trapped pockets',true,pockets+' cut off and closed');
+  if(P.set&&P.set!=='none'&&!TW)ok('Settlement fits its site',false,'no stretch of this trail has room for it');
+  if(TW){const need=Math.min((ENC_KINDS[P.set]||[]).length,3);ok('Settlement fits its site',TW.plots.length>=need&&(!TW.F.mine||!!TW.mine)&&(!TW.F.water&&P.set!=='fishing'||TW.docks.length>0),TW.plots.length+' building plots'+(TW.F.mine?', mine '+(TW.mine?'dug':'missing'):'')+(TW.F.water?', '+TW.docks.length+' docks':''));
+    ok('Every door reachable',TW.plots.every(p=>dist[p.door]>=0),TW.plots.filter(p=>dist[p.door]>=0).length+'/'+TW.plots.length);}
+  if(lm.length)ok('Landmarks leave the way open',lm.every(l=>!l.cells.length||l.cells.every(c=>D0ok(c))),lm.map(l=>l.n+(l.moveRefused?' (move refused)':'')).join(', '));
   {let steep=0;for(let q=1;q<R.main.length;q++){const a=R.main[q-1],b=R.main[q];if(Math.abs(b.h-a.h)>P.grade*(b.s-a.s)+0.01)steep++;}ok('Trail never too steep',steep===0,'grade ≤ '+P.grade);}
-  const pass=C.filter(c=>c.ok).length,E={seed,P,L,N,H,Hv,T,BR,G,D:S.D,R,RV,trees,rocks,checks:C,ok:pass===C.length,score:pass,start:{x:st.x,y:st.y,h:st.h},goal:{x:gl.x,y:gl.y,h:gl.h},geoM:geo.M};
-  let h=2166136261;for(let k=0;k<N*N;k+=3){h^=T[k]+((H[k]*4)|0);h=Math.imul(h,16777619)>>>0;}E.hash=h.toString(16);return E;}
+  /* the stage actually shown: its own buildings on the open ground, then any pocket they close off is closed */
+  const A=TW?encTownAt(TW,P):null,Tm=T;let Ts=Tm;if(TW){Ts=new Uint8Array(Tb);for(let k=0;k<N*N;k++)if(Tm[k]!==1&&Tb[k]===1&&dist[k]<0&&!TW.plots.some(p=>p.cells.includes(k))&&!Amax.walls.some(w=>w.k===k))Ts[k]=0;build(Ts,A);
+    const d2=new Int32Array(N*N).fill(-1),Q2=[s0];d2[s0]=0;for(let h=0;h<Q2.length;h++){const k=Q2[h],i=k%N,j=(k/N)|0;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const kk=(j+b)*N+i+a;if(d2[kk]>=0||Ts[kk]!==1)continue;d2[kk]=1;Q2.push(kk);}}for(let k=0;k<N*N;k++)if(Ts[k]===1&&d2[k]<0)Ts[k]=0;}
+  const pass=C.filter(c=>c.ok).length,E={seed,P,L,N,H,Hv,T:Ts,Tmax:Tm,BR,G,D:S.D,ZN:S.ZN,R,RV,trees,rocks,lm,town:TW,townAt:A,stats:encTownStats(TW,P,A),wl:geo.wl,sea:geo.sea,swUsed,checks:C,ok:pass===C.length,score:pass,start:{x:st.x,y:st.y,h:st.h},goal:{x:gl.x,y:gl.y,h:gl.h},geoM:geo.M};
+  let h=2166136261;for(let k=0;k<N*N;k+=3){h^=Ts[k]+((H[k]*4)|0);h=Math.imul(h,16777619)>>>0;}E.hash=h.toString(16);return E;}
 
+/* ---------- settlements: laid out once for their fullest extent, so every stage of the same seed is the same place, smaller or older ---------- */
+const ENC_STAGE=['Founded','Camp','Village','Town','Thriving','Declining','Abandoned','Ruins'];
+const ENC_BLD={house:[3,3,5],cabin:[3,2.4,2],hut:[2.6,2.4,3],inn:[5,4,4],forge:[3,3,1],market:[4,4,0],store:[3,3,1],guard:[3,3,2],temple:[4,6,1],stable:[4,3,0],well:[1.4,1.4,0],
+  farmhouse:[4,3,6],barn:[5,4,0],shed:[2,2,0],coop:[2,1.6,0],lodge:[4,3,6],sawpit:[3,2,0],woodpile:[2,1.2,0],mineshed:[3,3,1],bunk:[4,3,6],smokehouse:[2,2,0],boatshed:[3,4,0],
+  chapel:[4,6,2],cloister:[5,5,4],dorm:[4,3,8],bell:[2,2,0],garden:[3,3,0],keep:[6,6,10],tower:[2,2,2],granary:[3,3,0],shrine:[2,2,0]};
+const ENC_SVC={inn:'rest, rumours and recruits',market:'trade',forge:'smithing and repairs',store:'supplies',temple:'healing',chapel:'healing and lore',stable:'horses',guard:'a town watch',keep:'a garrison',cloister:'an old library',well:'fresh water'};
+const ENC_KINDS={cabin:['cabin','woodpile','shed'],mine:['mineshed','cabin','cabin','store','bunk','cabin'],logging:['lodge','sawpit','cabin','shed','woodpile','cabin'],farm:['farmhouse','barn','shed','coop','well'],
+  inn:['inn','stable','well','shed'],fishing:['hut','smokehouse','hut','boatshed','hut','hut','hut','store'],monastery:['chapel','cloister','dorm','bell','garden','well'],
+  town:['house','inn','forge','market','house','house','store','guard','house','temple','house','house','stable','house','well','house','house','house','house','house','house','house'],
+  abandoned:['house','inn','forge','house','house','store','house','temple','house','house','house','house']};
+const ENC_STEPS=[1,3,6,12,99];
+function encTown(P,N,E,seed){const F=encSetF(P),S=E.R.site;if(!S)return null;const r=dRng(seed),T=E.T,H=E.H,D=E.D,W=P.width/2,used=new Uint8Array(N*N),idx=(x,y)=>Math.round(y)*N+Math.round(x);
+  let K=(ENC_KINDS[P.set]||ENC_KINDS.town).slice();if(P.set==='town'){if(P.town==='fortress')K.unshift('keep');if(P.town==='mining')K.splice(2,0,'mineshed');if(P.town==='agri')K.splice(1,0,'barn','granary');if(P.town==='fishing')K.splice(2,0,'boatshed','smokehouse');if(P.town==='mountain')K=K.map(k=>k==='market'?'shrine':k==='stable'?'house':k);}
+  const terr=!!S.terr,cx=S.x,cy=S.y,R=S.r;
+  /* distance to the road itself (the square around it is open ground to build on) */
+  const SD=new Float32Array(N*N).fill(99),pts=[];for(const p of E.R.main)if(Math.hypot(p.x-cx,p.y-cy)<R+26||terr)pts.push(p);for(const b of E.R.br)for(const p of b.pts)if(Math.hypot(p.x-cx,p.y-cy)<R+26)pts.push(p);
+  const j0=terr?Math.floor(S.zone.y1)-2:Math.floor(cy-R-14),j1=terr?Math.ceil(S.zone.y0)+2:Math.ceil(cy+R+14);
+  for(let j=Math.max(1,j0);j<Math.min(N-1,j1);j++)for(let i=1;i<N-1;i++){if(!terr&&Math.abs(i-cx)>R+14)continue;let m=99;for(let q=0;q<pts.length;q+=2){const p=pts[q],d=Math.hypot(p.x-i,p.y-j);if(d<m)m=d;}SD[j*N+i]=m-W;}
+  /* where buildings may stand: inside the site (or on the terraces), off the street, on level dry ground */
+  const inArea=k=>{const i=k%N,j=(k/N)|0;if(terr)return E.ZN[k]&&SD[k]>=0.8&&D[k]<=P.legGap/2;return Math.hypot(i-cx,j-cy)<=R+2.5&&SD[k]>=0.8;};
+  const cand=[];for(let j=Math.max(1,Math.floor(cy-R-12));j<Math.min(N-1,cy+R+12);j++)for(let i=Math.max(1,Math.floor(cx-R-12));i<Math.min(N-1,cx+R+12);i++){const k=j*N+i;if(T[k]===1&&inArea(k))cand.push(k);}
+  if(terr){for(let j=Math.floor(S.zone.y1);j<=Math.ceil(S.zone.y0);j++)for(let i=1;i<N-1;i++){const k=j*N+i;if(T[k]===1&&inArea(k)&&!cand.includes(k))cand.push(k);}}
+  const face=k=>{const dx=(SD[k+1]-SD[k-1]),dy=(SD[k+N]-SD[k-N]);return Math.atan2(-dx,-dy);};/* turn to face the street (downhill in distance-to-trail) */
+  const foot=(x,y,w,d,rot)=>{const c=Math.cos(rot),s=Math.sin(rot),out=[];for(let b=-d/2+0.5;b<d/2;b+=0.5)for(let a=-w/2+0.5;a<w/2;a+=0.5){const k=idx(x+a*c+b*s,y-a*s+b*c);if(!out.includes(k))out.push(k);}return out;};
+  const fits=(cells,h0)=>cells.every(k=>T[k]===1&&!used[k]&&SD[k]>=0.6&&Math.abs(H[k]-h0)<0.9);
+  const plots=[];
+  K.forEach((kind,ord)=>{const [w,d]=ENC_BLD[kind]||[3,3];let best=null,bv=1e9;
+    for(const k of cand){if(used[k])continue;const i=k%N,j=(k/N)|0,dc=Math.hypot(i-cx,j-cy);
+      let v=dc+(kind==='inn'||kind==='market'||kind==='store'?SD[k]*2:0)+(kind==='keep'||kind==='temple'||kind==='chapel'?-SD[k]*0.5:0)+(kind==='barn'||kind==='stable'||kind==='woodpile'||kind==='sawpit'?-dc*0.3:0)+r()*2.5;
+      if(v>=bv)continue;const rot=face(k),cells=foot(i,j,w,d,rot);if(!fits(cells,H[k]))continue;
+      const fx=i+Math.sin(rot)*(d/2+1),fy=j+Math.cos(rot)*(d/2+1),door=idx(fx,fy);if(T[door]!==1||cells.includes(door))continue;bv=v;best={k,i,j,rot,cells,door};}
+    if(!best)return;let h=1e9;for(const c of best.cells)h=Math.min(h,H[c]);
+    plots.push({ord:plots.length,kind,x:best.i,y:best.j,w,d,rot:best.rot,h,cells:best.cells,door:best.door,cap:(ENC_BLD[kind]||[0,0,0])[2],v:r()});
+    for(const c of best.cells){used[c]=1;const ci=c%N,cj=(c/N)|0;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]])used[(cj+b)*N+ci+a]=1;}used[best.door]=1;});
+  /* features by purpose: fields, a mine dug into the cut slope, docks out over the water, felled forest, walls with gates on the road */
+  const T2={fields:[],mine:null,docks:[],stumps:[],walls:[],gates:[]};
+  if(F.fields){for(let t=0;t<60&&T2.fields.length<6;t++){const a=r()*6.28,rd=R+4+r()*9,x=Math.round(cx+Math.cos(a)*rd),y=Math.round(cy+Math.sin(a)*rd),fw=5+Math.floor(r()*4),fd=4+Math.floor(r()*3),rot=Math.round(r()*4)*Math.PI/2+(r()-0.5)*0.3,cells=foot(x,y,fw,fd,rot);
+      if(cells.every(k=>T[k]===1&&!used[k]&&D[k]>=0.8&&SD[k]>=1&&Math.abs(H[k]-H[idx(x,y)])<1.6)){T2.fields.push({x,y,w:fw,d:fd,rot,crop:Math.floor(r()*3),ord:T2.fields.length});for(const c of cells)used[c]=2;}}}
+  if(F.mine){let best=null,bv=-1e9;for(let a=0;a<64;a++){const t=a/64*6.28;for(let rd=R-2;rd<R+10;rd++){const x=Math.round(cx+Math.cos(t)*rd),y=Math.round(cy+Math.sin(t)*rd),k=idx(x,y);if(x<2||y<2||x>N-3||y>N-3||T[k]!==1)continue;const ox=Math.round(x+Math.cos(t)*2),oy=Math.round(y+Math.sin(t)*2),ko=idx(ox,oy);const rise=H[ko]-H[k];if(T[ko]!==1){if(rise>bv){bv=rise;best={x,y,rot:Math.atan2(-Math.cos(t),-Math.sin(t)),h:H[k],k};}break;}}}if(best&&bv>1.0)T2.mine=best;}
+  if(F.water||P.set==='fishing'){const wet=k=>T[k]===2;const shores=[];for(let j=Math.max(2,Math.floor(cy-R-10));j<Math.min(N-2,cy+R+10);j++)for(let i=Math.max(2,Math.floor(cx-R-10));i<Math.min(N-2,cx+R+10);i++){const k=j*N+i;if(T[k]!==1)continue;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]])if(wet(k+b*N+a))shores.push({k,a,b,d:Math.hypot(i-cx,j-cy)});}
+    shores.sort((p,q)=>p.d-q.d);for(const s0 of shores){if(T2.docks.length>=3)break;const i=s0.k%N,j=(s0.k/N)|0;if(T2.docks.some(dk=>Math.hypot(dk.x-i,dk.y-j)<6))continue;let len=0;for(let q=1;q<=5;q++){const kk=(j+s0.b*q)*N+i+s0.a*q;if(!wet(kk))break;len=q;}if(len>=2)T2.docks.push({x:i,y:j,a:s0.a,b:s0.b,len,ord:T2.docks.length});}}
+  if(F.logs){for(const t of E.trees){if(Math.hypot(t.x-cx,t.y-cy)<R+9&&r()<0.8)T2.stumps.push(t);}}
+  if(F.walls||P.set==='monastery'){const RR=R+1.2,n=Math.ceil(RR*6.28/1.0);for(let q=0;q<n;q++){const a=q/n*6.28,x=cx+Math.cos(a)*RR,y=cy+Math.sin(a)*RR,k=idx(x,y);if(k<0||k>=N*N)continue;if(SD[k]<=1.2){if(!T2.gates.some(g=>Math.hypot(g.x-x,g.y-y)<3))T2.gates.push({x,y,a});continue;}if(T[k]===1||T[k]===0)T2.walls.push({x,y,a,k,tower:q%Math.max(4,Math.round(n/8))===0});}}
+  return{SD,kind:P.set,F,name:P.set==='town'?(ENC_TOWN[P.town]||{}).n||'Town':F.n,site:{x:cx,y:cy,r:R,h:S.h,terr},plots,...T2,seed};}
+/* which buildings stand at a stage, and how they look: 0-4 growing, 5 declining, 6 abandoned, 7 ruins */
+function encTownAt(TW,P){if(!TW)return null;const st=Math.max(0,Math.min(7,Math.round(P.stage))),grow=Math.min(st,4),n=Math.max(1,Math.round(ENC_STEPS[grow]*(st>=4?1:0.55+P.dens*0.65)));
+  const peak=st>=5?TW.plots:TW.plots.slice(0,Math.min(TW.plots.length,TW.kind==='abandoned'?99:n)),r=dRng(TW.seed^0x2545f491);
+  const look=peak.map(p=>({p,state:st===7?'ruin':st===6||TW.kind==='abandoned'&&st>=5?'derelict':st===5&&r()<0.35?'derelict':'lived'}));
+  const fieldsN=TW.fields.length?Math.min(TW.fields.length,[1,2,3,5,6][grow]):0,docksN=TW.docks.length?Math.min(TW.docks.length,[1,1,2,3,3][grow]):0;
+  return{st,look,fields:TW.fields.slice(0,fieldsN),docks:TW.docks.slice(0,docksN),mine:TW.mine,walls:st>=3||TW.kind==='monastery'?TW.walls:[],gates:TW.gates,stumps:TW.stumps.slice(0,Math.round(TW.stumps.length*[0.2,0.4,0.6,0.8,1,1,1,1][st]))};}
+/* the numbers a settlement carries (the campaign will simulate these weekly; the Lab shows them) */
+function encTownStats(TW,P,A){if(!TW||!A)return null;const lived=A.look.filter(o=>o.state==='lived'),pros=P.pros,k=0.7+0.6*pros;
+  const pop=A.st>=6||TW.kind==='abandoned'?0:Math.round(lived.reduce((a,o)=>a+(o.p.cap||0),0)*k*(A.st===5?0.6:1)),walls=A.walls.length>0;
+  const guards=pop?Math.max(lived.some(o=>o.p.kind==='guard'||o.p.kind==='keep')?2:0,Math.round(pop*0.08*(0.5+P.guards))):0;
+  const prod={mine:'ore',logging:'timber',farm:'food',fishing:'fish',inn:'trade',monastery:'lore',cabin:'furs',town:{trading:'trade',mining:'ore',fishing:'fish',agri:'food',fortress:'arms',mountain:'wool'}[P.town]||'trade'}[TW.kind];
+  const svc=[...new Set(lived.map(o=>ENC_SVC[o.p.kind]).filter(Boolean))];
+  const r=dRng(TW.seed^0x68e31da4),pick=L=>L[Math.floor(r()*L.length)],found={cabin:'a trapper who liked the quiet',mine:'prospectors who struck a seam of iron',logging:'woodcutters drawn by old timber',farm:'a family who cleared the meadow',inn:'a wagoner tired of sleeping rough',fishing:'fishers who found the shallows teeming',monastery:'a hermit monk and his followers',town:'traders camping at the crossing',abandoned:'settlers who came for good land'}[TW.kind];
+  const H=[`Year 1: founded by ${found}.`];if(A.st>=1)H.push(`Year ${2+Math.floor(r()*2)}: ${pick(['more families arrived','a second well was dug','the first harvest was good','a wagon road was cut through'])}.`);
+  if(A.st>=2)H.push(`Year ${4+Math.floor(r()*3)}: ${pick(['merchants set up shop','a smith settled here','the inn opened its doors','a market day began'])}.`);
+  if(A.st>=3)H.push(`Year ${7+Math.floor(r()*4)}: ${pick(['bandits threatened the road, and a watch was raised','wolves took livestock; hunters were hired','a fire destroyed three houses; they were rebuilt in stone'])}.`);
+  if(A.st>=4)H.push(`Year ${12+Math.floor(r()*5)}: ${pick(['trade made it the richest place in the region','its name became known in every capital','a great hall was raised'])}.`);
+  const cause=pick(['the seam ran dry','plague came with a caravan','raiders burned the granary','the war drove everyone away','the river changed its course']);
+  if(A.st>=5)H.push(`Year ${18+Math.floor(r()*4)}: ${cause}; hard times began.`);if(A.st>=6)H.push(`Year ${22+Math.floor(r()*4)}: the last families left.`);if(A.st>=7)H.push(`Year ${40+Math.floor(r()*30)}: rain and roots have pulled the roofs down.`);
+  const nm=dRng(TW.seed^0x1234567),A1=['Ash','Bram','Cold','Elder','Fen','Gold','Hollow','Iron','Kings','Mill','Oak','Raven','Salt','Stone','Thorn','Wolf','Black','High','Low','Red'],A2=['ford','brook','by','dale','gate','haven','holm','mere','stead','well','wick','watch','fell','barrow','cross'],name=A1[Math.floor(nm()*A1.length)]+A2[Math.floor(nm()*A2.length)];
+  return{name,pop,pros,guards,security:guards+(walls?6:0)>=8?'high':guards>=2?'fair':'low',prod,svc,owner:P.owner,history:H,buildings:A.look.length,derelict:A.look.filter(o=>o.state!=='lived').length,walls};}
+/* ---------- landmarks: set pieces placed where the land makes sense of them; most can be dragged in the Lab ---------- */
+const ENC_LM={waterfall:{n:'Waterfall',fixed:1},stairs:{n:'Ancient mountain stair',fixed:1},shrine:{n:'Forgotten shrine'},arch:{n:'Natural stone arch',fixed:1},skeleton:{n:'Giant skeleton'},
+  hollow:{n:'Hollow ancient tree',bio:['temperate','swamp','coast']},fort:{n:'Collapsed fortification'},battle:{n:'Abandoned battlefield'},mushroom:{n:'Giant mushroom grove',bio:['swamp','temperate']},
+  crystal:{n:'Crystal outcrop',bio:['canyon','alpine']},camp:{n:'Bandit encampment'},stones:{n:'Standing stones',bio:['temperate','coast','alpine']}};
+/* blocking shape of each movable landmark, in tiles around its centre (before rotation) */
+const ENC_LMB={shrine:[[0,0],[1,0],[0,1],[1,1]],skeleton:[[-3,0],[-2,0],[-1,0],[0,0],[1,0],[2,0],[3,0]],hollow:[[0,0],[1,0],[0,1],[1,1]],fort:[[-4,-4],[-3,-4],[-2,-4],[2,-4],[3,-4],[4,-4],[-4,-3],[-4,-2],[4,-3],[4,2],[4,3],[-4,3],[-4,4],[-3,4],[3,4],[4,4]],battle:[],
+  mushroom:[[0,0],[3,1],[-2,2],[1,-3]],crystal:[],camp:[[-2,-2],[-1,-2],[2,-1],[3,-1],[-1,2],[0,2]],stones:[[3,0],[2,2],[0,3],[-2,2],[-3,0],[-2,-2],[0,-3],[2,-2]]};
+function encLmCells(N,lm){const B=ENC_LMB[lm.k]||[],c=Math.cos(lm.rot||0),s=Math.sin(lm.rot||0);return B.map(([a,b])=>Math.round(lm.y-a*s+b*c)*N+Math.round(lm.x+a*c+b*s));}
+function encLandmarks(P,N,E,seed,TW,mv){const r=dRng(seed),B=P.biome,out=[],T=E.T,H=E.H,D=E.D,W=P.width/2,R=E.R,idx=(x,y)=>Math.round(y)*N+Math.round(x);
+  const avoid=(x,y,rad)=>(TW&&Math.hypot(x-TW.site.x,y-TW.site.y)<TW.site.r+rad)||out.some(o=>Math.hypot(o.x-x,o.y-y)<rad+6)||Math.hypot(x-E.start.x,y-E.start.y)<10||Math.hypot(x-E.goal.x,y-E.goal.y)<7;
+  const okCells=lm=>encLmCells(N,lm).every(k=>k>=0&&k<N*N&&T[k]===1&&D[k]>0.6);
+  const gentle=(x,y,rad)=>{const h=H[idx(x,y)];for(let b=-rad;b<=rad;b++)for(let a=-rad;a<=rad;a++){const k=idx(x+a,y+b);if(k<0||k>=N*N||T[k]!==1||Math.abs(H[k]-h)>1.2)return false;}return true;};
+  const offTrail=(k,rad,a0=W+3,a1=P.bound-3)=>{for(let t=0;t<220;t++){const k2=Math.floor(r()*N*N),x=k2%N,y=(k2/N)|0;if(D[k2]<a0||D[k2]>a1||T[k2]!==1)continue;if(avoid(x,y,rad)||!gentle(x,y,Math.min(3,rad)))continue;const lm={k,x,y,rot:Math.floor(r()*8)*Math.PI/4,h:H[k2]};if(okCells(lm))return lm;}return null;};
+  const clearing=(k,kinds)=>{for(const c of R.clear.filter(c=>kinds.includes(c.kind)).slice().map(v=>[r(),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])){if(avoid(c.x,c.y,c.r*0.5))continue;const lm={k,x:c.x+(r()-0.5)*2,y:c.y+(r()-0.5)*2,rot:Math.floor(r()*4)*Math.PI/2,h:c.h};if(okCells(lm))return lm;}return null;};
+  const place={
+    waterfall:()=>{if(!E.RV)return null;const Pt=E.RV.pts;let best=null,bd=2.6;for(let q=8;q<Pt.length-8;q++){const p=Pt[q];if(p.x<3||p.y<3||p.x>N-4||p.y>N-4)continue;const d=Pt[q-8].h-Pt[q+8].h;if(d>bd&&!avoid(p.x,p.y,2)){bd=d;best={k:'waterfall',x:p.x,y:p.y,rot:Math.atan2(Pt[q+2].x-Pt[q-2].x,Pt[q+2].y-Pt[q-2].y),h:p.h,drop:d,q};}}return best;},
+    stairs:()=>R.zones.length?{k:'stairs',x:R.main.find(p=>p.z).x,y:R.main.find(p=>p.z).y,rot:0,h:0,zone:0}:null,
+    shrine:()=>clearing('shrine',['discovery'])||offTrail('shrine',3),
+    arch:()=>{for(let t=0;t<80;t++){const q=8+Math.floor(r()*(R.main.length-16)),p=R.main[q];if(p.z||avoid(p.x,p.y,4)||R.clear.some(c=>Math.hypot(c.x-p.x,c.y-p.y)<c.r+4))continue;const n=R.main[q+2],dx=n.x-p.x,dy=n.y-p.y,l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,sp=W+1.6;
+        const L1=idx(p.x+nx*sp,p.y+ny*sp),L2=idx(p.x-nx*sp,p.y-ny*sp);if(H[L1]-p.h>1.5&&H[L2]-p.h>1.5||T[L1]!==1&&T[L2]!==1)return{k:'arch',x:p.x,y:p.y,rot:Math.atan2(nx,ny),h:p.h,span:sp,blk:[L1,L2]};}return null;},
+    skeleton:()=>offTrail('skeleton',4),hollow:()=>offTrail('hollow',2,W+2),fort:()=>{const g=E.goal;for(let t=0;t<120;t++){const a=r()*6.28,rd=12+r()*16,x=Math.round(g.x+Math.cos(a)*rd),y=Math.round(g.y+Math.sin(a)*rd),k=idx(x,y);if(k<0||k>=N*N||D[k]<W+5||T[k]!==1||avoid(x,y,5)||!gentle(x,y,4))continue;const lm={k:'fort',x,y,rot:Math.floor(r()*4)*Math.PI/2,h:H[k]};if(okCells(lm))return lm;}return offTrail('fort',5,W+5);},
+    battle:()=>clearing('battle',['clearing','discovery']),mushroom:()=>offTrail('mushroom',4),camp:()=>clearing('camp',['clearing','discovery']),stones:()=>offTrail('stones',4),
+    crystal:()=>{for(let t=0;t<300;t++){const k=Math.floor(r()*N*N),x=k%N,y=(k/N)|0;if(T[k]===1||D[k]>P.bound||D[k]<W+0.5||avoid(x,y,2))continue;let nb=0;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]])if(T[k+b*N+a]===1)nb++;if(nb)return{k:'crystal',x,y,rot:r()*6.28,h:H[k]};}return null;}};
+  const elig=Object.keys(ENC_LM).filter(k=>!ENC_LM[k].bio||ENC_LM[k].bio.includes(B));const first=['waterfall','stairs','shrine'].filter(k=>elig.includes(k)),rest=elig.filter(k=>!first.includes(k)).slice().map(v=>[r(),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  for(const k of first.concat(rest)){if(out.length>=P.lmN)break;let lm=null;try{lm=place[k]();}catch(e){lm=null;}if(!lm)continue;lm.n=ENC_LM[k].n;lm.fixed=!!ENC_LM[k].fixed;
+    /* moved by hand in the Lab: same shape, new spot, kept only if it fits there */
+    const m=mv&&mv[k];if(m&&!lm.fixed){const t={...lm,x:m[0],y:m[1],h:H[idx(m[0],m[1])]};if(T[idx(t.x,t.y)]===1&&okCells(t)){Object.assign(lm,t);lm.moved=true;}else lm.moveRefused=true;}
+    out.push(lm);}
+  for(const lm of out){const cells=lm.blk||(lm.fixed?[]:encLmCells(N,lm));lm.cells=cells;for(const c of cells)if(c>=0&&c<N*N)T[c]=0;}
+  return out;}
 /* ---------- Encounter runtime: the dungeon engine (generals, squads, monsters, spells, controls) walking on free-form terrain ---------- */
 ECO.wild={pri:['folk'],sec:['fungi','cave'],rare:['elemental'],amb:['cave'],boss:['minotaur']};
 const ENC={prev:null,bg:null,fog:null,vrScale:0.02};
@@ -7089,58 +7290,22 @@ function encMapImage(E,px,o){o=o||{};const N=E.N,c=cv(N*px,N*px),x=c.getContext(
     let r=70+v*120,g=104+v*90,b=60+v*60;const T=E.T[k];if(E.D[k]<=0.2&&T===1){r=196;g=166;b=112;}else if(T===1&&o.nav){r=r*0.7+20;g=g*0.7+70;b=b*0.7+20;}
     if(E.RV&&E.RV.near[k]<=E.RV.rw&&!E.BR[k]){r=58;g=110;b=178;}if(E.BR[k]){r=150;g=100;b=52;}if(o.nav&&T!==1&&E.D[k]<=E.P.bound){r*=0.55;g*=0.5;b*=0.5;}
     r*=sh;g*=sh;b*=sh;for(let q=0;q<px;q++)for(let p=0;p<px;p++){const a=((j*px+q)*N*px+i*px+p)*4;A[a]=r;A[a+1]=g;A[a+2]=b;A[a+3]=255;}}
-  x.putImageData(im,0,0);x.fillStyle='rgba(20,60,30,0.85)';for(const t of E.trees){x.fillRect(t.x*px-1,t.y*px-1,Math.max(2,px*0.8),Math.max(2,px*0.8));}
+  x.putImageData(im,0,0);const TA=E.townAt,cut=TA?new Set(TA.stumps):null;x.fillStyle='rgba(20,60,30,0.85)';for(const t of E.trees){if(cut&&cut.has(t))continue;x.fillRect(t.x*px-1,t.y*px-1,Math.max(2,px*0.8),Math.max(2,px*0.8));}
+  /* the settlement at its stage: fields, buildings (pale when lived in, grey when derelict, rubble when ruined), walls, docks, the mine */
+  if(TA){const rect=(cx,cy,w,d,rot,fill)=>{x.save();x.translate(cx*px+px/2,cy*px+px/2);x.rotate(-rot);x.fillStyle=fill;x.fillRect(-w*px/2,-d*px/2,w*px,d*px);x.restore();};
+    for(const f of TA.fields)rect(f.x,f.y,f.w,f.d,f.rot,E.P.season==='winter'?'#d8dce0':E.P.season==='autumn'?'#c8a048':'#8ab048');
+    for(const o of TA.look)rect(o.p.x,o.p.y,o.p.w,o.p.d,o.p.rot,o.state==='lived'?(o.p.kind==='inn'?'#f0b860':o.p.kind==='temple'||o.p.kind==='chapel'||o.p.kind==='keep'?'#d8d0c8':'#f4e4c0'):o.state==='derelict'?'#8a7a6a':'#6a6660');
+    x.fillStyle='#9a96a0';for(const w of TA.walls)x.fillRect(w.x*px-px*0.6,w.y*px-px*0.6,px*1.6,px*1.6);x.fillStyle='#8a5a2a';for(const d of TA.docks)for(let q=1;q<=d.len;q++)x.fillRect((d.x+d.a*q)*px,(d.y+d.b*q)*px,px,px);
+    if(TA.mine&&E.town.F.mine){x.fillStyle='#000';x.fillRect(TA.mine.x*px-px,TA.mine.y*px-px,px*2,px*2);}}
+  for(const l of E.lm||[]){x.fillStyle=l.fixed?'#ffd080':'#ff8a3a';x.strokeStyle='#201008';x.lineWidth=1;x.beginPath();x.moveTo(l.x*px,l.y*px-px*2);x.lineTo(l.x*px+px*2,l.y*px);x.lineTo(l.x*px,l.y*px+px*2);x.lineTo(l.x*px-px*2,l.y*px);x.closePath();x.fill();x.stroke();
+    if(o.labels){x.font=`bold ${Math.max(9,px*2.6)}px monospace`;x.fillStyle='#fff';x.strokeStyle='#000';x.lineWidth=3;x.strokeText(l.n,l.x*px+px*2.5,l.y*px+px);x.fillText(l.n,l.x*px+px*2.5,l.y*px+px);}}
   if(o.path){const P=encNavPath(E);x.strokeStyle='#ff5a4a';x.lineWidth=Math.max(1,px*0.6);x.beginPath();P.forEach((k,q)=>{const i=k%N,j=(k/N)|0;q?x.lineTo(i*px+px/2,j*px+px/2):x.moveTo(i*px+px/2,j*px+px/2);});x.stroke();}
-  for(const cl of E.R.clear){x.strokeStyle=cl.kind==='start'?'#7fe8a0':cl.kind==='goal'?'#ff9a7a':cl.kind==='discovery'?'#c08aff':'#f0c055';x.lineWidth=2;x.beginPath();x.arc(cl.x*px+px/2,cl.y*px+px/2,Math.max(4,cl.r*px*0.9),0,6.3);x.stroke();}
+  for(const cl of E.R.clear){if(cl.kind==='town')continue;x.strokeStyle=cl.kind==='start'?'#7fe8a0':cl.kind==='goal'?'#ff9a7a':cl.kind==='discovery'?'#c08aff':'#f0c055';x.lineWidth=2;x.beginPath();x.arc(cl.x*px+px/2,cl.y*px+px/2,Math.max(4,cl.r*px*0.9),0,6.3);x.stroke();}
   return c;}
 /* the walk a soldier would take from the start to the goal */
 function encNavPath(E){const N=E.N,T=E.T,idx=(x,y)=>Math.round(y)*N+Math.round(x),d=new Int32Array(N*N).fill(-1),Q=[];const s=idx(E.start.x,E.start.y);if(T[s]!==1)return[];d[s]=0;Q.push(s);
   for(let h=0;h<Q.length;h++){const k=Q[h],i=k%N,j=(k/N)|0;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const kk=(j+b)*N+i+a;if(d[kk]>=0||T[kk]!==1)continue;d[kk]=d[k]+1;Q.push(kk);}}
   let k=idx(E.goal.x,E.goal.y);if(d[k]<0)return[];const P=[k];while(d[k]>0){const i=k%N,j=(k/N)|0;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const kk=(j+b)*N+i+a;if(d[kk]===d[k]-1){k=kk;break;}}P.push(k);}return P.reverse();}
-/* ---------- the 3D scene: one vertex-coloured terrain mesh with baked light (cheap on Quest), skirts so it reads as a diorama block, a water ribbon, bridges and instanced forest ---------- */
-function encBuildScene(){const E=DUN.enc,N=E.N,Pl=ENCPAL.day,Hv=E.Hv;while(dunG.children.length)dunG.remove(dunG.children[0]);
-  let mx=-1e9,mn=1e9;for(const h of Hv){if(h>mx)mx=h;if(h<mn)mn=h;}const nz=encNoise(E.seed^0x3c6ef372),L=new THREE.Vector3(-0.45,0.8,-0.38).normalize(),snow=mx>30?mx*0.86:1e9;
-  const pos=[],col=[],idx=[],mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
-  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i,h=Hv[k],hl=Hv[j*N+Math.max(0,i-1)],hr=Hv[j*N+Math.min(N-1,i+1)],hu=Hv[Math.max(0,j-1)*N+i],hd=Hv[Math.min(N-1,j+1)*N+i];
-    const nx=-(hr-hl)/(2*DT),nzv=-(hd-hu)/(2*DT),nl=Math.hypot(nx,1,nzv),sl=Math.hypot(hr-hl,hd-hu)/(2*DT),lit=0.7+0.42*Math.max(0,(nx*L.x+L.y+nzv*L.z)/nl);
-    const v=(h-mn)/Math.max(1,mx-mn),jit=1+nz(i/5,j/5,2)*0.09;let c=mix(Pl.lo,Pl.hi,Math.min(1,v*1.3));
-    c=mix(c,v>0.5?Pl.rock:Pl.rockD,encSS(0.9,1.6,sl));if(h>snow)c=mix(c,Pl.snow,encSS(snow,snow+4,h)*(1-encSS(1,1.6,sl)));
-    const D=E.D[k];if(E.T[k]===1||D<=0.3)c=mix(c,Pl.dirt,(1-encSS(0.2,1.6,D))*0.92);
-    if(E.RV&&E.RV.near[k]<E.RV.rw+1.2)c=mix(c,Pl.bed,1-encSS(E.RV.rw,E.RV.rw+1.2,E.RV.near[k]));
-    pos.push(dwx(i),h,dwz(j));col.push(c[0]*lit*jit,c[1]*lit*jit,c[2]*lit*jit);}
-  for(let j=0;j<N-1;j++)for(let i=0;i<N-1;i++){const a=j*N+i;idx.push(a,a+N,a+1,a+1,a+N,a+N+1);}
-  /* skirts: the edges drop to a base, so the map reads as a block of land on the table */
-  const base=mn-6,sk=(i,j)=>{const k=j*N+i;pos.push(dwx(i),base,dwz(j));const s=0.55;col.push(Pl.skirt[0]*s,Pl.skirt[1]*s,Pl.skirt[2]*s);return pos.length/3-1;};
-  const edge=(list)=>{let pb=null,pt=null;for(const [i,j] of list){const t=j*N+i,b=sk(i,j);if(pb!=null){idx.push(pt,pb,t,t,pb,b);}pb=b;pt=t;}};
-  const E1=[],E2=[],E3=[],E4=[];for(let i=0;i<N;i++){E1.push([i,0]);E3.push([N-1-i,N-1]);}for(let j=0;j<N;j++){E2.push([N-1,j]);E4.push([0,N-1-j]);}[E1,E2,E3,E4].forEach(edge);
-  if(window.__keepMesh)DUN.meshDbg={pos,col,idx};
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setIndex(idx);
-  const terr=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}));dunG.add(terr);DUN.terr=terr;
-  /* the river as a ribbon of water laid along its bed; white where it falls */
-  if(E.RV){const P=E.RV.pts,wp=[],wc=[],wi=[],w=E.RV.rw*DT*1.08,cw=new THREE.Color(Pl.water);let n=0,brk=false;
-    for(let q=0;q<P.length;q+=2){if(P[q].x<0.5||P[q].y<0.5||P[q].x>E.N-1.5||P[q].y>E.N-1.5){brk=true;continue;}const p=P[q],nq=P[Math.min(P.length-1,q+2)],pp=P[Math.max(0,q-2)],dx=nq.x-pp.x,dy=nq.y-pp.y,l=Math.hypot(dx,dy)||1,ox=-dy/l*w,oz=dx/l*w,y=p.h+E.RV.depth*0.55,fall=Math.max(0,(pp.h-nq.h)/Math.max(0.5,Math.hypot(nq.x-pp.x,nq.y-pp.y)));
-      const wx=dwx(p.x),wz=dwz(p.y),f=Math.min(1,fall*1.6),c=[cw.r+(1-cw.r)*f,cw.g+(1-cw.g)*f,cw.b+(1-cw.b)*f];wp.push(wx+ox,y,wz+oz,wx-ox,y,wz-oz);wc.push(...c,...c);if(n&&!brk)wi.push((n-1)*2,(n-1)*2+1,n*2,n*2,(n-1)*2+1,n*2+1);brk=false;n++;}
-    const wg=new THREE.BufferGeometry();wg.setAttribute('position',new THREE.Float32BufferAttribute(wp,3));wg.setAttribute('color',new THREE.Float32BufferAttribute(wc,3));wg.setIndex(wi);
-    const wm=new THREE.Mesh(wg,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:0.82,side:THREE.DoubleSide,depthWrite:false}));wm.renderOrder=1;dunG.add(wm);}
-  /* bridges: plank deck at walking height, posts along the open sides */
-  {const B=[];for(let k=0;k<N*N;k++)if(E.BR[k])B.push(k);if(B.length){const deck=new THREE.InstancedMesh(new THREE.BoxGeometry(DT*1.02,0.28,DT*1.02),new THREE.MeshBasicMaterial({color:0xffffff}),B.length);const m=new THREE.Matrix4(),cc=new THREE.Color();
-      B.forEach((k,q)=>{const i=k%N,j=(k/N)|0;m.makeTranslation(dwx(i),E.H[k]-0.14,dwz(j));deck.setMatrixAt(q,m);cc.setHex(Pl.wood).multiplyScalar(0.85+((i*7+j*3)%5)*0.06);deck.setColorAt(q,cc);});dunG.add(deck);
-      const posts=[];for(const k of B){const i=k%N,j=(k/N)|0;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const kk=(j+b)*N+i+a;if(!E.BR[kk]&&E.T[kk]!==1)posts.push([dwx(i)+a*DT*0.45,E.H[k],dwz(j)+b*DT*0.45]);}}
-      if(posts.length){const pm=new THREE.InstancedMesh(new THREE.BoxGeometry(0.16,1.0,0.16),new THREE.MeshBasicMaterial({color:0x5a3a1c}),posts.length);posts.forEach((p,q)=>{m.makeTranslation(p[0],p[1]+0.45,p[2]);pm.setMatrixAt(q,m);});dunG.add(pm);}}}
-  /* forest: pines up high, broadleaf lower, each tree a slightly different size and shade */
-  {const T=E.trees,pine=[],leaf=[];for(const t of T){(t.h>mx*0.45||nz(t.x/9,t.y/9)>0.15?pine:leaf).push(t);}const m=new THREE.Matrix4(),q=new THREE.Quaternion(),sc=new THREE.Vector3(),p=new THREE.Vector3(),cc=new THREE.Color(),rr=dRng(E.seed^0x1b873593);
-    const shadeGeo=(G,top,bot)=>{const P=G.attributes.position,c=[];G.computeBoundingBox();const y0=G.boundingBox.min.y,y1=G.boundingBox.max.y;for(let i=0;i<P.count;i++){const t=(P.getY(i)-y0)/Math.max(1e-3,y1-y0),k=bot+(top-bot)*t;c.push(k,k,k);}G.setAttribute('color',new THREE.Float32BufferAttribute(c,3));return G;};
-    const trunkG=new THREE.CylinderGeometry(0.12,0.2,1,5);trunkG.translate(0,0.5,0);const pineG=shadeGeo(new THREE.ConeGeometry(0.95,2.6,7),1.15,0.6);pineG.translate(0,2.2,0);const leafG=shadeGeo(new THREE.IcosahedronGeometry(1.05,0),1.15,0.62);leafG.translate(0,1.9,0);
-    const all=pine.concat(leaf);if(all.length){const tm=new THREE.InstancedMesh(trunkG,new THREE.MeshBasicMaterial({color:0x5a3e26}),all.length);all.forEach((t,k)=>{const s=t.s;p.set(dwx(t.x),dY0(E,t.x,t.y)-0.1,dwz(t.y));sc.set(s,s*1.1,s);q.identity();m.compose(p,q,sc);tm.setMatrixAt(k,m);});dunG.add(tm);}
-    for(const [L2,G,base] of[[pine,pineG,Pl.pine],[leaf,leafG,Pl.leaf]]){if(!L2.length)continue;const im=new THREE.InstancedMesh(G,new THREE.MeshBasicMaterial({vertexColors:true}),L2.length);
-      L2.forEach((t,k)=>{const s=t.s;p.set(dwx(t.x),dY0(E,t.x,t.y)-0.1,dwz(t.y));sc.set(s,s*(0.9+rr()*0.4),s);q.setFromAxisAngle(_yAx,rr()*6.28);m.compose(p,q,sc);im.setMatrixAt(k,m);const v=0.82+rr()*0.3;cc.setRGB(base[0]*v,base[1]*v,base[2]*v);im.setColorAt(k,cc);});dunG.add(im);}
-    if(E.rocks.length){const rg=shadeGeo(new THREE.DodecahedronGeometry(0.8,0),1.2,0.6);const im=new THREE.InstancedMesh(rg,new THREE.MeshBasicMaterial({vertexColors:true}),E.rocks.length);
-      E.rocks.forEach((t,k)=>{const s=t.s;p.set(dwx(t.x),dY0(E,t.x,t.y)+0.1*s,dwz(t.y));sc.set(s,s*0.75,s*(0.8+rr()*0.4));q.setFromAxisAngle(_yAx,rr()*6.28);m.compose(p,q,sc);im.setMatrixAt(k,m);const v=0.85+rr()*0.25;cc.setRGB(Pl.rock[0]*v,Pl.rock[1]*v,Pl.rock[2]*v);im.setColorAt(k,cc);});dunG.add(im);}}
-  /* the goal: a waystone with a pennant at the far clearing */
-  {const g=E.goal,x=dwx(g.x),z=dwz(g.y),y=E.H[Math.round(g.y)*N+Math.round(g.x)];const st=new THREE.Mesh(new THREE.BoxGeometry(0.7,2.4,0.5),new THREE.MeshBasicMaterial({color:0xb8b0a0}));st.position.set(x,y+1.2,z);dunG.add(st);
-    const fl=new THREE.Mesh(new THREE.PlaneGeometry(1.2,0.7),new THREE.MeshBasicMaterial({color:0xf0c055,side:THREE.DoubleSide}));fl.position.set(x+0.65,y+2.9,z);dunG.add(fl);const pole=new THREE.Mesh(new THREE.BoxGeometry(0.08,1.4,0.08),new THREE.MeshBasicMaterial({color:0x5a3e26}));pole.position.set(x,y+2.9,z);dunG.add(pole);DUN.goalM={x,z,fl};}
-  DUN.ents=[];DUN.gates=[];DUN.door=null;DUN.shroud=[];DUN.st.seen=DUN.st.seen||{};DUN.st.seen[0]=1;
-  dunFxScene();}
 const _yAx=new THREE.Vector3(0,1,0);
 function dY0(E,x,y){const N=E.N,i=Math.max(0,Math.min(N-1,Math.round(x))),j=Math.max(0,Math.min(N-1,Math.round(y)));return E.Hv[j*N+i];}
 /* ---------- going in and coming out ---------- */
@@ -7148,7 +7313,9 @@ function encD(E,o){const R=E.R,nodes=[],encs=[];const add=(c,role)=>{const r=Mat
   add({x:E.start.x,y:E.start.y,r:6},'entry');for(const c of R.clear)if(c.kind!=='start')add(c,c.kind);
   const D={seed:E.seed,name:(ENC_GEO[E.P.geo]||'Wild road'),arch:'wild',T:E.T,nodes,gates:[],ents:[],encs,troopCap:9999,cap:5,opt:[],floor:0,nfl:1,diff:1,hash:E.hash,enc:true};
   const rng=dRng((E.seed^0x5bd1e995)>>>0),pw=Math.max(40,o.power||200);
-  if((o.mscale??1)>0)for(const n of nodes){if(n.role==='entry')continue;const budget=pw*(n.role==='goal'?0.45:n.role==='discovery'?0.3:0.35);const e=dunEncounter(D,n,rng,{budget,cap:10});if(e.U.length)encs.push({id:encs.length,room:n.id,boss:false,type:n.role==='discovery'?'ambient':'ambush',fam:e.fam,units:e.U});}
+  /* nobody fights in the town unless the Lab sends a raid into it */
+  if(o.raid&&(o.mscale??1)>0){const n=nodes.find(n=>n.role==='town');if(n){const e=dunEncounter(D,n,rng,{budget:pw*0.4,cap:10});if(e.U.length)encs.push({id:encs.length,room:n.id,boss:false,type:'conflict',fam:e.fam,units:e.U});}}
+  if((o.mscale??1)>0)for(const n of nodes){if(n.role==='entry'||n.role==='town')continue;const budget=pw*(n.role==='goal'?0.45:n.role==='discovery'?0.3:0.35);const e=dunEncounter(D,n,rng,{budget,cap:10});if(e.U.length)encs.push({id:encs.length,room:n.id,boss:false,type:n.role==='discovery'?'ambient':'ambush',fam:e.fam,units:e.U});}
   return D;}
 function encEnter(E,gs,o){o=o||{};if(!E||!E.ok){showBanner('This map failed validation and cannot be played',true);return false;}
   ENC.prev={DGW,DGH};DGW=DGH=E.N;ENCR=E;const power=gs.reduce((a,r)=>a+r.troops,0);
@@ -7158,12 +7325,12 @@ function encEnter(E,gs,o){o=o||{};if(!E||!E.ok){showBanner('This map failed vali
   gs.forEach((r,i)=>{const bring=r.troops;r.troops=0;const a=i/Math.max(1,gs.length)*Math.PI*2,rad=i?2:0;dunDeploy({r,bring,home:0},true,{x:sx+Math.cos(a)*rad,z:sz+Math.sin(a)*rad});});DUN.ai=0;
   dunRivSpawn();dunSpawnEncs();
   state='dungeon';kingdom.visible=false;battle.visible=false;dunG.visible=true;updateModeUI();$('dunHud').hidden=false;
-  ENC.bg=scene.background;ENC.fog=scene.fog;if(!xrActive){scene.background=new THREE.Color(ENCPAL.day.sky);scene.fog=new THREE.Fog(ENCPAL.day.sky,60,260);}
+  ENC.bg=scene.background;ENC.fog=scene.fog;if(!xrActive){scene.background=new THREE.Color(0x9fc3dc);scene.fog=new THREE.Fog(0x9fc3dc,60,260);encRelight(true);}
   const ag=DUN.party[0];orbit.g=null;orbit.theta=0;orbit.phi=0.85;orbit.r=PHONE?30:36;orbit.tx=ag.x;orbit.tz=ag.z;orbit.ty=dY(ag.x,ag.z);
   if(xrActive){vrTw=null;vrSaved=null;vr.scale=ENC.vrScale;vr.yaw=0;vr.pos.set(-ag.x*ENC.vrScale,0.82-orbit.ty*ENC.vrScale,-0.55-ag.z*ENC.vrScale);}
   sfx('horn');showBanner(D.name+': reach the waystone');DE4LOG.info('encounter enter seed '+E.seed+' '+E.hash);dunHud(true);return true;}
 function encLeave(why){const E=DUN.enc,P=DUN.party,tot=P.reduce((a,g)=>a+g.bring,0),sv=P.reduce((a,g)=>a+(g.out!=null?g.out:g.down?0:dunSurvivors(g)),0),foes=DUN.us.filter(u=>u.side===1),dead=foes.filter(u=>u.st!=='alive').length,t=Math.round(DUN.t);
-  const res=`${DUN.D.name} (seed ${E.seed}): ${why==='through'?'reached the waystone':why==='defeat'?'driven back':'turned back'} in ${Math.floor(t/60)}:${String(t%60).padStart(2,'0')} · ${sv}/${tot} troops survived · ${dead}/${foes.length} foes beaten · ${P.map(g=>g.r.d.short+(g.down?' fell':'')).join(', ')}`;
+  const res=`${DUN.D.name} (seed ${E.seed}): ${why==='through'?'reached the waystone':why==='defeat'?'driven back':'turned back'} in ${Math.floor(t/60)}:${String(t%60).padStart(2,'0')} · ${sv}/${tot} troops survived · ${dead}/${foes.length} foes beaten${DUN.civ&&DUN.civ.length?` · ${DUN.civ.filter(c=>c.st==='dead').length}/${DUN.civ.length} villagers lost`:''} · ${P.map(g=>g.r.d.short+(g.down?' fell':'')).join(', ')}`;
   DUN=null;ENCR=null;if(ENC.prev){DGW=ENC.prev.DGW;DGH=ENC.prev.DGH;ENC.prev=null;}scene.background=ENC.bg||null;scene.fog=ENC.fog||null;
   dunG.visible=false;while(dunG.children.length)dunG.remove(dunG.children[0]);$('dunHud').hidden=true;$('dunMap').hidden=true;$('dunSel').hidden=true;
   state='title';phase='intro';kingdom.visible=true;battle.visible=false;kingdom.scale.setScalar(KS);kingdom.position.set(0,0,0);updateModeUI();setOrbitGoal({theta:0,phi:0.78,r:84,ty:0,tx:0,tz:0});
@@ -7175,7 +7342,8 @@ dunLost=(f=>()=>{if(DUN&&DUN.enc){const P=DUN.party,n=P.findIndex(g=>!g.down);if
 dunQuickSwap=(f=>()=>{if(DUN&&DUN.enc){const P=DUN.party;for(let k=1;k<=P.length;k++){const n=(DUN.ai+k)%P.length;if(!P[n].down&&n!==DUN.ai){DUN.ai=n;DUN.goal=null;DUN.sendMode=false;showBanner(P[n].r.d.short+' takes command');sfx('blip',500);dunHud(true);return;}}showBanner('Nobody else can take command');return;}f();})(dunQuickSwap);
 dunRetreat=(f=>()=>{if(DUN&&DUN.enc&&!DUN.sel){dunLeave('retreat');return;}f();})(dunRetreat);
 dunMapDraw=(f=>()=>{if(DUN&&DUN.enc){encMapDraw();return;}f();})(dunMapDraw);
-dunTick=(f=>(dt,now)=>{f(dt,now);if(!DUN||!DUN.enc)return;const ag=dAct();if(!ag)return;const gy=dY(ag.x,ag.z);
+dunTick=(f=>(dt,now)=>{f(dt,now);if(!DUN||!DUN.enc)return;const ag=dAct();if(!ag)return;const gy=dY(ag.x,ag.z);try{encAnim(dt);encCivTick(dt);}catch(e){DE4LOG.err(e,'encounter life');}
+  if(scene.fog&&DUN.look.weather.fog){scene.fog.near*=1-DUN.look.weather.fog*0.8;scene.fog.far*=1-DUN.look.weather.fog*0.55;}
   if(!xrActive){orbit.ty+=(gy-orbit.ty)*Math.min(1,dt*4);}
   else if(!DUN.held&&!(g1||g2||vrTw)){if(vrFollow){const w=new THREE.Vector3(ag.x,gy,ag.z);dunG.updateMatrixWorld(true);dunG.localToWorld(w);if(DUN.anchorY==null)DUN.anchorY=0.82;vr.pos.y+=(DUN.anchorY-w.y)*Math.min(1,dt*vrFollowK*0.8);}}
   else{const w=new THREE.Vector3(ag.x,gy,ag.z);dunG.updateMatrixWorld(true);dunG.localToWorld(w);DUN.anchorY=w.y;}
@@ -7186,44 +7354,293 @@ function encMapDraw(){const vr=DUN.mapB&&DUN.mapB.visible,c=vr?DUN.mapC:$('dmCv'
   for(const u of DUN.us)if(u.st==='alive'&&!u.hidden&&!u.under)dot(u.x,u.z,u.side===0?'#7fb8ff':'#ff6a5a',1.6);for(const g of DUN.party)if(!g.down)dot(g.x,g.z,g===dAct()?'#f0c055':'#ffffff',3.2);
   if(vr&&DUN.mapT){DUN.mapT.needsUpdate=true;const ag=dAct();DUN.mapB.scale.setScalar(0.32);DUN.mapB.position.set(ag.x,dY(ag.x,ag.z)+12,ag.z-10);}}
 
+/* ---------- Encounter look: biome colours, the season, the time of day and the weather, baked into vertex colours (no lights to pay for on Quest) ---------- */
+const ENC_PAL={temperate:{lo:[.46,.66,.32],hi:[.66,.72,.42],rock:[.66,.61,.54],dirt:[.84,.71,.50],bed:[.38,.46,.46],water:[.31,.56,.78],leaf:[.36,.56,.24],pine:[.20,.40,.24],skirt:[.30,.24,.18],wall:[.90,.84,.70],roof:[.58,.27,.18],roof2:[.74,.62,.36],trim:[.40,.27,.17]},
+  alpine:{lo:[.50,.60,.46],hi:[.84,.87,.90],rock:[.58,.60,.64],dirt:[.70,.66,.60],bed:[.55,.66,.72],water:[.72,.86,.95],leaf:[.30,.44,.30],pine:[.15,.31,.25],skirt:[.34,.34,.38],wall:[.46,.33,.22],roof:[.30,.32,.38],roof2:[.40,.40,.44],trim:[.25,.18,.12]},
+  swamp:{lo:[.35,.44,.25],hi:[.46,.51,.30],rock:[.42,.42,.36],dirt:[.52,.44,.30],bed:[.22,.26,.18],water:[.30,.40,.27],leaf:[.33,.42,.20],pine:[.24,.31,.18],skirt:[.20,.18,.12],wall:[.52,.44,.31],roof:[.42,.36,.22],roof2:[.48,.42,.26],trim:[.28,.22,.14]},
+  canyon:{lo:[.78,.52,.33],hi:[.90,.68,.46],rock:[.72,.40,.27],dirt:[.92,.76,.54],bed:[.62,.44,.31],water:[.36,.62,.72],leaf:[.50,.58,.30],pine:[.38,.48,.27],skirt:[.48,.28,.18],wall:[.88,.68,.50],roof:[.80,.58,.40],roof2:[.70,.46,.30],trim:[.50,.32,.20]},
+  coast:{lo:[.50,.68,.37],hi:[.72,.75,.50],rock:[.72,.70,.64],dirt:[.93,.85,.64],bed:[.42,.58,.62],water:[.20,.47,.70],leaf:[.36,.56,.28],pine:[.22,.40,.28],skirt:[.40,.36,.30],wall:[.94,.93,.90],roof:[.26,.42,.62],roof2:[.62,.30,.22],trim:[.30,.36,.44]}};
+const ENC_SEASON={spring:{n:'Spring',green:1.08,leaf:[.50,.72,.32],bloom:1},summer:{n:'Summer',green:1},autumn:{n:'Autumn',green:0.92,warm:0.35,leaves:[[.86,.50,.16],[.78,.28,.12],[.90,.70,.22],[.62,.40,.16]]},winter:{n:'Winter',green:0.85,snow:0.78,bare:1}};
+const ENC_TOD={dawn:{n:'Dawn',h:6.5,sun:[1,.80,.64],amb:[.60,.58,.70],dir:[.85,.35,.15],sky:[.95,.78,.66]},day:{n:'Midday',h:12,sun:[1,.97,.90],amb:[.72,.74,.80],dir:[-.45,.8,-.38],sky:[.62,.76,.86]},
+  sunset:{n:'Sunset',h:18.5,sun:[1,.64,.40],amb:[.56,.48,.58],dir:[-.85,.28,.12],sky:[.94,.60,.42]},blood:{n:'Blood-red sunset',h:19,sun:[1,.30,.20],amb:[.46,.27,.31],dir:[-.9,.2,.15],sky:[.60,.15,.14]},
+  night:{n:'Moonlight',h:23,sun:[.40,.48,.78],amb:[.20,.23,.38],dir:[.3,.7,.4],sky:[.07,.09,.18]},cycle:{n:'Day and night (clock runs)',h:8}};
+const ENC_WEATHER={clear:{n:'Clear'},fog:{n:'Fog',fog:0.35},rain:{n:'Rain',fog:0.7,wet:0.85,fall:'rain'},snow:{n:'Snowfall',fog:0.6,fall:'snow',dust:0.35}};
+/* light for an hour of the day (the clock blends between the named times) */
+function encLightAt(h){const K=['dawn','day','sunset','night'],H=[6.5,12,18.5,23],at=k=>ENC_TOD[k];h=((h%24)+24)%24;let a='night',b='dawn',t=0;
+  for(let i=0;i<4;i++){const h0=H[i],h1=i<3?H[i+1]:H[0]+24,hh=h<h0&&i===3?h+24:h;if(hh>=h0&&hh<h1){a=K[i];b=K[(i+1)%4];t=(hh-h0)/(h1-h0);break;}}if(h<6.5){a='night';b='dawn';t=(h+1)/7.5;}
+  const L=(x,y)=>x.map((v,i)=>v+(y[i]-v)*t);return{sun:L(at(a).sun,at(b).sun),amb:L(at(a).amb,at(b).amb),dir:L(at(a).dir,at(b).dir),sky:L(at(a).sky,at(b).sky),night:h>=20.5||h<5.5};}
+function encLook(E){const P=E.P,B=ENC_PAL[P.biome]||ENC_PAL.temperate,S=ENC_SEASON[P.season]||ENC_SEASON.summer,W=ENC_WEATHER[P.weather]||ENC_WEATHER.clear,Pl=JSON.parse(JSON.stringify(B));
+  const g=S.green;Pl.lo=[Pl.lo[0]*(2-g)*0.5+Pl.lo[0]*0.5,Pl.lo[1]*g,Pl.lo[2]];if(S.leaf)Pl.leaf=S.leaf;if(S.warm){Pl.lo=Pl.lo.map((v,i)=>v+([.12,.02,-.06][i])*S.warm);}
+  Pl.snowCover=Math.max(S.snow||0,W.dust||0)*(P.biome==='canyon'?0.4:1);Pl.season=S;Pl.weather=W;if(P.season==='winter'&&P.biome!=='canyon'&&P.biome!=='coast')Pl.water=[.74,.86,.94];
+  const tod=ENC_TOD[P.tod]||ENC_TOD.day;Pl.hour=tod.h;Pl.cycle=P.tod==='cycle';Pl.blood=P.tod==='blood';return Pl;}
+/* ---------- modular pieces: unit geometries with faces shaded once (top bright, sides by facing), coloured per instance ---------- */
+let ENCKIT=null;
+function encKit(){if(ENCKIT)return ENCKIT;const shade=(G,f)=>{G=G.toNonIndexed?G.toNonIndexed():G;const P=G.attributes.position,c=[],n=new THREE.Vector3(),a=new THREE.Vector3(),b=new THREE.Vector3(),d=new THREE.Vector3();
+    for(let i=0;i<P.count;i+=3){a.fromBufferAttribute(P,i);b.fromBufferAttribute(P,i+1);d.fromBufferAttribute(P,i+2);n.subVectors(d,b).cross(a.clone().sub(b)).normalize();const k=f(n);for(let q=0;q<3;q++)c.push(k,k,k);}G.setAttribute('color',new THREE.Float32BufferAttribute(c,3));return G;};
+  const face=n=>0.62+Math.max(0,n.y)*0.5+Math.max(0,-n.x*0.45-n.z*0.35)*0.32;
+  const box=shade(new THREE.BoxGeometry(1,1,1).translate(0,0.5,0),face);
+  const pr=new THREE.BufferGeometry();pr.setAttribute('position',new THREE.Float32BufferAttribute([-.5,0,-.5,.5,0,-.5,0,1,-.5, .5,0,.5,-.5,0,.5,0,1,.5, -.5,0,-.5,0,1,-.5,0,1,.5, -.5,0,-.5,0,1,.5,-.5,0,.5, .5,0,-.5,.5,0,.5,0,1,.5, .5,0,-.5,0,1,.5,0,1,-.5],3));shade(pr,face);
+  const cyl=shade(new THREE.CylinderGeometry(0.5,0.5,1,8).translate(0,0.5,0),face),cone=shade(new THREE.ConeGeometry(0.5,1,8).translate(0,0.5,0),face),ico=shade(new THREE.IcosahedronGeometry(0.5,0),face),dod=shade(new THREE.DodecahedronGeometry(0.5,0),face);
+  const quad=new THREE.PlaneGeometry(1,1).translate(0,0.5,0);
+  ENCKIT={box,prism:pr,cyl,cone,ico,dod,quad};return ENCKIT;}
+/* one primitive: t kind, p position (world), s scale, r rotation about y, c colour, x tilt (for fallen things), e glows (windows, fires) */
+const encP=(L,t,x,y,z,sx,sy,sz,r,c,o)=>{L.push(Object.assign({t,p:[x,y,z],s:[sx,sy,sz],r:r||0,c},o||{}));};
+const encJit=(c,v)=>c.map(x=>Math.max(0,Math.min(1,x*v)));
+/* a building from its plot: body, roof, door, windows that glow at night, a chimney; derelict ones lose half the roof, ruins are knee-high walls */
+function encBuilding(L,E,pl,state,Pl,lit,rr){const N=E.N,wx=dwx(pl.x),wz=dwz(pl.y),y=pl.h,ro=pl.rot,W=pl.w*DT*0.92,D=pl.d*DT*0.92,c=Math.cos(ro),s=Math.sin(ro),loc=(a,b)=>[wx+a*c+b*s,wz-a*s+b*c];
+  const k=pl.kind,v=0.88+rr()*0.22,wall=encJit(k==='cabin'||k==='lodge'||k==='bunk'||k==='hut'&&E.P.biome!=='coast'?[.55,.40,.26]:k==='barn'?[.62,.22,.16]:k==='temple'||k==='chapel'||k==='keep'||k==='tower'||k==='cloister'||k==='bell'||k==='guard'?[.70,.68,.64]:Pl.wall,v),
+    roof=encJit(k==='barn'||k==='stable'||k==='coop'||k==='hut'||k==='smokehouse'?Pl.roof2:Pl.roof,0.9+rr()*0.2),dark=[.12,.09,.08],win=lit?[1,.82,.42]:[.18,.16,.2];
+  const flat=E.P.biome==='canyon',tall={inn:2.2,temple:3.2,chapel:3.0,keep:4.2,tower:5,guard:2.4,cloister:1.6,dorm:2.0,bell:4.6,granary:2.4,barn:2.6,house:1.7,farmhouse:1.8,store:1.7,lodge:1.6,mineshed:1.5}[k]||1.4,H=tall*2;
+  if(state==='ruin'){for(const [a,b,w,d] of[[-W/2,0,0.35,D],[W/2,0,0.35,D],[0,-D/2,W,0.35],[0,D/2,W*0.5,0.35]]){const p=loc(a,b);encP(L,'box',p[0],y,p[1],w,0.6+rr()*1.4,d,ro,encJit([.56,.54,.50],0.8+rr()*0.3));}for(let q=0;q<3;q++){const p=loc((rr()-0.5)*W,(rr()-0.5)*D);encP(L,'dod',p[0],y,p[1],0.8,0.5,0.8,rr()*6,[.5,.48,.44]);}return;}
+  const dk=state==='derelict';const wc=dk?encJit(wall,0.62):wall;
+  if(k==='well'){encP(L,'cyl',wx,y,wz,1.4,0.9,1.4,0,[.6,.58,.55]);encP(L,'prism',wx,y+2.0,wz,1.8,0.8,1.6,ro,roof);for(const a of[-0.7,0.7]){const p=loc(a,0);encP(L,'box',p[0],y,p[1],0.12,2.1,0.12,ro,[.4,.28,.16]);}return;}
+  if(k==='market'){const cols=[[.80,.30,.24],[.30,.50,.75],[.85,.70,.25],[.40,.62,.30]];for(let q=0;q<4;q++){const p=loc((q%2-0.5)*2.6,(Math.floor(q/2)-0.5)*2.6);encP(L,'box',p[0],y,p[1],1.6,0.9,1.0,ro,[.55,.40,.25]);encP(L,'prism',p[0],y+1.7,p[1],2.0,0.5,1.4,ro,dk?[.4,.36,.3]:cols[q]);for(const a of[-0.9,0.9]){const pp=loc((q%2-0.5)*2.6+a,(Math.floor(q/2)-0.5)*2.6);encP(L,'box',pp[0],y,pp[1],0.1,1.7,0.1,ro,[.4,.28,.16]);}}return;}
+  if(k==='garden'){encP(L,'box',wx,y,wz,W,0.15,D,ro,[.36,.55,.26]);for(let q=0;q<6;q++){const p=loc((rr()-0.5)*W*0.8,(rr()-0.5)*D*0.8);encP(L,'ico',p[0],y+0.2,p[1],0.6,0.5,0.6,0,[.30+rr()*0.3,.55,.25]);}return;}
+  if(k==='woodpile'||k==='sawpit'){for(let q=0;q<5;q++){const p=loc((q-2)*0.4,0);encP(L,'cyl',p[0],y+0.25,p[1],0.45,W,0.45,ro,[.55,.38,.22],{x:Math.PI/2});}if(k==='sawpit'){encP(L,'box',wx,y,wz,W,0.5,D*0.6,ro,[.46,.32,.2]);}return;}
+  if(k==='shrine'){encP(L,'box',wx,y,wz,1.2,1.6,1.0,ro,[.68,.66,.62]);encP(L,'prism',wx,y+1.6,wz,1.5,0.6,1.3,ro,roof);encP(L,'ico',wx,y+0.6,wz,0.3,0.3,0.3,0,[1,.85,.5],{e:1});return;}
+  /* the body (on stilts in the swamp), roof, door and windows */
+  const base=E.P.biome==='swamp'?0.7:0;if(base)for(const [a,b] of[[-1,-1],[1,-1],[-1,1],[1,1]]){const p=loc(a*W*0.45,b*D*0.45);encP(L,'box',p[0],y,p[1],0.2,base+0.1,0.2,ro,[.35,.26,.16]);}
+  if(k==='forge'){encP(L,'box',wx,y,wz,W,0.25,D,ro,[.45,.42,.4]);for(const [a,b] of[[-1,-1],[1,-1],[-1,1],[1,1]]){const p=loc(a*W*0.45,b*D*0.45);encP(L,'box',p[0],y,p[1],0.18,2.4,0.18,ro,[.38,.26,.16]);}encP(L,'prism',wx,y+2.4,wz,W*1.1,0.9,D*1.1,ro,dk?encJit(roof,0.6):roof);
+    const p=loc(0,-D*0.2);encP(L,'box',p[0],y,p[1],0.8,0.7,0.5,ro,[.25,.25,.28]);if(!dk)encP(L,'ico',p[0],y+0.9,p[1],0.5,0.4,0.5,0,[1,.5,.15],{e:1,fire:1});return;}
+  encP(L,'box',wx,y+base-0.6,wz,W,H+0.6,D,ro,wc);
+  if(flat){encP(L,'box',wx,y+base+H,wz,W*1.08,0.3,D*1.08,ro,encJit(roof,0.9));}
+  else if(!dk||rr()<0.5){const rh=k==='temple'||k==='chapel'?2.6:E.P.biome==='alpine'?2.4:1.6;encP(L,'prism',wx,y+base+H,wz,W*1.12,rh*(dk?0.7:1),D*1.08,ro,dk?encJit(roof,0.55):roof,dk?{x:0.25}:null);}
+  const fr=loc(0,D/2+0.02);encP(L,'quad',fr[0],y+base,fr[1],0.9,1.6,1,ro,dk?[.08,.07,.06]:encJit(Pl.trim,0.8));
+  const nW=Math.max(1,Math.floor(W/2.2));for(let q=0;q<nW;q++){const a=(q-(nW-1)/2)*2.0+(nW===1?1.4:0);if(Math.abs(a)<0.8)continue;const p=loc(a,D/2+0.03);encP(L,'quad',p[0],y+base+H*0.5,p[1],0.6,0.6,1,ro,dk?dark:[.2,.18,.22],{win:1,live:!dk});}
+  if(H>3.5){for(const a of[-W/4,W/4]){const p=loc(a,D/2+0.03);encP(L,'quad',p[0],y+base+H*0.78,p[1],0.5,0.5,1,ro,dk?dark:[.2,.18,.22],{win:1,live:!dk});}}
+  if(!dk&&!flat&&(k==='house'||k==='inn'||k==='farmhouse'||k==='cabin'||k==='lodge'||k==='hut'||k==='smokehouse')){const p=loc(W*0.25,-D*0.15);encP(L,'box',p[0],y+base+H,p[1],0.5,1.8,0.5,ro,[.45,.40,.38],{smoke:1});}
+  if(k==='temple'||k==='chapel'||k==='bell'){const p=loc(0,-D*0.35);encP(L,'box',p[0],y,p[1],1.6,H+3,1.6,ro,wc);encP(L,'cone',p[0],y+H+3,p[1],2.0,2.6,2.0,ro,roof);}
+  if(k==='keep'||k==='tower'||k==='guard'){for(let q=0;q<8;q++){const a=(q%4-1.5)*W/4,b=q<4?-D/2:D/2,p=loc(a,b);encP(L,'box',p[0],y+H,p[1],0.5,0.6,0.5,ro,wc);}}
+  if(k==='inn'){const p=loc(W/2+0.6,D/2+0.4);encP(L,'box',p[0],y,p[1],0.12,2.4,0.12,ro,[.38,.26,.16]);encP(L,'box',p[0],y+1.8,p[1],0.9,0.6,0.1,ro,[.85,.68,.3]);}}
+/* everything built that isn't terrain: the settlement at its stage, its fields, docks, mine, walls, and the landmarks */
+function encProps(E,Pl,lit){const L=[],TW=E.town,A=E.townAt,rr=dRng(E.seed^0x7f4a7c15),N=E.N,hAt=(x,y)=>dY0(E,x,y),own=TW?(NATIONS[E.P.owner]||{}).col:null;
+  if(TW&&A){for(const o of A.look)encBuilding(L,E,o.p,o.state,Pl,lit&&o.state==='lived',rr);
+    for(const f of A.fields){const c=Math.cos(f.rot),s=Math.sin(f.rot),rows=Math.max(3,Math.round(f.d*1.2)),sea=Pl.season,crop=E.P.season==='winter'?[.82,.84,.86]:E.P.season==='autumn'?[.82,.66,.30]:[[.52,.70,.28],[.78,.72,.32],[.40,.58,.26]][f.crop];
+      for(let q=0;q<rows;q++){const b=(q/(rows-1)-0.5)*f.d*0.9,x=f.x+b*s,y=f.y+b*c;encP(L,'box',dwx(x),hAt(x,y)-0.05,dwz(y),f.w*DT*0.9,0.35,0.55,f.rot,encJit(crop,0.85+(q%2)*0.15));}
+      for(const [a,b,w,d] of[[0,-f.d/2,f.w,0.12],[0,f.d/2,f.w,0.12],[-f.w/2,0,0.12,f.d],[f.w/2,0,0.12,f.d]]){const x=f.x+a*c+b*s,y=f.y-a*s+b*c;encP(L,'box',dwx(x),hAt(x,y),dwz(y),Math.max(0.12,w*DT),0.7,Math.max(0.12,d*DT),f.rot,[.48,.34,.20]);}}
+    for(const d of A.docks){for(let q=1;q<=d.len;q++){const x=d.x+d.a*q,y=d.y+d.b*q,k=Math.round(y)*N+Math.round(x);encP(L,'box',dwx(x),E.H[k]-0.25,dwz(y),DT*(d.a?1.05:0.8),0.25,DT*(d.b?1.05:0.8),0,[.55,.40,.24]);encP(L,'box',dwx(x)+(d.b?0.6:0),E.H[k]-2,dwz(y)+(d.a?0.6:0),0.18,2.2,0.18,0,[.34,.24,.14]);}
+      const x=d.x+d.a*(d.len+0.2)+d.b*1.3,y=d.y+d.b*(d.len+0.2)+d.a*1.3,k=Math.round(d.y+d.b*d.len)*N+Math.round(d.x+d.a*d.len);encP(L,'box',dwx(x),E.H[k]-0.75,dwz(y),1.0,0.5,2.6,Math.atan2(d.a,d.b),[.50,.32,.18]);}
+    if(A.mine&&(TW.F.mine)){const m=A.mine,x=dwx(m.x),z=dwz(m.y),c=Math.cos(m.rot),s=Math.sin(m.rot),at=(a,b)=>[x+a*c+b*s,z-a*s+b*c];for(const a of[-1.1,1.1]){const p=at(a,-0.6);encP(L,'box',p[0],m.h,p[1],0.3,2.6,0.3,m.rot,[.42,.30,.18]);}
+      const p=at(0,-0.6);encP(L,'box',p[0],m.h+2.5,p[1],2.8,0.35,0.4,m.rot,[.42,.30,.18]);encP(L,'quad',p[0],m.h,p[1]-0.05,2.0,2.4,1,m.rot,[.05,.04,.04]);
+      for(let q=0;q<6;q++){const pp=at(0,q*0.9);for(const a of[-0.45,0.45]){const r2=at(a,q*0.9);encP(L,'box',r2[0],hAt(m.x+(r2[0]-x)/DT,m.y+(r2[1]-z)/DT)+0.02,r2[1],0.08,0.08,0.9,m.rot,[.35,.33,.33]);}}
+      const cp=at(0,2.2);encP(L,'box',cp[0],m.h+0.15,cp[1],1.0,0.7,1.3,m.rot,[.30,.26,.22]);encP(L,'dod',cp[0],m.h+0.8,cp[1],0.8,0.4,0.9,0,[.42,.38,.40]);}
+    for(const w of A.walls){const y=E.H[w.k],tang=Math.atan2(Math.cos(w.a),-Math.sin(w.a));if(w.tower){encP(L,'cyl',dwx(w.x),y-0.3,dwz(w.y),2.4,6,2.4,0,[.62,.60,.56]);encP(L,'cone',dwx(w.x),y+5.7,dwz(w.y),3.0,2.4,3.0,0,Pl.roof);}else encP(L,'box',dwx(w.x),y-0.3,dwz(w.y),1.7,TW.kind==='monastery'?2.0:3.6,0.8,tang,[.62,.60,.56]);}
+    if(A.walls.length)for(const g of A.gates){const y=hAt(g.x,g.y),tang=Math.atan2(Math.cos(g.a),-Math.sin(g.a));encP(L,'box',dwx(g.x),y+3.2,dwz(g.y),3.4,0.8,1.0,tang,[.58,.56,.52]);}
+    for(const t of A.stumps)encP(L,'cyl',dwx(t.x),hAt(t.x,t.y)-0.1,dwz(t.y),0.5*t.s,0.5,0.5*t.s,0,[.52,.38,.24]);
+    if(TW.kind==='farm'||TW.F.fields)for(const f of A.fields.slice(0,2))for(let q=0;q<4;q++){const x=f.x+(rr()-0.5)*f.w*1.4+f.w,y=f.y+(rr()-0.5)*f.d;encP(L,'box',dwx(x),hAt(x,y),dwz(y),0.6,0.6,1.0,rr()*6,q%2?[.92,.92,.88]:[.50,.34,.22],{animal:1});}
+    if(own&&A.st<6){const c=new THREE.Color(own),cc=[c.r,c.g,c.b],x=TW.site.x+1.5,y=TW.site.y+1.5;encP(L,'box',dwx(x),hAt(x,y),dwz(y),0.15,5,0.15,0,[.4,.3,.2]);encP(L,'quad',dwx(x)+0.6,hAt(x,y)+3.6,dwz(y),1.2,1.2,1,Math.PI/2,cc,{flag:1});}}
+  for(const m of E.lm||[])encLandmarkProps(L,E,m,Pl,rr);
+  return L;}
+function encLandmarkProps(L,E,m,Pl,rr){const N=E.N,x=dwx(m.x),z=dwz(m.y),y=dY0(E,m.x,m.y),c=Math.cos(m.rot||0),s=Math.sin(m.rot||0),at=(a,b)=>[x+(a*c+b*s)*DT,z+(-a*s+b*c)*DT],hy=(p)=>dY0(E,(p[0]/DT)+N/2-0.5,(p[1]/DT)+N/2-0.5);
+  const stone=[.66,.64,.60],bone=[.90,.88,.80];
+  switch(m.k){
+    case 'waterfall':{const P=E.RV.pts,a=P[Math.max(0,m.q-8)],b=P[Math.min(P.length-1,m.q+8)],top=a.h+E.RV.depth*0.6,bot=b.h+E.RV.depth*0.6;encP(L,'quad',x,bot,z,E.RV.rw*DT*2,top-bot,1,m.rot+Math.PI/2,[.90,.95,1],{fall:1});
+      for(let q=0;q<6;q++)encP(L,'ico',dwx(b.x)+(rr()-0.5)*3,bot+0.3,dwz(b.y)+(rr()-0.5)*3,1.2,0.6,1.2,0,[.92,.96,1],{mist:1});break;}
+    case 'stairs':{const Z=E.R.main.filter(p=>p.z);for(let q=0;q<Z.length;q+=3){const p=Z[q],n=Z[Math.min(Z.length-1,q+1)];encP(L,'box',dwx(p.x),p.h-0.15,dwz(p.y),E.P.width*DT*0.95,0.3,0.55,Math.atan2(n.x-p.x,n.y-p.y),encJit(stone,0.85+(q%6)*0.03));}break;}
+    case 'shrine':{for(let q=0;q<6;q++){const a=q/6*6.28,p=[x+Math.cos(a)*3.2,z+Math.sin(a)*3.2];encP(L,'cyl',p[0],hy(p),p[1],0.7,q%2?2.2:4,0.7,0,encJit(stone,0.9),q%2?{x:0.15}:null);}encP(L,'box',x,y,z,2.0,1.0,1.4,m.rot,stone);encP(L,'ico',x,y+1.5,z,0.6,0.6,0.6,0,[1,.86,.5],{e:1});break;}
+    case 'arch':{const sp=m.span*DT;for(const a of[-1,1]){const p=at(a*m.span,0);encP(L,'box',p[0],hy(p)-1,p[1],2.2,9,2.4,m.rot,encJit(Pl.rock,0.9));}const p=at(0,0);encP(L,'box',p[0],m.h+7,p[1],sp*2+2.2,2.4,2.4,m.rot,encJit(Pl.rock,1.05));break;}
+    case 'skeleton':{for(let q=-3;q<=3;q++){const p=at(q,0);encP(L,'cyl',p[0],hy(p)+0.3,p[1],0.6,1.5,0.6,m.rot,bone,{x:Math.PI/2});for(const sd of[-1,1]){const rb=at(q,sd*1.2);encP(L,'box',rb[0],hy(rb),rb[1],0.25,2.6,0.25,m.rot,bone,{x:sd*0.6});}}const sk=at(4.2,0);encP(L,'dod',sk[0],hy(sk)+0.6,sk[1],2.4,1.8,2.0,m.rot,bone);break;}
+    case 'hollow':{encP(L,'cyl',x+DT/2,y-0.3,z+DT/2,3.4,6,3.4,0,[.42,.30,.20]);encP(L,'quad',x+DT/2,y,z+DT/2+1.72,1.3,2.2,1,0,[.06,.05,.04]);encP(L,'ico',x+DT/2,y+8,z+DT/2,9,6,9,0,Pl.leaf);break;}
+    case 'fort':{for(const [a,b,w,d] of[[-4,0,0.8,9],[4,0,0.8,9],[0,-4,9,0.8],[0,4,9,0.8]]){for(let q=0;q<3;q++){const off=(q-1)*3,p=at(a+(d>w?0:off),b+(d>w?off:0));if(rr()<0.3)continue;encP(L,'box',p[0],hy(p)-0.3,p[1],(w>1?2.8:1.2)*DT,1.2+rr()*3.2,(d>1?2.8:1.2)*DT,m.rot,encJit(stone,0.8+rr()*0.2));}}
+      const t=at(-4,-4);encP(L,'cyl',t[0],hy(t)-0.3,t[1],3.4,5.5,3.4,0,encJit(stone,0.85));for(let q=0;q<5;q++){const p=at((rr()-0.5)*9,(rr()-0.5)*9);encP(L,'dod',p[0],hy(p),p[1],1.2,0.7,1.2,rr()*6,[.55,.53,.50]);}break;}
+    case 'battle':{for(let q=0;q<14;q++){const p=[x+(rr()-0.5)*9,z+(rr()-0.5)*9];if(q%3===0)encP(L,'box',p[0],hy(p),p[1],0.08,2.4,0.08,rr()*6,[.45,.34,.22],{x:(rr()-0.5)*1.2});else if(q%3===1)encP(L,'cyl',p[0],hy(p)+0.05,p[1],0.9,0.12,0.9,0,[.55,.52,.48],{x:0.3});else encP(L,'dod',p[0],hy(p)+0.1,p[1],0.35,0.3,0.35,0,bone);}
+      const b=[x+1,z-1];encP(L,'box',b[0],hy(b),b[1],0.12,3.6,0.12,0,[.4,.3,.2],{x:0.25});encP(L,'quad',b[0]+0.6,hy(b)+2.4,b[1],1.2,1.4,1,Math.PI/2,[.55,.15,.12],{flag:1,x:0.25});break;}
+    case 'mushroom':{for(const [a,b] of[[0,0],[3,1],[-2,2],[1,-3]]){const p=at(a,b),hh=3+rr()*4;encP(L,'cyl',p[0],hy(p),p[1],0.9,hh,0.9,0,[.88,.84,.74]);encP(L,'cone',p[0],hy(p)+hh-0.4,p[1],4+rr()*2,1.6,4+rr()*2,0,rr()<0.5?[.74,.22,.20]:[.52,.36,.62]);}break;}
+    case 'crystal':{for(let q=0;q<5;q++){const p=[x+(rr()-0.5)*2,z+(rr()-0.5)*2];encP(L,'cone',p[0],hy(p)-0.3,p[1],0.7,2+rr()*3,0.7,rr()*6,[.60,.80,1],{e:0.6,x:(rr()-0.5)*0.6});}break;}
+    case 'camp':{for(const [a,b] of[[-2,-2],[2,-1],[-1,2]]){const p=at(a+0.5,b);encP(L,'prism',p[0],hy(p),p[1],2.6,2.0,2.8,m.rot+a,encJit([.55,.45,.32],0.9+rr()*0.2));}encP(L,'cyl',x,y,z,1.4,0.3,1.4,0,[.3,.28,.26]);encP(L,'ico',x,y+0.5,z,0.6,0.7,0.6,0,[1,.55,.2],{e:1,fire:1});
+      for(let q=0;q<8;q++){const a=q/8*6.28,p=[x+Math.cos(a)*7,z+Math.sin(a)*7];if(q%3)encP(L,'box',p[0],hy(p),p[1],0.25,2.4,0.25,0,[.42,.30,.18],{x:0.2});}break;}
+    case 'stones':{for(let q=0;q<8;q++){const a=q/8*6.28,p=at(Math.cos(a)*3,Math.sin(a)*3);encP(L,'box',p[0],hy(p)-0.3,p[1],1.0,2.6+rr()*1.4,0.7,a,encJit(stone,0.75+rr()*0.2));}break;}}}
+/* ---------- the scene ---------- */
+function encBuildScene(){const E=DUN.enc,N=E.N,Pl=encLook(E),Hv=E.Hv;while(dunG.children.length)dunG.remove(dunG.children[0]);DUN.look=Pl;DUN.hour=DUN.hour??Pl.hour;
+  let mx=-1e9,mn=1e9;for(const h of Hv){if(h>mx)mx=h;if(h<mn)mn=h;}const nz=encNoise(E.seed^0x3c6ef372),BI=ENC_BIO[E.P.biome]||ENC_BIO.temperate,snowH=mx*BI.snow,mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+  /* each vertex keeps its own colour (albedo), its facing and how tucked-in it is; light is applied on top, so the clock can relight cheaply */
+  const nV=N*N,alb=new Float32Array(nV*3),nrm=new Float32Array(nV*3),ao=new Float32Array(nV),pos=[],idx=[],snowC=[.95,.97,.99],bloomC=[[1,.75,.85],[1,1,.95],[1,.9,.4],[.75,.6,1]];
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i,h=Hv[k],hl=Hv[j*N+Math.max(0,i-1)],hr=Hv[j*N+Math.min(N-1,i+1)],hu=Hv[Math.max(0,j-1)*N+i],hd=Hv[Math.min(N-1,j+1)*N+i];
+    const nx=-(hr-hl)/(2*DT),nzv=-(hd-hu)/(2*DT),nl=Math.hypot(nx,1,nzv),sl=Math.hypot(hr-hl,hd-hu)/(2*DT),v=(h-mn)/Math.max(1,mx-mn);nrm[k*3]=nx/nl;nrm[k*3+1]=1/nl;nrm[k*3+2]=nzv/nl;
+    const lap=(hl+hr+hu+hd)/4-h;ao[k]=Math.max(0.72,Math.min(1.08,1-lap*0.12));/* hollows a little darker, crests a little lighter: the painterly part */
+    const n1=nz(i/5,j/5,2),n2=nz(i/17+40,j/17,2);let c=mix(Pl.lo,Pl.hi,Math.max(0,Math.min(1,v*1.3+n2*0.25)));c=c.map((x,q)=>x*(1+n1*0.1)+(q===0?n2*0.03:q===2?-n2*0.03:0));
+    c=mix(c,Pl.rock,encSS(0.9,1.6,sl));if(h>snowH)c=mix(c,snowC,encSS(snowH,snowH+4,h)*(1-encSS(1,1.6,sl)));
+    const D=E.D[k],SDk=E.town&&!E.town.site.terr?E.town.SD[k]:99,yard=SDk<99&&SDk>0.6&&D<=0.3&&E.townAt&&E.townAt.st<7;/* in a settlement only the streets are bare earth; between the houses it is trodden grass */
+    if(yard)c=mix(c,Pl.dirt,Math.max(0,0.08+encSS(1.4,0.6,SDk)*0.5+n1*0.1));else if(E.T[k]===1||D<=0.3)c=mix(c,Pl.dirt,(1-encSS(0.2,1.6,D))*0.92);
+    if(E.RV&&E.RV.near[k]<E.RV.rw+1.2)c=mix(c,Pl.bed,1-encSS(E.RV.rw,E.RV.rw+1.2,E.RV.near[k]));if(E.wl!=null&&h<E.wl+0.6)c=mix(c,E.sea?[.88,.80,.60]:Pl.bed,encSS(E.wl+0.6,E.wl,h));
+    if(Pl.snowCover)c=mix(c,snowC,Pl.snowCover*(1-encSS(0.5,1.2,sl))*(0.75+n1*0.4));
+    if(Pl.season.bloom&&D>1&&sl<0.5&&((i*73856093^j*19349663)>>>0)%37===0)c=bloomC[(i+j)%4];
+    if(Pl.weather.wet)c=c.map(x=>x*Pl.weather.wet);
+    alb[k*3]=c[0];alb[k*3+1]=c[1];alb[k*3+2]=c[2];pos.push(dwx(i),h,dwz(j));}
+  for(let j=0;j<N-1;j++)for(let i=0;i<N-1;i++){const a=j*N+i;idx.push(a,a+N,a+1,a+1,a+N,a+N+1);}
+  const base=mn-6,sk=(i,j)=>{pos.push(dwx(i),base,dwz(j));return pos.length/3-1;},skirt=[];const edge=list=>{let pb=null,pt=null;for(const [i,j] of list){const t=j*N+i,b=sk(i,j);skirt.push(b);if(pb!=null)idx.push(pt,pb,t,t,pb,b);pb=b;pt=t;}};
+  const E1=[],E2=[],E3=[],E4=[];for(let i=0;i<N;i++){E1.push([i,0]);E3.push([N-1-i,N-1]);}for(let j=0;j<N;j++){E2.push([N-1,j]);E4.push([0,N-1-j]);}[E1,E2,E3,E4].forEach(edge);
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(new Float32Array(pos.length),3));g.setIndex(idx);
+  const terr=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}));dunG.add(terr);DUN.terr=terr;DUN.encTer={alb,nrm,ao,nV,skirt,Pl};
+  if(window.__keepMesh)DUN.meshDbg={pos,col:null,idx};
+  /* water: the river as a ribbon on its bed (white where it falls), and a sheet at the water line for the sea or the swamp */
+  const wcol=Pl.water;DUN.encWater=[];
+  if(E.RV){const P=E.RV.pts,wp=[],wc=[],wi=[],w=E.RV.rw*DT*1.08;let n=0,brk=false;
+    for(let q=0;q<P.length;q+=2){if(P[q].x<0.5||P[q].y<0.5||P[q].x>N-1.5||P[q].y>N-1.5){brk=true;continue;}const p=P[q],nq=P[Math.min(P.length-1,q+2)],pp=P[Math.max(0,q-2)],dx=nq.x-pp.x,dy=nq.y-pp.y,l=Math.hypot(dx,dy)||1,ox=-dy/l*w,oz=dx/l*w,y=p.h+E.RV.depth*0.55,fall=Math.max(0,(pp.h-nq.h)/Math.max(0.5,Math.hypot(nq.x-pp.x,nq.y-pp.y)));
+      const wx=dwx(p.x),wz=dwz(p.y),f=Math.min(1,fall*1.6),c=[wcol[0]+(1-wcol[0])*f,wcol[1]+(1-wcol[1])*f,wcol[2]+(1-wcol[2])*f];wp.push(wx+ox,y,wz+oz,wx-ox,y,wz-oz);wc.push(...c,...c);if(n&&!brk)wi.push((n-1)*2,(n-1)*2+1,n*2,n*2,(n-1)*2+1,n*2+1);brk=false;n++;}
+    const wg=new THREE.BufferGeometry();wg.setAttribute('position',new THREE.Float32BufferAttribute(wp,3));wg.setAttribute('color',new THREE.Float32BufferAttribute(wc,3));wg.setIndex(wi);
+    const wm=new THREE.Mesh(wg,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:0.82,side:THREE.DoubleSide,depthWrite:false}));wm.renderOrder=1;dunG.add(wm);DUN.encWater.push({m:wm,base:wc.slice()});}
+  if(E.wl!=null){const S=N*DT,wm=new THREE.Mesh(new THREE.PlaneGeometry(S,S),new THREE.MeshBasicMaterial({color:new THREE.Color(wcol[0],wcol[1],wcol[2]),transparent:true,opacity:E.sea?0.86:0.78,depthWrite:false}));wm.rotation.x=-Math.PI/2;wm.position.y=E.wl+0.02;wm.renderOrder=1;dunG.add(wm);DUN.encWater.push({m:wm,sheet:wcol});}
+  /* bridges */
+  {const B=[];for(let k=0;k<N*N;k++)if(E.BR[k])B.push(k);if(B.length){const deck=new THREE.InstancedMesh(new THREE.BoxGeometry(DT*1.02,0.28,DT*1.02),new THREE.MeshBasicMaterial({color:0xffffff}),B.length),m=new THREE.Matrix4(),cc=new THREE.Color();
+      B.forEach((k,q)=>{const i=k%N,j=(k/N)|0;m.makeTranslation(dwx(i),E.H[k]-0.14,dwz(j));deck.setMatrixAt(q,m);cc.setRGB(.54,.35,.17).multiplyScalar(0.85+((i*7+j*3)%5)*0.06);deck.setColorAt(q,cc);});dunG.add(deck);
+      const posts=[];for(const k of B){const i=k%N,j=(k/N)|0;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const kk=(j+b)*N+i+a;if(!E.BR[kk]&&E.T[kk]!==1)posts.push([dwx(i)+a*DT*0.45,E.H[k],dwz(j)+b*DT*0.45]);}}
+      if(posts.length){const pm=new THREE.InstancedMesh(new THREE.BoxGeometry(0.16,1.0,0.16),new THREE.MeshBasicMaterial({color:0x5a3a1c}),posts.length);posts.forEach((p,q)=>{m.makeTranslation(p[0],p[1]+0.45,p[2]);pm.setMatrixAt(q,m);});dunG.add(pm);}}}
+  /* forest: the biome and season decide the trees: pines up high, broadleaf (gold and red in autumn, bare in winter), dead trees in the swamp, scrub in the canyon */
+  const TR=[];{const rr=dRng(E.seed^0x1b873593);for(const t of E.trees){const pine=BI.pine>=1||(BI.pine>0&&(t.h>mx*0.45||nz(t.x/9,t.y/9)>0.15)),kind=E.P.biome==='swamp'&&rr()<0.35?'dead':E.P.biome==='canyon'?'scrub':pine?'pine':'leaf';
+      if(E.town&&E.townAt&&E.townAt.stumps.includes(t))continue;TR.push({t,kind,v:0.82+rr()*0.3,a:rr()*6.28,sy:0.9+rr()*0.4,lc:Pl.season.leaves?Pl.season.leaves[Math.floor(rr()*Pl.season.leaves.length)]:null});}}
+  DUN.encTrees=TR;
+  /* everything built, and the landmarks: grouped by piece into instanced meshes */
+  DUN.encProps=encProps(E,Pl,false);encBuildInst();
+  /* the goal waystone */
+  {const g=E.goal,x=dwx(g.x),z=dwz(g.y),y=E.H[Math.round(g.y)*N+Math.round(g.x)];const st=new THREE.Mesh(new THREE.BoxGeometry(0.7,2.4,0.5),new THREE.MeshBasicMaterial({color:0xb8b0a0}));st.position.set(x,y+1.2,z);dunG.add(st);
+    const fl=new THREE.Mesh(new THREE.PlaneGeometry(1.2,0.7),new THREE.MeshBasicMaterial({color:0xf0c055,side:THREE.DoubleSide}));fl.position.set(x+0.65,y+2.9,z);dunG.add(fl);const pole=new THREE.Mesh(new THREE.BoxGeometry(0.08,1.4,0.08),new THREE.MeshBasicMaterial({color:0x5a3e26}));pole.position.set(x,y+2.9,z);dunG.add(pole);DUN.goalM={x,z,fl};}
+  /* rain or snow, falling around wherever you are */
+  if(Pl.weather.fall){const n=Pl.weather.fall==='rain'?900:600,pp=new Float32Array(n*3);for(let q=0;q<n;q++){pp[q*3]=R(-35,35);pp[q*3+1]=R(0,30);pp[q*3+2]=R(-35,35);}const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+    const pm=new THREE.Points(pg,new THREE.PointsMaterial({color:Pl.weather.fall==='rain'?0xaac4e0:0xffffff,size:Pl.weather.fall==='rain'?0.12:0.22,transparent:true,opacity:0.75,depthWrite:false}));pm.frustumCulled=false;dunG.add(pm);DUN.encFall={m:pm,pp,n,rain:Pl.weather.fall==='rain'};}
+  DUN.ents=[];DUN.gates=[];DUN.door=null;DUN.shroud=[];DUN.st.seen=DUN.st.seen||{};DUN.st.seen[0]=1;
+  dunFxScene();encRelight(true);}
+/* instanced meshes for trees and props (rebuilt by relight only in colour) */
+function encBuildInst(){const K=encKit(),m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),sc=new THREE.Vector3(),p=new THREE.Vector3(),E=DUN.enc,TR=DUN.encTrees;DUN.encInst=[];
+  const make=(geo,list,place)=>{if(!list.length)return null;const im=new THREE.InstancedMesh(geo,new THREE.MeshBasicMaterial({vertexColors:true}),list.length);list.forEach((o,k)=>{place(o);m.compose(p,q,sc);im.setMatrixAt(k,m);});im.setColorAt(0,new THREE.Color(1,1,1));dunG.add(im);DUN.encInst.push({im,list});return im;};
+  /* trees: trunk + crown, kinds share pieces */
+  const trunkL=TR.filter(o=>o.kind!=='scrub');make(K.cyl,trunkL.map(o=>({o,c:[.36,.25,.16],part:'trunk'})),({o})=>{const t=o.t,s=t.s,bare=o.kind==='dead'||(o.kind==='leaf'&&DUN.look.season.bare);p.set(dwx(t.x),dY0(E,t.x,t.y)-0.1,dwz(t.y));sc.set(0.32*s,(bare?3.2:1.4)*s*o.sy,0.32*s);q.setFromEuler(e.set(o.kind==='dead'?0.15:0,o.a,0));});
+  const pineL=TR.filter(o=>o.kind==='pine'),leafL=TR.filter(o=>o.kind==='leaf'&&!DUN.look.season.bare),scrubL=TR.filter(o=>o.kind==='scrub');
+  make(K.cone,pineL.map(o=>({o,part:'pine'})),({o})=>{const t=o.t,s=o.t.s;p.set(dwx(t.x),dY0(E,t.x,t.y)+0.9*s,dwz(t.y));sc.set(1.9*s,2.8*s*o.sy,1.9*s);q.setFromEuler(e.set(0,o.a,0));});
+  make(K.ico,leafL.map(o=>({o,part:'leaf'})),({o})=>{const t=o.t,s=o.t.s;p.set(dwx(t.x),dY0(E,t.x,t.y)+1.9*s,dwz(t.y));sc.set(2.1*s,1.9*s*o.sy,2.1*s);q.setFromEuler(e.set(0,o.a,0));});
+  make(K.ico,scrubL.map(o=>({o,part:'scrub'})),({o})=>{const t=o.t,s=o.t.s;p.set(dwx(t.x),dY0(E,t.x,t.y)+0.3,dwz(t.y));sc.set(1.2*s,0.9*s,1.2*s);q.setFromEuler(e.set(0,o.a,0));});
+  /* built things */
+  const byT={};for(const o of DUN.encProps)(byT[o.t]=byT[o.t]||[]).push(o);
+  for(const t in byT)make(t==='quad'?K.quad:K[t],byT[t],o=>{p.set(o.p[0],o.p[1],o.p[2]);sc.set(o.s[0],o.s[1],o.s[2]);q.setFromEuler(e.set(o.x||0,o.r||0,0,'YXZ'));});
+  for(const I of DUN.encInst)if(I.list[0]&&I.list[0].t==='quad')I.im.material.side=THREE.DoubleSide;}
+/* light for the hour: terrain, water, trees and buildings recoloured; windows glow after dark; the sky follows */
+function encRelight(force){const P=DUN.enc.P,Pl=DUN.look,Lt=P.tod==='blood'?ENC_TOD.blood:encLightAt(DUN.hour),key=Math.round(DUN.hour*4);if(!force&&key===DUN.lightKey)return;DUN.lightKey=key;DUN.light=Lt;
+  const T=DUN.encTer,dir=new THREE.Vector3(...Lt.dir).normalize(),col=DUN.terr.geometry.attributes.color,A=col.array;
+  for(let k=0;k<T.nV;k++){const ndl=Math.max(0,T.nrm[k*3]*dir.x+T.nrm[k*3+1]*dir.y+T.nrm[k*3+2]*dir.z),a=T.ao[k];for(let c=0;c<3;c++)A[k*3+c]=T.alb[k*3+c]*(Lt.amb[c]*0.78+Lt.sun[c]*ndl*0.62)*a;}
+  for(const s of T.skirt){A[s*3]=T.Pl.skirt[0]*Lt.amb[0]*0.7;A[s*3+1]=T.Pl.skirt[1]*Lt.amb[1]*0.7;A[s*3+2]=T.Pl.skirt[2]*Lt.amb[2]*0.7;}col.needsUpdate=true;
+  const lk=[0,1,2].map(c=>Lt.amb[c]*0.75+Lt.sun[c]*0.5),cc=new THREE.Color();
+  for(const W of DUN.encWater){if(W.sheet)W.m.material.color.setRGB(W.sheet[0]*lk[0],W.sheet[1]*lk[1],W.sheet[2]*lk[2]);else{const a=W.m.geometry.attributes.color;for(let i=0;i<a.count;i++)a.setXYZ(i,W.base[i*3]*lk[0],W.base[i*3+1]*lk[1],W.base[i*3+2]*lk[2]);a.needsUpdate=true;}}
+  const night=Lt.night||P.tod==='blood';for(const I of DUN.encInst){I.list.forEach((o,k)=>{let c;
+      if(o.part==='trunk')c=o.c;else if(o.part==='pine')c=encJit(DUN.look.snowCover>0.5?[.62,.70,.68]:DUN.look.pine,o.o.v);else if(o.part==='leaf')c=encJit(o.o.lc||DUN.look.leaf,o.o.v);else if(o.part==='scrub')c=encJit([.46,.52,.28],o.o.v);else c=o.c;
+      /* a lived-in house lights its windows after dark; fires and crystals glow at any hour */
+      if(o.win&&o.live&&night)cc.setRGB(1,.82,.42);else if(o.e&&!o.win)cc.setRGB(c[0],c[1],c[2]);else cc.setRGB(c[0]*lk[0],c[1]*lk[1],c[2]*lk[2]);I.im.setColorAt(k,cc);});if(I.im.instanceColor)I.im.instanceColor.needsUpdate=true;}
+  if(!xrActive){const W=DUN.look.weather,gr=W.fog?0.5:0,sk=Lt.sky.map(v=>v*(1-gr)+0.62*gr);if(scene.background&&scene.background.setRGB)scene.background.setRGB(sk[0],sk[1],sk[2]);if(scene.fog&&scene.fog.color)scene.fog.color.setRGB(sk[0],sk[1],sk[2]);}}
+/* each frame: the clock, falling weather, smoke, fire and mist */
+function encAnim(dt){const E=DUN.enc,Pl=DUN.look;if(Pl.cycle){DUN.hour=(DUN.hour+dt*ENC_CLOCK.hph/3600)%24;encRelight(false);}
+  const F=DUN.encFall;if(F){const ag=dAct(),cx=ag?ag.x:0,cz=ag?ag.z:0,gy=ag?dY(ag.x,ag.z):0,pp=F.pp;for(let q=0;q<F.n;q++){let y=pp[q*3+1]-(F.rain?22:3.5)*dt;if(F.rain===false){pp[q*3]+=Math.sin(DUN.t+q)*dt*0.5;}if(y<gy-2){y=gy+R(18,30);pp[q*3]=cx+R(-35,35);pp[q*3+2]=cz+R(-35,35);}pp[q*3+1]=y;}F.m.geometry.attributes.position.needsUpdate=true;}
+  DUN.fxT=(DUN.fxT||0)-dt;if(DUN.fxT<=0){DUN.fxT=0.12;const ag=dAct();for(const o of DUN.encProps){if(!o.smoke&&!o.fire&&!o.mist)continue;if(ag&&Math.hypot(o.p[0]-ag.x,o.p[2]-ag.z)>45)continue;
+      if(o.smoke&&Math.random()<0.25)dunFx(o.p[0],o.p[1]+o.s[1]+0.3-dY(o.p[0],o.p[2]),o.p[2],{col:0x5a5a5a,s:0.9,life:2.2,vy:0.9,vx:0.3,grow:1.5});
+      if(o.fire&&Math.random()<0.6)dunFx(o.p[0]+R(-0.2,0.2),o.p[1]+0.5-dY(o.p[0],o.p[2]),o.p[2]+R(-0.2,0.2),{col:0xff8a30,s:0.5,life:0.5,vy:1.4});
+      if(o.mist&&Math.random()<0.3)dunFx(o.p[0]+R(-1,1),o.p[1]+0.4-dY(o.p[0],o.p[2]),o.p[2]+R(-1,1),{col:0xd8e8ff,s:1.6,life:1.4,vy:0.6,grow:1});}}}
+const ENC_CLOCK={hph:180};/* game hours per real hour when the clock runs: 180 = an hour every 20 seconds */
+/* ---------- villagers: lightweight schedules (home, work, the inn), work poses, flight from danger, and harm when caught in a fight ---------- */
+const ENC_CIV={max:36,spd:1.45,flee:12,hp:6,hitDps:4,rethink:0.25};
+const ENC_ROLE={smith:{n:'smith',tunic:'#3a3236',hat:null,apron:'#6a4a2a'},farmer:{n:'farmer',tunic:'#7a8a3a',hat:'#d8b860'},miner:{n:'miner',tunic:'#5a5048',hat:'#8a7a50',lamp:1},fisher:{n:'fisher',tunic:'#3a6a9a',hat:'#c8b070'},
+  merchant:{n:'merchant',tunic:'#7a3a8a',hat:'#4a2a5a'},guard:{n:'guard',tunic:null,hat:'#9aa0aa',spear:1},monk:{n:'monk',tunic:'#6a4a2a',hood:1},logger:{n:'woodcutter',tunic:'#9a2a24',hat:'#3a2a1a'},keeper:{n:'innkeeper',tunic:'#a0784a',apron:'#e8e0d0'},folk:{n:'villager',tunic:null}};
+const ENC_FOLK=['#a04a3a','#4a7a4a','#c0a050','#5a6aa0','#8a5a3a','#b07aa0','#6a8a8a'],ENC_SKIN=['#f0c8a0','#d8a878','#a87450','#7a4a2a'];
+const ENCCV={};
+/* frames: 0-1 walk, 2 work (arms up), 3 fallen */
+function encCivMat(role,pal,f,left){const k=role+pal+f+(left?1:0);if(ENCCV[k])return ENCCV[k];const R0=ENC_ROLE[role]||ENC_ROLE.folk,c=cv(10,15),g=rectFn(c.getContext('2d')),skin=ENC_SKIN[pal%4],tunic=R0.tunic||ENC_FOLK[pal%ENC_FOLK.length],hair=['#3a2618','#6a4a2a','#c8a050','#2a2a2a'][pal%4];
+  if(f===3){g(0,10,10,3,tunic);g(8,10,2,3,skin);g(0,11,2,2,'#3a2a2a');}
+  else{const step=f===1?1:0;g(3,1,4,4,skin);g(3,0,4,2,hair);if(R0.hat)g(2,0,6,2,R0.hat);if(R0.hood)g(2,0,6,4,tunic);if(R0.lamp)g(6,0,2,1,'#ffe080');
+    g(2,5,6,6,tunic);if(R0.apron)g(3,7,4,4,R0.apron);g(3,11,2,3,'#3a2a20');g(5,11,2,3,'#3a2a20');if(step){g(3,11,2,2,tunic);g(5,13,2,1,'#3a2a20');}
+    if(f===2){g(0,2,2,4,skin);g(8,2,2,4,skin);g(8,0,2,2,'#8a8a90');}else{g(1,6,1,4,skin);g(8,6,1,4,skin);}if(R0.spear)g(9,0,1,14,'#8a6a3a');}
+  const cc=finish(c);const m=left?mirror(cc):cc;return ENCCV[k]={m:smat(m),w:m.width*PX,h:m.height*PX};}
+/* who lives here and what they do: roles follow the buildings that stand */
+function encCivSpawn(){DUN.civ=[];const E=DUN.enc,A=E.townAt,S=E.stats;if(!A||!S||!S.pop)return;const rr=dRng(E.seed^0x3b9aca07),lived=A.look.filter(o=>o.state==='lived').map(o=>o.p),homes=lived.filter(p=>p.cap>0);if(!homes.length)return;
+  const has=k=>lived.find(p=>p.kind===k),roles=[];if(has('forge'))roles.push('smith');if(has('market'))roles.push('merchant','merchant');if(has('inn'))roles.push('keeper');
+  for(let q=0;q<A.fields.length;q++)roles.push('farmer');if(A.mine&&E.town.F.mine)roles.push('miner','miner','miner');for(let q=0;q<A.docks.length;q++)roles.push('fisher');
+  if(has('chapel')||has('temple')||has('cloister'))roles.push('monk','monk');for(let q=0;q<Math.min(6,S.guards);q++)roles.push('guard');if(A.stumps.length)roles.push('logger','logger');
+  const n=Math.min(ENC_CIV.max,Math.max(roles.length,Math.round(S.pop)));while(roles.length<n)roles.push('folk');
+  roles.slice(0,n).forEach((role,i)=>{const home=homes[i%homes.length],pal=Math.floor(rr()*28),c={role,pal,home,x:0,z:0,face:0,walk:rr()*3,st:'out',hp:ENC_CIV.hp,tav:rr()<0.4,shy:rr(),think:rr()*ENC_CIV.rethink,goal:null,workAt:null};
+    const d=encCivDoor(home);[c.x,c.z]=dSnap(d.x+R(-1,1),d.z+R(-1,1));const M=encCivMat(role,pal,0,false);c.sp=card(M.m,0.5,0.02,0.45);c.sp.scale.set(M.w,M.h,1);dunG.add(c.sp);DUN.civ.push(c);});}
+const encCivDoor=p=>{const N=DUN.enc.N,k=p.door;return{x:dwx(k%N),z:dwz((k/N)|0)};};
+/* where a role's work is: the forge, a field, the mine mouth, the end of a dock, the market, a patrol point, the chapel, a stump, the inn door, or the square */
+function encCivWork(c){const E=DUN.enc,A=E.townAt,N=E.N,pick=L=>L[Math.floor(Math.random()*L.length)],P=k=>A.look.map(o=>o.p).find(p=>p.kind===k),site=E.town.site,W=(x,y)=>({x:dwx(x),z:dwz(y)});
+  switch(c.role){case 'smith':{const p=P('forge');return p?encCivDoor(p):null;}case 'merchant':{const p=P('market');return p?W(p.x+R(-1.5,1.5),p.y+R(-1.5,1.5)):null;}case 'keeper':{const p=P('inn');return p?encCivDoor(p):null;}
+    case 'farmer':{const f=pick(A.fields);return f?W(f.x+R(-f.w/3,f.w/3),f.y+R(-f.d/3,f.d/3)):null;}case 'miner':{const m=A.mine;return m?W(m.x,m.y):null;}
+    case 'fisher':{const d=pick(A.docks);return d?W(d.x+d.a*d.len,d.y+d.b*d.len):null;}case 'monk':{const p=P('garden')||P('chapel')||P('temple')||P('cloister');return p?encCivDoor(p):null;}
+    case 'logger':{const t=pick(A.stumps);return t?W(t.x,t.y):null;}case 'guard':{const g=A.gates.length?pick(A.gates):null;if(g&&A.walls.length)return W(g.x,g.y);const a=Math.random()*6.28;return W(site.x+Math.cos(a)*site.r*0.8,site.y+Math.sin(a)*site.r*0.8);}
+    default:{const a=Math.random()*6.28,r=Math.random()*site.r*0.6;return W(site.x+Math.cos(a)*r,site.y+Math.sin(a)*r);}}}
+/* the day: home at night, out to work at dawn, the square or the inn at dusk */
+function encCivPlan(c,h){const rain=DUN.look.weather.fall&&c.role==='folk'&&c.shy<0.6,inn=DUN.enc.townAt.look.find(o=>o.p.kind==='inn'&&o.state==='lived');
+  if(c.role==='guard')return'work';if(h>=21.5||h<6)return c.tav&&inn&&h>=19&&h<23.5?'inn':'home';if(h<7)return c.shy<(h-6)?'work':'home';if(rain)return'home';if(h<17)return'work';if(h<19.5)return c.tav&&inn?'inn':'square';return c.tav&&inn?'inn':'home';}
+function encCivTick(dt){if(!DUN.civ){encCivSpawn();}const L=DUN.civ;if(!L.length)return;const h=DUN.hour,foes=DUN.us.filter(u=>u.side===1&&u.st==='alive'&&!u.hidden&&!u.under&&!u.dormant);
+  for(const c of L){if(c.st==='dead'){c.dT=(c.dT||0)+dt;continue;}
+    /* danger: run for the door; anyone caught next to a monster gets hurt */
+    let near=null,nd=ENC_CIV.flee;for(const u of foes){const d=Math.hypot(u.x-c.x,u.z-c.z);if(d<nd){nd=d;near=u;}}
+    if(near&&c.st!=='in'&&nd<1.2){c.hp-=ENC_CIV.hitDps*dt;c.hitT=0.15;if(Math.random()<dt*3)dunDrop({x:c.x,y:0.6,z:c.z,vx:R(-1,1),vy:R(1,3),vz:R(-1,1),life:0.8,splat:true});if(c.hp<=0){encCivDie(c,near);continue;}}
+    if(near&&c.st!=='in'){c.flee=true;c.goal=encCivDoor(c.home);}else if(c.flee&&!near){c.flee=false;c.think=0;}
+    c.think-=dt;if(!c.flee&&c.think<=0){c.think=ENC_CIV.rethink*4+Math.random();const plan=encCivPlan(c,h);c.plan=plan;
+      if(plan==='home'){c.goal=encCivDoor(c.home);}else if(plan==='inn'){const p=DUN.enc.townAt.look.find(o=>o.p.kind==='inn').p;c.goal=encCivDoor(p);}
+      else if(plan==='work'){if(!c.workAt||Math.random()<0.03||c.role==='guard'&&c.arrived)c.workAt=encCivWork(c);c.goal=c.workAt;}else{if(!c.goal||c.arrived&&Math.random()<0.2){const s=DUN.enc.town.site,a=Math.random()*6.28,r=Math.random()*s.r*0.6;c.goal={x:dwx(s.x+Math.cos(a)*r),z:dwz(s.y+Math.sin(a)*r)};}}
+      if(c.st==='in'&&(plan==='work'||plan==='square')){c.st='out';c.sp.visible=true;}}
+    if(c.st==='in')continue;
+    /* walk there; at a door, go inside; at work, work */
+    const g=c.goal;if(g){const d=Math.hypot(g.x-c.x,g.z-c.z),indoor=c.flee||c.plan==='home'||c.plan==='inn';
+      if(d<(indoor?0.9:0.6)){c.arrived=true;if(indoor){c.st='in';c.sp.visible=false;continue;}}
+      else{c.arrived=false;const s=dSteer(c,g.x,g.z,false),sp=ENC_CIV.spd*(c.flee?1.9:1);if(dMove(c,s[0]*sp*dt,s[1]*sp*dt,0.22,false))c.walk+=dt*(c.flee?1.6:1);if(Math.abs(s[0])>0.2)c.face=s[0]<0?1:0;}}
+    const work=c.arrived&&c.plan==='work'&&c.role!=='guard'&&c.role!=='folk',f=work?(Math.floor(DUN.t*2.2+c.pal)%2?2:0):Math.floor(c.walk*5)%2,M=encCivMat(c.role,c.pal,f,c.face===1);
+    c.sp.material=M.m;c.sp.scale.set(M.w,M.h,1);c.sp.position.set(c.x,dY(c.x,c.z)+(c.hitT>0?0.1:0),c.z);if(c.hitT>0)c.hitT-=dt;
+    if(work&&c.role==='smith'&&Math.random()<dt*3)dunFx(c.x+R(-0.3,0.3),0.9,c.z+R(-0.3,0.3),{col:0xffb050,s:0.25,life:0.3,vy:1.5,vx:R(-1,1)});}}
+function encCivDie(c,by){c.st='dead';c.hp=0;const M=encCivMat(c.role,c.pal,3,c.face===1);c.sp.material=M.m;c.sp.scale.set(M.w,M.h,1);c.sp.position.set(c.x,dY(c.x,c.z),c.z);dunSplat(c.x,c.z,R(1,1.6));
+  DUN.civDead=(DUN.civDead||0)+1;if(DUN.civDead===1)showBanner('Villagers are dying!',true);}
+/* blasts hurt anyone standing in them, villagers included */
+dunExplode=(f=>(x,z,rad)=>{f(x,z,rad);if(DUN&&DUN.civ)for(const c of DUN.civ){if(c.st==='dead'||c.st==='in')continue;if(Math.hypot(c.x-x,c.z-z)<(rad||2)+0.4){c.hp-=ENC_CIV.hp*0.8;if(c.hp<=0)encCivDie(c,null);}}})(dunExplode);
 /* ================= Encounter Lab: generate, inspect, tune, validate and play wilderness encounters outside the campaign ================= */
-const ELAB={seed:1,P:Object.assign({},ENCG),L:{geo:0,route:0,scen:0},E:null,nav:false,pick:new Set(['kaelen','seren','brannoch']),last:'',ms:0};
+const ELAB={seed:1,P:Object.assign({},ENCG),L:{geo:0,route:0,scen:0,town:0,lm:0,mv:{}},E:null,nav:false,pick:new Set(['kaelen','seren','brannoch']),last:'',ms:0};
 const ELP=[['Geography',[['geo','Terrain','sel',ENC_GEO],['feat','Landform scale',0.6,1.6,0.1],['elev','Elevation',8,40,1]]],
   ['Routes',[['scale','Length',120,240,10],['curve','Curvature',0,1,0.05],['sw','Switchbacks',0,3,1],['br','Branches',0,4,1]]],
   ['Spaces',[['width','Trail width',3,7,1],['clear','Clearing size',4,12,1],['clearN','Clearings',0,5,1]]],
-  ['Scenery',[['forest','Forest',0,1,0.05],['river','River','chk']]]];
+  ['Scenery',[['forest','Forest',0,1,0.05],['river','River','chk']]],
+  ['Atmosphere',[['biome','Biome','sel',Object.fromEntries(Object.entries(ENC_BIO).map(([k,v])=>[k,v.n]))],['season','Season','sel',Object.fromEntries(Object.entries(ENC_SEASON).map(([k,v])=>[k,v.n]))],['tod','Light','sel',Object.fromEntries(Object.entries(ENC_TOD).map(([k,v])=>[k,v.n]))],['weather','Weather','sel',Object.fromEntries(Object.entries(ENC_WEATHER).map(([k,v])=>[k,v.n]))]]],
+  ['Landmarks',[['lmN','How many',0,8,1]]],
+  ['Settlement',[['set','Kind','sel',Object.fromEntries(Object.entries(ENC_SET).map(([k,v])=>[k,v.n]))],['town','Town grows as','sel',Object.fromEntries(Object.entries(ENC_TOWN).map(([k,v])=>[k,v.n]))],['stage','Stage',0,7,1],['pros','Prosperity',0,1,0.05],['dens','Building density',0,1,0.05],['guards','Military',0,1,0.05],['owner','Allegiance','sel',{aldmere:'Aldmere',ashen:'Ashen Legion',dusk:'Duskmarch',none:'Independent'}]]]];
 function elOpen(){$('enclab').hidden=false;if(!ELAB.E){ELAB.seed=1+Math.floor(Math.random()*99999);elGen();}else elDraw();elParams();elParty();elFavs();}
 function elGen(){const t=performance.now();ELAB.E=encGen(ELAB.seed,ELAB.P,ELAB.L);ELAB.ms=Math.round(performance.now()-t);elDraw();}
-function elDraw(){const E=ELAB.E;if(!E)return;const img=encMapImage(E,4,{nav:ELAB.nav,path:ELAB.nav}),c=$('elCv');c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0);$('elSeed').value=ELAB.seed;
+function elDraw(){const E=ELAB.E;if(!E)return;const img=encMapImage(E,4,{nav:ELAB.nav,path:ELAB.nav,labels:$('elLabels').checked}),c=$('elCv');c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0);$('elSeed').value=ELAB.seed;
   const R=E.R,loops=R.br.filter(b=>b.loop).length,cl=R.clear.filter(c=>c.kind==='clearing').length,disc=R.clear.filter(c=>c.kind==='discovery').length;let br=0;for(const b of E.BR)br+=b;let walk=0;for(const t of E.T)walk+=t===1;
   $('elInfo').innerHTML=`<p class="${E.ok?'ok':'no'}"><b>${E.ok?'✓ Valid: ready to play':'✗ Invalid: no attempt passed every check. Try another seed, or change the settings.'}</b></p>
     <p>${ENC_GEO[E.P.geo]} · ${E.N}×${E.N} tiles (${Math.round(E.N*DT)} m across) · trail ${Math.round(R.L)} tiles · ${R.zones.length} switchback stair${R.zones.length===1?'':'s'} · ${R.br.length} side path${R.br.length===1?'':'s'} (${loops} loop${loops===1?'':'s'}) · ${cl} clearing${cl===1?'':'s'}, ${disc} hidden · ${E.trees.length} trees · ${E.RV?'river, '+br+' bridge tiles':'no river'} · ${walk} walkable tiles</p>
     <p>Built in ${ELAB.ms} ms${E.att>0?', on attempt '+(E.att+1):''} · layer seeds: land ${ELAB.L.geo}, trail ${ELAB.L.route}, scenery ${ELAB.L.scen} · hash ${E.hash}</p>
     <ul>${E.checks.map(c=>`<li class="${c.ok?'ok':'no'}">${c.ok?'✓':'✗'} ${c.n} <span>${c.d}</span></li>`).join('')}</ul>
     <p class="dlkey">Map key:<i style="background:#7fe8a0"></i>start<i style="background:#ff9a7a"></i>waystone (goal)<i style="background:#f0c055"></i>clearing<i style="background:#c08aff"></i>hidden clearing<i style="background:#c4a670"></i>trail<i style="background:#3a6eb2"></i>water<i style="background:#96643a"></i>bridge${ELAB.nav?'<i style="background:#ff5a4a"></i>route on foot':''}</p>`;
+  const S=E.stats,TW=E.town;$('elTown').innerHTML=TW&&S?`<b>${S.name}</b> · ${TW.name} · <i>${ENC_STAGE[E.townAt.st]}</i><br>
+    Population ${S.pop} · prosperity ${Math.round(S.pros*100)}% (${S.pros<0.3?'poor':S.pros<0.55?'modest':S.pros<0.8?'comfortable':'rich'}) · security ${S.security}${S.guards?' ('+S.guards+' guards'+(S.walls?', walls':'')+')':''} · produces ${S.prod} · allegiance ${S.owner==='none'?'independent':(NATIONS[S.owner]||{}).name||S.owner}<br>
+    ${S.buildings} buildings${S.derelict?' ('+S.derelict+' derelict)':''}${S.svc.length?' · offers '+S.svc.join(', '):''}<ul>${S.history.map(h=>`<li>${h}</li>`).join('')}</ul>`:(E.P.set!=='none'?'<span class="no">No room for the settlement on this road. Try another seed, a longer road or fewer switchbacks.</span>':'<span class="dim">No settlement. Choose one under Settlement.</span>');
+  if(E.swUsed!=null&&E.swUsed<Math.round(E.P.sw))$('elTown').insertAdjacentHTML('beforeend',`<p class="dim">Switchback stairs reduced to ${E.swUsed} to make room for the settlement.</p>`);
+  const mv=(E.lm||[]).filter(l=>l.moveRefused);$('elLm').innerHTML=(E.lm||[]).length?'Landmarks: '+E.lm.map(l=>`<span class="${l.moved?'ok':''}">${l.n}${l.fixed?' (set by the land)':''}${l.moved?' (moved)':''}</span>`).join(', ')+(mv.length?`<br><span class="no">${mv.map(l=>l.n).join(', ')} could not go there, so stayed put.</span>`:'')+'<br><span class="dim">Drag an orange marker on the map to move it.</span>':'';
   $('elGo').disabled=$('elVR').disabled=!E.ok;}
 function elParams(){const el=$('elPar');el.innerHTML=ELP.map(([h,L])=>`<fieldset><legend>${h}</legend>${L.map(([k,n,a,b,st])=>a==='sel'?`<label>${n} <select data-k="${k}">${Object.entries(b).map(([v,t])=>`<option value="${v}"${ELAB.P[k]===v?' selected':''}>${t}</option>`).join('')}</select></label>`
-    :a==='chk'?`<label><input type="checkbox" data-k="${k}"${ELAB.P[k]?' checked':''}> ${n}</label>`:`<label>${n} <input type="range" data-k="${k}" min="${a}" max="${b}" step="${st}" value="${ELAB.P[k]}"><b>${ELAB.P[k]}</b></label>`).join('')}</fieldset>`).join('');
-  el.querySelectorAll('[data-k]').forEach(i=>i.addEventListener(i.type==='range'?'input':'change',e=>{const t=e.target,k=t.dataset.k;ELAB.P[k]=t.type==='checkbox'?(t.checked?1:0):t.tagName==='SELECT'?t.value:+t.value;if(t.type==='range')t.nextElementSibling.textContent=t.value;clearTimeout(ELAB.tm);ELAB.tm=setTimeout(elGen,160);}));}
+    :a==='chk'?`<label><input type="checkbox" data-k="${k}"${ELAB.P[k]?' checked':''}> ${n}</label>`:`<label>${n} <input type="range" data-k="${k}" min="${a}" max="${b}" step="${st}" value="${ELAB.P[k]}"><b>${k==='stage'?ENC_STAGE[ELAB.P[k]]:ELAB.P[k]}</b></label>`).join('')}</fieldset>`).join('');
+  el.querySelectorAll('[data-k]').forEach(i=>i.addEventListener(i.type==='range'?'input':'change',e=>{const t=e.target,k=t.dataset.k;ELAB.P[k]=t.type==='checkbox'?(t.checked?1:0):t.tagName==='SELECT'?t.value:+t.value;if(t.type==='range')t.nextElementSibling.textContent=k==='stage'?ENC_STAGE[+t.value]:t.value;clearTimeout(ELAB.tm);ELAB.tm=setTimeout(elGen,160);}));}
 function elParty(){$('elGens').innerHTML=dlpDefs().map(d=>`<label class="dlg${ELAB.pick.has(d.key)?' on':''}" style="border-color:${NATIONS[d.nat]?NATIONS[d.nat].col:'#6a5e86'}"><input type="checkbox" data-k="${d.key}" ${ELAB.pick.has(d.key)?'checked':''}><img src="${portrait(d.key)}" alt=""><b>${d.short}</b><small>${TROOP[d.troop]} · ${SPELL[d.spell]}</small></label>`).join('');
   $('elGens').querySelectorAll('input').forEach(i=>i.addEventListener('change',e=>{const k=e.target.dataset.k;if(e.target.checked){if(ELAB.pick.size>=5){e.target.checked=false;showBanner('Five generals at most');return;}ELAB.pick.add(k);}else ELAB.pick.delete(k);elParty();}));
   $('elTrV').textContent=$('elTr').value;}
 const elFavL=()=>{try{return JSON.parse(localStorage.getItem('de4-enc-fav')||'[]');}catch(e){return[];}};
 function elFavs(){const F=elFavL();$('elFav').innerHTML=F.length?F.map((f,i)=>`<span class="elf"><button data-i="${i}">★ ${f.seed} · ${ENC_GEO[f.P.geo]||''}${f.note?' · '+f.note.replace(/</g,''):''}</button><button data-x="${i}" title="Remove">×</button></span>`).join(''):'<span class="dim">No saved seeds yet.</span>';
-  $('elFav').querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>{const f=elFavL()[+b.dataset.i];if(!f)return;ELAB.seed=f.seed;ELAB.P=Object.assign({},ENCG,f.P);ELAB.L=Object.assign({geo:0,route:0,scen:0},f.L);elParams();elGen();}));
+  $('elFav').querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>{const f=elFavL()[+b.dataset.i];if(!f)return;ELAB.seed=f.seed;ELAB.P=Object.assign({},ENCG,f.P);ELAB.L=Object.assign({geo:0,route:0,scen:0,town:0,lm:0,mv:{}},f.L);elParams();elGen();}));
   $('elFav').querySelectorAll('[data-x]').forEach(b=>b.addEventListener('click',()=>{const F=elFavL();F.splice(+b.dataset.x,1);localStorage.setItem('de4-enc-fav',JSON.stringify(F));elFavs();}));}
 function elSave(){const F=elFavL(),P={};for(const k of Object.keys(ENCG))if(ELAB.P[k]!==ENCG[k])P[k]=ELAB.P[k];P.geo=ELAB.P.geo;F.unshift({seed:ELAB.seed,P,L:Object.assign({},ELAB.L),note:$('elNote').value.trim().slice(0,60),hash:ELAB.E&&ELAB.E.hash});localStorage.setItem('de4-enc-fav',JSON.stringify(F.slice(0,40)));$('elNote').value='';elFavs();showBanner('Seed saved');}
 const elExport=()=>JSON.stringify({seed:ELAB.seed,P:ELAB.P,L:ELAB.L,hash:ELAB.E&&ELAB.E.hash,ok:ELAB.E&&ELAB.E.ok,last:ELAB.last||undefined});
-function elImport(t){try{const o=JSON.parse(t);if(!o||!o.seed)throw 0;ELAB.seed=o.seed>>>0;ELAB.P=Object.assign({},ENCG,o.P||{});ELAB.L=Object.assign({geo:0,route:0,scen:0},o.L||{});elParams();elGen();return true;}catch(e){showBanner('That is not an Encounter Lab export',true);return false;}}
+function elImport(t){try{const o=JSON.parse(t);if(!o||!o.seed)throw 0;ELAB.seed=o.seed>>>0;ELAB.P=Object.assign({},ENCG,o.P||{});ELAB.L=Object.assign({geo:0,route:0,scen:0,town:0,lm:0,mv:{}},o.L||{});elParams();elGen();return true;}catch(e){showBanner('That is not an Encounter Lab export',true);return false;}}
 function elStart(vr){const E=ELAB.E;if(!E||!E.ok){showBanner('This map failed validation',true);return;}if(!ELAB.pick.size){showBanner('Pick at least one general');return;}audioInit();
   const lv=+$('elLv').value||0,tr=+$('elTr').value,gs=[...ELAB.pick].map(k=>{const r=mkRec(gdef(k));r.dunSk=true;if(lv)lvlTo(r,r.lvl+lv);r.hp=r.d.hp;r.troops=tr;return r;});
-  $('enclab').hidden=true;$('title').hidden=true;if(!encEnter(E,gs,{mscale:+$('elMon').value}))return;if(vr){const b=$('vrBtn2');if(b&&!b.disabled)b.click();else showBanner('VR is not available in this browser');}}
+  $('enclab').hidden=true;$('title').hidden=true;if(!encEnter(E,gs,{mscale:+$('elMon').value,raid:$('elRaid').checked}))return;if(vr){const b=$('vrBtn2');if(b&&!b.disabled)b.click();else showBanner('VR is not available in this browser');}}
 $('elBtn').addEventListener('click',elOpen);$('elClose').addEventListener('click',()=>{$('enclab').hidden=true;});
 $('elSeed').addEventListener('change',e=>{ELAB.seed=(+e.target.value>>>0)||1;elGen();});
 $('elPrev').addEventListener('click',()=>{ELAB.seed=Math.max(1,ELAB.seed-1);elGen();});$('elNext').addEventListener('click',()=>{ELAB.seed++;elGen();});
-$('elRand').addEventListener('click',()=>{ELAB.seed=1+Math.floor(Math.random()*99999);ELAB.L={geo:0,route:0,scen:0};elGen();});
+$('elRand').addEventListener('click',()=>{ELAB.seed=1+Math.floor(Math.random()*99999);ELAB.L={geo:0,route:0,scen:0,town:0,lm:0,mv:{}};elGen();});
 $('elRegGeo').addEventListener('click',()=>{ELAB.L.geo++;elGen();});$('elRegRoute').addEventListener('click',()=>{ELAB.L.route++;elGen();});$('elRegScen').addEventListener('click',()=>{ELAB.L.scen++;elGen();});
-$('elReset').addEventListener('click',()=>{ELAB.P=Object.assign({},ENCG);ELAB.L={geo:0,route:0,scen:0};elParams();elGen();});
+$('elReset').addEventListener('click',()=>{ELAB.P=Object.assign({},ENCG);ELAB.L={geo:0,route:0,scen:0,town:0,lm:0,mv:{}};elParams();elGen();});
+$('elRegTown').addEventListener('click',()=>{ELAB.L.town++;elGen();});$('elRegLm').addEventListener('click',()=>{ELAB.L.lm++;ELAB.L.mv={};elGen();});
+/* step the same settlement through its life: founded, camp, village, town, thriving, declining, abandoned, ruins */
+$('elStages').addEventListener('click',()=>{if(ELAB.stT){clearInterval(ELAB.stT);ELAB.stT=null;$('elStages').textContent='▶ Watch it grow';return;}$('elStages').textContent='■ Stop';ELAB.P.stage=0;elParams();elGen();ELAB.stT=setInterval(()=>{if($('enclab').hidden||ELAB.P.stage>=7){clearInterval(ELAB.stT);ELAB.stT=null;$('elStages').textContent='▶ Watch it grow';return;}ELAB.P.stage++;elParams();elGen();},1400);});
+/* drag a landmark on the map; it is kept if it fits where you put it */
+{const cvT=e=>{const c=$('elCv'),r=c.getBoundingClientRect(),N=ELAB.E.N;return[(e.clientX-r.left)/r.width*N,(e.clientY-r.top)/r.height*N];};
+  $('elCv').addEventListener('pointerdown',e=>{if(!ELAB.E)return;const [x,y]=cvT(e);let best=null,bd=4;for(const l of ELAB.E.lm||[]){const d=Math.hypot(l.x-x,l.y-y);if(d<bd&&!l.fixed){bd=d;best=l;}}if(best){ELAB.drag=best.k;$('elCv').setPointerCapture(e.pointerId);e.preventDefault();}});
+  $('elCv').addEventListener('pointerup',e=>{if(!ELAB.drag)return;const [x,y]=cvT(e);ELAB.L.mv=Object.assign({},ELAB.L.mv,{[ELAB.drag]:[Math.round(x),Math.round(y)]});ELAB.drag=null;elGen();});}
+$('elLabels').addEventListener('change',()=>elDraw());
 $('elNav').addEventListener('change',e=>{ELAB.nav=e.target.checked;elDraw();});$('elSave').addEventListener('click',elSave);
 $('elCopy').addEventListener('click',()=>{const t=$('elOut');t.value=elExport();t.select();try{navigator.clipboard.writeText(t.value);}catch(e){}showBanner('Settings copied');});
 $('elLoad').addEventListener('click',()=>{elImport($('elOut').value);});

@@ -145,6 +145,36 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Encounter Lab, phase 3: biomes, landmarks and settlements (Build 214).** Still Lab only; nothing in the campaign changes yet. Every number is in `ENCG`, `ENC_BIO`, `ENC_SET`, `ENC_TOWN`, `ENC_LM`, `ENC_CIV` and `ENC_CLOCK`.
+  - **Biomes:** ancient forest, frozen mountain pass, swamplands (the water table fills the hollows with pools and the trail becomes a causeway), canyon labyrinth (layered rock with steep risers) and coastal cliffs (one side falls to the sea).
+  - **Look:**
+    - Each biome has its own ground, rock, foliage, water and building colours.
+    - **Seasons:** spring blossom, summer, autumn gold and red, winter snow and bare trees.
+    - **Light:** dawn, midday, sunset, a blood-red sunset, moonlight, or a running day-and-night clock.
+    - **Weather:** fog, rain or snowfall, with particles.
+    - Light is baked into vertex colours (no lights on Quest), and the clock relights the whole map cheaply.
+    - Painterly touches: colour patches, darker hollows, warm and cool shifts.
+  - **Landmarks (12):** waterfall, ancient mountain stair, forgotten shrine, natural stone arch, giant skeleton, hollow ancient tree, collapsed fortification, abandoned battlefield, giant mushroom grove, crystal outcrop, bandit encampment, standing stones.
+    - Each goes where the land suits it: waterfalls where the river drops, the stair on a switchback stair, the arch over a cutting, the shrine in a hidden clearing, the fort near the summit, crystals at cliff feet.
+    - Biome rules apply: no mushrooms in the canyon.
+    - Drag one on the Lab map to move it. It stays if it fits there; otherwise it stays put and the Lab says so. Land-bound ones can't be moved.
+  - **Settlements:**
+    - Nine kinds of place: hunter's cabin, active mine, logging camp, farm, roadside inn, fishing village, monastery, town, abandoned settlement.
+    - Six ways a town grows: trading (at a crossroads), mining (a mine dug into the rising ground), fishing (docks out into the river or sea), mountain (houses on the switchback terraces), farming (fields all round) and fortress (a keep, and walls with gates where the road passes).
+    - Buildings stand on level ground off the street, facing it. Every door must be reachable, or that building isn't built.
+    - A site needs a quiet, gently climbing stretch of road. If switchback stairs take all the room, the generator gives one up and the Lab says so.
+  - **One seed, one place:** a settlement is laid out once at its fullest. The stage slider (founded, camp, village, town, thriving, declining, abandoned, ruins) shows the same buildings in the same spots: growing, then derelict, then knee-high walls. **Watch it grow** steps through them.
+  - **Settlement record:** name, population (from the houses lived in), prosperity, security (guards and walls), what it produces, services (from the buildings standing), allegiance, and a history that grows with the place.
+  - **Villagers:** one per resident, up to 36. Roles come from the buildings that stand: smith, merchants, innkeeper, farmers, miners, fishers, monks, guards, woodcutters, villagers.
+    - They keep a day: home at night, work by day, the inn or square at dusk. Guards keep watch, and rain keeps some indoors.
+    - Lived-in houses light their windows after dark.
+    - When monsters come near they run for their doors. One caught beside a monster is hurt and can die, and blasts hurt them. Your soldiers never target them.
+    - **Raid the settlement** puts monsters in the town to test this.
+  - **Determinism fix:** list shuffles now use a seeded shuffle instead of a random sort comparator, which could give different results in different runs.
+  - **Tests:**
+    - 10 new automatic checks; 146 pass. They cover every biome, all nine kinds of place, all six kinds of town, stages, numbers, layout rules, landmark moves, the look, villager schedules, danger and harm, and the Lab.
+    - Battle tests 87/87 (one existing timing flake passes on re-run).
+    - Regressions and multiplayer pass (one existing timing flake passes on re-run).
 - **Encounter Lab, phases 1–2 (Build 213):** procedural wilderness roads between castles, played on the dungeon engine. Reach it from the title screen's **Encounter Lab** button. Every number is in `ENCG`.
   - **Generator**, built in passes, each from its own seed so one layer can be rebuilt alone:
     1. **Land:** mountain climb, river valley or high ridge, with massifs and noise.
