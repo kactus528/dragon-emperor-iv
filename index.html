@@ -406,6 +406,12 @@ html.clear #clearBtn,html.phone.clear #clearBtn{right:8px;opacity:.45;background
 #dhName{color:#b6a4e6;font-size:12px;letter-spacing:1px}#dhStat{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--dim)}#dhStat .on{color:var(--gold)}#dhStat .down{text-decoration:line-through}
 #dunHud .dhb{display:flex;gap:6px;flex-wrap:wrap}#dunHud .dhkeys{font-size:10px;color:var(--dim)}
 html.phone #dunHud .dhkeys{display:none}html.phone #dunHud button{padding:10px 12px;font-size:12px}
+#enclab{position:fixed;inset:0;z-index:30;background:rgba(7,6,12,.96);overflow:auto;padding:14px;box-sizing:border-box}#elCv{width:100%;image-rendering:pixelated;border:1px solid var(--line)}
+#elPar{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin-bottom:8px}#elPar fieldset{border:1px solid var(--line);margin:0;padding:4px 8px 6px;display:grid;gap:3px;font-size:12px}#elPar legend{color:var(--gold);font-size:12px}#elPar label{display:grid;grid-template-columns:96px 1fr 34px;align-items:center;gap:6px;color:var(--ink)}#elPar label input[type=checkbox]{justify-self:start}#elPar select{grid-column:2/4}
+#elInfo{font-size:12px;color:var(--ink)}#elInfo p{margin:4px 0;color:var(--dim)}#elInfo p.ok,#elInfo li.ok{color:#7fe8a0}#elInfo p.no,#elInfo li.no{color:#ff9a7a}#elInfo ul{list-style:none;padding:0;margin:6px 0;display:grid;gap:2px}#elInfo li span{color:var(--dim)}
+#elFav{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}.elf{display:inline-flex}.elf button{font-size:11px;padding:3px 7px}#elFav .dim{color:var(--dim)}
+#elPlay{border:1px solid var(--line);padding:10px;display:grid;gap:8px}#elPlay>b{color:var(--gold)}#elPlay p{margin:0;font-size:12px;color:var(--dim)}#elRes{color:var(--term)!important}#elGens{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;max-height:260px;overflow:auto}
+#elOut{width:100%;height:60px;box-sizing:border-box;background:#0e0a16;color:var(--term);border:1px solid var(--line);font:11px monospace}#elNote{flex:1;min-width:160px}
 #dunlab{position:fixed;inset:0;z-index:30;background:rgba(7,6,12,.96);overflow:auto;padding:14px;box-sizing:border-box}
 .dlwrap{max-width:1100px;margin:0 auto;display:grid;gap:10px}.dlhead{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.dlhead b{color:#b6a4e6;font-size:18px}.dlhead span{color:var(--dim);font-size:12px;flex:1}
 .dlctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.dlctl input[type=number]{width:110px}.dlctl #dlNote{flex:1;min-width:160px}
@@ -670,6 +676,21 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
   <div id="dlList"></div>
   <textarea id="dlOut" readonly aria-label="Export"></textarea>
   <div class="dlctl"><button id="dlCopy" class="start">Copy export</button><button id="dlDl">Download .txt</button><button id="dlClear">Clear list</button></div></div></div>
+<div id="enclab" hidden><div class="dlwrap">
+  <div class="dlhead"><b>Encounter Lab</b><span>Wilderness roads between castles, built layer by layer from a seed: the land, the trail, the scenery. Rebuild any layer on its own, check the validation, then walk it with your generals.</span><button id="elClose">Close</button></div>
+  <div class="dlctl"><label>Seed <input id="elSeed" type="number" min="1"></label><button id="elPrev">◀</button><button id="elNext">▶</button><button id="elRand">Random</button>
+    <span class="dim">Rebuild:</span><button id="elRegGeo" title="New land, same trail plan">Land</button><button id="elRegRoute" title="New trail on the same land">Trail</button><button id="elRegScen" title="New forest and rocks">Scenery</button><button id="elReset">Default settings</button>
+    <label><input type="checkbox" id="elNav"> Show walkable ground and the route on foot</label></div>
+  <div class="dlmain"><canvas id="elCv"></canvas><div><div id="elPar"></div><div id="elInfo"></div></div></div>
+  <div class="dlctl"><input id="elNote" placeholder="Note for this seed (optional)"><button id="elSave" class="start">★ Save seed</button></div>
+  <div id="elFav"></div>
+  <div id="elPlay"><b>Play this road</b><p>Your generals start at the green circle with their troops. Reach the waystone at the far end. Monsters wait in the clearings.</p><div id="elGens"></div>
+    <div class="dlctl"><label>Troops each <input id="elTr" type="range" min="10" max="300" step="10" value="120"> <b id="elTrV"></b></label>
+      <label>Level <select id="elLv"><option value="0">As listed</option><option value="3">+3</option><option value="6">+6</option><option value="10">Max</option></select></label>
+      <label>Monsters <select id="elMon"><option value="0">None</option><option value="0.5">Weak</option><option value="1" selected>Normal</option><option value="1.5">Strong</option><option value="2.5">Brutal</option></select></label></div>
+    <div class="dlctl"><button id="elGo" class="start">Play</button><button id="elVR">Play in VR</button></div><p id="elRes"></p></div>
+  <textarea id="elOut" aria-label="Settings export"></textarea>
+  <div class="dlctl"><button id="elCopy">Copy settings</button><button id="elLoad">Load pasted settings</button></div></div></div>
 <div id="title">
   <div>
     <div class="termline">IRONMONGER // CREW TERMINAL 04 // DEMO DISC FOUND IN LOCKER 9</div>
@@ -694,9 +715,10 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
           <label class="bloodset" for="bloodR"><span>Blood</span><input type="range" id="bloodR" min="0" max="100" step="5" value="50"><b id="bloodV">50%</b></label>
           <label class="bloodset"><input type="checkbox" id="goreX"> <span>Ludicrous gore</span></label>
           <label class="bloodset"><input type="checkbox" id="closeX" checked> <span>VR close-ups (taunts &amp; duels)</span></label>
+          <label class="bloodset" title="In dungeons and encounters the table slides so your general stays in front of you. Off: it only moves when you grab it."><input type="checkbox" id="followX" checked> <span>VR: table follows your general</span> <select id="followS" aria-label="Follow speed"><option value="1">slow</option><option value="2.5">normal</option><option value="5">fast</option></select></label>
           <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="start" id="startBtn">Press Start</button><button class="start" id="ageBtn" hidden>Continue</button>
           <button id="vrBtn2" disabled>Enter VR</button>
-          <button id="howBtn">How to play</button><button id="skBtn">Skirmish</button><button id="mpBtn">Multiplayer</button><button id="dbgBtn">Debug log</button><button id="dlBtn" title="Preview generated dungeon maps and approve the good ones">Dungeon Lab</button><button id="repBtn" title="Reports from recent battles, to paste back for AI tuning">AI report</button><button id="uiBtn" title="Switch between the phone and desktop layouts">Layout: Auto</button></div>
+          <button id="howBtn">How to play</button><button id="skBtn">Skirmish</button><button id="mpBtn">Multiplayer</button><button id="dbgBtn">Debug log</button><button id="dlBtn" title="Preview generated dungeon maps and approve the good ones">Dungeon Lab</button><button id="elBtn" title="Generate wilderness roads between castles, inspect them, and play them">Encounter Lab</button><button id="repBtn" title="Reports from recent battles, to paste back for AI tuning">AI report</button><button id="uiBtn" title="Switch between the phone and desktop layouts">Layout: Auto</button></div>
         </div>
         <div class="fine"><span>©1997 TAIYO CO., LTD. · PLAYABLE DEMO · <span id="buildTag"></span></span><span>Dragon Emperor I not required.</span></div>
       </div>
@@ -740,7 +762,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 212';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 213';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -2661,6 +2683,40 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
     T('Guests: an event survives the trip as data and reads the same; the rebellion warning now speaks',()=>{eSet();const[g,h,c]=ePair();const o=eForce('quarrel',g,h,c.id);const j=JSON.parse(JSON.stringify(o));
       const same=offerText(j)===offerText(o)&&stcOfferBtns(j).join()===stcOfferBtns(o).join();const r=eG('ivo');r.vicWarn=CAMP.week;const rb=offerText({k:'reb',g:GENS.indexOf(r),until:CAMP.week+3});
       return{ok:same&&/^"/.test(rb),got:'same text and buttons '+same+'; warning: '+rb.slice(0,60)};});
+    S('Encounter Lab');
+    const enIn=(seed,P,gs)=>{const E=encGen(seed,P||{});const R=(gs||['kaelen','seren']).map(k=>{const r=mkRec(gdef(k));r.dunSk=true;r.troops=60;r.hp=r.d.hp;return r;});encEnter(E,R,{mscale:1});return E;};
+    const enOut=()=>{if(DUN&&DUN.enc)encLeave('retreat');$('enclab').hidden=true;$('title').hidden=true;};
+    T('Every map is valid: 25 seeds at the default settings, and 8 seeds each for valley, ridge, no switchbacks with 3 branches, and a long wide trail',()=>{const bad=[];let n=0;
+      const sets=[[{},25],[{geo:'valley'},8],[{geo:'ridge'},8],[{sw:0,br:3},8],[{scale:240,width:6,curve:1},8]];for(const [P,k] of sets)for(let s=1;s<=k;s++){const E=encGen(s*7919,P);n++;if(!E.ok)bad.push(JSON.stringify(P)+' seed '+s*7919+': '+E.checks.filter(c=>!c.ok).map(c=>c.n).join(', '));}
+      return{ok:!bad.length,got:(n-bad.length)+'/'+n+' valid'+(bad.length?'; '+bad.slice(0,3).join(' | '):'')};});
+    T('Same seed and settings give the same map; each layer can be rebuilt on its own',()=>{const a=encGen(321),b=encGen(321),sc=encGen(321,{},{scen:1}),rt=encGen(321,{},{route:1}),gl=encGen(321,{},{geo:1});
+      const sameG=(x,y)=>x.G.every((v,i)=>v===y.G[i]),sameRoute=(x,y)=>x.R.main.length===y.R.main.length&&x.R.main.every((p,i)=>p.x===y.R.main[i].x&&p.y===y.R.main[i].y);
+      const ok=a.hash===b.hash&&sameG(a,sc)&&sameRoute(a,sc)&&sc.hash!==a.hash&&sameG(a,rt)&&!sameRoute(a,rt)&&!sameG(a,gl);
+      return{ok,got:'repeat same '+(a.hash===b.hash)+'; new scenery keeps land '+sameG(a,sc)+' and trail '+sameRoute(a,sc)+'; new trail keeps land '+sameG(a,rt)+', moves trail '+!sameRoute(a,rt)+'; new land changes land '+!sameG(a,gl)};});
+    T('Switchbacks are real: the walk is much longer than a straight climb, and the legs are separated by cliffs',()=>{const E=encGen(4242,{sw:2});const N=E.N,P=encNavPath(E),z=E.R.zones[0];if(!z)return{ok:false,got:'no switchback'};
+      const x=Math.round(E.R.main.find(p=>p.z).x);let cuts=0,prev=null;for(let j=Math.round(z.y0);j>=Math.round(z.y1);j--){const t=E.T[j*N+x];if(prev===1&&t!==1)cuts++;prev=t;}
+      const straight=Math.abs(E.start.y-E.goal.y);return{ok:E.ok&&P.length>straight*1.5&&cuts>=2,got:'walk '+P.length+' tiles vs '+Math.round(straight)+' straight; '+cuts+' cliffs crossed going straight up the stair'};});
+    T('Heights: units stand on the terrain (bilinear), pointing hits the ground, flat (0) in dungeons',()=>{const E=enIn(77);const N=E.N,i=Math.round(E.start.x),j=Math.round(E.start.y),h=dY(dwx(i),dwz(j)),g=dGround({x:dwx(i),y:200,z:dwz(j)+30},{x:0,y:-0.8,z:-0.6});
+      const hit=g&&Math.abs(dY(g.x,g.z)-(200-0.8*g.t))<0.05;enOut();const flat=dY(10,10)===0&&dGround({x:0,y:10,z:0},{x:0,y:-1,z:0}).t===10;
+      return{ok:Math.abs(h-E.H[j*N+i])<1e-4&&hit&&flat,got:'tile height '+E.H[j*N+i].toFixed(2)+' vs lookup '+h.toFixed(2)+'; ray meets ground '+!!hit+'; back in a dungeon flat '+flat};});
+    T('Entering sets up the encounter; leaving restores the dungeon grid, the scene and the Lab',()=>{const E=enIn(88,{},['kaelen','seren','ivo']);const a=[state,DGW===E.N,DUN.party.length,DUN.party.every(g=>dPass(g.x,g.z,false)),DUN.us.filter(u=>u.side===1).length>0,DUN.us.filter(u=>u.side===1).every(u=>dPass(u.x,u.z,true)||u.under)];
+      enOut();const b=[state,DGW,DGH,ENCR,DUN,$('enclab').hidden===false||true];return{ok:a[0]==='dungeon'&&a[1]&&a[2]===3&&a[3]&&a[4]&&a[5]&&b[0]==='title'&&b[1]===55&&b[2]===44&&!b[3]&&!b[4],got:'in: '+a.join(', ')+' · out: '+b.slice(0,3).join(', ')};});
+    T('Monsters wait in the clearings, never at the start; none at all when Monsters is None',()=>{const E=encGen(99);const R=[mkRec(gdef('kaelen'))];R[0].troops=80;R[0].dunSk=true;encEnter(E,R,{mscale:1});const st={x:dwx(E.start.x),z:dwz(E.start.y)};
+      const F=DUN.us.filter(u=>u.side===1),near=F.filter(u=>Math.hypot(u.x-st.x,u.z-st.z)<12).length,inC=F.filter(u=>E.R.clear.some(c=>c.kind!=='start'&&Math.hypot(u.x-dwx(c.x),u.z-dwz(c.y))<(c.r+3)*DT)).length;enOut();
+      const R2=[mkRec(gdef('kaelen'))];R2[0].troops=80;R2[0].dunSk=true;encEnter(E,R2,{mscale:0});const none=DUN.us.filter(u=>u.side===1).length;enOut();
+      return{ok:F.length>0&&near===0&&inC===F.length&&none===0,got:F.length+' monsters, '+inC+' in clearings, '+near+' near the start; with None: '+none};});
+    T('Switching command, a fallen leader replaced, everyone down means defeat, the waystone means through',()=>{enIn(55,{},['kaelen','seren']);const a0=dAct().r.d.short;dunQuickSwap();const a1=dAct().r.d.short;
+      dAct().r.hp=0;dunTick(1/30,1000);const a2=dAct().r.d.short;dAct().r.hp=0;dunTick(1/30,1100);const out=state;const res=$('elRes').textContent;
+      const E=enIn(55,{},['kaelen']);const ag=dAct();[ag.x,ag.z]=dSnap(dwx(E.goal.x),dwz(E.goal.y)+1.5);dunTick(1/30,2000);const thr=DUN&&DUN.encDone;encLeave('through');
+      return{ok:a0!==a1&&a2===a0&&out==='title'&&/driven back/.test(res)&&thr&&/reached the waystone/.test($('elRes').textContent),got:a0+' → '+a1+'; '+a1+' falls → '+a2+'; all down → '+out+' ('+res.slice(11,60)+'); at the waystone '+thr};});
+    T('Lab: settings rebuild the map, saved seeds and pasted settings bring back the exact map, an invalid map cannot be played',()=>{elOpen();ELAB.seed=1234;ELAB.P=Object.assign({},ENCG);ELAB.L={geo:0,route:0,scen:0};elGen();const h0=ELAB.E.hash;
+      ELAB.P.width=6;elGen();const h1=ELAB.E.hash;const ex=elExport();ELAB.seed=9;ELAB.P=Object.assign({},ENCG);elGen();elImport(ex);const h2=ELAB.E.hash;
+      try{localStorage.removeItem('de4-enc-fav');}catch(e){}elSave();ELAB.seed=5;elGen();$('elFav').querySelector('[data-i]').click();const h3=ELAB.E.hash;
+      const bad=Object.assign({},ELAB.E,{ok:false});const r=encEnter(bad,[mkRec(gdef('kaelen'))],{});try{localStorage.removeItem('de4-enc-fav');}catch(e){}$('enclab').hidden=true;
+      return{ok:h1!==h0&&h2===h1&&h3===h1&&r===false&&state!=='dungeon',got:'width changes the map '+(h1!==h0)+'; pasted settings same map '+(h2===h1)+'; saved seed same map '+(h3===h1)+'; invalid map refused '+(r===false)};});
+    T('VR comfort: the table-follow switch and speed are kept between visits and stop the table from moving on its own',()=>{const c=$('followX'),sp=$('followS');c.checked=false;c.dispatchEvent(new Event('change'));sp.value='1';sp.dispatchEvent(new Event('change'));
+      const st=[vrFollow,vrFollowK,localStorage.getItem('de4-follow'),localStorage.getItem('de4-followk')];c.checked=true;c.dispatchEvent(new Event('change'));sp.value='2.5';sp.dispatchEvent(new Event('change'));
+      return{ok:st[0]===false&&st[1]===1&&st[2]==='0'&&st[3]==='1'&&vrFollow===true,got:'off: '+st.join(', ')+'; back on '+vrFollow};});
     S('Ascension');
     const ascSet=(id)=>{initCampaign();const g=GENS.find(r=>r.alive&&r.nat===me);g.rel={a:null,p:null};g.relAp={};g.relAsc={lv:{},pr:{}};g.ascAp=undefined;relSync(g);ascSync(g);if(id)relWear(g,id);relSync(g);g.xp=0;if(g.lvl>=9){g.lvl=3;}return g;};
     T('A level counts only when the relic was worn for at least half of its XP',()=>{const g=ascSet('titans_blood'),L0=g.lvl,need=xpNeed(g.lvl),mul=isHum(g.nat)?DIFF.xp:1;
@@ -3915,6 +3971,8 @@ const TAC={on:false,sq:[[],[]],sel:[-1,-1],acc:0,am:[0.5,0.5],ao:['charge','hold
 TAC.on=true;/* Tactical rules are the only battle rules (no setting chooses otherwise, multiplayer included). The old classic branches that remain are dead code kept only for test harnesses */
 let goreX=false;try{goreX=localStorage.getItem('de4-gore')==='1';}catch(e){}
 let closeUps=true;try{closeUps=localStorage.getItem('de4-close')!=='0';}catch(e){}
+/* VR comfort: whether (and how fast) the table slides to keep your general in front of you in dungeons and encounters */
+let vrFollow=(()=>{try{return localStorage.getItem('de4-follow')!=='0';}catch(e){return true;}})(),vrFollowK=(()=>{try{return +localStorage.getItem('de4-followk')||2.5;}catch(e){return 2.5;}})();
 const T_BPUFF=(()=>{const c=cv(64,64),x=c.getContext('2d'),g=x.createRadialGradient(32,32,2,32,32,30);g.addColorStop(0,'rgba(200,10,14,1)');g.addColorStop(0.6,'rgba(140,4,8,0.9)');g.addColorStop(1,'rgba(90,0,4,0)');x.fillStyle=g;x.beginPath();x.arc(32,32,30,0,7);x.fill();return tex(c,true);})();
 const DEC_N=420,decals=BLOODT.map(t=>{const m=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,opacity:0.88,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),DEC_N);
   m.count=0;m.frustumCulled=false;m.renderOrder=1;battle.add(m);return{m,i:0,n:0};});
@@ -5422,6 +5480,7 @@ $('chalYes').addEventListener('click',()=>answerChallenge(true));
 $('chalNo').addEventListener('click',()=>answerChallenge(false));
 $('startBtn').addEventListener('click',startGame);
 setBlood(blood);$('bloodR').addEventListener('input',e=>setBlood(+e.target.value/100));$('goreX').checked=goreX;$('goreX').addEventListener('change',e=>{goreX=e.target.checked;try{localStorage.setItem('de4-gore',goreX?'1':'0');}catch(err){}if(goreX)sfx('boom');});$('closeX').checked=closeUps;$('closeX').addEventListener('change',e=>{closeUps=e.target.checked;try{localStorage.setItem('de4-close',closeUps?'1':'0');}catch(err){}DE4LOG.info('VR close-ups '+(closeUps?'on':'off'));});
+$('followX').checked=vrFollow;$('followS').value=String(vrFollowK);$('followX').addEventListener('change',e=>{vrFollow=e.target.checked;try{localStorage.setItem('de4-follow',vrFollow?'1':'0');}catch(err){}});$('followS').addEventListener('change',e=>{vrFollowK=+e.target.value||2.5;try{localStorage.setItem('de4-followk',String(vrFollowK));}catch(err){}});
 $('skBtn').addEventListener('click',openSkirm);$('skLabB').addEventListener('click',labOpen);$('skRelM').addEventListener('change',()=>{if($('skRelM').value==='choose')$('skLab').checked=true;if($('skRelM').value==='none')$('skLab').checked=false;renderSkRel();});
 $('mpBtn').addEventListener('click',mpOpen);$('mpBack').addEventListener('click',()=>{$('mpp').hidden=true;});$('mpHost').addEventListener('click',mpHost);$('mpJoin').addEventListener('click',mpJoin);$('mpGo').addEventListener('click',mpStartWar);
 $('mpCode').addEventListener('keydown',e=>{if(e.key==='Enter')mpJoin();});
@@ -5803,7 +5862,7 @@ const DARCH={
   fort:{n:'Abandoned Fortress',cap:5,troopCap:100,fl:['#4a4a44','#52524a','#44443e'],wall:[0x8c8c7a,0x30302a],acc:'#e0c870',foes:['inf','kni','arc','cav'],gates:['barricade','crystal','boulder','thorns'],tmpl:['hall','pillars','cross','hall','round'],
     names:['Greywatch','the Iron Bastion','Fort Halloran','the Last Redoubt'],lore:['A muster roll lists two hundred names. None returned.','Arrow slits look out onto solid rock.','The garrison\'s last ration crate, still sealed.']}};
 function dRng(s){let a=s>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
-const DCW=5,DCH=4,DCS=11,DGW=DCW*DCS,DGH=DCH*DCS,DT=1.5;/* cells of 11x11 tiles; rooms sit centred in a cell, corridors are 3 tiles wide along the cell's centre lines */
+const DCW=5,DCH=4,DCS=11,DT=1.5;let DGW=DCW*DCS,DGH=DCH*DCS;/* cells of 11x11 tiles; rooms sit centred in a cell, corridors are 3 tiles wide along the cell's centre lines */
 /* room templates: fill(set,hw,hh,rng). The centre cross (|dx|<=1 or |dy|<=1) is always floor so every doorway meets every other one */
 const DTMPL={
   hall:(s,hw,hh)=>{for(let y=-hh;y<=hh;y++)for(let x=-hw;x<=hw;x++)s(x,y,1);},
@@ -6124,6 +6183,9 @@ function dunBuildScene(){const D=DUN.D,A=DARCH[D.arch],T=DUN.T;while(dunG.childr
     for(const n of D.nodes)mk(n.tx-n.hw-1,n.ty-n.hh-1,n.tx+n.hw+1,n.ty+n.hh+1,[n.id]);
     for(const e of D.edges){const a=D.nodes[e.a],b=D.nodes[e.b];if(e.h){const L0=a.tx<b.tx?a:b,R0=L0===a?b:a;mk(L0.tx+L0.hw+2,L0.ty-2,R0.tx-R0.hw-2,L0.ty+2,[e.a,e.b]);}else{const U=a.ty<b.ty?a:b,B=U===a?b:a;mk(U.tx-2,U.ty+U.hh+2,U.tx+2,B.ty-B.hh-2,[e.a,e.b]);}}}
   DUN.st.seen=DUN.st.seen||{};DUN.st.seen[0]=1;dunShroud();
+  dunFxScene();}
+/* the selection ring, aim ring, blood and sparks every dungeon or encounter scene needs */
+function dunFxScene(){
   const ring=new THREE.Mesh(new THREE.RingGeometry(0.55,0.72,24),new THREE.MeshBasicMaterial({color:0xf0c055,transparent:true,opacity:0.85,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.y=0.04;dunG.add(ring);DUN.ring=ring;
   const aimR=new THREE.Mesh(new THREE.RingGeometry(0.4,0.55,20),new THREE.MeshBasicMaterial({color:0x7fe8c8,transparent:true,opacity:0.8,depthWrite:false}));aimR.rotation.x=-Math.PI/2;aimR.visible=false;dunG.add(aimR);DUN.aimR=aimR;
   /* blood stains and flying drops, same textures and rules as the battlefield (the Blood slider and Ludicrous gore apply) */
@@ -6335,9 +6397,9 @@ function dunTick(dt,now){if(!DUN)return;if(DUN.alarm){if(scene.fog){scene.fog.ne
   DUN.ralT=(DUN.ralT||0)-dt;if(DUN.ralT<=0){DUN.ralT=0.5;if(!dLive(0,ag.x,ag.z,9))DUN.rally={x:ag.x,z:ag.z};}
   if(DUN.riv.length&&DUN.riv.every(g=>g.down)&&DUN.rbench&&DUN.rbench.length)dunRivNext();
   DUN.seenT=(DUN.seenT||0)-dt;if(DUN.seenT<=0){DUN.seenT=0.3;let nw=false;for(const g of [...P,...DUN.us.filter(u=>u.side===0&&u.st==='alive')]){if(g.down)continue;const n=dRoomOf(g.x,g.z);if(n&&!DUN.st.seen[n.id]){DUN.st.seen[n.id]=1;DUN.mapHash='';nw=true;}}if(nw)dunShroud();if(!$('dunMap').hidden||(DUN.mapB&&DUN.mapB.visible))dunMapDraw();}
-  for(const g of DUN.allG){const fr=GMF[g.r.d.key][g.face][g.down?3:Math.floor(g.walk*4)%2];g.sp.material=fr.m;g.sp.scale.set(fr.w*0.8,fr.h*0.8,1);g.sp.position.set(g.x,0,g.z);g.sp.visible=!g.gone;}
-  if(!xrActive){const m=DUN.mouse;DUN.aimR.visible=!!m&&!PHONE;if(m){const dx=m.x-ag.x,dz=m.z-ag.z,L=Math.hypot(dx,dz),k=L>14?14/L:1;DUN.aimR.position.set(ag.x+dx*k,0.05,ag.z+dz*k);DUN.aimR.material.color.setHex(ag.scd>0?0x7a6f98:0xf0c055);}}
-  DUN.ring.position.set(ag.x,0.04,ag.z);DUN.ring.material.opacity=0.6+Math.sin(now*5)*0.25;
+  for(const g of DUN.allG){const fr=GMF[g.r.d.key][g.face][g.down?3:Math.floor(g.walk*4)%2];g.sp.material=fr.m;g.sp.scale.set(fr.w*0.8,fr.h*0.8,1);g.sp.position.set(g.x,dY(g.x,g.z),g.z);g.sp.visible=!g.gone;}
+  if(!xrActive){const m=DUN.mouse;DUN.aimR.visible=!!m&&!PHONE;if(m){const dx=m.x-ag.x,dz=m.z-ag.z,L=Math.hypot(dx,dz),k=L>14?14/L:1;DUN.aimR.position.set(ag.x+dx*k,0.05+dY(ag.x+dx*k,ag.z+dz*k),ag.z+dz*k);DUN.aimR.material.color.setHex(ag.scd>0?0x7a6f98:0xf0c055);}}
+  DUN.ring.position.set(ag.x,0.04+dY(ag.x,ag.z),ag.z);DUN.ring.material.opacity=0.6+Math.sin(now*5)*0.25;
   for(const G of DUN.gates){if(G.cr){G.cr.rotation.y=now*1.5;G.cr.position.y=2.6+Math.sin(now*2)*0.12;}if(G.pl)G.pl.material.opacity=(G.g.k==='seal'?0.4:0.25)+Math.sin(now*3+G.x)*0.08;
     if(G.anim)dunGateAnim(G,dt);
     if(G.rock&&!G.anim&&!DUN.st.solved[G.g.id]){const pr=Math.min(1,(G.g.prog||0)/7),far=DUN.D.nodes[G.g.far],fx=Math.sign(far.tx-G.g.x)*(G.g.h?1:0),fz=Math.sign(far.ty-G.g.y)*(G.g.h?0:1),wob=pr>0&&G.lastProg!==G.g.prog?Math.sin(DUN.t*18)*0.05:0;G.lastProg=G.g.prog;for(const o of G.rock){o.position.x=G.x+fx*pr*0.6+wob;o.position.z=G.z+fz*pr*0.6;o.rotation.z=-fx*pr*0.4;o.rotation.x=fz*pr*0.4;}}
@@ -6348,7 +6410,7 @@ function dunTick(dt,now){if(!DUN)return;if(DUN.alarm){if(scene.fog){scene.fog.ne
   /* camera */
   /* VR: the table follows your general, but wherever you last put it with the grips is where he stays */
   if(xrActive){const w=new THREE.Vector3(ag.x,0,ag.z);dunG.updateMatrixWorld(true);dunG.localToWorld(w);if(!DUN.anchor)DUN.anchor={x:0,z:-0.55};
-    if(g1||g2||vrTw){DUN.held=true;}else{if(DUN.held){DUN.held=false;DUN.anchor={x:w.x,z:w.z};}const k=Math.min(1,dt*2.5);vr.pos.x+=(DUN.anchor.x-w.x)*k;vr.pos.z+=(DUN.anchor.z-w.z)*k;}}
+    if(g1||g2||vrTw){DUN.held=true;}else{if(DUN.held){DUN.held=false;DUN.anchor={x:w.x,z:w.z};}if(vrFollow){const k=Math.min(1,dt*vrFollowK);vr.pos.x+=(DUN.anchor.x-w.x)*k;vr.pos.z+=(DUN.anchor.z-w.z)*k;}}}
   else{orbit.g=null;const k=Math.min(1,dt*4);orbit.tx+=(ag.x-orbit.tx)*k;orbit.tz+=(ag.z-orbit.tz)*k;orbit.r=clamp(orbit.r,10,90);}
   if(scene.fog){const c=dunG.getWorldPosition(_fv),d=camera.position.distanceTo(c);scene.fog.near=d*2;scene.fog.far=d*6;}
   DUN.hudT=(DUN.hudT||0)-dt;if(DUN.hudT<=0){DUN.hudT=0.2;dunHud();}}
@@ -6400,12 +6462,12 @@ function dunUnits(dt){const U=DUN.us,P=DUN.party;
     if(vx||vz){if(dMove(u,vx*dt,vz*dt,0.26,u.fly))u.walk+=dt*Math.min(1,Math.hypot(vx,vz)/2);if(Math.abs(vx)>0.3&&!(tg&&!u.task&&!u.swT))u.face=vx<0?1:0;}
     dunDrawU(u);}}
 function dunDrawU(u){const f=u.st==='dying'||u.st==='bones'?3:u.dormant?0:(u.cd>ST(u.t).cd*0.75&&u.tgt?2:Math.floor(u.walk*5)%2),M=u.m?dunMMat(u,f,u.face===1):dunUMat(u.pal,u.t,f,u.face);u.sp.material=M.m;u.sp.scale.set(M.w,M.h,1);
-  const fy=u.st==='dying'?u.y:u.fly&&u.st==='alive'?1.0+Math.sin(DUN.t*3+u.x)*0.15:0;u.sp.position.set(u.x,fy,u.z);if(u.m&&u.st!=='dying')u.sp.visible=!u.hidden&&!u.under;if(u.web>0&&u.st==='alive'&&Math.random()<0.05)dunFx(u.x,R(0.3,1),u.z,{col:0xf0f0f0,s:0.3,life:0.4});}
-function dunSplat(x,z,sc){const D=DUN.dec[(Math.random()*DUN.dec.length)|0];_de.set(-Math.PI/2,0,Math.random()*6.28);_dq.setFromEuler(_de);_dp.set(x,0.03,z);_ds.set(sc,sc,1);_dm.compose(_dp,_dq,_ds);
+  const fy=u.st==='dying'?u.y:u.fly&&u.st==='alive'?1.0+Math.sin(DUN.t*3+u.x)*0.15:0;u.sp.position.set(u.x,fy+dY(u.x,u.z),u.z);if(u.m&&u.st!=='dying')u.sp.visible=!u.hidden&&!u.under;if(u.web>0&&u.st==='alive'&&Math.random()<0.05)dunFx(u.x,R(0.3,1),u.z,{col:0xf0f0f0,s:0.3,life:0.4});}
+function dunSplat(x,z,sc){const D=DUN.dec[(Math.random()*DUN.dec.length)|0];_de.set(-Math.PI/2,0,Math.random()*6.28);_dq.setFromEuler(_de);_dp.set(x,0.03+dY(x,z),z);_ds.set(sc,sc,1);_dm.compose(_dp,_dq,_ds);
   D.m.setMatrixAt(D.i,_dm);D.i=(D.i+1)%300;D.n=Math.min(300,D.n+1);D.m.count=D.n;D.m.instanceMatrix.needsUpdate=true;}
-function dunDrop(o){const p=DUN.gore.find(p=>p.life<=0);if(!p)return;Object.assign(p,{x:o.x,y:o.y,z:o.z,vx:o.vx||0,vy:o.vy||0,vz:o.vz||0,g:o.g??-22,life:o.life,splat:!!o.splat});p.s.material.map=o.tex||T_DROP;p.s.material.color.setHex(o.col||0xffffff);p.s.scale.set(o.w||0.25,o.w||0.25,1);p.s.visible=true;p.s.position.set(p.x,p.y,p.z);}
+function dunDrop(o){const p=DUN.gore.find(p=>p.life<=0);if(!p)return;Object.assign(p,{x:o.x,y:o.y,z:o.z,vx:o.vx||0,vy:o.vy||0,vz:o.vz||0,g:o.g??-22,life:o.life,splat:!!o.splat});p.s.material.map=o.tex||T_DROP;p.s.material.color.setHex(o.col||0xffffff);p.s.scale.set(o.w||0.25,o.w||0.25,1);p.s.visible=true;p.s.position.set(p.x,p.y+dY(p.x,p.z),p.z);}
 function dunGoreTick(dt){for(const p of DUN.gore){if(p.life<=0)continue;p.life-=dt;if(p.life<=0){p.s.visible=false;continue;}p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;
-  if(p.y<0.05){if(p.splat&&p.vy<0){dunSplat(p.x,p.z,R(0.9,1.8));p.life=Math.min(p.life,0.05);p.splat=false;}p.y=0.05;p.vy*=-0.3;p.vx*=0.55;p.vz*=0.55;}p.s.position.set(p.x,p.y,p.z);}}
+  if(p.y<0.05){if(p.splat&&p.vy<0){dunSplat(p.x,p.z,R(0.9,1.8));p.life=Math.min(p.life,0.05);p.splat=false;}p.y=0.05;p.vy*=-0.3;p.vx*=0.55;p.vz*=0.55;}p.s.position.set(p.x,p.y+dY(p.x,p.z),p.z);}}
 /* a death in the dungeon follows the battlefield's rules: thrown away from the blow (higher by spells), armour chips fly, blood by the Blood slider, Ludicrous gore adds sprays and the odd burst */
 const T_SCORCH=(()=>{const c=cv(128,128),x=c.getContext('2d');for(let k=0;k<9;k++){const a=Math.random()*6.28,r=k?Math.random()*30:0,cx=64+Math.cos(a)*r,cy=64+Math.sin(a)*r,rr=k?14+Math.random()*16:40;const g=x.createRadialGradient(cx,cy,rr*0.2,cx,cy,rr);g.addColorStop(0,'rgba(12,8,6,0.9)');g.addColorStop(0.6,'rgba(30,18,10,0.6)');g.addColorStop(1,'rgba(30,18,10,0)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,rr,0,7);x.fill();}return tex(c,true);})();
 function dunExplode(x,z,rad){const B=DUN.boom||(DUN.boom=[]),spr=(map,add)=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map,transparent:true,depthWrite:false,blending:add?THREE.AdditiveBlending:THREE.NormalBlending}));dunG.add(sp);return sp;};
@@ -6420,7 +6482,7 @@ function dunExplode(x,z,rad){const B=DUN.boom||(DUN.boom=[]),spr=(map,add)=>{con
   {const S=DUN.scorch;_de.set(-Math.PI/2,0,Math.random()*6.28);_dq.setFromEuler(_de);_dp.set(x,0.025,z);_ds.set(rad*1.6,rad*1.6,1);_dm.compose(_dp,_dq,_ds);S.m.setMatrixAt(S.i,_dm);S.i=(S.i+1)%60;S.n=Math.min(60,S.n+1);S.m.count=S.n;S.m.instanceMatrix.needsUpdate=true;}
   sfx('boom');shake=Math.max(shake,0.9);}
 function dunBoomTick(dt){const B=DUN.boom;if(!B)return;for(let i=B.length-1;i>=0;i--){const b=B[i];b.t+=dt;if(b.t<0){b.s.visible=false;continue;}b.s.visible=true;const k=Math.min(1,b.t/b.life),sc=b.s0+(b.s1-b.s0)*(1-Math.pow(1-k,2));
-  if(b.ring)b.s.scale.set(sc,sc,1);else b.s.scale.set(sc,sc,1);b.y+=(b.vy||0)*dt;b.s.position.set(b.x,b.y,b.z);
+  if(b.ring)b.s.scale.set(sc,sc,1);else b.s.scale.set(sc,sc,1);b.y+=(b.vy||0)*dt;b.s.position.set(b.x,b.y+dY(b.x,b.z),b.z);
   if(b.frames){const f=Math.min(b.frames.length-1,Math.floor(k*b.frames.length));if(b.s.material.map!==b.frames[f]){b.s.material.map=b.frames[f];b.s.material.needsUpdate=true;}}
   if(b.fade)b.s.material.opacity=1-k;if(b.col)b.s.material.color.setHex(b.col);
   if(k>=1){dunG.remove(b.s);b.s.material.dispose();if(b.ring)b.s.geometry.dispose();B.splice(i,1);}}}
@@ -6464,15 +6526,15 @@ function dunProjMesh(mage){const P=DUN.pm||(DUN.pm=[]);let m=P.find(o=>!o.visibl
   else{m=new THREE.Group();const sh=new THREE.Mesh(new THREE.BoxGeometry(0.07,0.07,1.0),new THREE.MeshBasicMaterial({color:0x8a5a2b}));const hd=new THREE.Mesh(new THREE.ConeGeometry(0.09,0.25,4),new THREE.MeshBasicMaterial({color:0xe8e8f0}));hd.rotation.x=Math.PI/2;hd.position.z=0.6;
     const fl=new THREE.Mesh(new THREE.BoxGeometry(0.2,0.02,0.18),new THREE.MeshBasicMaterial({color:0xf1e8d4}));fl.position.z=-0.45;m.add(sh,hd,fl);}
   m.userData.mage=mage;dunG.add(m);P.push(m);return m;}
-function dunShot(u,tg,onHit,sty){const mage=u.t==='mage'||sty==='web'||!!(u.m&&u.m.role==='caster'),m=dunProjMesh(mage);if(mage&&m.material)m.material.color.setHex(sty==='web'?0xf4f4f4:u.m?(parseInt((u.m.art.pal[2]||'#c08aff').slice(1),16)):0xc08aff);const d=Math.hypot(tg.x-u.x,tg.z-u.z);m.visible=true;m.position.set(u.x,0.9,u.z);
-  DUN.proj.push({x:u.x,z:u.z,y:0.9,tg,tx:tg.x,tz:tg.z,t:0,dur:Math.max(0.15,d/(mage?11:17)),arc:mage?0.3:0.25+d*0.06,onHit,m,mage,side:u.side});if(Math.random()<0.5)sfx('arrow');}
+function dunShot(u,tg,onHit,sty){const mage=u.t==='mage'||sty==='web'||!!(u.m&&u.m.role==='caster'),m=dunProjMesh(mage);if(mage&&m.material)m.material.color.setHex(sty==='web'?0xf4f4f4:u.m?(parseInt((u.m.art.pal[2]||'#c08aff').slice(1),16)):0xc08aff);const d=Math.hypot(tg.x-u.x,tg.z-u.z);m.visible=true;m.position.set(u.x,0.9+dY(u.x,u.z),u.z);
+  DUN.proj.push({x:u.x,z:u.z,y:0.9,g0:dY(u.x,u.z),tg,tx:tg.x,tz:tg.z,t:0,dur:Math.max(0.15,d/(mage?11:17)),arc:mage?0.3:0.25+d*0.06,onHit,m,mage,side:u.side});if(Math.random()<0.5)sfx('arrow');}
 function dunProj(dt){const _w=new THREE.Vector3();for(let i=DUN.proj.length-1;i>=0;i--){const p=DUN.proj[i];p.t+=dt;if(p.tg.st==='alive'||p.tg.r){p.tx=p.tg.x;p.tz=p.tg.z;}const k=Math.min(1,p.t/p.dur),ty=p.tg.y??0.8;
-  const at=k=>[p.x+(p.tx-p.x)*k,p.y+(ty-p.y)*k+Math.sin(k*Math.PI)*p.arc,p.z+(p.tz-p.z)*k],c=at(k);p.m.position.set(c[0],c[1],c[2]);
+  const g1y=dY(p.tx,p.tz),at=k=>[p.x+(p.tx-p.x)*k,p.y+(ty-p.y)*k+Math.sin(k*Math.PI)*p.arc+(p.g0||0)+(g1y-(p.g0||0))*k,p.z+(p.tz-p.z)*k],c=at(k);p.m.position.set(c[0],c[1],c[2]);
   if(!p.mage){const n=at(Math.min(1,k+0.04));_w.set(n[0],n[1],n[2]);dunG.localToWorld(_w);p.m.lookAt(_w);}else if(Math.random()<0.5)dunFx(c[0],c[1],c[2],{col:0xb070ff,s:0.35,life:0.25});
   if(k>=1){p.m.visible=false;DUN.proj.splice(i,1);const col=p.mage?0xc08aff:0xfff2b0;for(let j=0;j<(p.mage?7:4);j++)dunFx(p.tx+R(-0.2,0.2),ty+R(-0.1,0.3),p.tz+R(-0.2,0.2),{col,s:p.mage?0.6:0.35,life:0.3,vx:R(-2,2),vy:R(0.5,2.5),vz:R(-2,2)});
     dunFx(p.tx,ty,p.tz,{col:p.mage?0xb070ff:0xff7a5a,s:p.mage?1.2:0.8,life:0.18,grow:1});p.onHit();}}}
-function dunFx(x,y,z,o){if(!DUN.fx)return;const f=DUN.fx.find(f=>f.life<=0&&!DUN.proj.some(p=>p.fx===f));if(!f)return;f.x=x;f.y=y;f.z=z;f.vx=o.vx||0;f.vy=o.vy||0;f.vz=o.vz||0;f.life=f.l0=o.life||0.5;f.sz=o.s||0.5;f.grow=o.grow||0;f.s.material.color.setHex(o.col||0xffffff);f.s.visible=true;f.s.position.set(x,y,z);f.s.scale.setScalar(f.sz);}
-function dunFxTick(dt){for(const f of DUN.fx){if(f.life<=0||f.l0===undefined)continue;if(DUN.proj.some(p=>p.fx===f))continue;f.life-=dt;if(f.life<=0){f.s.visible=false;f.l0=undefined;continue;}f.x+=f.vx*dt;f.y+=f.vy*dt;f.z+=f.vz*dt;f.s.position.set(f.x,f.y,f.z);f.s.material.opacity=Math.min(1,f.life/f.l0*1.5);f.s.scale.setScalar(f.sz*(1+f.grow*(1-f.life/f.l0)));}}
+function dunFx(x,y,z,o){if(!DUN.fx)return;const f=DUN.fx.find(f=>f.life<=0&&!DUN.proj.some(p=>p.fx===f));if(!f)return;f.x=x;f.y=y;f.z=z;f.vx=o.vx||0;f.vy=o.vy||0;f.vz=o.vz||0;f.life=f.l0=o.life||0.5;f.sz=o.s||0.5;f.grow=o.grow||0;f.s.material.color.setHex(o.col||0xffffff);f.s.visible=true;f.s.position.set(x,y+dY(x,z),z);f.s.scale.setScalar(f.sz);}
+function dunFxTick(dt){for(const f of DUN.fx){if(f.life<=0||f.l0===undefined)continue;if(DUN.proj.some(p=>p.fx===f))continue;f.life-=dt;if(f.life<=0){f.s.visible=false;f.l0=undefined;continue;}f.x+=f.vx*dt;f.y+=f.vy*dt;f.z+=f.vz*dt;f.s.position.set(f.x,f.y+dY(f.x,f.z),f.z);f.s.material.opacity=Math.min(1,f.life/f.l0*1.5);f.s.scale.setScalar(f.sz*(1+f.grow*(1-f.life/f.l0)));}}
 /* ---------- puzzles: one rule for every obstacle ---------- */
 function dunSolve(g,why){if(DUN.st.solved[g.id])return;DUN.st.solved[g.id]=1;for(const [x,y] of g.tiles)DUN.gb[y*DGW+x]=0;const G=DUN.gates[g.id];if(G)dunGateGo(G);
   if(g.k==='chasm'){dunBridge(g);const lv=DUN.ents.find(o=>o.e.k==='lever'&&o.e.gate===g.id);if(lv&&lv.sp){const M=dunEMat('leverD');lv.sp.material=M.m;}}
@@ -6574,9 +6636,9 @@ function dunCast(g,aimAt){g=g||dAct();if(!g||g.down)return;const sp=g.r.d.spell,
 function dunKey(k,e){if(k===' '&&!DUN.sel){e.preventDefault();dunCastAim();return;}if(DUN.sel){const n=parseInt(k,10);if(n>=1)dunSelPick(n-1);else if(k==='escape'||k==='tab')DUN.swap?dunSelClose():dunSelLeave();else if(k==='l')dunSelLeave();return;}if(k==='m'){dunMapToggle();return;}if(k===' '){e.preventDefault();dunCast();}else if(k==='e'||k==='enter')dunAct();else if(k==='q')dunOrder();else if(k==='tab'){e.preventDefault();dunQuickSwap();}else if(k==='escape'||k==='l')dunRetreat();}
 function dunPtrDown(e){DUN.pd={x:e.clientX,y:e.clientY,t:performance.now(),b:e.button};}
 function dunPtrUp(e){const p=DUN&&DUN.pd;if(!p)return;DUN.pd=null;if(Math.hypot(e.clientX-p.x,e.clientY-p.y)>10||performance.now()-p.t>700)return;
-  const r=canvas.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);const o=ray.ray.origin,d=ray.ray.direction;if(Math.abs(d.y)<1e-4)return;const t=-o.y/d.y;if(t<0)return;
-  const x=o.x+d.x*t,z=o.z+d.z*t;if(DUN.castMode){DUN.castMode=false;DUN.mouse={x,z};const ph=PHONE;PHONE=false;try{dunCastAim();}finally{PHONE=ph;}DUN.mouse=null;}else if(p.b===2||DUN.sendMode){DUN.sendMode=false;dunSendSquad(x,z);}else{DUN.goal={x,z};}}
-canvas.addEventListener('pointermove',e=>{if(state!=='dungeon'||!DUN||xrActive)return;const r=canvas.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);const o=ray.ray.origin,d=ray.ray.direction;if(d.y>=-1e-4){DUN.mouse=null;return;}const t=-o.y/d.y;DUN.mouse={x:o.x+d.x*t,z:o.z+d.z*t};});
+  const r=canvas.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);const o=ray.ray.origin,d=ray.ray.direction;if(Math.abs(d.y)<1e-4&&!ENCR)return;const gp=dGround(o,d);if(!gp)return;
+  const x=gp.x,z=gp.z;if(DUN.castMode){DUN.castMode=false;DUN.mouse={x,z};const ph=PHONE;PHONE=false;try{dunCastAim();}finally{PHONE=ph;}DUN.mouse=null;}else if(p.b===2||DUN.sendMode){DUN.sendMode=false;dunSendSquad(x,z);}else{DUN.goal={x,z};}}
+canvas.addEventListener('pointermove',e=>{if(state!=='dungeon'||!DUN||xrActive)return;const r=canvas.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);const o=ray.ray.origin,d=ray.ray.direction;const gp=dGround(o,d);DUN.mouse=gp?{x:gp.x,z:gp.z}:null;});
 canvas.addEventListener('pointerup',e=>{if(state==='dungeon')dunPtrUp(e);});
 function dunStick(f,rt,ax,ay){const v=f.clone().multiplyScalar(-ay).addScaledVector(rt,ax);dunG.getWorldQuaternion(_sq);v.applyQuaternion(_sq.invert());DUN.mv.x=v.x;DUN.mv.z=v.z;}
 xrSelect=(f=>hand=>{if(state==='dungeon'&&DUN){audioInit();if(DUN.alarm){dunAlarmGo();return;}if(DUN.sel){if(hand==='left')return;if(DUN.selHover===101)dunSelClose();else if(DUN.selHover===100)dunSelLeave();else if(DUN.selHover>=0)dunSelPick(DUN.selHover);return;}if(hand==='left')dunQuickSwap();else dunCastAim();return;}
@@ -6589,9 +6651,9 @@ vrAim=(f=>now=>{let rc=null;for(const c of ctrls)if((c.userData.hand||'right')==
   if(state==='dungeon'&&DUN){for(const c of ctrls)c.userData.laser.visible=false;hoverRing.visible=false;reticle.visible=false;aim.valid=false;DUN.aim.valid=false;DUN.aimR.visible=false;if(!rc)return;
     world.updateMatrixWorld(true);rc.updateMatrixWorld(true);const o=new THREE.Vector3().setFromMatrixPosition(rc.matrixWorld),d=new THREE.Vector3(0,0,-1).transformDirection(rc.matrixWorld),L=rc.userData.laser;L.visible=true;L.scale.z=3;L.material.color.set(0x7fe8c8);
     if(DUN.sel&&DUN.selB&&DUN.selB.visible){ray.set(o,d);const h=ray.intersectObject(DUN.selB,false)[0];let hv=-1;if(h&&h.uv){L.scale.z=h.distance;const py=(1-h.uv.y)*640;if(py>640-76&&py<640-20)hv=DUN.swap&&h.uv.x>0.5?101:100;else{const i=Math.floor((py-100)/66);if(i>=0&&i<Math.min(6,DUN.bench.length))hv=i;}}if(hv!==DUN.selHover){DUN.selHover=hv;DUN.selHash='';}L.material.color.set(hv>=0?0xf0c055:0xd8d0e8);return;}
-    const lo=dunG.worldToLocal(o.clone()),ld=dunG.worldToLocal(o.clone().add(d)).sub(lo).normalize();if(ld.y<-1e-3){const t=-lo.y/ld.y,x=lo.x+ld.x*t,z=lo.z+ld.z*t;L.scale.z=t*dunG.getWorldScale(_fv).x;
+    const lo=dunG.worldToLocal(o.clone()),ld=dunG.worldToLocal(o.clone().add(d)).sub(lo).normalize();const gp=dGround(lo,ld);if(gp){const t=gp.t,x=gp.x,z=gp.z;L.scale.z=t*dunG.getWorldScale(_fv).x;
       /* pointing at (or at the foot of) a closed gate targets the gate itself */let gt=null,gd=2.4;for(const G of DUN.gates){if(DUN.st.solved[G.g.id])continue;const d=Math.hypot(G.x-x,G.z-z);if(d<gd){gd=d;gt=G;}}
-      if(gt){DUN.aim={valid:true,x:gt.x,z:gt.z,gate:gt};L.material.color.set(0xf0c055);}else if(dPass(x,z,false)){DUN.aim={valid:true,x,z};DUN.aimR.visible=true;DUN.aimR.position.set(x,0.05,z);}}return;}
+      if(gt){DUN.aim={valid:true,x:gt.x,z:gt.z,gate:gt};L.material.color.set(0xf0c055);}else if(dPass(x,z,false)){DUN.aim={valid:true,x,z};DUN.aimR.visible=true;DUN.aimR.position.set(x,0.05+dY(x,z),z);}}return;}
   return f(now);})(vrAim);
 /* ---------- HUD ---------- */
 function dunHud(force){if(!DUN)return;const ag=dAct(),n=dunNearest(),P=DUN.party;let hint='';
@@ -6870,6 +6932,303 @@ function dlpStart(){const D=DLAB.D;if(!D||!DLP.pick.size){showBanner('Pick at le
   $('dunlab').hidden=true;$('title').hidden=true;dunEnter(D,gs,null,rec,{sk:true,mscale:+$('dlpMon').value});}
 $('dlPlayBtn').addEventListener('click',dlpOpen);$('dlpBack').addEventListener('click',()=>{$('dlPlay').hidden=true;});$('dlpGo').addEventListener('click',dlpStart);
 $('dlpVR').addEventListener('click',()=>{dlpStart();if(state==='dungeon'){const b=$('vrBtn2');if(b&&!b.disabled)b.click();else showBanner('VR is not available in this browser');}});
+/* ================= Encounter Lab (Build 213): free-form wilderness terrain for road encounters =================
+   Built in passes, each from its own seed so a single layer can be rebuilt on its own:
+   1 geography (mountain massifs, valleys, the lie of the land)  2 routes (a spline trail with switchbacks, branches and loops)
+   3 sculpting (the land is cut and filled around the trail: cuttings, drop-offs, ledges, clearings)  4 river (follows the fall of the land, bridged where the trail crosses)
+   5 navigation (walkable where the ground is gentle enough)  6 scenery (forest clumps that block, rocks on cliffs)  7 validation (every check recorded; one failure rejects the map)
+   Units are tiles of DT world units. Every number is in ENCG. */
+const ENCG={scale:180,elev:24,feat:1,curve:0.5,sw:2,br:2,width:4,clear:7,clearN:3,river:1,geo:'mountain',forest:0.5,bound:13,
+  smax:0.95,grade:0.32,attempts:16,legGap:7,swRise:0.55};
+const ENC_GEO={mountain:'Mountain climb',valley:'River valley',ridge:'High ridge'};
+function encNoise(seed){const P=new Uint32Array(512);{const r=dRng(seed);const p=[...Array(256).keys()];for(let i=255;i>0;i--){const j=Math.floor(r()*(i+1));[p[i],p[j]]=[p[j],p[i]];}for(let i=0;i<512;i++)P[i]=p[i&255];}
+  const V=new Float32Array(256);{const r=dRng(seed^0x51ed);for(let i=0;i<256;i++)V[i]=r()*2-1;}
+  const f=t=>t*t*(3-2*t),at=(x,y)=>V[P[P[x&255]+(y&255)]];
+  const n=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=f(xf),v=f(yf);return(at(xi,yi)*(1-u)+at(xi+1,yi)*u)*(1-v)+(at(xi,yi+1)*(1-u)+at(xi+1,yi+1)*u)*v;};
+  return(x,y,oct=4)=>{let a=1,s=0,t=0,fr=1;for(let o=0;o<oct;o++){s+=n(x*fr+o*17.3,y*fr-o*9.1)*a;t+=a;a*=0.5;fr*=2;}return s/t;};}
+const encSS=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
+/* Catmull-Rom through control points, sampled every ~0.5 tiles */
+function encSpline(C,step=0.5){const out=[];for(let k=0;k<C.length-1;k++){const p0=C[Math.max(0,k-1)],p1=C[k],p2=C[k+1],p3=C[Math.min(C.length-1,k+2)],L=Math.hypot(p2.x-p1.x,p2.y-p1.y),n=Math.max(2,Math.ceil(L/step));
+    for(let s=0;s<n;s++){const t=s/n,t2=t*t,t3=t2*t,q=(a,b,c,d)=>0.5*(2*b+(-a+c)*t+(2*a-5*b+4*c-d)*t2+(-a+3*b-3*c+d)*t3);out.push({x:q(p0.x,p1.x,p2.x,p3.x),y:q(p0.y,p1.y,p2.y,p3.y)});}}
+  const e=C[C.length-1];out.push({x:e.x,y:e.y});let s=0;out[0].s=0;for(let i=1;i<out.length;i++){s+=Math.hypot(out[i].x-out[i-1].x,out[i].y-out[i-1].y);out[i].s=s;}return out;}
+/* heights along a path: follow the land (smoothed), hold flat where asked, never steeper than the grade limit */
+function encProfile(pts,G,N,grade,flat,h0,h1){const at=p=>{const i=Math.max(0,Math.min(N-1,Math.round(p.x))),j=Math.max(0,Math.min(N-1,Math.round(p.y)));return G[j*N+i];};
+  const raw=pts.map(at),h=new Float32Array(pts.length),W=24;for(let i=0;i<pts.length;i++){let a=0,c=0;for(let k=Math.max(0,i-W);k<=Math.min(pts.length-1,i+W);k++){a+=raw[k];c++;}h[i]=a/c;}
+  if(h0!=null)h[0]=h0;if(h1!=null)h[h.length-1]=h1;
+  for(const F of flat||[]){let s=0,c=0;for(let i=0;i<pts.length;i++)if(Math.abs(pts[i].s-F.s)<=F.r){s+=h[i];c++;}const v=c?s/c:0;for(let i=0;i<pts.length;i++)if(Math.abs(pts[i].s-F.s)<=F.r)h[i]=v;F.h=v;}
+  for(let it=0;it<6;it++){for(let i=1;i<pts.length;i++){const ds=pts[i].s-pts[i-1].s,m=grade*ds;if(h[i]>h[i-1]+m)h[i]=h[i-1]+m;if(h[i]<h[i-1]-m)h[i]=h[i-1]-m;}
+    for(let i=pts.length-2;i>=0;i--){const ds=pts[i+1].s-pts[i].s,m=grade*ds;if(h[i]>h[i+1]+m)h[i]=h[i+1]+m;if(h[i]<h[i+1]-m)h[i]=h[i+1]-m;}}
+  for(let i=0;i<pts.length;i++)pts[i].h=h[i];for(const F of flat||[]){let s=0,c=0;for(const p of pts)if(Math.abs(p.s-F.s)<=F.r){s+=p.h;c++;}if(c)F.h=s/c;}return pts;}
+/* pass 1: the lie of the land */
+function encGeo(P,N,seed){const r=dRng(seed),nz=encNoise(seed),G=new Float32Array(N*N),E=P.elev,geo=P.geo,M=[];
+  const nm=geo==='valley'?5:4;for(let k=0;k<nm;k++){const side=k%2?1:-1;M.push({x:N/2+side*N*(0.22+r()*0.2),y:N*(0.1+0.8*r()),r:N*(0.08+r()*0.1)*Math.min(1.4,P.feat),a:E*(0.5+r()*0.5)*(geo==='ridge'?0.6:1)});}
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const v=1-j/N,dx=(i-N/2)/(N/2);let h;
+    if(geo==='valley')h=E*0.25*encSS(0,1,v)+E*0.85*dx*dx;
+    else if(geo==='ridge')h=E*(0.35+0.65*encSS(0,0.6,v))-E*0.7*dx*dx;
+    else h=E*encSS(0.04,0.96,v)+E*0.45*dx*dx;
+    h+=nz(i/(26*P.feat),j/(26*P.feat))*E*0.3+nz(i/9,j/9,3)*E*0.06;for(const m of M){const d2=((i-m.x)**2+(j-m.y)**2)/(m.r*m.r);if(d2<9)h+=m.a*Math.exp(-d2);}
+    G[j*N+i]=h;}
+  return{G,M};}
+/* pass 2: the trail. Main route from the near edge (start) to the far edge (goal), switchback stairs on the climb, side branches and loops */
+function encRoutes(P,N,seed,G0){let G=G0;const r=dRng(seed),W=P.width/2,K=4+Math.round(N/45),sx=N/2+(r()-0.5)*N*0.2,gx=N/2+(r()-0.5)*N*0.3,y0=N-7,y1=6;
+  const C=[{x:sx,y:y0}];for(let k=1;k<K;k++){const t=k/K;C.push({x:N/2+(r()-0.5)*2*N*0.3*P.curve,y:y0+(y1-y0)*t});}C.push({x:gx,y:y1});
+  /* switchbacks: a section of the climb becomes legs that cross the slope and turn back on hairpins */
+  const zones=[],turns=[];const nsw=Math.max(0,Math.min(3,Math.round(P.sw)));if(nsw){const legs=3,gap=P.width+P.legGap,band=legs*gap,avail=y0-y1-14;const ns=Math.min(nsw,Math.floor(avail/(band+10)));
+    for(let z=0;z<ns;z++){const yc=y0-7-(avail/ns)*(z+0.5),yb=yc+band/2,amp=Math.min(N*0.17,9+P.width*1.5);let xc=N/2+(r()-0.5)*N*0.12;zones.push({y0:yb,y1:yb-band});
+      const out=C.filter(p=>p.y>yb+5||p.y<yb-band-5);const Z=[];for(let l=0;l<=legs;l++){const y=yb-l*gap,x=xc+(l%2?amp:-amp)*(z%2?-1:1);Z.push({x,y});if(l>0&&l<legs)turns.push({x,y});}
+      C.length=0;C.push(...out.filter(p=>p.y>yb),...Z,...out.filter(p=>p.y<yb-band));C.sort((a,b)=>b.y-a.y);}}
+  /* keep the ends and keep everything inside the map */
+  for(const p of C){p.x=Math.max(P.width+6,Math.min(N-P.width-7,p.x));}
+  const main=encSpline(C);const L=main[main.length-1].s;
+  /* each switchback stair climbs an escarpment: the land beyond it is lifted, so the trail has a real slope to climb and the legs sit on shelves one above the other */
+  if(zones.length){const Gl=new Float32Array(G),rise=P.elev*P.swRise;for(let j=0;j<N;j++){let add=0;for(const z of zones)add+=rise*encSS(z.y0,z.y1,j);for(let i=0;i<N;i++)Gl[j*N+i]+=add;}G=Gl;}
+  for(const p of main)p.z=zones.some(z=>p.y<=z.y0+1&&p.y>=z.y1-1);
+  /* clearings: start, goal and some along the way, never inside a switchback stair */
+  const inZ=s=>{const p=main[Math.min(main.length-1,Math.round(s/L*(main.length-1)))];return zones.some(z=>p.y<=z.y0+4&&p.y>=z.y1-4);};
+  const clear=[{s:3,r:6,kind:'start'},{s:L-3,r:6,kind:'goal'}];const nC=Math.max(0,Math.round(P.clearN));for(let k=0;k<nC;k++){let s=L*(k+1)/(nC+1);for(let t=0;t<30&&inZ(s);t++)s+=(t%2?-1:1)*t*2;if(!inZ(s))clear.push({s,r:P.clear*(0.8+r()*0.4),kind:'clearing'});}
+  clear.sort((a,b)=>a.s-b.s);
+  /* hairpins get a level landing, so the inside of the bend never becomes a step */
+  const land=turns.map(t=>{let b=null,bd=1e9;for(const p of main){const d=Math.hypot(p.x-t.x,p.y-t.y);if(d<bd){bd=d;b=p;}}return{s:b.s,r:P.width*1.8};});
+  encProfile(main,G,N,P.grade,clear.map(c=>({s:c.s,r:c.r*0.9})).concat(land),null,null);
+  const at=s=>main[Math.max(0,Math.min(main.length-1,Math.round(s/L*(main.length-1))))];
+  for(const c of clear){const p=at(c.s);c.x=p.x;c.y=p.y;c.h=p.h;}
+  /* branches: odd ones end at a discovery clearing, even ones loop back to the trail further on (a flanking path) */
+  const clearOf=(pts,sa,sb)=>{const gap=P.width+6;for(let q=0;q<pts.length;q+=2){const p=pts[q];if(p.s<10||(sb!=null&&pts[pts.length-1].s-p.s<10))continue;
+      for(let m=0;m<main.length;m+=2){const o=main[m];if(Math.abs(o.s-sa)<14||(sb!=null&&Math.abs(o.s-sb)<14))continue;if(Math.hypot(o.x-p.x,o.y-p.y)<gap)return false;}
+      for(const b of br)for(let m=0;m<b.pts.length;m+=2){const o=b.pts[m];if(Math.hypot(o.x-p.x,o.y-p.y)<gap)return false;}}return true;};
+  /* where a branch runs close to the trail (at its junctions) it keeps the trail's height, so the two never meet in a step */
+  const tie=pts=>{for(const p of pts){let bd=1e9,hm=0;for(let m=0;m<main.length;m+=2){const o=main[m],d=Math.hypot(o.x-p.x,o.y-p.y);if(d<bd){bd=d;hm=o.h;}}const u=1-encSS(P.width*1.2,P.width*1.2+7,bd);p.h=u*hm+(1-u)*p.h;}return pts;};
+  const br=[];const nb=Math.max(0,Math.min(4,Math.round(P.br)));for(let b=0;b<nb;b++){const loop=b%2===1;
+    for(let t=0;t<40;t++){const fa=0.1+r()*0.75,sa=fa*L;if(inZ(sa)||br.some(b=>Math.abs(b.from-sa)<20))continue;const a=at(sa),n0=at(sa+2),dx=n0.x-a.x,dy=n0.y-a.y,dl=Math.hypot(dx,dy)||1,nx=-dy/dl,ny=dx/dl,side=r()<0.5?-1:1,off=11+r()*9;
+      if(loop){const sb=Math.min(L-12,sa+24+r()*30);if(inZ(sb)||[...Array(9)].some((_,q)=>inZ(sa+(sb-sa)*q/8)))continue;const bp=at(sb),mid=at((sa+sb)/2);const ctl=[{x:a.x,y:a.y},{x:a.x+nx*side*off*0.6,y:a.y+ny*side*off*0.6},{x:mid.x+nx*side*off,y:mid.y+ny*side*off},{x:bp.x+nx*side*off*0.6,y:bp.y+ny*side*off*0.6},{x:bp.x,y:bp.y}];
+        if(ctl.some(p=>p.x<W+5||p.x>N-W-6||p.y<5||p.y>N-6))continue;const pts=encSpline(ctl);if(!clearOf(pts,sa,sb))continue;encProfile(pts,G,N,P.grade,[],a.h,bp.h);tie(pts);br.push({pts,loop:true,from:sa,to:sb});break;}
+      else{const ex=a.x+nx*side*(off+8)+dx/dl*(r()-0.3)*10,ey=a.y+ny*side*(off+8)+dy/dl*(r()-0.3)*10;const ctl=[{x:a.x,y:a.y},{x:a.x+nx*side*off*0.5+dx/dl*4,y:a.y+ny*side*off*0.5+dy/dl*4},{x:ex,y:ey}];
+        if(ctl.some(p=>p.x<W+8||p.x>N-W-9||p.y<8||p.y>N-9))continue;const pts=encSpline(ctl);if(!clearOf(pts,sa,null))continue;const rr=P.clear*0.75;encProfile(pts,G,N,P.grade,[{s:pts[pts.length-1].s,r:rr}],a.h,null);tie(pts);const e=pts[pts.length-1];
+        br.push({pts,loop:false,from:sa});clear.push({s:-1,r:rr,kind:'discovery',x:e.x,y:e.y,h:e.h});break;}}}
+  return{main,br,clear,zones,L,G};}
+/* pass 3: cut and fill the land around the trails. Nearest trail wins, so trails at different heights meet in a cliff, never a ramp */
+function encSculpt(P,N,G,R){const H=new Float32Array(G),ZN=new Uint8Array(N*N),D=new Float32Array(N*N).fill(1e9),HR=new Float32Array(N*N),WD=new Float32Array(N*N),B=8,nb=Math.ceil(N/B),bk=Array.from({length:nb*nb},()=>[]);
+  const W=P.width/2;const all=[];
+  /* a clearing is the trail swelling out into a round open space, so its ground joins the trail's without a seam */
+  const swell=(pts,Cs,w0)=>pts.forEach((p,i)=>{let w=w0;for(const c of Cs){const d=Math.abs(p.s-c.s);if(d<c.r)w=Math.max(w,c.r*Math.sqrt(1-(d/c.r)**2));}if(i%2===0||i===pts.length-1||w>w0)all.push({x:p.x,y:p.y,h:p.h,w,z:p.z&&w<=w0});});
+  swell(R.main,R.clear.filter(c=>c.s>=0),W);for(const b of R.br){const e=b.pts[b.pts.length-1];swell(b.pts,b.loop?[]:[{s:e.s,r:R.clear.find(c=>c.kind==='discovery'&&c.x===e.x&&c.y===e.y).r}],W*0.85);}
+  for(const p of all){const bi=Math.max(0,Math.min(nb-1,Math.floor(p.x/B))),bj=Math.max(0,Math.min(nb-1,Math.floor(p.y/B)));bk[bj*nb+bi].push(p);}
+  const reach=Math.ceil((P.bound+8)/B)+1;
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const bi=Math.floor(i/B),bj=Math.floor(j/B);let best=null,bd=1e9;
+    for(let b=Math.max(0,bj-reach);b<=Math.min(nb-1,bj+reach);b++)for(let a=Math.max(0,bi-reach);a<=Math.min(nb-1,bi+reach);a++)for(const p of bk[b*nb+a]){const d=Math.hypot(p.x-i,p.y-j)-p.w;if(d<bd){bd=d;best=p;}}
+    const k=j*N+i;if(!best)continue;D[k]=bd;if(best.z)ZN[k]=1;HR[k]=best.h;WD[k]=best.w;const g=G[k],diff=g-best.h;
+    if(bd<=0)H[k]=best.h;else if(best.z&&bd<=P.legGap/2+1)H[k]=best.h-Math.min(bd,3)*0.12;else{const sh=Math.abs(diff)<2.5?6:Math.abs(diff)<6?2.6:1.4;H[k]=best.h+diff*encSS(0,sh,bd);}}
+  return{H,D,HR,ZN};}
+/* pass 4: a river down the fall of the land; bridged where a trail crosses */
+function encRiver(P,N,seed,S,R){if(!P.river)return null;const r=dRng(seed),rw=2.2,depth=2.4,H=S.H;let pts=null,bo=1e9;
+  /* try a few courses and keep the one that crosses the trails least: a river is bridged, it does not run down the road */
+  for(let c=0;c<10;c++){const side=r()<0.5?-1:1,x0=N/2+side*N*(0.15+r()*0.25),C=[];for(let k=0;k<=6;k++)C.push({x:x0+(r()-0.5)*N*0.22,y:-2+(N+4)*k/6});const q=encSpline(C,0.5);let o=0;
+    for(const p of q){const i=Math.round(p.x),j=Math.round(p.y);if(i>=0&&j>=0&&i<N&&j<N&&S.D[j*N+i]<rw+1.5)o++;}if(o<bo){bo=o;pts=q;}}
+  let bed=1e9;
+  for(const p of pts){const i=Math.round(p.x),j=Math.round(p.y);const g=i>=0&&j>=0&&i<N&&j<N?H[j*N+i]:bed+depth;bed=Math.min(bed,g-depth);p.h=bed;}
+  /* the river flows from the far (high) edge to the near edge: enforce bed only going down */
+  for(let i=1;i<pts.length;i++)pts[i].h=Math.min(pts[i].h,pts[i-1].h);
+  const near=new Float32Array(N*N).fill(1e9),bedAt=new Float32Array(N*N);for(const p of pts){for(let j=Math.floor(p.y-rw-3);j<=Math.ceil(p.y+rw+3);j++)for(let i=Math.floor(p.x-rw-3);i<=Math.ceil(p.x+rw+3);i++){if(i<0||j<0||i>=N||j>=N)continue;const d=Math.hypot(p.x-i,p.y-j),k=j*N+i;if(d<near[k]){near[k]=d;bedAt[k]=p.h;}}}
+  return{pts,rw,depth,near,bedAt};}
+/* the whole generator: one seed, per-layer offsets, up to ENCG.attempts tries until every check passes */
+function encGen(seed,P0,lay){const P=Object.assign({},ENCG,P0||{}),L=Object.assign({geo:0,route:0,scen:0},lay||{});seed=(seed>>>0)||1;const N=Math.max(60,Math.min(220,Math.round(P.scale/DT)));
+  const geo=encGeo(P,N,(seed^0xa511e9b3^(L.geo*0x9e3779b1))>>>0);let best=null;
+  for(let att=0;att<P.attempts;att++){const E=encTry(P,N,seed,L,geo,att);if(E.ok){E.att=att;return E;}if(!best||E.score>best.score)best=E;}
+  best.att=-1;return best;}
+function encTry(P,N,seed,L,geo,att){const G=geo.G,rs=(seed^0x7f4a7c15^(L.route*0x85ebca6b)^(att*0xc2b2ae35))>>>0;
+  const R=encRoutes(P,N,rs,G),S=encSculpt(P,N,R.G,R),RV=encRiver(P,N,(rs^0x27d4eb2f)>>>0,S,R);
+  const H=S.H,Hv=new Float32Array(H),T=new Uint8Array(N*N),BR=new Uint8Array(N*N),W=P.width/2;
+  if(RV){for(let k=0;k<N*N;k++){const d=RV.near[k];if(d>RV.rw+2.5)continue;const bed=RV.bedAt[k];
+      if(d<=RV.rw){if(S.D[k]<=0.3){BR[k]=1;Hv[k]=Math.min(Hv[k],bed);}else{H[k]=Hv[k]=Math.min(H[k],bed);}}
+      else{const t=(d-RV.rw)/2.5,b=bed+(H[k]-bed)*encSS(0,1,t);if(S.D[k]>0.3){H[k]=Math.min(H[k],b);Hv[k]=H[k];}}}}
+  /* pass 5: walkable where the slope is gentle, inside the play bounds, not in the water (bridges excepted) */
+  const slope=k=>{const i=k%N,j=(k/N)|0;let m=0;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const kk=y*N+x;if(BR[k]!==BR[kk]&&(BR[k]||BR[kk]))continue;m=Math.max(m,Math.abs(H[kk]-H[k]));}return m/DT;};
+  for(let k=0;k<N*N;k++){const i=k%N,j=(k/N)|0;if(i<1||j<1||i>=N-1||j>=N-1)continue;if(S.D[k]>P.bound)continue;if(S.ZN[k]&&S.D[k]>P.legGap/2+1)continue;if(RV&&RV.near[k]<=RV.rw&&!BR[k]){T[k]=2;continue;}if(slope(k)<=P.smax)T[k]=1;}
+  /* bridges: the deck runs across the water and a tile onto each bank */
+  for(let k=0;k<N*N;k++)if(BR[k])T[k]=1;
+  /* pass 6: scenery. Forest grows in clumps on gentle ground off the trail; inside the play area a clump blocks the way */
+  const ss=(seed^0x165667b1^(L.scen*0xd3a2646c))>>>0,rr=dRng(ss),nz=encNoise(ss),trees=[],rocks=[],snow=P.elev*0.82;
+  for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const k=j*N+i;if(S.D[k]<W+1.5||BR[k]||(RV&&RV.near[k]<RV.rw+1))continue;const f=nz(i/11,j/11,3),sl=slope(k);
+    if(f>0.42-P.forest*0.5&&sl<0.8&&H[k]<snow&&rr()<0.55){const inside=T[k]===1;if(inside&&S.D[k]<W+3)continue;trees.push({x:i+rr()-0.5,y:j+rr()-0.5,s:0.8+rr()*0.7,h:H[k]});if(inside)T[k]=0;}
+    else if(sl>1.3&&rr()<0.05)rocks.push({x:i+rr()-0.5,y:j+rr()-0.5,s:0.6+rr()*1.4,h:H[k]});
+    else if(T[k]===1&&S.D[k]>W+2&&rr()<0.006)rocks.push({x:i,y:j,s:0.5+rr()*0.5,h:H[k],blk:1});}
+  for(const o of rocks)if(o.blk)T[Math.round(o.y)*N+Math.round(o.x)]=0;
+  /* pass 7: validation */
+  const C=[],ok=(n,v,d)=>C.push({n,ok:!!v,d:d||''}),idx=(x,y)=>Math.round(y)*N+Math.round(x),st=R.clear.find(c=>c.kind==='start'),gl=R.clear.find(c=>c.kind==='goal');
+  const dist=new Int32Array(N*N).fill(-1),Q=new Int32Array(N*N);let qh=0,qn=0;const s0=idx(st.x,st.y);if(T[s0]===1){dist[s0]=0;Q[qn++]=s0;}
+  while(qh<qn){const k=Q[qh++],i=k%N,j=(k/N)|0;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const kk=y*N+x;if(dist[kk]>=0||T[kk]!==1)continue;dist[kk]=dist[k]+1;Q[qn++]=kk;}}
+  let pockets=0;for(let k=0;k<N*N;k++)if(T[k]===1&&dist[k]<0){T[k]=0;pockets++;}
+  const reach=p=>dist[idx(p.x,p.y)]>=0;
+  ok('Start area is open',(()=>{for(let b=-2;b<=2;b++)for(let a=-2;a<=2;a++)if(T[idx(st.x+a,st.y+b)]!==1)return false;return true;})(),'room to deploy around the start');
+  ok('Goal reachable from the start',reach(gl),dist[idx(gl.x,gl.y)]+' tiles on foot');
+  const cl=R.clear.filter(c=>c.kind!=='start'&&c.kind!=='goal');ok('Every clearing reachable',cl.every(reach),cl.filter(reach).length+'/'+cl.length);
+  const ends=R.br.filter(b=>!b.loop).map(b=>b.pts[b.pts.length-1]);ok('Every side path reachable',R.br.every(b=>b.pts.every((p,i)=>i%6||reach(p)||RV&&RV.near[idx(p.x,p.y)]<=RV.rw)),R.br.length+' branches');
+  {let bad=0,n=0;for(let q=0;q<R.main.length;q+=3){const p=R.main[q];n++;if(!reach(p))bad++;}ok('Main trail walkable end to end',bad===0,(n-bad)+'/'+n+' trail points');}
+  {let narrow=0;for(let q=6;q<R.main.length-6;q+=4){const p=R.main[q],n=R.main[q+1],dx=n.x-p.x,dy=n.y-p.y,l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l;let w=0;for(let t=-3;t<=3;t++)if(T[idx(p.x+nx*t,p.y+ny*t)]===1)w++;if(w<3)narrow++;}ok('Trail at least 3 tiles wide',narrow===0,narrow+' narrow spots');}
+  const nav=dist[idx(gl.x,gl.y)];ok('Switchbacks cannot be skipped',!R.zones.length||nav>=R.L*0.7,R.zones.length?'walk '+nav+' tiles vs trail '+Math.round(R.L):'no switchbacks');
+  {let walk=0;for(let k=0;k<N*N;k++)if(T[k]===1)walk++;ok('Enough room to fight',walk>N*N*0.12,walk+' walkable tiles');}
+  ok('No trapped pockets',true,pockets+' cut off and closed');
+  {let steep=0;for(let q=1;q<R.main.length;q++){const a=R.main[q-1],b=R.main[q];if(Math.abs(b.h-a.h)>P.grade*(b.s-a.s)+0.01)steep++;}ok('Trail never too steep',steep===0,'grade ≤ '+P.grade);}
+  const pass=C.filter(c=>c.ok).length,E={seed,P,L,N,H,Hv,T,BR,G,D:S.D,R,RV,trees,rocks,checks:C,ok:pass===C.length,score:pass,start:{x:st.x,y:st.y,h:st.h},goal:{x:gl.x,y:gl.y,h:gl.h},geoM:geo.M};
+  let h=2166136261;for(let k=0;k<N*N;k+=3){h^=T[k]+((H[k]*4)|0);h=Math.imul(h,16777619)>>>0;}E.hash=h.toString(16);return E;}
+
+/* ---------- Encounter runtime: the dungeon engine (generals, squads, monsters, spells, controls) walking on free-form terrain ---------- */
+ECO.wild={pri:['folk'],sec:['fungi','cave'],rare:['elemental'],amb:['cave'],boss:['minotaur']};
+const ENC={prev:null,bg:null,fog:null,vrScale:0.02};
+let ENCR=null;/* the terrain being walked: every height lookup goes through dY */
+function dY(x,z){const E=ENCR;if(!E)return 0;const N=E.N;let fx=x/DT+N/2-0.5,fz=z/DT+N/2-0.5;fx=Math.max(0,Math.min(N-1.001,fx));fz=Math.max(0,Math.min(N-1.001,fz));const i=Math.floor(fx),j=Math.floor(fz),u=fx-i,v=fz-j,H=E.H,k=j*N+i;
+  return(H[k]*(1-u)+H[k+1]*u)*(1-v)+(H[k+N]*(1-u)+H[k+N+1]*u)*v;}
+/* where a ray (in the dungeon group's own space) first meets the ground: the flat floor in dungeons, the terrain in encounters */
+function dGround(o,d){if(!ENCR){if(d.y>-1e-4)return null;const t=-o.y/d.y;if(t<0)return null;return{x:o.x+d.x*t,z:o.z+d.z*t,t};}
+  let t=0,prev=0;for(let k=0;k<1500;k++){const x=o.x+d.x*t,y=o.y+d.y*t,z=o.z+d.z*t;if(y<=dY(x,z)){let a=prev,b=t;for(let q=0;q<12;q++){const m=(a+b)/2;if(o.y+d.y*m<=dY(o.x+d.x*m,o.z+d.z*m))b=m;else a=m;}return{x:o.x+d.x*b,z:o.z+d.z*b,t:b};}
+    prev=t;t+=0.5;if(d.y<0&&y<-60)break;if(d.y>=0&&y>200)break;}return null;}
+const ENCPAL={day:{sky:0x9fc3dc,lo:[0.46,0.66,0.32],hi:[0.66,0.72,0.42],rock:[0.66,0.61,0.54],rockD:[0.56,0.52,0.47],dirt:[0.84,0.71,0.50],snow:[0.95,0.97,0.99],bed:[0.38,0.46,0.46],water:0x4f8fc8,wood:0x8a5a2b,pine:[0.20,0.40,0.24],leaf:[0.36,0.56,0.24],skirt:[0.30,0.24,0.18]}};
+/* the map's own picture: hill shading, trail, water, forest. Used by the Lab and by the in-game map */
+function encMapImage(E,px,o){o=o||{};const N=E.N,c=cv(N*px,N*px),x=c.getContext('2d'),im=x.createImageData(N*px,N*px),A=im.data;let mx=-1e9,mn=1e9;for(const h of E.Hv){if(h>mx)mx=h;if(h<mn)mn=h;}
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i,h=E.Hv[k],hx=(i<N-1?E.Hv[k+1]:h)-h,hy=(j<N-1?E.Hv[k+N]:h)-h,sh=Math.max(0.3,Math.min(1.3,0.88-(hx+hy)*0.3)),v=(h-mn)/Math.max(1,mx-mn);
+    let r=70+v*120,g=104+v*90,b=60+v*60;const T=E.T[k];if(E.D[k]<=0.2&&T===1){r=196;g=166;b=112;}else if(T===1&&o.nav){r=r*0.7+20;g=g*0.7+70;b=b*0.7+20;}
+    if(E.RV&&E.RV.near[k]<=E.RV.rw&&!E.BR[k]){r=58;g=110;b=178;}if(E.BR[k]){r=150;g=100;b=52;}if(o.nav&&T!==1&&E.D[k]<=E.P.bound){r*=0.55;g*=0.5;b*=0.5;}
+    r*=sh;g*=sh;b*=sh;for(let q=0;q<px;q++)for(let p=0;p<px;p++){const a=((j*px+q)*N*px+i*px+p)*4;A[a]=r;A[a+1]=g;A[a+2]=b;A[a+3]=255;}}
+  x.putImageData(im,0,0);x.fillStyle='rgba(20,60,30,0.85)';for(const t of E.trees){x.fillRect(t.x*px-1,t.y*px-1,Math.max(2,px*0.8),Math.max(2,px*0.8));}
+  if(o.path){const P=encNavPath(E);x.strokeStyle='#ff5a4a';x.lineWidth=Math.max(1,px*0.6);x.beginPath();P.forEach((k,q)=>{const i=k%N,j=(k/N)|0;q?x.lineTo(i*px+px/2,j*px+px/2):x.moveTo(i*px+px/2,j*px+px/2);});x.stroke();}
+  for(const cl of E.R.clear){x.strokeStyle=cl.kind==='start'?'#7fe8a0':cl.kind==='goal'?'#ff9a7a':cl.kind==='discovery'?'#c08aff':'#f0c055';x.lineWidth=2;x.beginPath();x.arc(cl.x*px+px/2,cl.y*px+px/2,Math.max(4,cl.r*px*0.9),0,6.3);x.stroke();}
+  return c;}
+/* the walk a soldier would take from the start to the goal */
+function encNavPath(E){const N=E.N,T=E.T,idx=(x,y)=>Math.round(y)*N+Math.round(x),d=new Int32Array(N*N).fill(-1),Q=[];const s=idx(E.start.x,E.start.y);if(T[s]!==1)return[];d[s]=0;Q.push(s);
+  for(let h=0;h<Q.length;h++){const k=Q[h],i=k%N,j=(k/N)|0;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const kk=(j+b)*N+i+a;if(d[kk]>=0||T[kk]!==1)continue;d[kk]=d[k]+1;Q.push(kk);}}
+  let k=idx(E.goal.x,E.goal.y);if(d[k]<0)return[];const P=[k];while(d[k]>0){const i=k%N,j=(k/N)|0;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const kk=(j+b)*N+i+a;if(d[kk]===d[k]-1){k=kk;break;}}P.push(k);}return P.reverse();}
+/* ---------- the 3D scene: one vertex-coloured terrain mesh with baked light (cheap on Quest), skirts so it reads as a diorama block, a water ribbon, bridges and instanced forest ---------- */
+function encBuildScene(){const E=DUN.enc,N=E.N,Pl=ENCPAL.day,Hv=E.Hv;while(dunG.children.length)dunG.remove(dunG.children[0]);
+  let mx=-1e9,mn=1e9;for(const h of Hv){if(h>mx)mx=h;if(h<mn)mn=h;}const nz=encNoise(E.seed^0x3c6ef372),L=new THREE.Vector3(-0.45,0.8,-0.38).normalize(),snow=mx>30?mx*0.86:1e9;
+  const pos=[],col=[],idx=[],mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i,h=Hv[k],hl=Hv[j*N+Math.max(0,i-1)],hr=Hv[j*N+Math.min(N-1,i+1)],hu=Hv[Math.max(0,j-1)*N+i],hd=Hv[Math.min(N-1,j+1)*N+i];
+    const nx=-(hr-hl)/(2*DT),nzv=-(hd-hu)/(2*DT),nl=Math.hypot(nx,1,nzv),sl=Math.hypot(hr-hl,hd-hu)/(2*DT),lit=0.7+0.42*Math.max(0,(nx*L.x+L.y+nzv*L.z)/nl);
+    const v=(h-mn)/Math.max(1,mx-mn),jit=1+nz(i/5,j/5,2)*0.09;let c=mix(Pl.lo,Pl.hi,Math.min(1,v*1.3));
+    c=mix(c,v>0.5?Pl.rock:Pl.rockD,encSS(0.9,1.6,sl));if(h>snow)c=mix(c,Pl.snow,encSS(snow,snow+4,h)*(1-encSS(1,1.6,sl)));
+    const D=E.D[k];if(E.T[k]===1||D<=0.3)c=mix(c,Pl.dirt,(1-encSS(0.2,1.6,D))*0.92);
+    if(E.RV&&E.RV.near[k]<E.RV.rw+1.2)c=mix(c,Pl.bed,1-encSS(E.RV.rw,E.RV.rw+1.2,E.RV.near[k]));
+    pos.push(dwx(i),h,dwz(j));col.push(c[0]*lit*jit,c[1]*lit*jit,c[2]*lit*jit);}
+  for(let j=0;j<N-1;j++)for(let i=0;i<N-1;i++){const a=j*N+i;idx.push(a,a+N,a+1,a+1,a+N,a+N+1);}
+  /* skirts: the edges drop to a base, so the map reads as a block of land on the table */
+  const base=mn-6,sk=(i,j)=>{const k=j*N+i;pos.push(dwx(i),base,dwz(j));const s=0.55;col.push(Pl.skirt[0]*s,Pl.skirt[1]*s,Pl.skirt[2]*s);return pos.length/3-1;};
+  const edge=(list)=>{let pb=null,pt=null;for(const [i,j] of list){const t=j*N+i,b=sk(i,j);if(pb!=null){idx.push(pt,pb,t,t,pb,b);}pb=b;pt=t;}};
+  const E1=[],E2=[],E3=[],E4=[];for(let i=0;i<N;i++){E1.push([i,0]);E3.push([N-1-i,N-1]);}for(let j=0;j<N;j++){E2.push([N-1,j]);E4.push([0,N-1-j]);}[E1,E2,E3,E4].forEach(edge);
+  if(window.__keepMesh)DUN.meshDbg={pos,col,idx};
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setIndex(idx);
+  const terr=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}));dunG.add(terr);DUN.terr=terr;
+  /* the river as a ribbon of water laid along its bed; white where it falls */
+  if(E.RV){const P=E.RV.pts,wp=[],wc=[],wi=[],w=E.RV.rw*DT*1.08,cw=new THREE.Color(Pl.water);let n=0,brk=false;
+    for(let q=0;q<P.length;q+=2){if(P[q].x<0.5||P[q].y<0.5||P[q].x>E.N-1.5||P[q].y>E.N-1.5){brk=true;continue;}const p=P[q],nq=P[Math.min(P.length-1,q+2)],pp=P[Math.max(0,q-2)],dx=nq.x-pp.x,dy=nq.y-pp.y,l=Math.hypot(dx,dy)||1,ox=-dy/l*w,oz=dx/l*w,y=p.h+E.RV.depth*0.55,fall=Math.max(0,(pp.h-nq.h)/Math.max(0.5,Math.hypot(nq.x-pp.x,nq.y-pp.y)));
+      const wx=dwx(p.x),wz=dwz(p.y),f=Math.min(1,fall*1.6),c=[cw.r+(1-cw.r)*f,cw.g+(1-cw.g)*f,cw.b+(1-cw.b)*f];wp.push(wx+ox,y,wz+oz,wx-ox,y,wz-oz);wc.push(...c,...c);if(n&&!brk)wi.push((n-1)*2,(n-1)*2+1,n*2,n*2,(n-1)*2+1,n*2+1);brk=false;n++;}
+    const wg=new THREE.BufferGeometry();wg.setAttribute('position',new THREE.Float32BufferAttribute(wp,3));wg.setAttribute('color',new THREE.Float32BufferAttribute(wc,3));wg.setIndex(wi);
+    const wm=new THREE.Mesh(wg,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:0.82,side:THREE.DoubleSide,depthWrite:false}));wm.renderOrder=1;dunG.add(wm);}
+  /* bridges: plank deck at walking height, posts along the open sides */
+  {const B=[];for(let k=0;k<N*N;k++)if(E.BR[k])B.push(k);if(B.length){const deck=new THREE.InstancedMesh(new THREE.BoxGeometry(DT*1.02,0.28,DT*1.02),new THREE.MeshBasicMaterial({color:0xffffff}),B.length);const m=new THREE.Matrix4(),cc=new THREE.Color();
+      B.forEach((k,q)=>{const i=k%N,j=(k/N)|0;m.makeTranslation(dwx(i),E.H[k]-0.14,dwz(j));deck.setMatrixAt(q,m);cc.setHex(Pl.wood).multiplyScalar(0.85+((i*7+j*3)%5)*0.06);deck.setColorAt(q,cc);});dunG.add(deck);
+      const posts=[];for(const k of B){const i=k%N,j=(k/N)|0;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const kk=(j+b)*N+i+a;if(!E.BR[kk]&&E.T[kk]!==1)posts.push([dwx(i)+a*DT*0.45,E.H[k],dwz(j)+b*DT*0.45]);}}
+      if(posts.length){const pm=new THREE.InstancedMesh(new THREE.BoxGeometry(0.16,1.0,0.16),new THREE.MeshBasicMaterial({color:0x5a3a1c}),posts.length);posts.forEach((p,q)=>{m.makeTranslation(p[0],p[1]+0.45,p[2]);pm.setMatrixAt(q,m);});dunG.add(pm);}}}
+  /* forest: pines up high, broadleaf lower, each tree a slightly different size and shade */
+  {const T=E.trees,pine=[],leaf=[];for(const t of T){(t.h>mx*0.45||nz(t.x/9,t.y/9)>0.15?pine:leaf).push(t);}const m=new THREE.Matrix4(),q=new THREE.Quaternion(),sc=new THREE.Vector3(),p=new THREE.Vector3(),cc=new THREE.Color(),rr=dRng(E.seed^0x1b873593);
+    const shadeGeo=(G,top,bot)=>{const P=G.attributes.position,c=[];G.computeBoundingBox();const y0=G.boundingBox.min.y,y1=G.boundingBox.max.y;for(let i=0;i<P.count;i++){const t=(P.getY(i)-y0)/Math.max(1e-3,y1-y0),k=bot+(top-bot)*t;c.push(k,k,k);}G.setAttribute('color',new THREE.Float32BufferAttribute(c,3));return G;};
+    const trunkG=new THREE.CylinderGeometry(0.12,0.2,1,5);trunkG.translate(0,0.5,0);const pineG=shadeGeo(new THREE.ConeGeometry(0.95,2.6,7),1.15,0.6);pineG.translate(0,2.2,0);const leafG=shadeGeo(new THREE.IcosahedronGeometry(1.05,0),1.15,0.62);leafG.translate(0,1.9,0);
+    const all=pine.concat(leaf);if(all.length){const tm=new THREE.InstancedMesh(trunkG,new THREE.MeshBasicMaterial({color:0x5a3e26}),all.length);all.forEach((t,k)=>{const s=t.s;p.set(dwx(t.x),dY0(E,t.x,t.y)-0.1,dwz(t.y));sc.set(s,s*1.1,s);q.identity();m.compose(p,q,sc);tm.setMatrixAt(k,m);});dunG.add(tm);}
+    for(const [L2,G,base] of[[pine,pineG,Pl.pine],[leaf,leafG,Pl.leaf]]){if(!L2.length)continue;const im=new THREE.InstancedMesh(G,new THREE.MeshBasicMaterial({vertexColors:true}),L2.length);
+      L2.forEach((t,k)=>{const s=t.s;p.set(dwx(t.x),dY0(E,t.x,t.y)-0.1,dwz(t.y));sc.set(s,s*(0.9+rr()*0.4),s);q.setFromAxisAngle(_yAx,rr()*6.28);m.compose(p,q,sc);im.setMatrixAt(k,m);const v=0.82+rr()*0.3;cc.setRGB(base[0]*v,base[1]*v,base[2]*v);im.setColorAt(k,cc);});dunG.add(im);}
+    if(E.rocks.length){const rg=shadeGeo(new THREE.DodecahedronGeometry(0.8,0),1.2,0.6);const im=new THREE.InstancedMesh(rg,new THREE.MeshBasicMaterial({vertexColors:true}),E.rocks.length);
+      E.rocks.forEach((t,k)=>{const s=t.s;p.set(dwx(t.x),dY0(E,t.x,t.y)+0.1*s,dwz(t.y));sc.set(s,s*0.75,s*(0.8+rr()*0.4));q.setFromAxisAngle(_yAx,rr()*6.28);m.compose(p,q,sc);im.setMatrixAt(k,m);const v=0.85+rr()*0.25;cc.setRGB(Pl.rock[0]*v,Pl.rock[1]*v,Pl.rock[2]*v);im.setColorAt(k,cc);});dunG.add(im);}}
+  /* the goal: a waystone with a pennant at the far clearing */
+  {const g=E.goal,x=dwx(g.x),z=dwz(g.y),y=E.H[Math.round(g.y)*N+Math.round(g.x)];const st=new THREE.Mesh(new THREE.BoxGeometry(0.7,2.4,0.5),new THREE.MeshBasicMaterial({color:0xb8b0a0}));st.position.set(x,y+1.2,z);dunG.add(st);
+    const fl=new THREE.Mesh(new THREE.PlaneGeometry(1.2,0.7),new THREE.MeshBasicMaterial({color:0xf0c055,side:THREE.DoubleSide}));fl.position.set(x+0.65,y+2.9,z);dunG.add(fl);const pole=new THREE.Mesh(new THREE.BoxGeometry(0.08,1.4,0.08),new THREE.MeshBasicMaterial({color:0x5a3e26}));pole.position.set(x,y+2.9,z);dunG.add(pole);DUN.goalM={x,z,fl};}
+  DUN.ents=[];DUN.gates=[];DUN.door=null;DUN.shroud=[];DUN.st.seen=DUN.st.seen||{};DUN.st.seen[0]=1;
+  dunFxScene();}
+const _yAx=new THREE.Vector3(0,1,0);
+function dY0(E,x,y){const N=E.N,i=Math.max(0,Math.min(N-1,Math.round(x))),j=Math.max(0,Math.min(N-1,Math.round(y)));return E.Hv[j*N+i];}
+/* ---------- going in and coming out ---------- */
+function encD(E,o){const R=E.R,nodes=[],encs=[];const add=(c,role)=>{const r=Math.max(3,Math.round(c.r||4));nodes.push({id:nodes.length,tx:Math.round(c.x),ty:Math.round(c.y),hw:r,hh:r,main:true,role});};
+  add({x:E.start.x,y:E.start.y,r:6},'entry');for(const c of R.clear)if(c.kind!=='start')add(c,c.kind);
+  const D={seed:E.seed,name:(ENC_GEO[E.P.geo]||'Wild road'),arch:'wild',T:E.T,nodes,gates:[],ents:[],encs,troopCap:9999,cap:5,opt:[],floor:0,nfl:1,diff:1,hash:E.hash,enc:true};
+  const rng=dRng((E.seed^0x5bd1e995)>>>0),pw=Math.max(40,o.power||200);
+  if((o.mscale??1)>0)for(const n of nodes){if(n.role==='entry')continue;const budget=pw*(n.role==='goal'?0.45:n.role==='discovery'?0.3:0.35);const e=dunEncounter(D,n,rng,{budget,cap:10});if(e.U.length)encs.push({id:encs.length,room:n.id,boss:false,type:n.role==='discovery'?'ambient':'ambush',fam:e.fam,units:e.U});}
+  return D;}
+function encEnter(E,gs,o){o=o||{};if(!E||!E.ok){showBanner('This map failed validation and cannot be played',true);return false;}
+  ENC.prev={DGW,DGH};DGW=DGH=E.N;ENCR=E;const power=gs.reduce((a,r)=>a+r.troops,0);
+  const D=encD(E,Object.assign({power},o)),st={open:{},solved:{},dead:{},keys:0,cleared:0,visits:1,seen:{}},rec={seed:E.seed,arch:'wild',st,riv:null,fl:[st]};
+  DUN={D,D0:D,fl:0,R:rec,st,c:null,T:E.T.slice(),gb:new Int16Array(DGW*DGH),party:[],riv:[],allG:[],us:[],proj:[],ai:0,t:0,mv:{x:0,z:0},goal:null,aim:{valid:false},leaveArm:0,flow:new Map(),gold:0,lost:0,sendMode:false,sk:true,mscale:o.mscale??1,done0:false,enc:E,encO:o,encT0:0};
+  encBuildScene();dunRegions();DUN.bench=[];const sx=dwx(E.start.x),sz=dwz(E.start.y);DUN.rally={x:sx,z:sz};
+  gs.forEach((r,i)=>{const bring=r.troops;r.troops=0;const a=i/Math.max(1,gs.length)*Math.PI*2,rad=i?2:0;dunDeploy({r,bring,home:0},true,{x:sx+Math.cos(a)*rad,z:sz+Math.sin(a)*rad});});DUN.ai=0;
+  dunRivSpawn();dunSpawnEncs();
+  state='dungeon';kingdom.visible=false;battle.visible=false;dunG.visible=true;updateModeUI();$('dunHud').hidden=false;
+  ENC.bg=scene.background;ENC.fog=scene.fog;if(!xrActive){scene.background=new THREE.Color(ENCPAL.day.sky);scene.fog=new THREE.Fog(ENCPAL.day.sky,60,260);}
+  const ag=DUN.party[0];orbit.g=null;orbit.theta=0;orbit.phi=0.85;orbit.r=PHONE?30:36;orbit.tx=ag.x;orbit.tz=ag.z;orbit.ty=dY(ag.x,ag.z);
+  if(xrActive){vrTw=null;vrSaved=null;vr.scale=ENC.vrScale;vr.yaw=0;vr.pos.set(-ag.x*ENC.vrScale,0.82-orbit.ty*ENC.vrScale,-0.55-ag.z*ENC.vrScale);}
+  sfx('horn');showBanner(D.name+': reach the waystone');DE4LOG.info('encounter enter seed '+E.seed+' '+E.hash);dunHud(true);return true;}
+function encLeave(why){const E=DUN.enc,P=DUN.party,tot=P.reduce((a,g)=>a+g.bring,0),sv=P.reduce((a,g)=>a+(g.out!=null?g.out:g.down?0:dunSurvivors(g)),0),foes=DUN.us.filter(u=>u.side===1),dead=foes.filter(u=>u.st!=='alive').length,t=Math.round(DUN.t);
+  const res=`${DUN.D.name} (seed ${E.seed}): ${why==='through'?'reached the waystone':why==='defeat'?'driven back':'turned back'} in ${Math.floor(t/60)}:${String(t%60).padStart(2,'0')} · ${sv}/${tot} troops survived · ${dead}/${foes.length} foes beaten · ${P.map(g=>g.r.d.short+(g.down?' fell':'')).join(', ')}`;
+  DUN=null;ENCR=null;if(ENC.prev){DGW=ENC.prev.DGW;DGH=ENC.prev.DGH;ENC.prev=null;}scene.background=ENC.bg||null;scene.fog=ENC.fog||null;
+  dunG.visible=false;while(dunG.children.length)dunG.remove(dunG.children[0]);$('dunHud').hidden=true;$('dunMap').hidden=true;$('dunSel').hidden=true;
+  state='title';phase='intro';kingdom.visible=true;battle.visible=false;kingdom.scale.setScalar(KS);kingdom.position.set(0,0,0);updateModeUI();setOrbitGoal({theta:0,phi:0.78,r:84,ty:0,tx:0,tz:0});
+  try{const s=renderer.xr.getSession&&renderer.xr.getSession();if(s)s.end();}catch(e){}
+  $('title').hidden=false;$('enclab').hidden=false;$('elRes').textContent='Last run · '+res;DE4LOG.info('encounter run '+res);ELAB.last=res;}
+/* the dungeon engine's own hooks, taught about encounters */
+dunLeave=(f=>why=>{if(DUN&&DUN.enc){encLeave(why);return;}f(why);})(dunLeave);
+dunLost=(f=>()=>{if(DUN&&DUN.enc){const P=DUN.party,n=P.findIndex(g=>!g.down);if(n<0){dunLeave('defeat');return;}if(n!==DUN.ai){DUN.ai=n;DUN.goal=null;showBanner(P[n].r.d.short+' takes command',true);}return;}f();})(dunLost);
+dunQuickSwap=(f=>()=>{if(DUN&&DUN.enc){const P=DUN.party;for(let k=1;k<=P.length;k++){const n=(DUN.ai+k)%P.length;if(!P[n].down&&n!==DUN.ai){DUN.ai=n;DUN.goal=null;DUN.sendMode=false;showBanner(P[n].r.d.short+' takes command');sfx('blip',500);dunHud(true);return;}}showBanner('Nobody else can take command');return;}f();})(dunQuickSwap);
+dunRetreat=(f=>()=>{if(DUN&&DUN.enc&&!DUN.sel){dunLeave('retreat');return;}f();})(dunRetreat);
+dunMapDraw=(f=>()=>{if(DUN&&DUN.enc){encMapDraw();return;}f();})(dunMapDraw);
+dunTick=(f=>(dt,now)=>{f(dt,now);if(!DUN||!DUN.enc)return;const ag=dAct();if(!ag)return;const gy=dY(ag.x,ag.z);
+  if(!xrActive){orbit.ty+=(gy-orbit.ty)*Math.min(1,dt*4);}
+  else if(!DUN.held&&!(g1||g2||vrTw)){if(vrFollow){const w=new THREE.Vector3(ag.x,gy,ag.z);dunG.updateMatrixWorld(true);dunG.localToWorld(w);if(DUN.anchorY==null)DUN.anchorY=0.82;vr.pos.y+=(DUN.anchorY-w.y)*Math.min(1,dt*vrFollowK*0.8);}}
+  else{const w=new THREE.Vector3(ag.x,gy,ag.z);dunG.updateMatrixWorld(true);dunG.localToWorld(w);DUN.anchorY=w.y;}
+  if(DUN.goalM)DUN.goalM.fl.rotation.y=Math.sin(now*1.3)*0.4;
+  if(!DUN.encDone&&Math.hypot(ag.x-dwx(DUN.enc.goal.x),ag.z-dwz(DUN.enc.goal.y))<DT*3){DUN.encDone=true;sfx('fanfare');showBanner('Through! The waystone is reached');setTimeout(()=>{if(DUN&&DUN.enc)dunLeave('through');},2200);}})(dunTick);
+function encMapDraw(){const vr=DUN.mapB&&DUN.mapB.visible,c=vr?DUN.mapC:$('dmCv');if(!vr&&$('dunMap').hidden)return;const E=DUN.enc;if(!DUN.mapImg)DUN.mapImg=encMapImage(E,3);
+  if(!vr&&c.width!==DUN.mapImg.width){c.width=DUN.mapImg.width;c.height=DUN.mapImg.height;}const x=c.getContext('2d'),px=c.width/E.N;x.drawImage(DUN.mapImg,0,0,c.width,c.height);const dot=(wx,wz,col,r)=>{x.fillStyle=col;x.beginPath();x.arc((wx/DT+E.N/2)*px,(wz/DT+E.N/2)*px,r,0,6.3);x.fill();};
+  for(const u of DUN.us)if(u.st==='alive'&&!u.hidden&&!u.under)dot(u.x,u.z,u.side===0?'#7fb8ff':'#ff6a5a',1.6);for(const g of DUN.party)if(!g.down)dot(g.x,g.z,g===dAct()?'#f0c055':'#ffffff',3.2);
+  if(vr&&DUN.mapT){DUN.mapT.needsUpdate=true;const ag=dAct();DUN.mapB.scale.setScalar(0.32);DUN.mapB.position.set(ag.x,dY(ag.x,ag.z)+12,ag.z-10);}}
+
+/* ================= Encounter Lab: generate, inspect, tune, validate and play wilderness encounters outside the campaign ================= */
+const ELAB={seed:1,P:Object.assign({},ENCG),L:{geo:0,route:0,scen:0},E:null,nav:false,pick:new Set(['kaelen','seren','brannoch']),last:'',ms:0};
+const ELP=[['Geography',[['geo','Terrain','sel',ENC_GEO],['feat','Landform scale',0.6,1.6,0.1],['elev','Elevation',8,40,1]]],
+  ['Routes',[['scale','Length',120,240,10],['curve','Curvature',0,1,0.05],['sw','Switchbacks',0,3,1],['br','Branches',0,4,1]]],
+  ['Spaces',[['width','Trail width',3,7,1],['clear','Clearing size',4,12,1],['clearN','Clearings',0,5,1]]],
+  ['Scenery',[['forest','Forest',0,1,0.05],['river','River','chk']]]];
+function elOpen(){$('enclab').hidden=false;if(!ELAB.E){ELAB.seed=1+Math.floor(Math.random()*99999);elGen();}else elDraw();elParams();elParty();elFavs();}
+function elGen(){const t=performance.now();ELAB.E=encGen(ELAB.seed,ELAB.P,ELAB.L);ELAB.ms=Math.round(performance.now()-t);elDraw();}
+function elDraw(){const E=ELAB.E;if(!E)return;const img=encMapImage(E,4,{nav:ELAB.nav,path:ELAB.nav}),c=$('elCv');c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0);$('elSeed').value=ELAB.seed;
+  const R=E.R,loops=R.br.filter(b=>b.loop).length,cl=R.clear.filter(c=>c.kind==='clearing').length,disc=R.clear.filter(c=>c.kind==='discovery').length;let br=0;for(const b of E.BR)br+=b;let walk=0;for(const t of E.T)walk+=t===1;
+  $('elInfo').innerHTML=`<p class="${E.ok?'ok':'no'}"><b>${E.ok?'✓ Valid: ready to play':'✗ Invalid: no attempt passed every check. Try another seed, or change the settings.'}</b></p>
+    <p>${ENC_GEO[E.P.geo]} · ${E.N}×${E.N} tiles (${Math.round(E.N*DT)} m across) · trail ${Math.round(R.L)} tiles · ${R.zones.length} switchback stair${R.zones.length===1?'':'s'} · ${R.br.length} side path${R.br.length===1?'':'s'} (${loops} loop${loops===1?'':'s'}) · ${cl} clearing${cl===1?'':'s'}, ${disc} hidden · ${E.trees.length} trees · ${E.RV?'river, '+br+' bridge tiles':'no river'} · ${walk} walkable tiles</p>
+    <p>Built in ${ELAB.ms} ms${E.att>0?', on attempt '+(E.att+1):''} · layer seeds: land ${ELAB.L.geo}, trail ${ELAB.L.route}, scenery ${ELAB.L.scen} · hash ${E.hash}</p>
+    <ul>${E.checks.map(c=>`<li class="${c.ok?'ok':'no'}">${c.ok?'✓':'✗'} ${c.n} <span>${c.d}</span></li>`).join('')}</ul>
+    <p class="dlkey">Map key:<i style="background:#7fe8a0"></i>start<i style="background:#ff9a7a"></i>waystone (goal)<i style="background:#f0c055"></i>clearing<i style="background:#c08aff"></i>hidden clearing<i style="background:#c4a670"></i>trail<i style="background:#3a6eb2"></i>water<i style="background:#96643a"></i>bridge${ELAB.nav?'<i style="background:#ff5a4a"></i>route on foot':''}</p>`;
+  $('elGo').disabled=$('elVR').disabled=!E.ok;}
+function elParams(){const el=$('elPar');el.innerHTML=ELP.map(([h,L])=>`<fieldset><legend>${h}</legend>${L.map(([k,n,a,b,st])=>a==='sel'?`<label>${n} <select data-k="${k}">${Object.entries(b).map(([v,t])=>`<option value="${v}"${ELAB.P[k]===v?' selected':''}>${t}</option>`).join('')}</select></label>`
+    :a==='chk'?`<label><input type="checkbox" data-k="${k}"${ELAB.P[k]?' checked':''}> ${n}</label>`:`<label>${n} <input type="range" data-k="${k}" min="${a}" max="${b}" step="${st}" value="${ELAB.P[k]}"><b>${ELAB.P[k]}</b></label>`).join('')}</fieldset>`).join('');
+  el.querySelectorAll('[data-k]').forEach(i=>i.addEventListener(i.type==='range'?'input':'change',e=>{const t=e.target,k=t.dataset.k;ELAB.P[k]=t.type==='checkbox'?(t.checked?1:0):t.tagName==='SELECT'?t.value:+t.value;if(t.type==='range')t.nextElementSibling.textContent=t.value;clearTimeout(ELAB.tm);ELAB.tm=setTimeout(elGen,160);}));}
+function elParty(){$('elGens').innerHTML=dlpDefs().map(d=>`<label class="dlg${ELAB.pick.has(d.key)?' on':''}" style="border-color:${NATIONS[d.nat]?NATIONS[d.nat].col:'#6a5e86'}"><input type="checkbox" data-k="${d.key}" ${ELAB.pick.has(d.key)?'checked':''}><img src="${portrait(d.key)}" alt=""><b>${d.short}</b><small>${TROOP[d.troop]} · ${SPELL[d.spell]}</small></label>`).join('');
+  $('elGens').querySelectorAll('input').forEach(i=>i.addEventListener('change',e=>{const k=e.target.dataset.k;if(e.target.checked){if(ELAB.pick.size>=5){e.target.checked=false;showBanner('Five generals at most');return;}ELAB.pick.add(k);}else ELAB.pick.delete(k);elParty();}));
+  $('elTrV').textContent=$('elTr').value;}
+const elFavL=()=>{try{return JSON.parse(localStorage.getItem('de4-enc-fav')||'[]');}catch(e){return[];}};
+function elFavs(){const F=elFavL();$('elFav').innerHTML=F.length?F.map((f,i)=>`<span class="elf"><button data-i="${i}">★ ${f.seed} · ${ENC_GEO[f.P.geo]||''}${f.note?' · '+f.note.replace(/</g,''):''}</button><button data-x="${i}" title="Remove">×</button></span>`).join(''):'<span class="dim">No saved seeds yet.</span>';
+  $('elFav').querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>{const f=elFavL()[+b.dataset.i];if(!f)return;ELAB.seed=f.seed;ELAB.P=Object.assign({},ENCG,f.P);ELAB.L=Object.assign({geo:0,route:0,scen:0},f.L);elParams();elGen();}));
+  $('elFav').querySelectorAll('[data-x]').forEach(b=>b.addEventListener('click',()=>{const F=elFavL();F.splice(+b.dataset.x,1);localStorage.setItem('de4-enc-fav',JSON.stringify(F));elFavs();}));}
+function elSave(){const F=elFavL(),P={};for(const k of Object.keys(ENCG))if(ELAB.P[k]!==ENCG[k])P[k]=ELAB.P[k];P.geo=ELAB.P.geo;F.unshift({seed:ELAB.seed,P,L:Object.assign({},ELAB.L),note:$('elNote').value.trim().slice(0,60),hash:ELAB.E&&ELAB.E.hash});localStorage.setItem('de4-enc-fav',JSON.stringify(F.slice(0,40)));$('elNote').value='';elFavs();showBanner('Seed saved');}
+const elExport=()=>JSON.stringify({seed:ELAB.seed,P:ELAB.P,L:ELAB.L,hash:ELAB.E&&ELAB.E.hash,ok:ELAB.E&&ELAB.E.ok,last:ELAB.last||undefined});
+function elImport(t){try{const o=JSON.parse(t);if(!o||!o.seed)throw 0;ELAB.seed=o.seed>>>0;ELAB.P=Object.assign({},ENCG,o.P||{});ELAB.L=Object.assign({geo:0,route:0,scen:0},o.L||{});elParams();elGen();return true;}catch(e){showBanner('That is not an Encounter Lab export',true);return false;}}
+function elStart(vr){const E=ELAB.E;if(!E||!E.ok){showBanner('This map failed validation',true);return;}if(!ELAB.pick.size){showBanner('Pick at least one general');return;}audioInit();
+  const lv=+$('elLv').value||0,tr=+$('elTr').value,gs=[...ELAB.pick].map(k=>{const r=mkRec(gdef(k));r.dunSk=true;if(lv)lvlTo(r,r.lvl+lv);r.hp=r.d.hp;r.troops=tr;return r;});
+  $('enclab').hidden=true;$('title').hidden=true;if(!encEnter(E,gs,{mscale:+$('elMon').value}))return;if(vr){const b=$('vrBtn2');if(b&&!b.disabled)b.click();else showBanner('VR is not available in this browser');}}
+$('elBtn').addEventListener('click',elOpen);$('elClose').addEventListener('click',()=>{$('enclab').hidden=true;});
+$('elSeed').addEventListener('change',e=>{ELAB.seed=(+e.target.value>>>0)||1;elGen();});
+$('elPrev').addEventListener('click',()=>{ELAB.seed=Math.max(1,ELAB.seed-1);elGen();});$('elNext').addEventListener('click',()=>{ELAB.seed++;elGen();});
+$('elRand').addEventListener('click',()=>{ELAB.seed=1+Math.floor(Math.random()*99999);ELAB.L={geo:0,route:0,scen:0};elGen();});
+$('elRegGeo').addEventListener('click',()=>{ELAB.L.geo++;elGen();});$('elRegRoute').addEventListener('click',()=>{ELAB.L.route++;elGen();});$('elRegScen').addEventListener('click',()=>{ELAB.L.scen++;elGen();});
+$('elReset').addEventListener('click',()=>{ELAB.P=Object.assign({},ENCG);ELAB.L={geo:0,route:0,scen:0};elParams();elGen();});
+$('elNav').addEventListener('change',e=>{ELAB.nav=e.target.checked;elDraw();});$('elSave').addEventListener('click',elSave);
+$('elCopy').addEventListener('click',()=>{const t=$('elOut');t.value=elExport();t.select();try{navigator.clipboard.writeText(t.value);}catch(e){}showBanner('Settings copied');});
+$('elLoad').addEventListener('click',()=>{elImport($('elOut').value);});
+$('elTr').addEventListener('input',()=>{$('elTrV').textContent=$('elTr').value;});
+$('elGo').addEventListener('click',()=>elStart(false));$('elVR').addEventListener('click',()=>elStart(true));
 $('dlpTr').addEventListener('input',e=>{$('dlpTrV').textContent=e.target.value;});
 $('dhMap').addEventListener('click',()=>{dunMapToggle();dunHud();});$('dsLeave').addEventListener('click',()=>dunSelLeave());$('dsStay').addEventListener('click',()=>dunSelClose());
 

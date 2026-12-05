@@ -145,6 +145,39 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Encounter Lab, phases 1–2 (Build 213):** procedural wilderness roads between castles, played on the dungeon engine. Reach it from the title screen's **Encounter Lab** button. Every number is in `ENCG`.
+  - **Generator**, built in passes, each from its own seed so one layer can be rebuilt alone:
+    1. **Land:** mountain climb, river valley or high ridge, with massifs and noise.
+    2. **Trail:** a spline from the near edge to the far edge.
+       - Switchback stairs climb a real escarpment: each leg sits on its own shelf, with a cliff between legs and level landings at the hairpins.
+       - Side paths either loop back (flanking routes) or end in a hidden clearing.
+       - Grades are capped.
+    3. **Sculpting:** the land is cut and filled around the trail. The nearest trail sets the height, so trails at different heights meet in a cliff, never a ramp. Clearings are the trail swelling into open ground.
+    4. **River:** follows the fall of the land, keeps clear of the road where it can, and is bridged where it crosses.
+    5. **Navigation:** walkable where the slope is gentle enough, inside the play area.
+    6. **Scenery:** forest grows in clumps (and blocks inside the play area), with rocks on cliffs.
+    7. **Validation:** ten recorded checks: open start, goal reachable, every clearing and side path reachable, trail walkable end to end and at least 3 tiles wide, switchbacks can't be skipped, enough room to fight, trapped pockets closed, trail never too steep.
+  - **Invalid maps:** if every attempt fails a check, the map is refused and can't be played.
+  - **Lab screen:**
+    - Seed controls. Rebuild Land, Trail or Scenery on its own.
+    - Settings for terrain, landform scale, elevation, length, curvature, switchbacks, branches, trail width, clearing size and count, forest and river.
+    - A map with an overlay of walkable ground and the route on foot.
+    - The validation list.
+    - Saved seeds with notes, and copy/paste of settings.
+    - Pick up to 5 generals, troops, level and monster strength, then Play or Play in VR.
+  - **Play:**
+    - The dungeon engine's controls, squads, spells and monsters, on a vertex-coloured terrain with baked light, drawn as a diorama block, with a water ribbon, plank bridges and instanced forest.
+    - All your generals take the road together. Tab or the left trigger switches who you command, the others follow and fight, and if your general falls the next takes command.
+    - Monsters wait in the clearings. Reach the waystone at the far end. The result returns to the Lab.
+  - **VR comfort:** new title-screen setting **VR: table follows your general** (on/off, slow/normal/fast), used in dungeons and encounters. Off, the table only moves when you grab it.
+  - **Decided for later phases:**
+    - Losing a road encounter uses the field-battle rules (patrols can capture generals), and bandits can steal relics, which stay in circulation.
+    - Recruited wanderers, deserters and bandits join with no troops.
+  - **Tests:**
+    - 9 new automatic checks; 136 pass. They include 57 maps across five setting mixes, all valid.
+    - A full walk to the waystone with fighting.
+    - Dungeon → encounter → dungeon switching.
+    - Battle tests 87/87, regressions and multiplayer pass.
 - **Character events (Build 212):** your generals now come to you with requests, quarrels and news. Every number is in `EVC`.
   - **When:** each week there's a 35% chance of an event, at most one waiting at a time, at least 3 weeks apart. The same general won't come up again for 10 weeks.
     - An event appears only when its cause is real: rivals posted together, a friend in your prison, a fresh victory, an old wound, a vow of vengeance.
