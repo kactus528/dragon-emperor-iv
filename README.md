@@ -145,6 +145,19 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Terrain Builder (Build 215).** Make encounter terrain by hand instead of relying on seeds alone. Open it from the Encounter Lab: **⛰ Terrain Builder** starts from the map on screen (any seed), and **Blank** starts from flat ground in one of three sizes. Still Lab only.
+  - **Tools (20):**
+    - Ground: raise, lower, flatten, smooth, terrace, roughen.
+    - Layers: paint trail, erase trail, water, drain, forest, clear trees, block, force open.
+    - Markers: start, waystone, monster camp, settlement, landmark, erase marker.
+    - Brush size and strength are adjustable.
+  - **Rules kept:** the builder never accepts an invalid map. The same checks as the generator run after every stroke (start area open, waystone reachable, camps reachable, settlement fits, room to fight, no trapped pockets). The panel shows ✓ Playable or what is wrong, and an unplayable map can't be started.
+  - **Automatic help:** where the trail crosses water a bridge is built. A settlement marker grows a town on its site, with the Lab's town, stage, biome, season, light and weather settings. Landmarks keep their data (waterfall drop, stair steps, arch span).
+  - **Desktop:** left-drag sculpts, right-drag orbits, middle or Shift-drag pans, the wheel zooms. Ctrl+Z / Ctrl+Y undo and redo (30 steps). Keys 1–9 pick tools; [ and ] change the brush size. A top-down map in the panel can be painted too.
+  - **Phone:** the panel is a bottom sheet, with a toggle between painting and moving the view.
+  - **VR (Quest):** the terrain sits on a table in front of you with a tool board beside it. Point and pull the right trigger to sculpt or press a button. A undoes, X picks the next tool. The usual sticks and grips move, turn and size the table. Nothing turns by itself.
+  - **Saving:** maps are named and saved in the browser (about 100 KB each), listed in the Lab, and can be exported and imported as text. Play a saved map like any seed.
+  - **Tests:** six new automatic checks (wall refused, brushes and undo, water and bridge, save round trip, seed to terrain, VR board).
 - **Encounter Lab, phase 3: biomes, landmarks and settlements (Build 214).** Still Lab only; nothing in the campaign changes yet. Every number is in `ENCG`, `ENC_BIO`, `ENC_SET`, `ENC_TOWN`, `ENC_LM`, `ENC_CIV` and `ENC_CLOCK`.
   - **Biomes:** ancient forest, frozen mountain pass, swamplands (the water table fills the hollows with pools and the trail becomes a causeway), canyon labyrinth (layered rock with steep risers) and coastal cliffs (one side falls to the sea).
   - **Look:**

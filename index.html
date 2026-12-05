@@ -406,6 +406,12 @@ html.clear #clearBtn,html.phone.clear #clearBtn{right:8px;opacity:.45;background
 #dhName{color:#b6a4e6;font-size:12px;letter-spacing:1px}#dhStat{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--dim)}#dhStat .on{color:var(--gold)}#dhStat .down{text-decoration:line-through}
 #dunHud .dhb{display:flex;gap:6px;flex-wrap:wrap}#dunHud .dhkeys{font-size:10px;color:var(--dim)}
 html.phone #dunHud .dhkeys{display:none}html.phone #dunHud button{padding:10px 12px;font-size:12px}
+#encEd{position:fixed;left:0;top:0;bottom:0;width:360px;max-width:100vw;overflow-x:hidden;z-index:20;background:rgba(10,8,16,.92);border-right:1px solid var(--line);overflow:auto;padding:10px;box-sizing:border-box;display:grid;gap:8px;align-content:start;font-size:12px;color:var(--ink)}#encEd[hidden]{display:none}
+.edhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.edhead b{color:#b6a4e6;font-size:15px}#edName{flex:1;min-width:120px}#edSaveState{color:var(--dim);font-size:11px}
+#encEd button{min-width:0}#encEd .dlctl button{padding:5px 9px}#edTools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.edt{display:grid;gap:1px;padding:4px 2px;font-size:9px;line-height:1.1;text-align:center;overflow:hidden;min-width:0}.edt b{font-size:16px}.edt.on{border-color:var(--gold);background:rgba(240,192,85,.2)}
+.edbrush{display:grid;gap:4px}.edbrush label{display:grid;grid-template-columns:90px minmax(0,1fr) 34px;gap:6px;align-items:center}.edbrush input,.edbrush select{min-width:0;width:100%}#edName{min-width:0}#edHint{margin:0;color:var(--gold)}#edMap{width:100%;image-rendering:pixelated;border:1px solid var(--line);cursor:crosshair;touch-action:none}
+#edChk ul{list-style:none;padding:0;margin:4px 0;display:grid;gap:2px}#edChk .ok{color:#7fe8a0}#edChk .no{color:#ff9a7a}#edChk li span{color:var(--dim)}#encEd .dim{color:var(--dim);margin:0}.edmode{display:none}
+html.phone #encEd{top:auto;width:auto;right:0;height:46vh;border-right:0;border-top:1px solid var(--line)}html.phone .edmode{display:block}#elCustom{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;align-items:center}#elCustom .ok{color:#7fe8a0}#elCustom .dim{color:var(--dim)}
 #enclab{position:fixed;inset:0;z-index:30;background:rgba(7,6,12,.96);overflow:auto;padding:14px;box-sizing:border-box}#elCv{width:100%;image-rendering:pixelated;border:1px solid var(--line)}
 #elPar{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin-bottom:8px}#elPar fieldset{border:1px solid var(--line);margin:0;padding:4px 8px 6px;display:grid;gap:3px;font-size:12px}#elPar legend{color:var(--gold);font-size:12px}#elPar label{display:grid;grid-template-columns:96px 1fr 34px;align-items:center;gap:6px;color:var(--ink)}#elPar label input[type=checkbox]{justify-self:start}#elPar select{grid-column:2/4}
 #elInfo{font-size:12px;color:var(--ink)}#elInfo p{margin:4px 0;color:var(--dim)}#elInfo p.ok,#elInfo li.ok{color:#7fe8a0}#elInfo p.no,#elInfo li.no{color:#ff9a7a}#elInfo ul{list-style:none;padding:0;margin:6px 0;display:grid;gap:2px}#elInfo li span{color:var(--dim)}
@@ -678,13 +684,14 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
   <textarea id="dlOut" readonly aria-label="Export"></textarea>
   <div class="dlctl"><button id="dlCopy" class="start">Copy export</button><button id="dlDl">Download .txt</button><button id="dlClear">Clear list</button></div></div></div>
 <div id="enclab" hidden><div class="dlwrap">
-  <div class="dlhead"><b>Encounter Lab</b><span>Wilderness roads between castles, built layer by layer from a seed: the land, the trail, the scenery. Rebuild any layer on its own, check the validation, then walk it with your generals.</span><button id="elClose">Close</button></div>
+  <div class="dlhead"><b>Encounter Lab</b><button id="elBuild" class="start" title="Open this map in the Terrain Builder and shape it yourself">⛰ Terrain Builder</button><button id="elBlank" title="Start the Terrain Builder from flat ground">New blank terrain</button><select id="elBlankN" aria-label="Blank terrain size"><option value="120">small</option><option value="180" selected>medium</option><option value="240">large</option></select><span>Wilderness roads between castles, built layer by layer from a seed: the land, the trail, the scenery. Rebuild any layer on its own, check the validation, then walk it with your generals.</span><button id="elClose">Close</button></div>
   <div class="dlctl"><label>Seed <input id="elSeed" type="number" min="1"></label><button id="elPrev">◀</button><button id="elNext">▶</button><button id="elRand">Random</button>
     <span class="dim">Rebuild:</span><button id="elRegGeo" title="New land, same trail plan">Land</button><button id="elRegRoute" title="New trail on the same land">Trail</button><button id="elRegScen" title="New forest and rocks">Scenery</button><button id="elRegTown" title="Lay the settlement out again">Settlement</button><button id="elRegLm" title="Choose and place landmarks again">Landmarks</button><button id="elReset">Default settings</button>
     <label><input type="checkbox" id="elNav"> Show walkable ground and the route on foot</label><label><input type="checkbox" id="elLabels" checked> Landmark names</label></div>
   <div class="dlmain"><div><canvas id="elCv"></canvas><div id="elLm"></div></div><div><div id="elPar"></div><div id="elTown"></div><div class="dlctl"><button id="elStages">▶ Watch it grow</button></div><div id="elInfo"></div></div></div>
   <div class="dlctl"><input id="elNote" placeholder="Note for this seed (optional)"><button id="elSave" class="start">★ Save seed</button></div>
   <div id="elFav"></div>
+  <div id="elCustom"></div>
   <div id="elPlay"><b>Play this road</b><p>Your generals start at the green circle with their troops. Reach the waystone at the far end. Monsters wait in the clearings; villagers go about their day in any settlement, and can be hurt if fighting reaches them.</p><div id="elGens"></div>
     <div class="dlctl"><label>Troops each <input id="elTr" type="range" min="10" max="300" step="10" value="120"> <b id="elTrV"></b></label>
       <label>Level <select id="elLv"><option value="0">As listed</option><option value="3">+3</option><option value="6">+6</option><option value="10">Max</option></select></label>
@@ -692,6 +699,14 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
     <div class="dlctl"><button id="elGo" class="start">Play</button><button id="elVR">Play in VR</button></div><p id="elRes"></p></div>
   <textarea id="elOut" aria-label="Settings export"></textarea>
   <div class="dlctl"><button id="elCopy">Copy settings</button><button id="elLoad">Load pasted settings</button></div></div></div>
+<div id="encEd" hidden><div class="edhead"><b>⛰ Terrain Builder</b><input id="edName" placeholder="Name this terrain" maxlength="40"><span id="edSaveState"></span></div>
+  <div class="dlctl"><button id="edUndo" title="Ctrl+Z">↶ Undo</button><button id="edRedo" title="Ctrl+Y">↷ Redo</button><button id="edSave" class="start">Save</button><button id="edGo" class="start" title="Play it with the party chosen in the Lab">Play</button><button id="edBack">Back to the Lab</button></div>
+  <button id="edMode" class="edmode">✎ Painting (tap to move the view)</button>
+  <div id="edTools"></div>
+  <div class="edbrush"><label>Size <input type="range" id="edRad" min="1" max="16" step="1"><b id="edRadV"></b></label><label>Strength <input type="range" id="edStr" min="0.1" max="1" step="0.05"><b id="edStrV"></b></label>
+    <label>Terrace step <input type="range" id="edStep" min="1" max="6" step="0.5"></label><label>Settlement size <input type="range" id="edSetR" min="5" max="16" step="1"><b id="edSetRV"></b></label><label>Landmark <select id="edLm"></select></label></div>
+  <p id="edHint"></p><canvas id="edMap" title="Paint here too"></canvas><div id="edChk"></div>
+  <p class="dim">Mouse: left drag sculpts, right drag turns, middle or Shift drag pans, wheel zooms, WASD pans, Q/E turn. 1–9 pick tools, [ ] size. In VR: point with your right hand and hold the trigger.</p></div>
 <div id="title">
   <div>
     <div class="termline">IRONMONGER // CREW TERMINAL 04 // DEMO DISC FOUND IN LOCKER 9</div>
@@ -763,7 +778,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 214';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 215';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -2763,6 +2778,26 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
     T('Lab: the settlement record and stage names show, saved seeds keep moved landmarks, and every new setting round-trips through export',()=>{elOpen();ELAB.seed=3;ELAB.P=Object.assign({},ENCG,{set:'town',town:'trading',stage:3,biome:'alpine',season:'winter',tod:'night',weather:'snow',lmN:5});ELAB.L={geo:0,route:0,scen:0,town:0,lm:0,mv:{}};elParams();elGen();
       const txt=$('elTown').textContent,h0=ELAB.E.hash,ex=elExport();ELAB.P=Object.assign({},ENCG);elGen();elImport(ex);const h1=ELAB.E.hash,same=JSON.stringify(ELAB.P)===JSON.stringify(JSON.parse(ex).P);$('enclab').hidden=true;
       return{ok:/Population/.test(txt)&&/Town/.test(txt)&&h0===h1&&same,got:txt.slice(0,80)+'… · export round trip same map '+(h0===h1)+', same settings '+same};});
+    S('Terrain Builder');
+    T('A blank terrain is playable; a wall across it is refused, and painting a gap open makes it playable again',()=>{const C=encCustomNew(100),a=encFromCustom(C),N=C.N;
+      for(let i=0;i<N;i++)for(let d=0;d<3;d++)C.blk[(50+d)*N+i]=1;const b=encFromCustom(C);for(let i=45;i<=55;i++)for(let d=0;d<3;d++)C.blk[(50+d)*N+i]=2;const c=encFromCustom(C);
+      return{ok:a.ok&&!b.ok&&c.ok,got:'blank playable '+a.ok+'; walled off refused '+!b.ok+' ('+b.checks.filter(x=>!x.ok).map(x=>x.n).join(', ')+'); gap opened playable '+c.ok};});
+    T('Brushes: raise lifts the ground, smooth evens it, undo and redo step back and forth exactly',()=>{encEdOpen(encCustomNew(100));const C0=ENCED.C,N=C0.N,k=60*N+30;ENCED.hit={x:(30-N/2+0.5)*DT,z:(60-N/2+0.5)*DT};
+      ENCED.tool='raise';ENCED.rad=6;ENCED.str=1;encEdBegin();for(let q=0;q<30;q++)encEdApply(1/30);encEdEnd();const h1=ENCED.C.H[k],e1=ENCED.C.H[k+5];
+      ENCED.tool='smooth';encEdBegin();for(let q=0;q<30;q++)encEdApply(1/30);encEdEnd();const h2=ENCED.C.H[k];encEdUndo();const u=ENCED.C.H[k];encEdUndo();const u0=ENCED.C.H[k];encEdRedo();const r=ENCED.C.H[k];
+      encEdClose();$('enclab').hidden=true;$('title').hidden=true;ELAB.custom=null;
+      return{ok:h1>4.5&&h2<h1&&u===h1&&u0===4&&r===h1&&e1<h1,got:'ground 4 → raised '+h1.toFixed(2)+' (edge '+e1.toFixed(2)+') → smoothed '+h2.toFixed(2)+'; undo '+u.toFixed(2)+', undo '+u0.toFixed(2)+', redo '+r.toFixed(2)};});
+    T('Water and trail: a lake floods low ground, the trail across it gets a bridge, and the trail never counts as water',()=>{const C=encCustomNew(100),N=C.N;for(let j=40;j<=60;j++)for(let i=0;i<N;i++){C.H[j*N+i]=1;C.water[j*N+i]=2.5;}
+      const E=encFromCustom(C);let wet=0,br=0,bad=0;for(let k=0;k<N*N;k++){if(E.T[k]===2)wet++;if(E.BR[k])br++;if(C.path[k]&&E.T[k]===2)bad++;}
+      return{ok:E.ok&&wet>500&&br>0&&!bad,got:'water tiles '+wet+', bridge tiles '+br+', trail tiles in water '+bad+', playable '+E.ok};});
+    T('Saving: a terrain packs and unpacks with the same ground (to 1/20), trail, water, forest and markers',()=>{const C=encCustomFromE(encGen(3,{set:'town',stage:3}));C.name='Round trip';const s=encPack(C),D=encUnpack(s);let d=0;for(let k=0;k<C.N*C.N;k++)d=Math.max(d,Math.abs(D.H[k]-C.H[k]));
+      const same=D.path.every((v,k)=>v===C.path[k])&&D.water.every((v,k)=>isNaN(v)===isNaN(C.water[k]))&&D.blk.every((v,k)=>v===C.blk[k])&&D.trees.length===C.trees.length&&D.camps.length===C.camps.length&&D.lm.length===C.lm.length&&!!D.settle===!!C.settle&&D.name===C.name;
+      return{ok:d<=0.026&&same,got:Math.round(s.length/1024)+' KB; largest height change '+d.toFixed(3)+'; layers and markers same '+same};});
+    T('From a seed: a generated settlement becomes an editable terrain that is still playable with its town',()=>{const E0=encGen(3,{set:'town',stage:3});const C=encCustomFromE(E0),E=encFromCustom(C,E0.P);
+      return{ok:E.ok&&!!E.town&&E.town.plots.length>=Math.max(3,E0.town.plots.length*0.5)&&E.trees.length>0,got:'playable '+E.ok+'; buildings '+(E.town?E.town.plots.length:0)+' (seed had '+E0.town.plots.length+'); trees '+E.trees.length+'; landmarks '+E.lm.length};});
+    T('VR tool board: buttons pick tools, change size and strength within limits, and cycle landmarks',()=>{const B=ED_VRB(),f=id=>B.findIndex(b=>b.id===id);const s0={tool:ENCED.tool,rad:ENCED.rad,str:ENCED.str,lm:ENCED.lmKind};ENCED.vr=ENCED.vr||{};
+      encEdBoardClick(f('t:water'));const t=ENCED.tool;ENCED.rad=16;encEdBoardClick(f('rad+'));const r=ENCED.rad;ENCED.str=0.1;encEdBoardClick(f('str-'));const st=ENCED.str;const l0=ENCED.lmKind;encEdBoardClick(f('lm'));const l1=ENCED.lmKind,tl=ENCED.tool;
+      Object.assign(ENCED,{tool:s0.tool,rad:s0.rad,str:s0.str,lmKind:s0.lm});return{ok:t==='water'&&r===16&&st===0.1&&l1!==l0&&tl==='landmark'&&B.length===ED_TOOLS.length+9,got:B.length+' buttons; tool '+t+'; size capped '+r+'; strength floored '+st+'; landmark '+l0+' → '+l1};});
     S('Ascension');
     const ascSet=(id)=>{initCampaign();const g=GENS.find(r=>r.alive&&r.nat===me);g.rel={a:null,p:null};g.relAp={};g.relAsc={lv:{},pr:{}};g.ascAp=undefined;relSync(g);ascSync(g);if(id)relWear(g,id);relSync(g);g.xp=0;if(g.lvl>=9){g.lvl=3;}return g;};
     T('A level counts only when the relic was worn for at least half of its XP',()=>{const g=ascSet('titans_blood'),L0=g.lvl,need=xpNeed(g.lvl),mul=isHum(g.nat)?DIFF.xp:1;
@@ -5407,7 +5442,7 @@ function updateModeUI(){
   {const cb=$('clearBtn');if(cb)cb.classList.toggle('off',state==='title'||xrActive||(state==='battle'&&(phase==='select'||phase==='plan')&&!SIM));if(state==='title'&&CLEAR)setClear(false);document.documentElement.classList.toggle('simw',!!SIM);}
   {const pv=$('phView');if(pv)pv.classList.toggle('off',!(state==='battle'||state==='kingdom')||phase==='select'||phase==='duel');}
   const inBattle=state==='battle'||state==='end';
-  $('bars').hidden=!inBattle||phase==='select'||phase==='duel'||!active[0];$('viewbar').hidden=(state==='battle'&&phase==='duel')||state==='dungeon';
+  $('bars').hidden=!inBattle||phase==='select'||phase==='duel'||!active[0];$('viewbar').hidden=(state==='battle'&&phase==='duel')||state==='dungeon'||state==='encedit';
   $('dockBattle').hidden=SIM||!(state==='battle'&&(phase==='fight'||phase==='intro'||(phase==='pursuit'&&pursuit&&pursuit.L===1)))||(NET.on&&(GUEST()?NET.bs<0:NET.ctl[0]!=='local'));
   $('duelp').hidden=!(state==='battle'&&phase==='duel');
   $('planp').hidden=!planMine()||xrActive;
@@ -7195,7 +7230,8 @@ function encTown(P,N,E,seed){const F=encSetF(P),S=E.R.site;if(!S)return null;con
   /* distance to the road itself (the square around it is open ground to build on) */
   const SD=new Float32Array(N*N).fill(99),pts=[];for(const p of E.R.main)if(Math.hypot(p.x-cx,p.y-cy)<R+26||terr)pts.push(p);for(const b of E.R.br)for(const p of b.pts)if(Math.hypot(p.x-cx,p.y-cy)<R+26)pts.push(p);
   const j0=terr?Math.floor(S.zone.y1)-2:Math.floor(cy-R-14),j1=terr?Math.ceil(S.zone.y0)+2:Math.ceil(cy+R+14);
-  for(let j=Math.max(1,j0);j<Math.min(N-1,j1);j++)for(let i=1;i<N-1;i++){if(!terr&&Math.abs(i-cx)>R+14)continue;let m=99;for(let q=0;q<pts.length;q+=2){const p=pts[q],d=Math.hypot(p.x-i,p.y-j);if(d<m)m=d;}SD[j*N+i]=m-W;}
+  if(E.PD)for(let k=0;k<N*N;k++)SD[k]=E.PD[k]-1;/* a hand-made map: distance to the painted trail */
+  else for(let j=Math.max(1,j0);j<Math.min(N-1,j1);j++)for(let i=1;i<N-1;i++){if(!terr&&Math.abs(i-cx)>R+14)continue;let m=99;for(let q=0;q<pts.length;q+=2){const p=pts[q],d=Math.hypot(p.x-i,p.y-j);if(d<m)m=d;}SD[j*N+i]=m-W;}
   /* where buildings may stand: inside the site (or on the terraces), off the street, on level dry ground */
   const inArea=k=>{const i=k%N,j=(k/N)|0;if(terr)return E.ZN[k]&&SD[k]>=0.8&&D[k]<=P.legGap/2;return Math.hypot(i-cx,j-cy)<=R+2.5&&SD[k]>=0.8;};
   const cand=[];for(let j=Math.max(1,Math.floor(cy-R-12));j<Math.min(N-1,cy+R+12);j++)for(let i=Math.max(1,Math.floor(cx-R-12));i<Math.min(N-1,cx+R+12);i++){const k=j*N+i;if(T[k]===1&&inArea(k))cand.push(k);}
@@ -7288,7 +7324,7 @@ const ENCPAL={day:{sky:0x9fc3dc,lo:[0.46,0.66,0.32],hi:[0.66,0.72,0.42],rock:[0.
 function encMapImage(E,px,o){o=o||{};const N=E.N,c=cv(N*px,N*px),x=c.getContext('2d'),im=x.createImageData(N*px,N*px),A=im.data;let mx=-1e9,mn=1e9;for(const h of E.Hv){if(h>mx)mx=h;if(h<mn)mn=h;}
   for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i,h=E.Hv[k],hx=(i<N-1?E.Hv[k+1]:h)-h,hy=(j<N-1?E.Hv[k+N]:h)-h,sh=Math.max(0.3,Math.min(1.3,0.88-(hx+hy)*0.3)),v=(h-mn)/Math.max(1,mx-mn);
     let r=70+v*120,g=104+v*90,b=60+v*60;const T=E.T[k];if(E.D[k]<=0.2&&T===1){r=196;g=166;b=112;}else if(T===1&&o.nav){r=r*0.7+20;g=g*0.7+70;b=b*0.7+20;}
-    if(E.RV&&E.RV.near[k]<=E.RV.rw&&!E.BR[k]){r=58;g=110;b=178;}if(E.BR[k]){r=150;g=100;b=52;}if(o.nav&&T!==1&&E.D[k]<=E.P.bound){r*=0.55;g*=0.5;b*=0.5;}
+    if(E.RV&&E.RV.near[k]<=E.RV.rw&&!E.BR[k]||E.Wg&&!isNaN(E.Wg[k])&&E.Wg[k]>E.Hv[k]+0.05&&!E.BR[k]||E.T[k]===2){r=58;g=110;b=178;}if(E.BR[k]){r=150;g=100;b=52;}if(o.nav&&T!==1&&E.D[k]<=E.P.bound){r*=0.55;g*=0.5;b*=0.5;}
     r*=sh;g*=sh;b*=sh;for(let q=0;q<px;q++)for(let p=0;p<px;p++){const a=((j*px+q)*N*px+i*px+p)*4;A[a]=r;A[a+1]=g;A[a+2]=b;A[a+3]=255;}}
   x.putImageData(im,0,0);const TA=E.townAt,cut=TA?new Set(TA.stumps):null;x.fillStyle='rgba(20,60,30,0.85)';for(const t of E.trees){if(cut&&cut.has(t))continue;x.fillRect(t.x*px-1,t.y*px-1,Math.max(2,px*0.8),Math.max(2,px*0.8));}
   /* the settlement at its stage: fields, buildings (pale when lived in, grey when derelict, rubble when ruined), walls, docks, the mine */
@@ -7311,7 +7347,7 @@ function dY0(E,x,y){const N=E.N,i=Math.max(0,Math.min(N-1,Math.round(x))),j=Math
 /* ---------- going in and coming out ---------- */
 function encD(E,o){const R=E.R,nodes=[],encs=[];const add=(c,role)=>{const r=Math.max(3,Math.round(c.r||4));nodes.push({id:nodes.length,tx:Math.round(c.x),ty:Math.round(c.y),hw:r,hh:r,main:true,role});};
   add({x:E.start.x,y:E.start.y,r:6},'entry');for(const c of R.clear)if(c.kind!=='start')add(c,c.kind);
-  const D={seed:E.seed,name:(ENC_GEO[E.P.geo]||'Wild road'),arch:'wild',T:E.T,nodes,gates:[],ents:[],encs,troopCap:9999,cap:5,opt:[],floor:0,nfl:1,diff:1,hash:E.hash,enc:true};
+  const D={seed:E.seed,name:E.custom?(E.custom.name||'Hand-made terrain'):(ENC_GEO[E.P.geo]||'Wild road'),arch:'wild',T:E.T,nodes,gates:[],ents:[],encs,troopCap:9999,cap:5,opt:[],floor:0,nfl:1,diff:1,hash:E.hash,enc:true};
   const rng=dRng((E.seed^0x5bd1e995)>>>0),pw=Math.max(40,o.power||200);
   /* nobody fights in the town unless the Lab sends a raid into it */
   if(o.raid&&(o.mscale??1)>0){const n=nodes.find(n=>n.role==='town');if(n){const e=dunEncounter(D,n,rng,{budget:pw*0.4,cap:10});if(e.U.length)encs.push({id:encs.length,room:n.id,boss:false,type:'conflict',fam:e.fam,units:e.U});}}
@@ -7330,7 +7366,7 @@ function encEnter(E,gs,o){o=o||{};if(!E||!E.ok){showBanner('This map failed vali
   if(xrActive){vrTw=null;vrSaved=null;vr.scale=ENC.vrScale;vr.yaw=0;vr.pos.set(-ag.x*ENC.vrScale,0.82-orbit.ty*ENC.vrScale,-0.55-ag.z*ENC.vrScale);}
   sfx('horn');showBanner(D.name+': reach the waystone');DE4LOG.info('encounter enter seed '+E.seed+' '+E.hash);dunHud(true);return true;}
 function encLeave(why){const E=DUN.enc,P=DUN.party,tot=P.reduce((a,g)=>a+g.bring,0),sv=P.reduce((a,g)=>a+(g.out!=null?g.out:g.down?0:dunSurvivors(g)),0),foes=DUN.us.filter(u=>u.side===1),dead=foes.filter(u=>u.st!=='alive').length,t=Math.round(DUN.t);
-  const res=`${DUN.D.name} (seed ${E.seed}): ${why==='through'?'reached the waystone':why==='defeat'?'driven back':'turned back'} in ${Math.floor(t/60)}:${String(t%60).padStart(2,'0')} · ${sv}/${tot} troops survived · ${dead}/${foes.length} foes beaten${DUN.civ&&DUN.civ.length?` · ${DUN.civ.filter(c=>c.st==='dead').length}/${DUN.civ.length} villagers lost`:''} · ${P.map(g=>g.r.d.short+(g.down?' fell':'')).join(', ')}`;
+  const res=`${DUN.D.name}${E.custom?'':' (seed '+E.seed+')'}: ${why==='through'?'reached the waystone':why==='defeat'?'driven back':'turned back'} in ${Math.floor(t/60)}:${String(t%60).padStart(2,'0')} · ${sv}/${tot} troops survived · ${dead}/${foes.length} foes beaten${DUN.civ&&DUN.civ.length?` · ${DUN.civ.filter(c=>c.st==='dead').length}/${DUN.civ.length} villagers lost`:''} · ${P.map(g=>g.r.d.short+(g.down?' fell':'')).join(', ')}`;
   DUN=null;ENCR=null;if(ENC.prev){DGW=ENC.prev.DGW;DGH=ENC.prev.DGH;ENC.prev=null;}scene.background=ENC.bg||null;scene.fog=ENC.fog||null;
   dunG.visible=false;while(dunG.children.length)dunG.remove(dunG.children[0]);$('dunHud').hidden=true;$('dunMap').hidden=true;$('dunSel').hidden=true;
   state='title';phase='intro';kingdom.visible=true;battle.visible=false;kingdom.scale.setScalar(KS);kingdom.position.set(0,0,0);updateModeUI();setOrbitGoal({theta:0,phi:0.78,r:84,ty:0,tx:0,tz:0});
@@ -7434,11 +7470,11 @@ function encProps(E,Pl,lit){const L=[],TW=E.town,A=E.townAt,rr=dRng(E.seed^0x7f4
 function encLandmarkProps(L,E,m,Pl,rr){const N=E.N,x=dwx(m.x),z=dwz(m.y),y=dY0(E,m.x,m.y),c=Math.cos(m.rot||0),s=Math.sin(m.rot||0),at=(a,b)=>[x+(a*c+b*s)*DT,z+(-a*s+b*c)*DT],hy=(p)=>dY0(E,(p[0]/DT)+N/2-0.5,(p[1]/DT)+N/2-0.5);
   const stone=[.66,.64,.60],bone=[.90,.88,.80];
   switch(m.k){
-    case 'waterfall':{const P=E.RV.pts,a=P[Math.max(0,m.q-8)],b=P[Math.min(P.length-1,m.q+8)],top=a.h+E.RV.depth*0.6,bot=b.h+E.RV.depth*0.6;encP(L,'quad',x,bot,z,E.RV.rw*DT*2,top-bot,1,m.rot+Math.PI/2,[.90,.95,1],{fall:1});
+    case 'waterfall':{let top,bot,b,rw;if(m.top!=null){top=m.top;bot=m.bot;b={x:m.bx,y:m.by};rw=m.w;}else{const P=E.RV.pts,a=P[Math.max(0,m.q-8)];b=P[Math.min(P.length-1,m.q+8)];top=a.h+E.RV.depth*0.6;bot=b.h+E.RV.depth*0.6;rw=E.RV.rw;}encP(L,'quad',x,bot,z,rw*DT*2,Math.max(1,top-bot),1,m.rot+Math.PI/2,[.90,.95,1],{fall:1});
       for(let q=0;q<6;q++)encP(L,'ico',dwx(b.x)+(rr()-0.5)*3,bot+0.3,dwz(b.y)+(rr()-0.5)*3,1.2,0.6,1.2,0,[.92,.96,1],{mist:1});break;}
-    case 'stairs':{const Z=E.R.main.filter(p=>p.z);for(let q=0;q<Z.length;q+=3){const p=Z[q],n=Z[Math.min(Z.length-1,q+1)];encP(L,'box',dwx(p.x),p.h-0.15,dwz(p.y),E.P.width*DT*0.95,0.3,0.55,Math.atan2(n.x-p.x,n.y-p.y),encJit(stone,0.85+(q%6)*0.03));}break;}
+    case 'stairs':{if(m.steps){m.steps.forEach((s,q)=>encP(L,'box',dwx(s[0]),dY0(E,s[0],s[1])-0.15,dwz(s[1]),E.P.width*DT*0.95,0.3,0.55,s[3],encJit(stone,0.85+(q%6)*0.03)));break;}const Z=E.R.main.filter(p=>p.z);for(let q=0;q<Z.length;q+=3){const p=Z[q],n=Z[Math.min(Z.length-1,q+1)];encP(L,'box',dwx(p.x),p.h-0.15,dwz(p.y),E.P.width*DT*0.95,0.3,0.55,Math.atan2(n.x-p.x,n.y-p.y),encJit(stone,0.85+(q%6)*0.03));}break;}
     case 'shrine':{for(let q=0;q<6;q++){const a=q/6*6.28,p=[x+Math.cos(a)*3.2,z+Math.sin(a)*3.2];encP(L,'cyl',p[0],hy(p),p[1],0.7,q%2?2.2:4,0.7,0,encJit(stone,0.9),q%2?{x:0.15}:null);}encP(L,'box',x,y,z,2.0,1.0,1.4,m.rot,stone);encP(L,'ico',x,y+1.5,z,0.6,0.6,0.6,0,[1,.86,.5],{e:1});break;}
-    case 'arch':{const sp=m.span*DT;for(const a of[-1,1]){const p=at(a*m.span,0);encP(L,'box',p[0],hy(p)-1,p[1],2.2,9,2.4,m.rot,encJit(Pl.rock,0.9));}const p=at(0,0);encP(L,'box',p[0],m.h+7,p[1],sp*2+2.2,2.4,2.4,m.rot,encJit(Pl.rock,1.05));break;}
+    case 'arch':{if(m.span==null){m.span=E.P.width/2+1.6;}const sp=m.span*DT;for(const a of[-1,1]){const p=at(a*m.span,0);encP(L,'box',p[0],hy(p)-1,p[1],2.2,9,2.4,m.rot,encJit(Pl.rock,0.9));}const p=at(0,0);encP(L,'box',p[0],m.h+7,p[1],sp*2+2.2,2.4,2.4,m.rot,encJit(Pl.rock,1.05));break;}
     case 'skeleton':{for(let q=-3;q<=3;q++){const p=at(q,0);encP(L,'cyl',p[0],hy(p)+0.3,p[1],0.6,1.5,0.6,m.rot,bone,{x:Math.PI/2});for(const sd of[-1,1]){const rb=at(q,sd*1.2);encP(L,'box',rb[0],hy(rb),rb[1],0.25,2.6,0.25,m.rot,bone,{x:sd*0.6});}}const sk=at(4.2,0);encP(L,'dod',sk[0],hy(sk)+0.6,sk[1],2.4,1.8,2.0,m.rot,bone);break;}
     case 'hollow':{encP(L,'cyl',x+DT/2,y-0.3,z+DT/2,3.4,6,3.4,0,[.42,.30,.20]);encP(L,'quad',x+DT/2,y,z+DT/2+1.72,1.3,2.2,1,0,[.06,.05,.04]);encP(L,'ico',x+DT/2,y+8,z+DT/2,9,6,9,0,Pl.leaf);break;}
     case 'fort':{for(const [a,b,w,d] of[[-4,0,0.8,9],[4,0,0.8,9],[0,-4,9,0.8],[0,4,9,0.8]]){for(let q=0;q<3;q++){const off=(q-1)*3,p=at(a+(d>w?0:off),b+(d>w?off:0));if(rr()<0.3)continue;encP(L,'box',p[0],hy(p)-0.3,p[1],(w>1?2.8:1.2)*DT,1.2+rr()*3.2,(d>1?2.8:1.2)*DT,m.rot,encJit(stone,0.8+rr()*0.2));}}
@@ -7462,7 +7498,7 @@ function encBuildScene(){const E=DUN.enc,N=E.N,Pl=encLook(E),Hv=E.Hv;while(dunG.
     c=mix(c,Pl.rock,encSS(0.9,1.6,sl));if(h>snowH)c=mix(c,snowC,encSS(snowH,snowH+4,h)*(1-encSS(1,1.6,sl)));
     const D=E.D[k],SDk=E.town&&!E.town.site.terr?E.town.SD[k]:99,yard=SDk<99&&SDk>0.6&&D<=0.3&&E.townAt&&E.townAt.st<7;/* in a settlement only the streets are bare earth; between the houses it is trodden grass */
     if(yard)c=mix(c,Pl.dirt,Math.max(0,0.08+encSS(1.4,0.6,SDk)*0.5+n1*0.1));else if(E.T[k]===1||D<=0.3)c=mix(c,Pl.dirt,(1-encSS(0.2,1.6,D))*0.92);
-    if(E.RV&&E.RV.near[k]<E.RV.rw+1.2)c=mix(c,Pl.bed,1-encSS(E.RV.rw,E.RV.rw+1.2,E.RV.near[k]));if(E.wl!=null&&h<E.wl+0.6)c=mix(c,E.sea?[.88,.80,.60]:Pl.bed,encSS(E.wl+0.6,E.wl,h));
+    if(E.RV&&E.RV.near[k]<E.RV.rw+1.2)c=mix(c,Pl.bed,1-encSS(E.RV.rw,E.RV.rw+1.2,E.RV.near[k]));if(E.Wg&&!isNaN(E.Wg[k])&&E.Wg[k]>h-0.6)c=mix(c,Pl.bed,0.85);if(E.wl!=null&&h<E.wl+0.6)c=mix(c,E.sea?[.88,.80,.60]:Pl.bed,encSS(E.wl+0.6,E.wl,h));
     if(Pl.snowCover)c=mix(c,snowC,Pl.snowCover*(1-encSS(0.5,1.2,sl))*(0.75+n1*0.4));
     if(Pl.season.bloom&&D>1&&sl<0.5&&((i*73856093^j*19349663)>>>0)%37===0)c=bloomC[(i+j)%4];
     if(Pl.weather.wet)c=c.map(x=>x*Pl.weather.wet);
@@ -7480,6 +7516,10 @@ function encBuildScene(){const E=DUN.enc,N=E.N,Pl=encLook(E),Hv=E.Hv;while(dunG.
       const wx=dwx(p.x),wz=dwz(p.y),f=Math.min(1,fall*1.6),c=[wcol[0]+(1-wcol[0])*f,wcol[1]+(1-wcol[1])*f,wcol[2]+(1-wcol[2])*f];wp.push(wx+ox,y,wz+oz,wx-ox,y,wz-oz);wc.push(...c,...c);if(n&&!brk)wi.push((n-1)*2,(n-1)*2+1,n*2,n*2,(n-1)*2+1,n*2+1);brk=false;n++;}
     const wg=new THREE.BufferGeometry();wg.setAttribute('position',new THREE.Float32BufferAttribute(wp,3));wg.setAttribute('color',new THREE.Float32BufferAttribute(wc,3));wg.setIndex(wi);
     const wm=new THREE.Mesh(wg,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:0.82,side:THREE.DoubleSide,depthWrite:false}));wm.renderOrder=1;dunG.add(wm);DUN.encWater.push({m:wm,base:wc.slice()});}
+  /* painted water (Terrain Builder): a sheet over every wet tile at its own level */
+  if(E.Wg){const wp=[],wc=[],wi=[];let n=0;for(let k=0;k<N*N;k++){const w=E.Wg[k];if(isNaN(w)||w<=E.Hv[k]+0.05)continue;const i=k%N,j=(k/N)|0,x=dwx(i),z=dwz(j),h=DT*0.52;
+      wp.push(x-h,w,z-h,x+h,w,z-h,x+h,w,z+h,x-h,w,z+h);for(let q=0;q<4;q++)wc.push(wcol[0],wcol[1],wcol[2]);wi.push(n,n+2,n+1,n,n+3,n+2);n+=4;}
+    if(n){const wg=new THREE.BufferGeometry();wg.setAttribute('position',new THREE.Float32BufferAttribute(wp,3));wg.setAttribute('color',new THREE.Float32BufferAttribute(wc,3));wg.setIndex(wi);const wm=new THREE.Mesh(wg,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:0.82,side:THREE.DoubleSide,depthWrite:false}));wm.renderOrder=1;dunG.add(wm);DUN.encWater.push({m:wm,base:wc.slice()});}}
   if(E.wl!=null){const S=N*DT,wm=new THREE.Mesh(new THREE.PlaneGeometry(S,S),new THREE.MeshBasicMaterial({color:new THREE.Color(wcol[0],wcol[1],wcol[2]),transparent:true,opacity:E.sea?0.86:0.78,depthWrite:false}));wm.rotation.x=-Math.PI/2;wm.position.y=E.wl+0.02;wm.renderOrder=1;dunG.add(wm);DUN.encWater.push({m:wm,sheet:wcol});}
   /* bridges */
   {const B=[];for(let k=0;k<N*N;k++)if(E.BR[k])B.push(k);if(B.length){const deck=new THREE.InstancedMesh(new THREE.BoxGeometry(DT*1.02,0.28,DT*1.02),new THREE.MeshBasicMaterial({color:0xffffff}),B.length),m=new THREE.Matrix4(),cc=new THREE.Color();
@@ -7587,6 +7627,75 @@ function encCivDie(c,by){c.st='dead';c.hp=0;const M=encCivMat(c.role,c.pal,3,c.f
   DUN.civDead=(DUN.civDead||0)+1;if(DUN.civDead===1)showBanner('Villagers are dying!',true);}
 /* blasts hurt anyone standing in them, villagers included */
 dunExplode=(f=>(x,z,rad)=>{f(x,z,rad);if(DUN&&DUN.civ)for(const c of DUN.civ){if(c.st==='dead'||c.st==='in')continue;if(Math.hypot(c.x-x,c.z-z)<(rad||2)+0.4){c.hp-=ENC_CIV.hp*0.8;if(c.hp<=0)encCivDie(c,null);}}})(dunExplode);
+/* ================= Terrain Builder: hand-made maps. A custom map is a set of editable layers; everything else (walking, bridges, the settlement, validation) is worked out from them ================= */
+/* layers: H ground height, path (the trail), water (surface level, NaN for none), blk (1 blocked, 2 forced open), trees, and markers: start, goal (the waystone), camps, settle (a settlement's square), lm (landmarks) */
+function encCustomNew(N,h0){N=Math.max(60,Math.min(160,N|0));const C={v:1,name:'',N,H:new Float32Array(N*N).fill(h0||4),path:new Uint8Array(N*N),water:new Float32Array(N*N).fill(NaN),blk:new Uint8Array(N*N),trees:[],
+  start:{x:Math.round(N/2),y:N-8},goal:{x:Math.round(N/2),y:7},camps:[],settle:null,lm:[],from:null};
+  for(let y=C.goal.y;y<=C.start.y;y++)for(let a=-2;a<=2;a++)C.path[y*N+C.start.x+a]=1;/* a straight path to begin with */return C;}
+/* any generated map becomes a custom one: its ground, trail, water, forest and markers turned into layers */
+function encCustomFromE(E){const N=E.N,C=encCustomNew(N,0);C.H=new Float32Array(E.Hv);C.path.fill(0);C.from={seed:E.seed,P:E.P,L:E.L};
+  /* the trail is the road itself (its centre line and width), not the clearings and squares it swells into */
+  const W=E.P.width/2;for(const L of[E.R.main,...E.R.br.map(b=>b.pts)])for(let q=0;q<L.length;q+=2){const p=L[q];for(let j=Math.floor(p.y-W);j<=Math.ceil(p.y+W);j++)for(let i=Math.floor(p.x-W);i<=Math.ceil(p.x+W);i++){if(i<0||j<0||i>=N||j>=N)continue;if(Math.hypot(i-p.x,j-p.y)<=W)C.path[j*N+i]=1;}}
+  for(let k=0;k<N*N;k++){if(E.BR[k])C.path[k]=1;
+    if(E.RV&&E.RV.near[k]<=E.RV.rw)C.water[k]=E.RV.bedAt[k]+E.RV.depth*0.55;else if(E.wl!=null&&E.Hv[k]<E.wl)C.water[k]=E.wl;}
+  for(const o of E.rocks)if(o.blk)C.blk[Math.round(o.y)*N+Math.round(o.x)]=1;
+  C.trees=E.trees.filter(t=>!(E.townAt&&E.townAt.stumps.includes(t))).map(t=>({x:t.x,y:t.y,s:t.s}));
+  C.start={x:Math.round(E.start.x),y:Math.round(E.start.y)};C.goal={x:Math.round(E.goal.x),y:Math.round(E.goal.y)};
+  C.camps=E.R.clear.filter(c=>c.kind==='clearing'||c.kind==='discovery').map(c=>({x:Math.round(c.x),y:Math.round(c.y),r:Math.round(c.r)}));
+  if(E.town)C.settle={x:Math.round(E.town.site.x),y:Math.round(E.town.site.y),r:E.town.site.r};
+  /* landmarks keep their shape; the ones bound to the old trail or river carry their pieces with them */
+  C.lm=(E.lm||[]).map(l=>{const o={k:l.k,x:l.x,y:l.y,rot:l.rot||0};if(l.k==='waterfall'){const P=E.RV.pts,a=P[Math.max(0,l.q-8)],b=P[Math.min(P.length-1,l.q+8)];Object.assign(o,{top:a.h+E.RV.depth*0.6,bot:b.h+E.RV.depth*0.6,w:E.RV.rw,bx:b.x,by:b.y});}
+    if(l.k==='stairs')o.steps=E.R.main.filter(p=>p.z).filter((p,q)=>q%3===0).map((p,q,A)=>{const n=A[Math.min(A.length-1,q+1)];return[p.x,p.y,p.h,Math.atan2(n.x-p.x,n.y-p.y)];});
+    if(l.k==='arch'){o.span=l.span;o.h=l.h;}return o;});
+  return C;}
+const encCustomClone=C=>({...C,H:new Float32Array(C.H),path:new Uint8Array(C.path),water:new Float32Array(C.water),blk:new Uint8Array(C.blk),trees:C.trees.map(t=>({...t})),start:{...C.start},goal:{...C.goal},camps:C.camps.map(c=>({...c})),settle:C.settle?{...C.settle}:null,lm:C.lm.map(l=>({...l}))});
+/* distance (in tiles) from every cell to the nearest trail cell */
+function encPathDist(N,path){const D=new Float32Array(N*N).fill(1e9),Q=[];for(let k=0;k<N*N;k++)if(path[k]){D[k]=0;Q.push(k);}
+  for(let h=0;h<Q.length;h++){const k=Q[h],i=k%N,j=(k/N)|0;for(const [a,b,w] of[[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.414],[-1,1,1.414],[1,-1,1.414],[-1,-1,1.414]]){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const kk=y*N+x;if(D[k]+w<D[kk]-1e-6){D[kk]=D[k]+w;Q.push(kk);}}}return D;}
+/* the playable map from the layers: same shape as a generated one, so the Lab, the renderer and the encounter all take it as it is */
+function encFromCustom(C,P0){const P=Object.assign({},ENCG,P0||{}),N=C.N,H=new Float32Array(C.H),Hv=C.H,W=C.water,T=new Uint8Array(N*N),BR=new Uint8Array(N*N),PD=encPathDist(N,C.path),D=new Float32Array(N*N);
+  const wet=k=>!isNaN(W[k])&&W[k]>Hv[k]+0.05;for(let k=0;k<N*N;k++)D[k]=C.path[k]?-1:PD[k]-0.5;
+  /* bridges: trail over water gets a deck at the height of the trail either side, kept above the water */
+  for(let k=0;k<N*N;k++)if(C.path[k]&&wet(k))BR[k]=1;
+  for(let k=0;k<N*N;k++)if(BR[k]){const i=k%N,j=(k/N)|0;let s=0,c=0;for(let b=-5;b<=5;b++)for(let a=-5;a<=5;a++){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const kk=y*N+x;if(C.path[kk]&&!wet(kk)){s+=Hv[kk];c++;}}H[k]=Math.max(W[k]+0.6,c?s/c:W[k]+0.6);}
+  /* walking: gentle slopes, not open water (bridges excepted), not blocked; paint can force ground open */
+  const slope=k=>{const i=k%N,j=(k/N)|0;let m=0;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const kk=y*N+x;if(BR[k]!==BR[kk]&&(BR[k]||BR[kk]))continue;m=Math.max(m,Math.abs(H[kk]-H[k]));}return m/DT;};
+  for(let k=0;k<N*N;k++){const i=k%N,j=(k/N)|0;if(i<1||j<1||i>=N-1||j>=N-1)continue;if(wet(k)&&!BR[k]){T[k]=2;continue;}if(C.blk[k]===2||BR[k]||slope(k)<=P.smax)T[k]=1;if(C.blk[k]===1)T[k]=0;}
+  const trees=C.trees.map(t=>({x:t.x,y:t.y,s:t.s,h:Hv[Math.round(t.y)*N+Math.round(t.x)]}));for(const t of trees){const k=Math.round(t.y)*N+Math.round(t.x);if(T[k]===1&&!C.path[k]&&C.blk[k]!==2)T[k]=0;}
+  const st={x:C.start.x,y:C.start.y,h:H[C.start.y*N+C.start.x],r:5,kind:'start',s:0},gl={x:C.goal.x,y:C.goal.y,h:H[C.goal.y*N+C.goal.x],r:5,kind:'goal',s:1};
+  const clear=[st,gl,...C.camps.map(c=>({x:c.x,y:c.y,r:c.r||6,h:H[c.y*N+c.x],kind:'clearing',s:-1}))];
+  const site=C.settle&&P.set!=='none'?{x:C.settle.x,y:C.settle.y,r:C.settle.r,h:H[C.settle.y*N+C.settle.x]}:null;if(site)clear.push({x:site.x,y:site.y,r:site.r,h:site.h,kind:'town',s:-1});
+  const R={main:[],br:[],zones:[],clear,L:0,site,G:H};
+  /* the settlement, laid out on the ground you shaped, then landmarks where you put them */
+  const E0={T,H,D,ZN:new Uint8Array(N*N),R,trees,RV:null,PD,start:st,goal:gl},seed=(C.from?C.from.seed:7)>>>0;
+  const TW=site?encTown(P,N,E0,(seed^0x4cf5ad43)>>>0):null;
+  const lm=C.lm.map(l=>{const o={...l,n:(ENC_LM[l.k]||{n:l.k}).n,fixed:false,h:H[Math.round(l.y)*N+Math.round(l.x)]};o.cells=l.k==='arch'||l.k==='waterfall'||l.k==='stairs'||l.k==='crystal'?[]:encLmCells(N,o).filter(c=>c>=0&&c<N*N);for(const c of o.cells)T[c]=0;return o;});
+  const Tb=new Uint8Array(T),build=(T,A)=>{if(!TW)return;for(const o of A.look)if(o.state!=='ruin')for(const c of o.p.cells)T[c]=0;for(const w of A.walls)T[w.k]=0;for(const dk of A.docks)for(let q=1;q<=dk.len;q++){const k=(dk.y+dk.b*q)*N+dk.x+dk.a*q;T[k]=1;H[k]=Math.max(H[k],(isNaN(W[k])?Hv[k]:W[k])+0.45);}};
+  const Amax=TW?encTownAt(TW,Object.assign({},P,{stage:4,dens:1})):null;build(T,Amax);
+  /* validation: the same rule as generated maps, one failure and it cannot be played */
+  const C2=[],ok=(n,v,d)=>C2.push({n,ok:!!v,d:d||''}),idx=(x,y)=>Math.round(y)*N+Math.round(x),s0=idx(st.x,st.y);
+  const flood=TT=>{const d=new Int32Array(N*N).fill(-1);if(TT[s0]!==1)return d;const Q=[s0];d[s0]=0;for(let h=0;h<Q.length;h++){const k=Q[h],i=k%N,j=(k/N)|0;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const kk=y*N+x;if(d[kk]>=0||TT[kk]!==1)continue;d[kk]=d[k]+1;Q.push(kk);}}return d;};
+  let dist=flood(T);if(TW){const bad=TW.plots.filter(p=>dist[p.door]<0);if(bad.length){TW.plots=TW.plots.filter(p=>dist[p.door]>=0);TW.plots.forEach((p,i)=>p.ord=i);for(const p of bad)for(const c of p.cells)T[c]=Tb[c];dist=flood(T);}}
+  let pockets=0;for(let k=0;k<N*N;k++)if(T[k]===1&&dist[k]<0){T[k]=0;pockets++;}
+  const reach=p=>dist[idx(p.x,p.y)]>=0;
+  ok('Start area is open',(()=>{for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++)if(T[idx(st.x+a,st.y+b)]!==1)return false;return true;})(),'room to deploy around the green marker');
+  ok('Waystone reachable from the start',reach(gl),dist[idx(gl.x,gl.y)]>=0?dist[idx(gl.x,gl.y)]+' tiles on foot':'no way through: lower a cliff, paint a path or bridge some water');
+  ok('Start and waystone apart',Math.hypot(st.x-gl.x,st.y-gl.y)>=12,Math.round(Math.hypot(st.x-gl.x,st.y-gl.y))+' tiles');
+  ok('Every monster camp reachable',C.camps.every(reach),C.camps.filter(reach).length+'/'+C.camps.length);
+  if(site)ok('Settlement fits its site',!!TW&&TW.plots.length>0,TW?TW.plots.length+' building plots (level the ground and keep it off the trail for more)':'no settlement');
+  {let walk=0;for(let k=0;k<N*N;k++)if(T[k]===1)walk++;ok('Enough room to fight',walk>N*N*0.04,walk+' walkable tiles');}
+  ok('No trapped pockets',true,pockets+' cut off and closed');
+  const A=TW?encTownAt(TW,P):null;let Ts=T;if(TW){Ts=new Uint8Array(Tb);for(let k=0;k<N*N;k++)if(T[k]!==1&&Tb[k]===1&&dist[k]<0&&!TW.plots.some(p=>p.cells.includes(k))&&!Amax.walls.some(w=>w.k===k))Ts[k]=0;build(Ts,A);const d2=flood(Ts);for(let k=0;k<N*N;k++)if(Ts[k]===1&&d2[k]<0)Ts[k]=0;}
+  const pass=C2.filter(c=>c.ok).length,E={seed,P,L:{},N,H,Hv,T:Ts,Tmax:T,BR,G:H,D,PD,ZN:E0.ZN,R,RV:null,Wg:W,trees,rocks:[],lm,town:TW,townAt:A,stats:encTownStats(TW,P,A),wl:null,sea:0,swUsed:null,checks:C2,ok:pass===C2.length,score:pass,start:st,goal:gl,custom:C,att:0};
+  let h=2166136261;for(let k=0;k<N*N;k+=3){h^=Ts[k]+((H[k]*4)|0);h=Math.imul(h,16777619)>>>0;}E.hash=h.toString(16);return E;}
+/* saved custom maps: heights packed at 1/20 of a unit, layers run-length packed, small enough for local storage and for pasting */
+function encPack(C){const N=C.N,h=new Int16Array(N*N);for(let k=0;k<N*N;k++)h[k]=Math.max(-32000,Math.min(32000,Math.round(C.H[k]*20)));const b64=a=>{let s='';const u=new Uint8Array(a.buffer);for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s);};
+  const rle=a=>{const o=[];let v=a[0],n=0;for(let k=0;k<a.length;k++){if(a[k]===v&&n<65535)n++;else{o.push(v,n);v=a[k];n=1;}}o.push(v,n);return o;};
+  const wq=new Int16Array(N*N);for(let k=0;k<N*N;k++)wq[k]=isNaN(C.water[k])?-32768:Math.round(C.water[k]*20);
+  return JSON.stringify({v:1,name:C.name,N,h:b64(h),path:rle(C.path),blk:rle(C.blk),w:b64(wq),trees:C.trees.map(t=>[+t.x.toFixed(1),+t.y.toFixed(1),+t.s.toFixed(2)]),start:C.start,goal:C.goal,camps:C.camps,settle:C.settle,lm:C.lm,from:C.from?{seed:C.from.seed}:null});}
+function encUnpack(s){const o=typeof s==='string'?JSON.parse(s):s;if(!o||o.v!==1||!o.N)throw new Error('not a terrain');const N=o.N,C=encCustomNew(N,0),ub=(t,T)=>{const bin=atob(t),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new T(u.buffer);};
+  const h=ub(o.h,Int16Array);for(let k=0;k<N*N;k++)C.H[k]=h[k]/20;const unr=(r,a)=>{let k=0;for(let i=0;i<r.length;i+=2)for(let n=0;n<r[i+1];n++)a[k++]=r[i];};unr(o.path,C.path);unr(o.blk,C.blk);
+  const w=ub(o.w,Int16Array);for(let k=0;k<N*N;k++)C.water[k]=w[k]===-32768?NaN:w[k]/20;C.trees=o.trees.map(([x,y,s])=>({x,y,s}));Object.assign(C,{name:o.name||'',start:o.start,goal:o.goal,camps:o.camps||[],settle:o.settle||null,lm:o.lm||[],from:o.from||null});return C;}
 /* ================= Encounter Lab: generate, inspect, tune, validate and play wilderness encounters outside the campaign ================= */
 const ELAB={seed:1,P:Object.assign({},ENCG),L:{geo:0,route:0,scen:0,town:0,lm:0,mv:{}},E:null,nav:false,pick:new Set(['kaelen','seren','brannoch']),last:'',ms:0};
 const ELP=[['Geography',[['geo','Terrain','sel',ENC_GEO],['feat','Landform scale',0.6,1.6,0.1],['elev','Elevation',8,40,1]]],
@@ -7596,12 +7705,12 @@ const ELP=[['Geography',[['geo','Terrain','sel',ENC_GEO],['feat','Landform scale
   ['Atmosphere',[['biome','Biome','sel',Object.fromEntries(Object.entries(ENC_BIO).map(([k,v])=>[k,v.n]))],['season','Season','sel',Object.fromEntries(Object.entries(ENC_SEASON).map(([k,v])=>[k,v.n]))],['tod','Light','sel',Object.fromEntries(Object.entries(ENC_TOD).map(([k,v])=>[k,v.n]))],['weather','Weather','sel',Object.fromEntries(Object.entries(ENC_WEATHER).map(([k,v])=>[k,v.n]))]]],
   ['Landmarks',[['lmN','How many',0,8,1]]],
   ['Settlement',[['set','Kind','sel',Object.fromEntries(Object.entries(ENC_SET).map(([k,v])=>[k,v.n]))],['town','Town grows as','sel',Object.fromEntries(Object.entries(ENC_TOWN).map(([k,v])=>[k,v.n]))],['stage','Stage',0,7,1],['pros','Prosperity',0,1,0.05],['dens','Building density',0,1,0.05],['guards','Military',0,1,0.05],['owner','Allegiance','sel',{aldmere:'Aldmere',ashen:'Ashen Legion',dusk:'Duskmarch',none:'Independent'}]]]];
-function elOpen(){$('enclab').hidden=false;if(!ELAB.E){ELAB.seed=1+Math.floor(Math.random()*99999);elGen();}else elDraw();elParams();elParty();elFavs();}
-function elGen(){const t=performance.now();ELAB.E=encGen(ELAB.seed,ELAB.P,ELAB.L);ELAB.ms=Math.round(performance.now()-t);elDraw();}
+function elOpen(){$('enclab').hidden=false;if(!ELAB.E){ELAB.seed=1+Math.floor(Math.random()*99999);elGen();}else elDraw();elParams();elParty();elFavs();elCustomList();}
+function elGen(){const t=performance.now();ELAB.E=ELAB.custom?encFromCustom(ELAB.custom,ELAB.P):encGen(ELAB.seed,ELAB.P,ELAB.L);ELAB.ms=Math.round(performance.now()-t);elDraw();}
 function elDraw(){const E=ELAB.E;if(!E)return;const img=encMapImage(E,4,{nav:ELAB.nav,path:ELAB.nav,labels:$('elLabels').checked}),c=$('elCv');c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0);$('elSeed').value=ELAB.seed;
   const R=E.R,loops=R.br.filter(b=>b.loop).length,cl=R.clear.filter(c=>c.kind==='clearing').length,disc=R.clear.filter(c=>c.kind==='discovery').length;let br=0;for(const b of E.BR)br+=b;let walk=0;for(const t of E.T)walk+=t===1;
   $('elInfo').innerHTML=`<p class="${E.ok?'ok':'no'}"><b>${E.ok?'✓ Valid: ready to play':'✗ Invalid: no attempt passed every check. Try another seed, or change the settings.'}</b></p>
-    <p>${ENC_GEO[E.P.geo]} · ${E.N}×${E.N} tiles (${Math.round(E.N*DT)} m across) · trail ${Math.round(R.L)} tiles · ${R.zones.length} switchback stair${R.zones.length===1?'':'s'} · ${R.br.length} side path${R.br.length===1?'':'s'} (${loops} loop${loops===1?'':'s'}) · ${cl} clearing${cl===1?'':'s'}, ${disc} hidden · ${E.trees.length} trees · ${E.RV?'river, '+br+' bridge tiles':'no river'} · ${walk} walkable tiles</p>
+    ${E.custom?`<p>Hand-made terrain <b>${(E.custom.name||'unsaved').replace(/</g,'')}</b> · ${E.N}×${E.N} tiles (${Math.round(E.N*DT)} m across) · ${E.trees.length} trees · ${E.custom.camps.length} monster camps · ${E.lm.length} landmarks${E.town?' · '+E.town.plots.length+' building plots':''}</p>`:''}<p${E.custom?' hidden':''}>${ENC_GEO[E.P.geo]} · ${E.N}×${E.N} tiles (${Math.round(E.N*DT)} m across) · trail ${Math.round(R.L)} tiles · ${R.zones.length} switchback stair${R.zones.length===1?'':'s'} · ${R.br.length} side path${R.br.length===1?'':'s'} (${loops} loop${loops===1?'':'s'}) · ${cl} clearing${cl===1?'':'s'}, ${disc} hidden · ${E.trees.length} trees · ${E.RV?'river, '+br+' bridge tiles':'no river'} · ${walk} walkable tiles</p>
     <p>Built in ${ELAB.ms} ms${E.att>0?', on attempt '+(E.att+1):''} · layer seeds: land ${ELAB.L.geo}, trail ${ELAB.L.route}, scenery ${ELAB.L.scen} · hash ${E.hash}</p>
     <ul>${E.checks.map(c=>`<li class="${c.ok?'ok':'no'}">${c.ok?'✓':'✗'} ${c.n} <span>${c.d}</span></li>`).join('')}</ul>
     <p class="dlkey">Map key:<i style="background:#7fe8a0"></i>start<i style="background:#ff9a7a"></i>waystone (goal)<i style="background:#f0c055"></i>clearing<i style="background:#c08aff"></i>hidden clearing<i style="background:#c4a670"></i>trail<i style="background:#3a6eb2"></i>water<i style="background:#96643a"></i>bridge${ELAB.nav?'<i style="background:#ff5a4a"></i>route on foot':''}</p>`;
@@ -7622,8 +7731,8 @@ function elFavs(){const F=elFavL();$('elFav').innerHTML=F.length?F.map((f,i)=>`<
   $('elFav').querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>{const f=elFavL()[+b.dataset.i];if(!f)return;ELAB.seed=f.seed;ELAB.P=Object.assign({},ENCG,f.P);ELAB.L=Object.assign({geo:0,route:0,scen:0,town:0,lm:0,mv:{}},f.L);elParams();elGen();}));
   $('elFav').querySelectorAll('[data-x]').forEach(b=>b.addEventListener('click',()=>{const F=elFavL();F.splice(+b.dataset.x,1);localStorage.setItem('de4-enc-fav',JSON.stringify(F));elFavs();}));}
 function elSave(){const F=elFavL(),P={};for(const k of Object.keys(ENCG))if(ELAB.P[k]!==ENCG[k])P[k]=ELAB.P[k];P.geo=ELAB.P.geo;F.unshift({seed:ELAB.seed,P,L:Object.assign({},ELAB.L),note:$('elNote').value.trim().slice(0,60),hash:ELAB.E&&ELAB.E.hash});localStorage.setItem('de4-enc-fav',JSON.stringify(F.slice(0,40)));$('elNote').value='';elFavs();showBanner('Seed saved');}
-const elExport=()=>JSON.stringify({seed:ELAB.seed,P:ELAB.P,L:ELAB.L,hash:ELAB.E&&ELAB.E.hash,ok:ELAB.E&&ELAB.E.ok,last:ELAB.last||undefined});
-function elImport(t){try{const o=JSON.parse(t);if(!o||!o.seed)throw 0;ELAB.seed=o.seed>>>0;ELAB.P=Object.assign({},ENCG,o.P||{});ELAB.L=Object.assign({geo:0,route:0,scen:0,town:0,lm:0,mv:{}},o.L||{});elParams();elGen();return true;}catch(e){showBanner('That is not an Encounter Lab export',true);return false;}}
+const elExport=()=>JSON.stringify({custom:ELAB.custom?encPack(ELAB.custom):undefined,seed:ELAB.seed,P:ELAB.P,L:ELAB.L,hash:ELAB.E&&ELAB.E.hash,ok:ELAB.E&&ELAB.E.ok,last:ELAB.last||undefined});
+function elImport(t){try{const o=JSON.parse(t);if(o&&o.v===1&&o.N){ELAB.custom=encUnpack(o);elGen();elCustomList();return true;}if(!o||!o.seed)throw 0;ELAB.custom=o.custom?encUnpack(o.custom):null;ELAB.seed=o.seed>>>0;ELAB.P=Object.assign({},ENCG,o.P||{});ELAB.L=Object.assign({geo:0,route:0,scen:0,town:0,lm:0,mv:{}},o.L||{});elParams();elGen();return true;}catch(e){showBanner('That is not an Encounter Lab export',true);return false;}}
 function elStart(vr){const E=ELAB.E;if(!E||!E.ok){showBanner('This map failed validation',true);return;}if(!ELAB.pick.size){showBanner('Pick at least one general');return;}audioInit();
   const lv=+$('elLv').value||0,tr=+$('elTr').value,gs=[...ELAB.pick].map(k=>{const r=mkRec(gdef(k));r.dunSk=true;if(lv)lvlTo(r,r.lvl+lv);r.hp=r.d.hp;r.troops=tr;return r;});
   $('enclab').hidden=true;$('title').hidden=true;if(!encEnter(E,gs,{mscale:+$('elMon').value,raid:$('elRaid').checked}))return;if(vr){const b=$('vrBtn2');if(b&&!b.disabled)b.click();else showBanner('VR is not available in this browser');}}
@@ -7646,6 +7755,151 @@ $('elCopy').addEventListener('click',()=>{const t=$('elOut');t.value=elExport();
 $('elLoad').addEventListener('click',()=>{elImport($('elOut').value);});
 $('elTr').addEventListener('input',()=>{$('elTrV').textContent=$('elTr').value;});
 $('elGo').addEventListener('click',()=>elStart(false));$('elVR').addEventListener('click',()=>elStart(true));
+/* ---------- Terrain Builder: sculpt on the 3D land (mouse, touch or Quest controllers) or paint on the map ---------- */
+const ENCED={C:null,E:null,tool:'raise',rad:4,str:0.5,step:2.5,undo:[],redo:[],stroke:false,hit:null,target:null,lmKind:'shrine',mode:'paint',dirty:null,ptr:null,orb:null,setR:12,saved:true,vr:{board:null,hov:-1,tex:null,cv:null,hash:''}};
+const ED_TOOLS=[['raise','Raise','▲'],['lower','Lower','▼'],['flatten','Flatten','▬'],['smooth','Smooth','≈'],['terrace','Terrace','☰'],['rough','Roughen','✶'],['path','Paint trail','⋯'],['unpath','Erase trail','⌫'],
+  ['water','Water','≋'],['drain','Drain','◌'],['forest','Plant trees','♣'],['fell','Clear trees','✂'],['block','Block','■'],['open','Force open','□'],['start','Start','S'],['goal','Waystone','W'],['camp','Monster camp','☠'],['settle','Settlement','⌂'],['landmark','Landmark','◆'],['erase','Remove marker','✗']];
+const ED_ONCE=new Set(['start','goal','camp','settle','landmark','erase']);
+/* open the builder on a custom map (from the Lab's current map, a blank one, or a saved one) */
+function encEdOpen(C){if(!C)return;ENCED.C=C;ENCED.undo=[];ENCED.redo=[];ENCED.saved=!!C.name;audioInit();$('enclab').hidden=true;$('title').hidden=true;$('encEd').hidden=false;
+  ENC.prev=ENC.prev||{DGW,DGH};DGW=DGH=C.N;state='encedit';kingdom.visible=false;battle.visible=false;dunG.visible=true;updateModeUI();
+  ENC.bg=scene.background;ENC.fog=scene.fog;if(!xrActive){scene.background=new THREE.Color(0x9fc3dc);scene.fog=new THREE.Fog(0x9fc3dc,200,900);}
+  encEdRebuild(true);orbit.g=null;orbit.theta=0;orbit.phi=0.9;orbit.r=C.N*DT*0.9;orbit.tx=0;orbit.tz=0;orbit.ty=0;if(xrActive)encEdVrPlace();encEdPanel();showBanner('Terrain Builder');}
+function encEdClose(){if(state!=='encedit')return;const C=ENCED.C;DUN=null;ENCR=null;if(ENC.prev){DGW=ENC.prev.DGW;DGH=ENC.prev.DGH;ENC.prev=null;}scene.background=ENC.bg||null;scene.fog=ENC.fog||null;
+  dunG.visible=false;while(dunG.children.length)dunG.remove(dunG.children[0]);if(ENCED.vr.board){scene.remove(ENCED.vr.board);ENCED.vr.board=null;}$('encEd').hidden=true;
+  state='title';phase='intro';kingdom.visible=true;kingdom.scale.setScalar(KS);kingdom.position.set(0,0,0);updateModeUI();setOrbitGoal({theta:0,phi:0.78,r:84,ty:0,tx:0,tz:0});
+  $('title').hidden=false;ELAB.custom=C;$('enclab').hidden=false;elGen();elParams();elCustomList();}
+/* the playable map from the layers, and the scene from that; the camera stays where it is */
+function encEdRebuild(first){const E=encFromCustom(ENCED.C,ELAB.P);ENCED.E=E;ENCR=E;
+  DUN={enc:E,edit:true,mv:{x:0,z:0},aim:{valid:false},goal:null,D:{nodes:[],encs:[],gates:[],ents:[]},st:{seen:{},open:{},solved:{},dead:{}},us:[],proj:[],party:[],allG:[],riv:[],ai:0,t:0,flow:new Map(),T:E.T,gb:new Int16Array(E.N*E.N),hour:DUN&&DUN.hour};
+  encBuildScene();const ring=new THREE.Mesh(new THREE.RingGeometry(0.92,1,40),new THREE.MeshBasicMaterial({color:0xffe08a,transparent:true,opacity:0.9,depthTest:false,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.renderOrder=20;ring.visible=false;dunG.add(ring);ENCED.ring=ring;
+  for(const [k,c] of[['start',0x7fe8a0],['goal',0xff9a7a]]){const m=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.5,6,10),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:0.7}));const p=ENCED.C[k];m.position.set(dwx(p.x),dY(dwx(p.x),dwz(p.y))+3,dwz(p.y));dunG.add(m);}
+  for(const c of ENCED.C.camps){const m=new THREE.Mesh(new THREE.RingGeometry(Math.max(1,c.r*DT-0.4),c.r*DT,32),new THREE.MeshBasicMaterial({color:0xff5a4a,transparent:true,opacity:0.6,side:THREE.DoubleSide,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(dwx(c.x),dY(dwx(c.x),dwz(c.y))+0.15,dwz(c.y));dunG.add(m);}
+  if(ENCED.C.settle){const s=ENCED.C.settle,m=new THREE.Mesh(new THREE.RingGeometry(s.r*DT-0.4,s.r*DT,40),new THREE.MeshBasicMaterial({color:0xf0c055,transparent:true,opacity:0.6,side:THREE.DoubleSide,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(dwx(s.x),dY(dwx(s.x),dwz(s.y))+0.15,dwz(s.y));dunG.add(m);}
+  if(!first)encEdPanel();else encEdChecks();}
+/* ---------- brushes ---------- */
+function encEdBegin(){ENCED.undo.push(encCustomClone(ENCED.C));if(ENCED.undo.length>30)ENCED.undo.shift();ENCED.redo=[];ENCED.stroke=true;ENCED.saved=false;const h=ENCED.hit;ENCED.target=h?ENCED.C.H[encEdIdx(h)]:null;
+  if(ENCED.tool==='water'&&h)ENCED.wlev=ENCED.C.H[encEdIdx(h)]+0.8;}
+function encEdEnd(){if(!ENCED.stroke)return;ENCED.stroke=false;encEdRebuild();}
+const encEdIdx=h=>{const N=ENCED.C.N,i=Math.max(0,Math.min(N-1,Math.round(h.x/DT+N/2-0.5))),j=Math.max(0,Math.min(N-1,Math.round(h.z/DT+N/2-0.5)));return j*N+i;};
+function encEdApply(dt){const C=ENCED.C,N=C.N,h=ENCED.hit;if(!h)return;const ci=h.x/DT+N/2-0.5,cj=h.z/DT+N/2-0.5,r=ENCED.rad,s=ENCED.str,t=ENCED.tool,H=C.H;
+  const i0=Math.max(1,Math.floor(ci-r)),i1=Math.min(N-2,Math.ceil(ci+r)),j0=Math.max(1,Math.floor(cj-r)),j1=Math.min(N-2,Math.ceil(cj+r));if(i0>i1||j0>j1)return;
+  const src=t==='smooth'||t==='path'?new Float32Array(H):null,nz=t==='rough'?encNoise(((Date.now()/400)|0)^0x5bd1e995):null;
+  for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const d=Math.hypot(i-ci,j-cj);if(d>r)continue;const w=(1-(d/r)**2)**2,k=j*N+i;
+    switch(t){case 'raise':H[k]+=s*7*dt*w;break;case 'lower':H[k]-=s*7*dt*w;break;
+      case 'flatten':if(ENCED.target!=null)H[k]+=(ENCED.target-H[k])*Math.min(1,s*9*dt*w);break;
+      case 'smooth':{const a=(src[k-1]+src[k+1]+src[k-N]+src[k+N]+src[k-N-1]+src[k-N+1]+src[k+N-1]+src[k+N+1])/8;H[k]+=(a-H[k])*Math.min(1,s*12*dt*w);break;}
+      case 'terrace':{const q=ENCED.step,tg=Math.round(H[k]/q)*q;H[k]+=(tg-H[k])*Math.min(1,s*7*dt*w);break;}
+      case 'rough':H[k]+=nz(i/3,j/3,2)*s*5*dt*w;break;
+      case 'path':if(d<=r*0.75){C.path[k]=1;const a=(src[k-1]+src[k+1]+src[k-N]+src[k+N])/4;H[k]+=(a-H[k])*Math.min(1,s*5*dt);}break;
+      case 'unpath':if(d<=r*0.75)C.path[k]=0;break;
+      case 'water':if(d<=r*0.85){const lv=ENCED.wlev;C.water[k]=lv;if(H[k]>lv-1.0)H[k]-=Math.min(H[k]-(lv-1.0),s*5*dt*w+0.02);}break;
+      case 'drain':if(d<=r*0.85)C.water[k]=NaN;break;
+      case 'block':if(d<=r*0.8)C.blk[k]=1;break;case 'open':if(d<=r*0.8)C.blk[k]=2;break;}
+    if(H[k]<-20)H[k]=-20;if(H[k]>120)H[k]=120;}
+  if(t==='forest'){const want=Math.max(1,Math.round(r*r*s*dt*1.5)),rr=Math.random;for(let q=0;q<want;q++){const a=rr()*6.28,dd=Math.sqrt(rr())*r,x=ci+Math.cos(a)*dd,y=cj+Math.sin(a)*dd,k=Math.round(y)*N+Math.round(x);
+      if(x<1||y<1||x>N-2||y>N-2||C.path[k]||(!isNaN(C.water[k])&&C.water[k]>H[k])||C.trees.some(o=>Math.abs(o.x-x)<1.3&&Math.abs(o.y-y)<1.3))continue;C.trees.push({x,y,s:0.8+rr()*0.7});}}
+  if(t==='fell')C.trees=C.trees.filter(o=>Math.hypot(o.x-ci,o.y-cj)>r);
+  ENCED.dirty=ENCED.dirty?[Math.min(ENCED.dirty[0],i0),Math.min(ENCED.dirty[1],j0),Math.max(ENCED.dirty[2],i1),Math.max(ENCED.dirty[3],j1)]:[i0,j0,i1,j1];}
+/* one-click tools: markers, the settlement's square (levelled for you), landmarks, removal */
+function encEdPlace(){const C=ENCED.C,N=C.N,h=ENCED.hit;if(!h)return;const i=Math.round(h.x/DT+N/2-0.5),j=Math.round(h.z/DT+N/2-0.5);if(i<2||j<2||i>N-3||j>N-3)return;encEdBegin();ENCED.stroke=false;
+  const t=ENCED.tool,near=(o,r)=>Math.hypot(o.x-i,o.y-j)<=r;
+  if(t==='start'||t==='goal'){C[t]={x:i,y:j};}
+  else if(t==='camp'){C.camps.push({x:i,y:j,r:Math.max(3,Math.round(ENCED.rad))});}
+  else if(t==='settle'){const R=ENCED.setR,h0=C.H[j*N+i];C.settle={x:i,y:j,r:R};for(let y=j-R-4;y<=j+R+4;y++)for(let x=i-R-4;x<=i+R+4;x++){if(x<1||y<1||x>N-2||y>N-2)continue;const d=Math.hypot(x-i,y-j),k=y*N+x,w=1-encSS(R,R+4,d);C.H[k]+=(h0-C.H[k])*w;if(d<=R&&!isNaN(C.water[k]))C.water[k]=NaN;}
+    for(let y=j-R;y<=j+R;y++)for(let x=i-R;x<=i+R;x++)if(Math.abs(x-i)<=1||Math.abs(y-j)<=1)if(Math.hypot(x-i,y-j)<=R+1)C.path[y*N+x]=1;/* a crossroads through the square */
+    C.trees=C.trees.filter(o=>Math.hypot(o.x-i,o.y-j)>R+1);if(ELAB.P.set==='none'){ELAB.P.set='town';showBanner('Settlement kind set to Town: change it under Settlement');}}
+  else if(t==='landmark'){const k=ENCED.lmKind;C.lm=C.lm.filter(l=>l.k!==k||ENC_LM[k]&&false);C.lm.push({k,x:i,y:j,rot:Math.round(Math.random()*8)*Math.PI/4});}
+  else if(t==='erase'){const R=Math.max(3,ENCED.rad);const n0=C.camps.length+C.lm.length+(C.settle?1:0);C.camps=C.camps.filter(c=>!near(c,R));C.lm=C.lm.filter(l=>!near(l,R));if(C.settle&&near(C.settle,Math.max(R,C.settle.r*0.5)))C.settle=null;if(n0===C.camps.length+C.lm.length+(C.settle?1:0))showBanner('Nothing to remove there');}
+  ENCED.saved=false;encEdRebuild();sfx('blip',420);}
+function encEdUndo(){if(!ENCED.undo.length){showBanner('Nothing to undo');return;}ENCED.redo.push(encCustomClone(ENCED.C));ENCED.C=ENCED.undo.pop();encEdRebuild();}
+function encEdRedo(){if(!ENCED.redo.length){showBanner('Nothing to redo');return;}ENCED.undo.push(encCustomClone(ENCED.C));ENCED.C=ENCED.redo.pop();encEdRebuild();}
+/* while a stroke is going: only the touched part of the terrain mesh is moved and recoloured; the whole map is rebuilt when you let go */
+function encEdLive(){const R=ENCED.dirty;if(!R||!DUN||!DUN.terr)return;ENCED.dirty=null;const C=ENCED.C,N=C.N,E=ENCED.E,pos=DUN.terr.geometry.attributes.position,col=DUN.terr.geometry.attributes.color,Lt=DUN.light,dir=new THREE.Vector3(...Lt.dir).normalize();
+  for(let j=Math.max(0,R[1]-1);j<=Math.min(N-1,R[3]+1);j++)for(let i=Math.max(0,R[0]-1);i<=Math.min(N-1,R[2]+1);i++){const k=j*N+i,h=C.H[k];pos.setY(k,h);if(!E.BR[k])E.H[k]=h;
+    const hl=C.H[j*N+Math.max(0,i-1)],hr=C.H[j*N+Math.min(N-1,i+1)],hu=C.H[Math.max(0,j-1)*N+i],hd=C.H[Math.min(N-1,j+1)*N+i],nx=-(hr-hl)/(2*DT),nzv=-(hd-hu)/(2*DT),nl=Math.hypot(nx,1,nzv),ndl=Math.max(0,(nx*dir.x+dir.y+nzv*dir.z)/nl),sl=Math.hypot(hr-hl,hd-hu)/(2*DT);
+    const T=DUN.encTer,wet=!isNaN(C.water[k])&&C.water[k]>h,base=C.path[k]?T.Pl.dirt:wet?T.Pl.bed:sl>1.1?T.Pl.rock:[T.alb[k*3],T.alb[k*3+1],T.alb[k*3+2]];for(let c=0;c<3;c++)col.array[k*3+c]=base[c]*(Lt.amb[c]*0.78+Lt.sun[c]*ndl*0.62);}
+  pos.needsUpdate=true;col.needsUpdate=true;DUN.terr.geometry.computeBoundingSphere&&DUN.terr.geometry.computeBoundingSphere();}
+/* ---------- each frame ---------- */
+function encEdTick(dt,now){if(!DUN)return;DUN.t+=dt;try{encAnim(dt);}catch(e){}
+  if(xrActive){encEdVrTick(dt);}
+  else if(ENCED.ptr){encEdRay(ENCED.ptr.x,ENCED.ptr.y);}
+  if(ENCED.stroke&&!ED_ONCE.has(ENCED.tool))encEdApply(Math.min(dt,0.05));encEdLive();
+  const r=ENCED.ring,h=ENCED.hit;if(r){r.visible=!!h;if(h){const rad=ED_ONCE.has(ENCED.tool)?(ENCED.tool==='settle'?ENCED.setR:Math.max(1.5,ENCED.tool==='camp'||ENCED.tool==='erase'?ENCED.rad:1.5)):ENCED.rad;r.scale.set(rad*DT,rad*DT,1);r.position.set(h.x,dY(h.x,h.z)+0.25,h.z);}}
+  if(!xrActive&&scene.fog){const d=orbit.r;scene.fog.near=d*1.6;scene.fog.far=d*5;}}
+function encEdRay(cx,cy){const r=canvas.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((cx-r.left)/r.width*2-1,-(cy-r.top)/r.height*2+1),camera);const g=dGround(ray.ray.origin,ray.ray.direction);ENCED.hit=g?{x:g.x,z:g.z}:null;}
+/* ---------- mouse and touch: left paints, right turns the view, middle or shift pans, wheel zooms; on a phone a switch picks paint or move ---------- */
+canvas.addEventListener('pointerdown',e=>{if(state!=='encedit')return;e.stopImmediatePropagation();try{canvas.setPointerCapture(e.pointerId);}catch(_){}ENCED.ptrs=ENCED.ptrs||new Map();ENCED.ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  const view=e.button===2||e.button===1||e.shiftKey||(PHONE||e.pointerType==='touch')&&ENCED.mode==='view'||ENCED.ptrs.size>1;
+  if(view){encEdEnd();ENCED.orb={pan:e.button===1||e.shiftKey};return;}ENCED.ptr={x:e.clientX,y:e.clientY};encEdRay(e.clientX,e.clientY);if(e.altKey&&ENCED.hit){ENCED.target=ENCED.C.H[encEdIdx(ENCED.hit)];showBanner('Flatten height '+ENCED.target.toFixed(1));return;}
+  if(ED_ONCE.has(ENCED.tool)){encEdPlace();return;}encEdBegin();},true);
+canvas.addEventListener('pointermove',e=>{if(state!=='encedit')return;e.stopImmediatePropagation();const p=ENCED.ptrs&&ENCED.ptrs.get(e.pointerId);if(!p){ENCED.ptr={x:e.clientX,y:e.clientY};if(!ENCED.stroke)encEdRay(e.clientX,e.clientY);ENCED.ptrHover=true;return;}
+  const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+  if(ENCED.ptrs.size>=2){const [a,b]=[...ENCED.ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(ENCED.pinch)orbit.r=clamp(orbit.r*ENCED.pinch/d,8,600);ENCED.pinch=d;panBy(-dx*orbit.r*0.0009,dy*orbit.r*0.0009);return;}
+  if(ENCED.orb){if(ENCED.orb.pan)panBy(-dx*orbit.r*0.0018,dy*orbit.r*0.0018);else{orbit.theta-=dx*0.005;orbit.phi=clamp(orbit.phi-dy*0.005,0.15,1.52);}return;}ENCED.ptr={x:e.clientX,y:e.clientY};},true);
+const encEdUp=e=>{if(state!=='encedit')return;e.stopImmediatePropagation();if(ENCED.ptrs)ENCED.ptrs.delete(e.pointerId);ENCED.pinch=0;if(ENCED.orb){if(!ENCED.ptrs||!ENCED.ptrs.size)ENCED.orb=null;return;}if(e.pointerType==='touch')ENCED.ptr=null;encEdEnd();};
+canvas.addEventListener('pointerup',encEdUp,true);canvas.addEventListener('pointercancel',encEdUp,true);canvas.addEventListener('contextmenu',e=>{if(state==='encedit')e.preventDefault();});
+addEventListener('keydown',e=>{if(state!=='encedit'||e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;const k=e.key.toLowerCase();
+  if((e.ctrlKey||e.metaKey)&&k==='z'){e.preventDefault();e.shiftKey?encEdRedo():encEdUndo();}else if((e.ctrlKey||e.metaKey)&&k==='y'){e.preventDefault();encEdRedo();}
+  else if(k==='['){ENCED.rad=Math.max(1,ENCED.rad-1);encEdPanel();}else if(k===']'){ENCED.rad=Math.min(16,ENCED.rad+1);encEdPanel();}
+  else{const n=parseInt(k,10);if(!isNaN(n)&&n>=1&&n<=9){ENCED.tool=ED_TOOLS[n-1][0];encEdPanel();}}});
+/* ---------- the panel: tools, brush, the map (paintable too), checks, saving ---------- */
+function encEdPanel(){const P=$('edTools');P.innerHTML=ED_TOOLS.map(([k,n,ic],i)=>`<button class="edt${ENCED.tool===k?' on':''}" data-k="${k}" title="${n}${i<9?' ('+(i+1)+')':''}"><b>${ic}</b><span>${n}</span></button>`).join('');
+  P.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ENCED.tool=b.dataset.k;encEdPanel();}));
+  $('edRad').value=ENCED.rad;$('edRadV').textContent=ENCED.rad;$('edStr').value=ENCED.str;$('edStrV').textContent=Math.round(ENCED.str*100)+'%';$('edStep').value=ENCED.step;$('edSetR').value=ENCED.setR;$('edSetRV').textContent=ENCED.setR;
+  $('edLm').innerHTML=Object.entries(ENC_LM).map(([k,v])=>`<option value="${k}"${ENCED.lmKind===k?' selected':''}>${v.n}</option>`).join('');
+  const t=ENCED.tool;$('edHint').textContent={flatten:'Levels toward the height where you start the stroke (Alt-click to pick a height).',terrace:'Steps the ground into ledges of the step height.',path:'The trail: dirt, smoothed underfoot; over water it becomes a bridge.',water:'Fills to just above the ground where you start, and digs a bed.',start:'Click where the party arrives.',goal:'Click where the waystone stands.',camp:'Click to place monsters, as wide as the brush.',settle:'Click the centre: the square is levelled and crossed by a road. Kind, stage and the rest come from the Lab’s Settlement settings.',landmark:'Click to place the chosen landmark (one of each kind).',erase:'Click near a camp, landmark or the settlement to remove it.',block:'Paint ground nobody can cross.',open:'Paint ground that stays walkable however steep.'}[t]||'Drag on the land or the map. [ and ] change the size; Ctrl+Z undoes.';
+  $('edName').value=ENCED.C.name||'';encEdChecks();}
+function encEdChecks(){const E=ENCED.E;if(!E)return;$('edChk').innerHTML=`<p class="${E.ok?'ok':'no'}"><b>${E.ok?'✓ Playable':'✗ Not playable yet'}</b>${E.stats?' · '+E.stats.name+' ('+ENC_STAGE[E.townAt.st]+', population '+E.stats.pop+')':''}</p><ul>${E.checks.map(c=>`<li class="${c.ok?'ok':'no'}">${c.ok?'✓':'✗'} ${c.n} <span>${c.d}</span></li>`).join('')}</ul>`;
+  const img=encMapImage(E,2,{nav:false}),c=$('edMap');c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0);$('edGo').disabled=!E.ok;$('edSaveState').textContent=ENCED.saved?'saved':'unsaved changes';}
+/* painting on the map works like painting on the land */
+{const mapHit=e=>{const c=$('edMap'),r=c.getBoundingClientRect(),N=ENCED.C.N,i=(e.clientX-r.left)/r.width*N,j=(e.clientY-r.top)/r.height*N;ENCED.hit={x:(i-N/2)*DT,z:(j-N/2)*DT};};
+  $('edMap').addEventListener('pointerdown',e=>{if(state!=='encedit')return;$('edMap').setPointerCapture(e.pointerId);mapHit(e);ENCED.mapPaint=true;ENCED.ptr=null;if(ED_ONCE.has(ENCED.tool)){encEdPlace();ENCED.mapPaint=false;return;}encEdBegin();});
+  $('edMap').addEventListener('pointermove',e=>{if(ENCED.mapPaint)mapHit(e);});
+  $('edMap').addEventListener('pointerup',()=>{if(!ENCED.mapPaint)return;ENCED.mapPaint=false;encEdEnd();});}
+$('edRad').addEventListener('input',e=>{ENCED.rad=+e.target.value;$('edRadV').textContent=ENCED.rad;});$('edStr').addEventListener('input',e=>{ENCED.str=+e.target.value;$('edStrV').textContent=Math.round(ENCED.str*100)+'%';});
+$('edStep').addEventListener('input',e=>{ENCED.step=+e.target.value;});$('edSetR').addEventListener('input',e=>{ENCED.setR=+e.target.value;$('edSetRV').textContent=ENCED.setR;});$('edLm').addEventListener('change',e=>{ENCED.lmKind=e.target.value;ENCED.tool='landmark';encEdPanel();});
+$('edUndo').addEventListener('click',encEdUndo);$('edRedo').addEventListener('click',encEdRedo);$('edBack').addEventListener('click',()=>{encEdClose();});
+$('edMode').addEventListener('click',()=>{ENCED.mode=ENCED.mode==='paint'?'view':'paint';$('edMode').textContent=ENCED.mode==='paint'?'✎ Painting (tap to move the view)':'✥ Moving the view (tap to paint)';});
+$('edName').addEventListener('input',e=>{ENCED.C.name=e.target.value.slice(0,40);});
+$('edSave').addEventListener('click',()=>{const C=ENCED.C;if(!C.name){C.name='Terrain '+new Date().toLocaleDateString();$('edName').value=C.name;}elCustomSave(C);ENCED.saved=true;encEdChecks();showBanner('Saved: '+C.name);});
+$('edGo').addEventListener('click',()=>{if(!ENCED.E.ok)return;const C=ENCED.C;encEdClose();ELAB.custom=C;elGen();elStart(false);});
+/* ---------- saved terrains (local storage) ---------- */
+const elCustomL=()=>{try{return JSON.parse(localStorage.getItem('de4-enc-custom')||'[]');}catch(e){return[];}};
+function elCustomSave(C){const L=elCustomL().filter(s=>{try{return JSON.parse(s).name!==C.name;}catch(e){return false;}});L.unshift(encPack(C));try{localStorage.setItem('de4-enc-custom',JSON.stringify(L.slice(0,20)));}catch(e){showBanner('Could not save: storage is full',true);}elCustomList();}
+function elCustomList(){const el=$('elCustom');if(!el)return;const L=elCustomL();el.innerHTML=(L.length?L.map((s,i)=>{let n='?',N=0;try{const o=JSON.parse(s);n=o.name;N=o.N;}catch(e){}return`<span class="elf"><button data-c="${i}" title="Use this terrain in the Lab">⛰ ${n.replace(/</g,'')} (${N}×${N})</button><button data-e="${i}" title="Edit">✎</button><button data-x="${i}" title="Delete">×</button></span>`;}).join(''):'<span class="dim">No hand-made terrains yet.</span>')+(ELAB.custom?` <span class="ok">Using: ${(ELAB.custom.name||'unsaved terrain').replace(/</g,'')}</span> <button id="elSeeds">Back to seeds</button>`:'');
+  el.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{try{ELAB.custom=encUnpack(elCustomL()[+b.dataset.c]);elGen();elCustomList();}catch(e){showBanner('That terrain could not be read',true);}}));
+  el.querySelectorAll('[data-e]').forEach(b=>b.addEventListener('click',()=>{try{encEdOpen(encUnpack(elCustomL()[+b.dataset.e]));}catch(e){showBanner('That terrain could not be read',true);}}));
+  el.querySelectorAll('[data-x]').forEach(b=>b.addEventListener('click',()=>{const L=elCustomL();if(!confirm('Delete this terrain?'))return;L.splice(+b.dataset.x,1);localStorage.setItem('de4-enc-custom',JSON.stringify(L));elCustomList();}));
+  const sb=$('elSeeds');if(sb)sb.addEventListener('click',()=>{ELAB.custom=null;elGen();elCustomList();});}
+$('elBuild').addEventListener('click',()=>{const E=ELAB.E;if(!E)return;encEdOpen(ELAB.custom&&E.custom?encCustomClone(ELAB.custom):encCustomFromE(E));});
+$('elBlank').addEventListener('click',()=>{const N=Math.round((+$('elBlankN').value||180)/DT);encEdOpen(encCustomNew(N,4));});
+/* ---------- VR: the map sits on the table at a size you can reach over; point with the right hand, hold the trigger to sculpt ---------- */
+function encEdVrPlace(){const N=ENCED.C.N;vrTw=null;vrSaved=null;vr.scale=1.3/(N*DT);vr.yaw=0;vr.pos.set(0,0.78,-0.85);ENCED.vrPlaced=true;encEdBoard();}
+function encEdBoard(){const V=ENCED.vr;if(!V.board){V.cv=cv(1024,640);V.tex=tex(V.cv,true);V.board=new THREE.Mesh(new THREE.PlaneGeometry(0.72,0.45),new THREE.MeshBasicMaterial({map:V.tex,transparent:true}));V.board.position.set(-0.72,1.1,-0.45);V.board.rotation.y=0.8;scene.add(V.board);}V.hash='';encEdBoardDraw();}
+const ED_VRB=()=>{const B=[];ED_TOOLS.forEach(([k,n,ic],i)=>B.push({x:20+(i%5)*198,y:70+Math.floor(i/5)*78,w:188,h:68,id:'t:'+k,txt:ic+' '+n,on:ENCED.tool===k}));const y=388;
+  [['rad-','Size −'],['rad+','Size +'],['str-','Strength −'],['str+','Strength +'],['lm','Landmark: '+((ENC_LM[ENCED.lmKind]||{}).n||'')]].forEach(([id,t],i)=>B.push({x:20+i*198,y,w:188,h:64,id,txt:t}));
+  [['undo','↶ Undo (A)'],['redo','↷ Redo'],['save','Save'],['done','Done']].forEach(([id,t],i)=>B.push({x:20+i*248,y:470,w:238,h:64,id,txt:t}));return B;};
+function encEdBoardDraw(){const V=ENCED.vr;if(!V.cv)return;const E=ENCED.E,h=ENCED.tool+ENCED.rad+ENCED.str+V.hov+ENCED.lmKind+(E&&E.ok)+(ENCED.saved?1:0)+ENCED.undo.length;if(h===V.hash)return;V.hash=h;const x=V.cv.getContext('2d');
+  x.fillStyle='rgba(16,12,26,0.94)';x.fillRect(0,0,1024,640);x.strokeStyle='#4a3d63';x.lineWidth=4;x.strokeRect(2,2,1020,636);x.textBaseline='top';x.font='900 30px Silkscreen, monospace';x.fillStyle='#5b8cff';x.fillText('TERRAIN BUILDER',22,18);
+  x.font='700 18px Silkscreen, monospace';x.fillStyle=E&&E.ok?'#7fe8a0':'#ff9a7a';x.textAlign='right';x.fillText((E&&E.ok?'PLAYABLE':'NOT PLAYABLE YET')+' · SIZE '+ENCED.rad+' · '+Math.round(ENCED.str*100)+'%'+(ENCED.saved?'':' · UNSAVED'),1000,26);x.textAlign='left';
+  ED_VRB().forEach((b,i)=>{const hv=V.hov===i;x.fillStyle=b.on?'rgba(240,192,85,0.35)':hv?'rgba(240,192,85,0.18)':'#1c1730';x.fillRect(b.x,b.y,b.w,b.h);x.strokeStyle=b.on||hv?'#f0c055':'#4a3d63';x.lineWidth=3;x.strokeRect(b.x,b.y,b.w,b.h);
+    x.font='700 17px Silkscreen, monospace';x.fillStyle='#f1e8d4';x.fillText(b.txt.slice(0,20),b.x+10,b.y+b.h/2-9);});
+  x.font='14px Silkscreen, monospace';x.fillStyle='#a99fb8';x.fillText('Trigger: sculpt / press a button · A: undo · X: next tool · left stick moves the table, right stick turns and sizes it, grips grab it',22,604);V.tex.needsUpdate=true;}
+function encEdBoardClick(i){const b=ED_VRB()[i];if(!b)return;const id=b.id;sfx('blip',500);buzz(0.4,40);
+  if(id.startsWith('t:'))ENCED.tool=id.slice(2);else if(id==='rad-')ENCED.rad=Math.max(1,ENCED.rad-1);else if(id==='rad+')ENCED.rad=Math.min(16,ENCED.rad+1);else if(id==='str-')ENCED.str=Math.max(0.1,+(ENCED.str-0.1).toFixed(2));else if(id==='str+')ENCED.str=Math.min(1,+(ENCED.str+0.1).toFixed(2));
+  else if(id==='lm'){const K=Object.keys(ENC_LM);ENCED.lmKind=K[(K.indexOf(ENCED.lmKind)+1)%K.length];ENCED.tool='landmark';}else if(id==='undo')encEdUndo();else if(id==='redo')encEdRedo();else if(id==='save')$('edSave').click();else if(id==='done'){try{const s=renderer.xr.getSession();if(s)s.end();}catch(e){}}
+  encEdPanel();encEdBoardDraw();}
+function encEdVrTick(dt){if(!ENCED.vrPlaced)encEdVrPlace();encEdBoardDraw();const paint=!ED_ONCE.has(ENCED.tool);
+  if(vrHold&&ENCED.vr.hov<0&&ENCED.hit&&paint&&!ENCED.stroke&&!ENCED.vrBoardPress)encEdBegin();if(!vrHold){if(ENCED.stroke)encEdEnd();ENCED.vrBoardPress=false;}}
+vrAim=(f=>now=>{if(state!=='encedit')return f(now);let rc=null;for(const c of ctrls)if((c.userData.hand||'right')==='right')rc=c;for(const c of ctrls)c.userData.laser.visible=false;hoverRing.visible=false;reticle.visible=false;aim.valid=false;ENCED.hit=null;if(!rc)return;
+  world.updateMatrixWorld(true);rc.updateMatrixWorld(true);const o=new THREE.Vector3().setFromMatrixPosition(rc.matrixWorld),d=new THREE.Vector3(0,0,-1).transformDirection(rc.matrixWorld),L=rc.userData.laser;L.visible=true;L.scale.z=3;
+  const V=ENCED.vr;let hv=-1;if(V.board){ray.set(o,d);const h=ray.intersectObject(V.board,false)[0];if(h&&h.uv){L.scale.z=h.distance;const px=h.uv.x*1024,py=(1-h.uv.y)*640;hv=ED_VRB().findIndex(b=>px>=b.x&&px<=b.x+b.w&&py>=b.y&&py<=b.y+b.h);}}
+  if(hv!==V.hov){V.hov=hv;}L.material.color.set(hv>=0?0xf0c055:0x7fe8c8);if(hv>=0&&!ENCED.stroke)return;
+  const lo=dunG.worldToLocal(o.clone()),ld=dunG.worldToLocal(o.clone().add(d)).sub(lo).normalize(),g=dGround(lo,ld);if(g){ENCED.hit={x:g.x,z:g.z};L.scale.z=g.t*dunG.getWorldScale(_fv).x;}})(vrAim);
+xrSelect=(f=>hand=>{if(state!=='encedit')return f(hand);if(hand==='left')return;const V=ENCED.vr;if(V.hov>=0){ENCED.vrBoardPress=true;encEdBoardClick(V.hov);return;}if(ED_ONCE.has(ENCED.tool)&&ENCED.hit)encEdPlace();})(xrSelect);
+xrFace=(f=>hand=>{if(state!=='encedit')return f(hand);if(hand==='left'){const i=ED_TOOLS.findIndex(t=>t[0]===ENCED.tool);ENCED.tool=ED_TOOLS[(i+1)%ED_TOOLS.length][0];showBanner(ED_TOOLS[(i+1)%ED_TOOLS.length][1]);encEdPanel();}else encEdUndo();})(xrFace);
+/* ---------- end of the Encounter Lab modules ---------- */
 $('dlpTr').addEventListener('input',e=>{$('dlpTrV').textContent=e.target.value;});
 $('dhMap').addEventListener('click',()=>{dunMapToggle();dunHud();});$('dsLeave').addEventListener('click',()=>dunSelLeave());$('dsStay').addEventListener('click',()=>dunSelClose());
 
@@ -9148,6 +9402,7 @@ function loopInner(tms){
     kClouds.forEach((c,i)=>{c.position.x+=dt*0.5;if(c.position.x>22)c.position.x=-22;});
     const a=now*0.5;kDragon.position.set(15+Math.cos(a)*4,7+Math.sin(now*1.3)*0.5,-3+Math.sin(a)*3);kDragonMat.map=(-Math.sin(a)>=0?DRAG.r:DRAG.l)[Math.floor(now*5)%2];
   }
+  if(state==='encedit'){try{encEdTick(dt,now);}catch(e){DE4LOG.err(e,'terrain builder');}}
   if(state==='dungeon'&&DUN){try{dunTick(dt,now);}catch(e){DE4LOG.err(e,'dungeon');}
     if(DUN&&!DUN.sk&&!DUN.sel&&!DUN.alarm&&!DUN.courier&&!GUEST()){try{campTick(dt,now);if(CAMP.over&&DUN)dunLeave('recalled');}catch(e){DE4LOG.err(e,'campUnder');}}}
   if(state==='transition'){
@@ -9196,7 +9451,7 @@ function loopInner(tms){
   if(state!=='title'&&state!=='dungeon'){let sx=0,fw=0;if(keys.has('a')||keys.has('arrowleft'))sx-=1;if(keys.has('d')||keys.has('arrowright'))sx+=1;if(keys.has('w')||keys.has('arrowup'))fw+=1;if(keys.has('s')||keys.has('arrowdown'))fw-=1;
     if(fleeing0()&&!xrActive){const th=orbit.theta;steer.x=sx*Math.cos(th)-fw*Math.sin(th);steer.z=-sx*Math.sin(th)-fw*Math.cos(th);}
     else if(sx||fw){orbit.g=null;panBy(sx*orbit.r*0.7*dt,fw*orbit.r*0.7*dt);}if(keys.has('q'))orbit.theta=clamp(orbit.theta+dt*1.2,-1.35,1.35);if(keys.has('e'))orbit.theta=clamp(orbit.theta-dt*1.2,-1.35,1.35);}
-  const gy=state==='dungeon'?orbit.ty:orbit.ty+(battle.visible?Hb(orbit.tx,orbit.tz):Hk(orbit.tx/KS,orbit.tz/KS)*KS)*0.7;
+  const gy=state==='dungeon'||state==='encedit'?orbit.ty:orbit.ty+(battle.visible?Hb(orbit.tx,orbit.tz):Hk(orbit.tx/KS,orbit.tz/KS)*KS)*0.7;
   const sp=Math.sin(orbit.phi);camera.position.set(orbit.tx+Math.sin(orbit.theta)*sp*orbit.r,gy+Math.cos(orbit.phi)*orbit.r,orbit.tz+Math.cos(orbit.theta)*sp*orbit.r);
   camera.lookAt(orbit.tx,gy,orbit.tz);
   {const nn=clamp(orbit.r*0.004,0.05,4);if(Math.abs(camera.near-nn)>nn*0.2){camera.near=nn;camera.far=6000;camera.updateProjectionMatrix();}}
