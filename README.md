@@ -145,6 +145,11 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Terrain Builder in VR (Build 216).**
+  - The builder panel now has its own **🥽 Enter VR** button (shown only where VR is supported). Before, the builder hid the only VR buttons, so you couldn't get into the headset from it.
+  - Leaving VR removes the tool board, and the next time you enter, the table is placed in front of you again.
+  - In the Quest Browser's flat page, both thumbsticks send the same scroll signal: left/right now turns the view and up/down zooms.
+  - Test fix: the character-event check now rerolls a campaign that happened to start with two rivals at one castle (it failed about one run in three).
 - **Terrain Builder (Build 215).** Make encounter terrain by hand instead of relying on seeds alone. Open it from the Encounter Lab: **⛰ Terrain Builder** starts from the map on screen (any seed), and **Blank** starts from flat ground in one of three sizes. Still Lab only.
   - **Tools (20):**
     - Ground: raise, lower, flatten, smooth, terrace, roughen.
