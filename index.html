@@ -696,7 +696,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
   <div id="elPlay"><b>Play this road</b><p>Your generals start at the green circle with their troops. Reach the waystone at the far end. Monsters wait in the clearings; villagers go about their day in any settlement, and can be hurt if fighting reaches them.</p><div id="elGens"></div>
     <div class="dlctl"><label>Troops each <input id="elTr" type="range" min="10" max="300" step="10" value="120"> <b id="elTrV"></b></label>
       <label>Level <select id="elLv"><option value="0">As listed</option><option value="3">+3</option><option value="6">+6</option><option value="10">Max</option></select></label>
-      <label>Monsters <select id="elMon"><option value="0">None</option><option value="0.5">Weak</option><option value="1" selected>Normal</option><option value="1.5">Strong</option><option value="2.5">Brutal</option></select></label><label title="Monsters are already in the settlement when you arrive"><input type="checkbox" id="elRaid"> Raid the settlement</label><label title="The water keeps moving while you play: shallow water slows you, deep water blocks the way and hurts anyone in over their heads"><input type="checkbox" id="elLive" checked> Live water</label></div>
+      <label>Monsters <select id="elMon"><option value="0">None</option><option value="0.5">Weak</option><option value="1" selected>Normal</option><option value="1.5">Strong</option><option value="2.5">Brutal</option></select></label><label title="Monsters are already in the settlement when you arrive"><input type="checkbox" id="elRaid"> Raid the settlement</label><label title="The water keeps moving while you play. Either way, water up to the neck can be waded (slower the deeper it is), deeper water blocks the way, and anyone in over their heads gets hurt"><input type="checkbox" id="elLive" checked> Live water</label></div>
     <div class="dlctl"><button id="elGo" class="start">Play</button><button id="elVR">Play in VR</button></div><p id="elRes"></p></div>
   <textarea id="elOut" aria-label="Settings export"></textarea>
   <div class="dlctl"><button id="elCopy">Copy settings</button><button id="elLoad">Load pasted settings</button></div></div></div>
@@ -782,7 +782,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 227';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 228';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -2902,6 +2902,10 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
     T('Snags are marked on the terrain: each failed check puts a red beam and a label where it goes wrong, in the builder and in a test run',()=>{const C=encCustomNew(100,4),N=C.N;for(let i=0;i<N;i++)for(let d=0;d<3;d++)C.blk[(50+d)*N+i]=1;C.camps.push({x:20,y:20,r:4});encEdOpen(C);
       const F=ENCED.E.checks.filter(c=>!c.ok),W=F.flatMap(c=>c.w||[]),ends=W.find(w=>/ends here/.test(w.t)),inB=DUN.snags.length;encEdPlay(false);const inP=DUN.snags.length;encLeave('retreat');ELAB.custom=null;$('enclab').hidden=true;$('title').hidden=true;
       return{ok:F.every(c=>c.w&&c.w.length)&&!!ends&&ends.y>52&&ends.y<58&&inB===W.length*3&&inP===W.length*3,got:F.length+' failed checks, '+W.length+' spots ('+W.map(w=>w.t).join('; ')+'); the way ends at row '+(ends?ends.y:'?')+' (wall at rows 50–52); markers in the builder '+inB/3+', in the test run '+inP/3};});
+    T('Wading: water up to the neck can be waded, slower the deeper it is; deeper blocks; the same with Live water off',()=>{const out=[];let ok=true;for(const live of [true,false]){const N=80,C=encCustomNew(N,4);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i;if(i>=30&&i<50&&j>=18&&j<62)C.H[k]=4-2.2*Math.sin(Math.PI*(i-30)/20)*Math.min(1,(j-18)/3,(61-j)/3);}for(let j=20;j<60;j++)for(let i=30;i<50;i++)C.water[j*N+i]=4.0;C.start={x:10,y:75};C.goal={x:70,y:75};C.path.fill(0);
+        const keep=ELAB.custom;ELAB.custom=C;elGen();const gs=['kaelen'].map(k=>{const r=mkRec(gdef(k));r.troops=30;return r;});encEnter(ELAB.E,gs,{mscale:0,live});const R=[31,33,34,40].map(i=>{const o={x:dwx(i),z:dwz(40)},x0=o.x;dMove(o,0.1,0,0.1,false);return{d:encLiveDepth(dwx(i),dwz(40)),v:(o.x-x0)/0.1,w:DUN.T[40*N+i]===1};});encLeave('retreat');ELAB.custom=keep;
+        const good=R[0].w&&R[1].w&&R[2].w&&!R[3].w&&R[0].v>R[1].v&&R[1].v>R[2].v&&R[2].d>0.9&&R[3].d>ENC_LIVE.wade;if(!good)ok=false;out.push((live?'live':'still')+': '+R.map(r=>r.d.toFixed(2)+' m '+(r.w?'wade':'blocked')+' '+Math.round(r.v*100)+'%').join(', '));}
+      $('enclab').hidden=true;return{ok,got:out.join(' | ')};});
     S('Ascension');
     const ascSet=(id)=>{initCampaign();const g=GENS.find(r=>r.alive&&r.nat===me);g.rel={a:null,p:null};g.relAp={};g.relAsc={lv:{},pr:{}};g.ascAp=undefined;relSync(g);ascSync(g);if(id)relWear(g,id);relSync(g);g.xp=0;if(g.lvl>=9){g.lvl=3;}return g;};
     T('A level counts only when the relic was worn for at least half of its XP',()=>{const g=ascSet('titans_blood'),L0=g.lvl,need=xpNeed(g.lvl),mul=isHum(g.nat)?DIFF.xp:1;
@@ -7479,7 +7483,7 @@ function encEnter(E,gs,o){o=o||{};if(!E||!E.ok&&!o.test){showBanner('This map fa
   ENC.bg=scene.background;ENC.fog=scene.fog;if(!xrActive){scene.background=new THREE.Color(0x9fc3dc);scene.fog=new THREE.Fog(0x9fc3dc,60,260);encRelight(true);}
   const ag=DUN.party[0];orbit.g=null;orbit.theta=0;orbit.phi=0.85;orbit.r=PHONE?30:36;orbit.tx=ag.x;orbit.tz=ag.z;orbit.ty=dY(ag.x,ag.z);
   if(xrActive){vrTw=null;vrSaved=null;vr.scale=ENC.vrScale;vr.yaw=0;vr.pos.set(-ag.x*ENC.vrScale,0.82-orbit.ty*ENC.vrScale,-0.55-ag.z*ENC.vrScale);}
-  if(o.live!==false)try{encLiveStart(E,DUN.waterS,DUN.waterL);}catch(e){DE4LOG.err(e,'live water start');DUN.live=null;}/* the water keeps moving (Build 225) */
+  try{encLiveStart(E,DUN.waterS,DUN.waterL,o.live===false);}catch(e){DE4LOG.err(e,'live water start');DUN.live=null;}/* the water keeps moving (Build 225); with Live water off it stands still but can still be waded *//* the water keeps moving (Build 225) */
   DUN.encTest=!E.ok;if(DUN.encTest){encSnagMarks(E,true);DUN.encTestWhy=E.checks.filter(c=>!c.ok).map(c=>c.n).join('; ');setTimeout(()=>{if(DUN&&DUN.encTest)showBanner('Test run: this map failed '+DUN.encTestWhy+'. The map shows where you can walk.',true);},1500);}
   sfx('horn');showBanner(D.name+(DUN.encTest?' (test run)':'')+': reach the waystone');DE4LOG.info('encounter enter seed '+E.seed+' '+E.hash);dunHud(true);return true;}
 function encLeave(why){const E=DUN.enc,P=DUN.party,tot=P.reduce((a,g)=>a+g.bring,0)+(DUN.caveLost||0),sv=P.reduce((a,g)=>a+(g.out!=null?g.out:g.down?0:dunSurvivors(g)),0),foes=DUN.us.filter(u=>u.side===1),dead=foes.filter(u=>u.st!=='alive').length,t=Math.round(DUN.t);
@@ -7856,14 +7860,15 @@ function encWaterApply(E,L,S){if(!S)return L;const N=E.N,Hv=E.Hv,O=new Float32Ar
 /* ================= Live water (Build 225): water keeps moving while you play =================
    The water simulation runs through the encounter: springs keep feeding, streams keep running, hollows fill and spill, water finds new
    ways down. What it does changes the ground under you:
-   - shallow water (under ENC_LIVE.wade, about knee deep) can be waded, but slows you, more the deeper it is;
-   - deeper water blocks the way like any water, even where it has just risen over the trail (it can cut the route: that's allowed);
+   - water up to the neck (ENC_LIVE.wade) can be waded, slower the deeper it is: full speed at the surface down to ENC_LIVE.slow at the neck
+     (Build 228; before, only knee-deep water could be waded);
+   - deeper water blocks the way, even where it has just risen over the trail (it can cut the route: that's allowed);
    - anyone caught in deep water swims for the nearest way out, slowly; where it's over their heads (ENC_LIVE.head) they take damage:
      a squad loses ENC_LIVE.drown of its full strength a second, a general ENC_LIVE.drownGen of his. A general who goes down this way
      is carried out by his troops (water takes no prisoners).
    Flying units don't care. Bridges stay bridges. A hand-made map's water moves freely; a generated river stays in its own course. */
-const ENC_LIVE={on:true,wade:0.5,slow:0.45,swim:0.35,head:1.4,drown:0.08,drownGen:0.04,rate:1,meshEvery:0.4,gridEvery:0.5,maxSteps:4};
-function encLiveStart(E,S,L){if(!ENC_LIVE.on||!DUN||!DUN.enc)return;const N=E.N,Hv=E.Hv,live={N,acc:0,meshT:0,gridT:0,warned:{}};
+const ENC_LIVE={on:true,wade:1.3,slow:0.2,swim:0.25,head:1.4,drown:0.08,drownGen:0.04,rate:1,meshEvery:0.4,gridEvery:0.5,maxSteps:4};
+function encLiveStart(E,S,L,still){if(!DUN||!DUN.enc)return;const N=E.N,Hv=E.Hv,live={N,acc:0,meshT:0,gridT:0,warned:{},still:!!still||!ENC_LIVE.on};/* still: the water doesn't move, but you still wade it by its depth */
   let src=[],mask=null;if(E.custom)src=encWaterSources(N,Hv,L,E.springs);else if(E.RV){const s=encRiverSource(E);if(s)src=[s];mask=S?S.mask:null;}
   const act=mask?Int32Array.from([...mask.keys()].filter(k=>mask[k])):null;
   const F={N,mask,act,sea:E.wl!=null?E.wl:null,d:new Float32Array(N*N),fL:new Float32Array(N*N),fR:new Float32Array(N*N),fT:new Float32Array(N*N),fB:new Float32Array(N*N),t:0,out:0};
@@ -7875,9 +7880,9 @@ function encLiveStart(E,S,L){if(!ENC_LIVE.on||!DUN||!DUN.enc)return;const N=E.N,
 function encLiveGrid(force){const V=DUN.live,E=DUN.enc,N=V.N,d=V.F.d,K=ENC_LIVE;let ch=0;for(let k=0;k<N*N;k++){const t=E.BR[k]?1:V.T0[k]===1&&d[k]>=K.wade?2:V.T0[k];if(DUN.T[k]!==t){DUN.T[k]=t;ch++;}}
   if(ch||force){DUN.flow.clear();dunRegions();}return ch;}
 const encLiveDepth=(x,z)=>{const V=DUN&&DUN.live;if(!V)return 0;const i=dtx(x),j=dtz(z);if(i<0||j<0||i>=V.N||j>=V.N)return 0;const k=j*V.N+i;return DUN.enc.BR[k]?0:V.F.d[k];};/* on a bridge you're dry */
-function encLiveTick(dt){const V=DUN.live,K=ENC_LIVE,E=DUN.enc;V.acc+=dt*K.rate;let n=0;while(V.acc>=ENC_FLOW.dt&&n<K.maxSteps){encFlowStep(V.F,V.Hv,ENC_FLOW.dt,V.src);V.acc-=ENC_FLOW.dt;n++;}if(n>=K.maxSteps)V.acc=0;
+function encLiveTick(dt){const V=DUN.live,K=ENC_LIVE,E=DUN.enc;if(!V.still){V.acc+=dt*K.rate;}let n=0;while(!V.still&&V.acc>=ENC_FLOW.dt&&n<K.maxSteps){encFlowStep(V.F,V.Hv,ENC_FLOW.dt,V.src);V.acc-=ENC_FLOW.dt;n++;}if(n>=K.maxSteps)V.acc=0;
   V.gridT+=dt;if(V.gridT>=K.gridEvery){V.gridT=0;encLiveGrid(false);}
-  V.meshT+=dt;if(V.meshT>=K.meshEvery){V.meshT=0;encLiveMesh();}
+  V.meshT+=dt;if(!V.still&&V.meshT>=K.meshEvery){V.meshT=0;encLiveMesh();}
   /* in over their heads */
   for(const u of DUN.us){if(u.st!=='alive'||u.fly||u.under)continue;const dd=encLiveDepth(u.x,u.z);if(dd<K.head)continue;const full=(u.men0||1)*ST(u.t).hp;dunDmg(u,full*K.drown*dt,null,{x:u.x,z:u.z,p:0,l:0,dt:'water'});
     if(u.side===0&&u.g&&!V.warned[u.g.r.d.key]){V.warned[u.g.r.d.key]=DUN.t;showBanner(u.g.r.d.short+"'s troops are in deep water!",true);}}
