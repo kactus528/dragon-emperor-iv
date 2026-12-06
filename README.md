@@ -145,6 +145,13 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Blocks inside caves (Build 238).** A cave interior can grow block by block, the same way the surface does.
+  - Inside a cave, the World panel shows the plan of its blocks: click a **+** to add one, pick a block, then **▲ Raise**, **▼ Lower** or **✕ Remove block**. The VR board has the same plan, with **▲ To the surface** in place of **⛏ Inside a cave**.
+  - All blocks match the interior's size (80 to start with), with up to 8 blocks and 640 tiles across.
+  - A new block starts as solid rock, at the height of the cave beside it, ready to Dig into.
+  - Raising or lowering a block moves its ceiling with its floor. Chests and ways out move with their blocks.
+  - **Enough room to fight** inside a cave now needs 150 open tiles (`ENC_IN.room`) rather than a share of the whole area, since a cave is mostly rock.
+  - Tests: one new automatic check (a block added inside: solid rock, the chest moved with its block, the ceiling rises with a raised block, still playable).
 - **Hand-built cave interiors (Build 237).** Any cave mouth on a hand-made map can have an inside you build yourself, instead of a generated cavern.
   - **Going in:** the World panel lists your caves: press **⛏ Inside cave N**. In VR, point near a cave and press **⛏ Inside a cave** on the board. **▲ Back to the surface** returns you, and the cave keeps what you built. Saving, autosave, Export and Play from inside all save or play the whole map.
   - **How it works:** an interior is its own 80×80 canvas, saved inside its cave. It has a floor and a rock ceiling (4 m up to start with). Wherever the floor comes within 1.9 m of the ceiling (`ENC_IN.head`), or you paint **Rock wall**, the cave is solid rock, drawn up at the ceiling's height. A new interior is solid rock with one round chamber around the arrival point.
