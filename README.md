@@ -145,6 +145,15 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Basins fill, and springs you can delete (Build 224).**
+  - **Fed water finds its level:** when a hand-made map is built, water is followed from each source (springs, and the top of any running stream) down the way the land drains. Every basin on its way fills to the rim where it would spill, and the water carries on from there. Dry runs of up to 12 tiles between pools are bridged (the stream running down into the next pool). Where the water runs out onto dry ground it soaks in, so no new streams appear across the land.
+    - Still water with nothing flowing in keeps the level you gave it.
+    - A basin deeper than 4 m or wider than 400 tiles is left alone (`ENC_FILL`), so a whole valley never floods.
+    - This is part of the map's own water, so walking, bridges and the checks all agree with what you see. It takes 30 to 70 ms on a 120-tile map.
+  - **Deleting springs:** a **⊘ Remove spring** tool (click the ring of stones; it's on the VR board too) and a **Remove all springs** button in the Water row. Both can be undone.
+  - **Springs are hidden in play:** the ring of stones and the blue dot on the map show only in the Terrain Builder. In play the water simply comes from the spring's spot.
+  - **Let it flow keeps rivers running:** if a running stream has no spring, Let it flow adds one at its head (and says so) instead of letting the river drain away. One Undo takes back the flow and those springs together.
+  - Tests: two new automatic checks (basins filling along a river, and springs).
 - **Flowing water, and Play in VR from the builder (Build 223).**
   - **Why the water still looked frozen:** up close it looked like frosted ice. Each ripple's phase was position × the current's direction, and the direction varies across every triangle. Positions run to about 100 m from the map's centre, so the phase swung wildly inside a triangle and drew zig-zag, crystal-like facets. The blocky noise pattern behind the ripples added its own crystal shapes.
   - **Now:** the surface is smooth wave trains in fixed directions, with exact slopes for the lighting.
