@@ -145,6 +145,10 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **No more height ceiling when sculpting (Build 232).** Holding Raise on a spot used to stop rising at about eye level and grow a flat-topped cliff toward you instead. As the hill rose into your line of sight, the pointer met its near side rather than its top, so the brush crept toward you.
+  - During a stroke the pointer now aims at the land as it was when the stroke began. Holding the trigger on one spot keeps raising that spot, however tall it gets. Lower and the other brushes work the same way. The ring still sits on the live surface.
+  - Pointing from inside the land (in VR, a peak can reach above your hand) now passes through to the first ground beyond, instead of hitting right where your hand is.
+  - Tests: one new automatic check (20 s of Raise aimed low across the land: the brush stays put and the spot rises over 60 m).
 - **The whole world can be worked on (Build 231).** Pointing at the land (the mouse brush, the VR laser, and aiming in encounters) used to give up 750 m along the ray. On a world several blocks long, the far blocks were out of reach, so you couldn't sculpt beyond about one block from where you stood. The search now covers the whole map, however big, so every block can be worked on from anywhere.
   - Tests: one new automatic check (pointing along a 1×3 world reaches all of it).
 - **World section on the VR board; no sky backdrop in encounters (Build 230).**
