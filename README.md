@@ -145,6 +145,14 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Faster on the Quest with big worlds (Build 234).**
+  - **The land is drawn in chunks** of 48×48 tiles (`ENC_CHUNK`) instead of one huge mesh. Chunks out of view aren't drawn, which helps most when you're zoomed in or playing.
+  - **Brush strokes re-send only what they touch.** Before, every frame of a stroke re-sent the whole map's vertices to the graphics chip (over a million numbers on a 5-block world) and re-measured the whole mesh. Now only the chunks under the brush are updated.
+  - **In the headset, the full rebuild after a stroke waits until you've let go for 0.7 s** (`ENC_PERF.rebuildDelay`). Strokes in a row no longer stall one after another. The land already shows the new shape while you work; the checks, water and trees catch up when the rebuild runs. On the desktop it still rebuilds right away.
+  - **Fixed foveation** is switched on in the headset (`ENC_PERF.fov`): the edges of your view are drawn at lower resolution, which takes a lot of load off the Quest's graphics chip.
+  - **The VR board shows frames per second and triangles drawn** under its status line, updated every 2 seconds, so you can see where a world starts to strain.
+  - The skirts under the land's edges are now their own mesh.
+  - Checked in the harness: every chunk vertex matches the whole map, colours carry over, and a stroke on the corner where four chunks meet updates all four.
 - **The real height ceiling is gone (Build 233).** The brushes kept the ground between −20 m and 120 m, a limit from before worlds existed. A block raised above 120 m was cut down to 120 m wherever a brush touched it, which dug the pits and flat-topped walls into high blocks. Raise could never take land above 120 m either.
   - The limits are now −300 m to 1500 m (`ENC_HLIM`; saved maps hold ±1600 m). Raising and lowering whole blocks keeps to the same limits.
   - Tests: one new automatic check (a block raised to about 144 m, raised further by the brush, and smoothed without being cut down).
