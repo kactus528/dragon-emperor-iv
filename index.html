@@ -706,6 +706,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
   <div class="dlctl"><button id="edUndo" title="Ctrl+Z">↶ Undo</button><button id="edRedo" title="Ctrl+Y">↷ Redo</button><button id="edSave" class="start" title="Save this terrain, with all the Lab settings, in My maps">Save</button><button id="edSaveNew" title="Keep this as a separate copy">Save as new</button><button id="edLib" title="Your saved seeds and terrains">📁 My maps</button><button id="edGo" class="start" title="Play it with the party chosen in the Lab">Play</button><button id="edBack">Back to the Lab</button><button id="edVr" class="start" hidden title="Sculpt in the headset: the terrain sits on a table in front of you">🥽 Enter VR</button></div>
   <button id="edMode" class="edmode">✎ Painting (tap to move the view)</button>
   <div id="edTools"></div>
+  <div class="dlctl edflow"><b>Water</b><button id="edFlow" class="start" title="Run the water: springs feed it, it runs downhill and pools. Stop keeps what settled">▶ Let it flow</button><button id="edRain" title="Rain on the whole map (starts the flow)">🌧 Rain</button><button id="edDry" title="Take away all the water">Dry out</button><label>Speed <select id="edFlowX"><option value="1">×1</option><option value="4" selected>×4</option><option value="12">×12</option></select></label><span id="edFlowSt" class="dim"></span></div>
   <div class="edbrush"><label>Size <input type="range" id="edRad" min="1" max="16" step="1"><b id="edRadV"></b></label><label>Strength <input type="range" id="edStr" min="0.1" max="1" step="0.05"><b id="edStrV"></b></label>
     <label>Terrace step <input type="range" id="edStep" min="1" max="6" step="0.5"></label><label>Settlement size <input type="range" id="edSetR" min="5" max="16" step="1"><b id="edSetRV"></b></label><label>Landmark <select id="edLm"></select></label></div>
   <p id="edHint"></p><canvas id="edMap" title="Paint here too"></canvas><div id="edChk"></div>
@@ -781,7 +782,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 219';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 220';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -2800,7 +2801,7 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
       return{ok:E.ok&&!!E.town&&E.town.plots.length>=Math.max(3,E0.town.plots.length*0.5)&&E.trees.length>0,got:'playable '+E.ok+'; buildings '+(E.town?E.town.plots.length:0)+' (seed had '+E0.town.plots.length+'); trees '+E.trees.length+'; landmarks '+E.lm.length};});
     T('VR tool board: buttons pick tools, change size and strength within limits, and cycle landmarks',()=>{const B=ED_VRB(),f=id=>B.findIndex(b=>b.id===id);const s0={tool:ENCED.tool,rad:ENCED.rad,str:ENCED.str,lm:ENCED.lmKind};ENCED.vr=ENCED.vr||{};
       encEdBoardClick(f('t:water'));const t=ENCED.tool;ENCED.rad=16;encEdBoardClick(f('rad+'));const r=ENCED.rad;ENCED.str=0.1;encEdBoardClick(f('str-'));const st=ENCED.str;const l0=ENCED.lmKind;encEdBoardClick(f('lm'));const l1=ENCED.lmKind,tl=ENCED.tool;
-      Object.assign(ENCED,{tool:s0.tool,rad:s0.rad,str:s0.str,lmKind:s0.lm});return{ok:t==='water'&&r===16&&st===0.1&&l1!==l0&&tl==='landmark'&&B.length===ED_TOOLS.length+9,got:B.length+' buttons; tool '+t+'; size capped '+r+'; strength floored '+st+'; landmark '+l0+' → '+l1};});
+      Object.assign(ENCED,{tool:s0.tool,rad:s0.rad,str:s0.str,lmKind:s0.lm});return{ok:t==='water'&&r===16&&st===0.1&&l1!==l0&&tl==='landmark'&&B.length===ED_TOOLS.length+11,got:B.length+' buttons; tool '+t+'; size capped '+r+'; strength floored '+st+'; landmark '+l0+' → '+l1};});
     T('Water settles: painted from a hilltop it runs down the slope as a stream instead of hanging in the air',()=>{const C=encCustomNew(100),N=C.N;for(let j=0;j<N;j++)for(let i=0;i<N;i++)C.H[j*N+i]=20-18*j/(N-1);const top=C.H[10*N+50]+0.8;for(let j=10;j<90;j++)for(let i=48;i<=52;i++)C.water[j*N+i]=top;
       const E=encFromCustom(C);let mx=0;for(let j=10;j<90;j++)for(let i=48;i<=52;i++){const k=j*N+i;mx=Math.max(mx,E.Wg[k]-E.Hv[k]);}return{ok:mx<=1.0&&E.ok,got:'deepest water over its bed '+mx.toFixed(2)+' m (painted at one level it would hang '+(top-C.H[89*N+50]).toFixed(1)+' m over the low end)'};});
     T('Water settles: a lake fills to its banks and spills at its lowest notch; a waterfall falls from its water to the water below',()=>{const C=encCustomNew(100,6),N=C.N;for(let j=30;j<=70;j++)for(let i=30;i<=70;i++)if(Math.hypot(i-50,j-50)<=15){C.H[j*N+i]=2;C.water[j*N+i]=5;}
@@ -2841,6 +2842,21 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
         mlLoadSeed(0,true);chk(state==='encedit'&&!ENCED.C.libId&&mlGet(ML_SEEDS).length===b+2,'shaping a saved seed starts a new terrain and leaves the seed alone');ENCED.saved=true;encEdClose();
       }catch(e){ok=false;out.push('error '+e.message);}finally{for(const k of K){try{if(keep[k]==null)localStorage.removeItem(k);else localStorage.setItem(k,keep[k]);}catch(e){}}$('enclab').hidden=true;$('title').hidden=true;mlClose();ELAB.custom=null;}
       return{ok,got:out.join('; ')+' (your own saved maps were set aside and put back)'};});
+    S('Water');
+    T('Water physics: a spring fills a hollow until it spills at its lowest lip, then runs off the map; water is kept (in = held + run off + dried up)',()=>{const N=100,C=encCustomNew(N,10);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i,r=Math.hypot(i-50,j-45);let h=10+Math.max(0,30-j)*0.5;h-=6*Math.max(0,1-r/14);if(j>58&&Math.abs(i-50)<3)h=Math.min(h,10-(j-58)*0.12);C.H[k]=h;}
+      C.springs=[{x:50,y:8,rate:6}];const F=encFlowNew(C);let ev=0;for(let q=0;q<24000;q++){let wet=0;if(q%50===0){for(const v of F.d)if(v>0)wet++;ev+=wet*ENC_FLOW.evap*ENC_FLOW.dt*50;}encFlowStep(F,C.H,ENC_FLOW.dt,C.springs);}
+      let vol=0;for(const v of F.d)vol+=v;vol*=DT*DT;const fed=6*F.t,lvl=C.H[45*N+50]+F.d[45*N+50],lip=C.H[59*N+50],bal=Math.abs(fed-vol-F.out-ev*DT*DT)/fed,n=encFlowWrite(F,C),outlet=!isNaN(C.water[75*N+50]);
+      return{ok:Math.abs(lvl-lip)<0.25&&F.out>fed*0.25&&bal<0.05&&outlet&&F.d.every(Number.isFinite),got:'after '+Math.round(F.t)+' s: lake at '+lvl.toFixed(2)+' m, lip '+lip.toFixed(2)+'; ran off '+Math.round(F.out)+' of '+Math.round(fed)+' m³; balance off by '+(bal*100).toFixed(1)+'%; the outlet stream counts as water '+outlet+'; '+n+' wet tiles'};});
+    T('Water physics in the builder: Let it flow runs it, the water brush pours, Stop freezes what settled and checks the map; undo takes the whole flow back',()=>{const N=80,C=encCustomNew(N,8);for(let j=0;j<N;j++)for(let i=0;i<N;i++)C.H[j*N+i]=8+4*Math.max(0,1-Math.hypot(i-40,j-30)/30)-3*Math.max(0,1-Math.hypot(i-40,j-50)/10);C.start={x:10,y:70};C.goal={x:70,y:70};C.springs=[{x:40,y:30,rate:8}];
+      encEdOpen(C);const w0=[...ENCED.C.water].filter(v=>!isNaN(v)).length;$('edFlow').click();const on=ENCED.flowOn;for(let q=0;q<400;q++)encEdTick(0.05,q*50);ENCED.tool='water';ENCED.rad=3;ENCED.str=1;ENCED.hit={x:(20-N/2+0.5)*DT,z:(20-N/2+0.5)*DT};const d0=ENCED.flow.d[20*N+20];encEdBegin();for(let q=0;q<10;q++)encEdApply(1/30);encEdEnd();const poured=ENCED.flow.d[20*N+20]-d0;
+      $('edFlow').click();const wet=[...ENCED.C.water].filter(v=>!isNaN(v)).length,pond=!isNaN(ENCED.C.water[50*N+40]),ok1=!!ENCED.E,st=ENCED.E.ok;encEdUndo();const back=[...ENCED.C.water].filter(v=>!isNaN(v)).length;ENCED.saved=true;encEdClose();$('enclab').hidden=true;$('title').hidden=true;ELAB.custom=null;
+      return{ok:w0===0&&on&&poured>0.05&&!ENCED.flowOn&&wet>20&&pond&&ok1&&back===0,got:'flowing '+on+'; poured '+poured.toFixed(2)+' m; stopped with '+wet+' wet tiles, the hollow filled '+pond+', map checked (playable '+st+'); undo leaves '+back+' wet tiles'};});
+    T('Water looks like water: shores follow the land (level with the lake where the bank rises, under the ground where it falls), thinner toward low edges, flow points downhill',()=>{const pw=DGW,ph=DGH;DGW=DGH=40;try{return encWaterTest();}finally{DGW=pw;DGH=ph;}});
+    function encWaterTest(){const N=40,Hv=new Float32Array(N*N),L=new Float32Array(N*N).fill(NaN);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i;Hv[k]=Math.hypot(i-20,j-20)*0.5;if(Hv[k]<4)L[k]=4;}
+      const G=encWaterGeo(N,Hv,L,null);let ringOk=true,ringN=0;for(let q=0;q<G.n;q++){const x=G.pos[q*3],y=G.pos[q*3+1],z=G.pos[q*3+2],i=Math.round(x/DT+N/2-0.5),j=Math.round(z/DT+N/2-0.5),k=j*N+i;if(isNaN(L[k])){ringN++;if(Math.abs(y-4)>1e-4)ringOk=false;}}
+      const S=new Float32Array(N*N),W=new Float32Array(N*N).fill(NaN);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i;S[k]=10-j*0.3;if(Math.abs(i-20)<2)W[k]=S[k]+0.4;}const G2=encWaterGeo(N,S,W,null);let down=0,cnt=0;for(let q=0;q<G2.n;q++){const i=Math.round(G2.pos[q*3]/DT+N/2-0.5),j=Math.round(G2.pos[q*3+2]/DT+N/2-0.5);if(i===20&&j>2&&j<N-3){cnt++;if(G2.flw[q*3+1]>0.9)down++;}}
+      let edge=0;for(let q=0;q<G2.n;q++){const i=Math.round(G2.pos[q*3]/DT+N/2-0.5);if(Math.abs(i-20)===1&&G2.dep[q]<0.4)edge++;}
+      return{ok:ringOk&&ringN>0&&down===cnt&&cnt>0&&edge>0,got:ringN+' shore vertices beyond a rising bank sit level with the lake '+ringOk+'; on a slope '+down+'/'+cnt+' points flow downhill; '+edge+' edge vertices thinned'};}
     S('Ascension');
     const ascSet=(id)=>{initCampaign();const g=GENS.find(r=>r.alive&&r.nat===me);g.rel={a:null,p:null};g.relAp={};g.relAsc={lv:{},pr:{}};g.ascAp=undefined;relSync(g);ascSync(g);if(id)relWear(g,id);relSync(g);g.xp=0;if(g.lvl>=9){g.lvl=3;}return g;};
     T('A level counts only when the relic was worn for at least half of its XP',()=>{const g=ascSet('titans_blood'),L0=g.lvl,need=xpNeed(g.lvl),mul=isHum(g.nat)?DIFF.xp:1;
@@ -7388,6 +7404,7 @@ function encMapImage(E,px,o){o=o||{};const N=E.N,c=cv(N*px,N*px),x=c.getContext(
   /* cave mouths: a dark arch facing out of the hill (red where one you placed doesn't fit) */
   for(const cv of [...(E.caves||[]),...(E.cavesBad||[]).map(c=>Object.assign({bad:1},c))]){const cx=cv.x*px+px/2,cy=cv.y*px+px/2,a=Math.atan2(-Math.sin(cv.dir),-Math.cos(cv.dir));x.save();x.translate(cx,cy);x.rotate(-a+Math.PI/2);
     x.fillStyle=cv.bad?'#e04030':'#141218';x.strokeStyle=cv.bad?'#ffd0c0':'#c8c0b4';x.lineWidth=Math.max(1,px*0.5);x.beginPath();x.arc(0,0,Math.max(3,px*2.2),Math.PI,0);x.closePath();x.fill();x.stroke();x.restore();}
+  for(const sp of E.springs||[]){x.fillStyle='#5ab8ff';x.strokeStyle='#ffffff';x.lineWidth=Math.max(1,px*0.4);x.beginPath();x.arc(sp.x*px+px/2,sp.y*px+px/2,Math.max(2.5,px*1.4),0,Math.PI*2);x.fill();x.stroke();}
   if(o.path){const P=encNavPath(E);x.strokeStyle='#ff5a4a';x.lineWidth=Math.max(1,px*0.6);x.beginPath();P.forEach((k,q)=>{const i=k%N,j=(k/N)|0;q?x.lineTo(i*px+px/2,j*px+px/2):x.moveTo(i*px+px/2,j*px+px/2);});x.stroke();}
   for(const cl of E.R.clear){if(cl.kind==='town')continue;x.strokeStyle=cl.kind==='start'?'#7fe8a0':cl.kind==='goal'?'#ff9a7a':cl.kind==='discovery'?'#c08aff':'#f0c055';x.lineWidth=2;x.beginPath();x.arc(cl.x*px+px/2,cl.y*px+px/2,Math.max(4,cl.r*px*0.9),0,6.3);x.stroke();}
   return c;}
@@ -7520,6 +7537,7 @@ function encProps(E,Pl,lit){const L=[],TW=E.town,A=E.townAt,rr=dRng(E.seed^0x7f4
     if(own&&A.st<6){const c=new THREE.Color(own),cc=[c.r,c.g,c.b],x=TW.site.x+1.5,y=TW.site.y+1.5;encP(L,'box',dwx(x),hAt(x,y),dwz(y),0.15,5,0.15,0,[.4,.3,.2]);encP(L,'quad',dwx(x)+0.6,hAt(x,y)+3.6,dwz(y),1.2,1.2,1,Math.PI/2,cc,{flag:1});}}
   for(const m of E.lm||[])encLandmarkProps(L,E,m,Pl,rr);
   for(const cv of E.caves||[])encCaveProps(L,E,cv,Pl);
+  for(const sp of E.springs||[]){const x=dwx(sp.x),z=dwz(sp.y),y=dY0(E,sp.x,sp.y);for(let q=0;q<7;q++){const a=q/7*Math.PI*2;encP(L,'ico',x+Math.cos(a)*1.3,y-0.15,z+Math.sin(a)*1.3,0.55+rr()*0.3,0.4+rr()*0.25,0.55+rr()*0.3,rr()*6,encJit(Pl.rock||[.6,.58,.54],0.9));}}/* a spring, ringed with stones */
   return L;}
 function encLandmarkProps(L,E,m,Pl,rr){const N=E.N,x=dwx(m.x),z=dwz(m.y),y=dY0(E,m.x,m.y),c=Math.cos(m.rot||0),s=Math.sin(m.rot||0),at=(a,b)=>[x+(a*c+b*s)*DT,z+(-a*s+b*c)*DT],hy=(p)=>dY0(E,(p[0]/DT)+N/2-0.5,(p[1]/DT)+N/2-0.5);
   const stone=[.66,.64,.60],bone=[.90,.88,.80];
@@ -7564,21 +7582,8 @@ function encBuildScene(){const E=DUN.enc,N=E.N,Pl=encLook(E),Hv=E.Hv;while(dunG.
   const terr=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}));dunG.add(terr);DUN.terr=terr;DUN.encTer={alb,nrm,ao,nV,skirt,Pl};
   for(const cv of E.caves||[]){const T=encCaveTunnel(cv,Pl),tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.Float32BufferAttribute(T.pos,3));tg.setAttribute('color',new THREE.Float32BufferAttribute(T.col,3));tg.setIndex(T.idx);dunG.add(new THREE.Mesh(tg,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide})));}
   if(window.__keepMesh)DUN.meshDbg={pos,col:null,idx,tun:(E.caves||[]).map(cv=>encCaveTunnel(cv,Pl))};
-  /* water: the river as a ribbon on its bed (white where it falls), and a sheet at the water line for the sea or the swamp */
-  const wcol=Pl.water;DUN.encWater=[];
-  if(E.RV){const P=E.RV.pts,wp=[],wc=[],wi=[],w=E.RV.rw*DT*1.08;let n=0,brk=false;
-    for(let q=0;q<P.length;q+=2){if(P[q].x<0.5||P[q].y<0.5||P[q].x>N-1.5||P[q].y>N-1.5){brk=true;continue;}const p=P[q],nq=P[Math.min(P.length-1,q+2)],pp=P[Math.max(0,q-2)],dx=nq.x-pp.x,dy=nq.y-pp.y,l=Math.hypot(dx,dy)||1,ox=-dy/l*w,oz=dx/l*w,y=p.h+E.RV.depth*0.55,fall=Math.max(0,(pp.h-nq.h)/Math.max(0.5,Math.hypot(nq.x-pp.x,nq.y-pp.y)));
-      const wx=dwx(p.x),wz=dwz(p.y),f=Math.min(1,fall*1.6),c=[wcol[0]+(1-wcol[0])*f,wcol[1]+(1-wcol[1])*f,wcol[2]+(1-wcol[2])*f];wp.push(wx+ox,y,wz+oz,wx-ox,y,wz-oz);wc.push(...c,...c);if(n&&!brk)wi.push((n-1)*2,(n-1)*2+1,n*2,n*2,(n-1)*2+1,n*2+1);brk=false;n++;}
-    const wg=new THREE.BufferGeometry();wg.setAttribute('position',new THREE.Float32BufferAttribute(wp,3));wg.setAttribute('color',new THREE.Float32BufferAttribute(wc,3));wg.setIndex(wi);
-    const wm=new THREE.Mesh(wg,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:0.82,side:THREE.DoubleSide,depthWrite:false}));wm.renderOrder=1;dunG.add(wm);DUN.encWater.push({m:wm,base:wc.slice()});}
-  /* painted water (Terrain Builder): a sheet over every wet tile at its own level */
-  /* painted water: one connected surface over the wet tiles; each corner sits at the average level of the wet tiles that share it, so water running down a slope is a smooth ribbon, not steps */
-  if(E.Wg){const M=N+1,cs=new Float32Array(M*M),cn=new Uint8Array(M*M),vi=new Int32Array(M*M).fill(-1),wp=[],wc=[],wi=[],wetT=k=>{const w=E.Wg[k];return !isNaN(w)&&w>E.Hv[k]+0.05;};let n=0;
-    for(let k=0;k<N*N;k++){if(!wetT(k))continue;const i=k%N,j=(k/N)|0;for(const c of[j*M+i,j*M+i+1,(j+1)*M+i,(j+1)*M+i+1]){cs[c]+=E.Wg[k];cn[c]++;}}
-    const V=c=>{if(vi[c]<0){const i=c%M,j=(c/M)|0;wp.push(dwx(i)-DT/2,cs[c]/cn[c],dwz(j)-DT/2);wc.push(wcol[0],wcol[1],wcol[2]);vi[c]=n++;}return vi[c];};
-    for(let k=0;k<N*N;k++){if(!wetT(k))continue;const i=k%N,j=(k/N)|0,a=V(j*M+i),b=V(j*M+i+1),c=V((j+1)*M+i+1),d=V((j+1)*M+i);wi.push(a,c,b,a,d,c);}
-    if(n){const wg=new THREE.BufferGeometry();wg.setAttribute('position',new THREE.Float32BufferAttribute(wp,3));wg.setAttribute('color',new THREE.Float32BufferAttribute(wc,3));wg.setIndex(wi);const wm=new THREE.Mesh(wg,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:0.82,side:THREE.DoubleSide,depthWrite:false}));wm.renderOrder=1;dunG.add(wm);DUN.encWater.push({m:wm,base:wc.slice()});}}
-  if(E.wl!=null){const S=N*DT,wm=new THREE.Mesh(new THREE.PlaneGeometry(S,S),new THREE.MeshBasicMaterial({color:new THREE.Color(wcol[0],wcol[1],wcol[2]),transparent:true,opacity:E.sea?0.86:0.78,depthWrite:false}));wm.rotation.x=-Math.PI/2;wm.position.y=E.wl+0.02;wm.renderOrder=1;dunG.add(wm);DUN.encWater.push({m:wm,sheet:wcol});}
+  /* water (Build 220): one surface for river, sea, swamp and painted water, cut by the land along its contours; coloured and moved by a shader */
+  const wcol=Pl.water;DUN.encWater=[];{const wm=encWaterMesh(N,E.Hv,encWaterLevels(E),CR,Pl);if(wm){dunG.add(wm);DUN.encWater.push({m:wm,sh:1});}}
   /* bridges */
   {const B=[];for(let k=0;k<N*N;k++)if(E.BR[k])B.push(k);if(B.length){const deck=new THREE.InstancedMesh(new THREE.BoxGeometry(DT*1.02,0.28,DT*1.02),new THREE.MeshBasicMaterial({color:0xffffff}),B.length),m=new THREE.Matrix4(),cc=new THREE.Color();
       B.forEach((k,q)=>{const i=k%N,j=(k/N)|0;m.makeTranslation(dwx(i),E.H[k]-0.14,dwz(j));deck.setMatrixAt(q,m);cc.setRGB(.54,.35,.17).multiplyScalar(0.85+((i*7+j*3)%5)*0.06);deck.setColorAt(q,cc);});dunG.add(deck);
@@ -7617,7 +7622,7 @@ function encRelight(force){const P=DUN.enc.P,Pl=DUN.look,Lt=P.tod==='blood'?ENC_
   for(let k=0;k<T.nV;k++){const ndl=Math.max(0,T.nrm[k*3]*dir.x+T.nrm[k*3+1]*dir.y+T.nrm[k*3+2]*dir.z),a=T.ao[k];for(let c=0;c<3;c++)A[k*3+c]=T.alb[k*3+c]*(Lt.amb[c]*0.78+Lt.sun[c]*ndl*0.62)*a;}
   for(const s of T.skirt){A[s*3]=T.Pl.skirt[0]*Lt.amb[0]*0.7;A[s*3+1]=T.Pl.skirt[1]*Lt.amb[1]*0.7;A[s*3+2]=T.Pl.skirt[2]*Lt.amb[2]*0.7;}col.needsUpdate=true;
   const lk=[0,1,2].map(c=>Lt.amb[c]*0.75+Lt.sun[c]*0.5),cc=new THREE.Color();
-  for(const W of DUN.encWater){if(W.sheet)W.m.material.color.setRGB(W.sheet[0]*lk[0],W.sheet[1]*lk[1],W.sheet[2]*lk[2]);else{const a=W.m.geometry.attributes.color;for(let i=0;i<a.count;i++)a.setXYZ(i,W.base[i*3]*lk[0],W.base[i*3+1]*lk[1],W.base[i*3+2]*lk[2]);a.needsUpdate=true;}}
+  for(const W of DUN.encWater){if(W.sh){encWaterTint(W.m,Lt,lk);continue;}if(W.sheet)W.m.material.color.setRGB(W.sheet[0]*lk[0],W.sheet[1]*lk[1],W.sheet[2]*lk[2]);else{const a=W.m.geometry.attributes.color;for(let i=0;i<a.count;i++)a.setXYZ(i,W.base[i*3]*lk[0],W.base[i*3+1]*lk[1],W.base[i*3+2]*lk[2]);a.needsUpdate=true;}}
   const night=Lt.night||P.tod==='blood';for(const I of DUN.encInst){I.list.forEach((o,k)=>{let c;
       if(o.part==='trunk')c=o.c;else if(o.part==='pine')c=encJit(DUN.look.snowCover>0.5?[.62,.70,.68]:DUN.look.pine,o.o.v);else if(o.part==='leaf')c=encJit(o.o.lc||DUN.look.leaf,o.o.v);else if(o.part==='scrub')c=encJit([.46,.52,.28],o.o.v);else c=o.c;
       /* a lived-in house lights its windows after dark; fires and crystals glow at any hour */
@@ -7631,6 +7636,85 @@ function encAnim(dt){const E=DUN.enc,Pl=DUN.look;if(Pl.cycle){DUN.hour=(DUN.hour
       if(o.fire&&Math.random()<0.6)dunFx(o.p[0]+R(-0.2,0.2),o.p[1]+0.5-dY(o.p[0],o.p[2]),o.p[2]+R(-0.2,0.2),{col:0xff8a30,s:0.5,life:0.5,vy:1.4});
       if(o.mist&&Math.random()<0.3)dunFx(o.p[0]+R(-1,1),o.p[1]+0.4-dY(o.p[0],o.p[2]),o.p[2]+R(-1,1),{col:0xd8e8ff,s:1.6,life:1.4,vy:0.6,grow:1});}}}
 const ENC_CLOCK={hph:180};/* game hours per real hour when the clock runs: 180 = an hour every 20 seconds */
+/* ================= Water (Build 220): a surface that looks like water, and water that moves like water =================
+   Look: one surface for every kind of water (river, sea, swamp, painted, simulated), laid on the same grid as the ground and carried a step
+   past the water's edge, so the ground cuts it along its own contours: shorelines follow the land, not the tiles. A shader colours it by depth
+   (pale over the shallows, dark in the deep), draws foam where it meets the shore or runs fast, moves ripples downhill along the flow, catches
+   the sun and reflects the sky at low angles. Looks only: where you can walk is decided by the map, as before.
+   Physics: in the Terrain Builder, water can flow for real (a shallow-water simulation on the map's grid, the "virtual pipes" kind): springs
+   feed it, rain falls on everything, it runs downhill, pools in hollows, fills lakes until they spill and runs off the edge of the map.
+   When it stops, what it settled into becomes the map's water and is checked like any map. Nothing simulates during play. */
+const ENC_WATER={shallow:[.42,.72,.74],deep:[.07,.24,.40],foam:[.92,.96,.97],ring:0.06,wave:0.035,speedK:3.2,speedMax:2.6};
+const ENC_FLOW={g:9.8,dt:0.05,sub:6,damp:0.996,minD:0.05,qMin:0.35,thin:0.004,evap:0.0003,spring:4,rain:0.12,maxSub:48,edge:true};
+const ENC_WU={uTime:{value:0}};
+/* the water level of every tile (NaN where dry), whatever kind of map it is */
+function encWaterLevels(E){const N=E.N,Hv=E.Hv;if(E.Wg)return E.Wg;const L=new Float32Array(N*N).fill(NaN),R=E.RV;
+  const Rv=new Float32Array(N*N).fill(NaN);for(let k=0;k<N*N;k++)if(R&&R.bedAt[k]<1e8&&R.near[k]<=R.rw*1.08){const y=R.bedAt[k]+R.depth*0.55;if(y>Hv[k]+0.02)Rv[k]=y;}
+  /* a river settles into its channel like painted water does: where the ground beside it falls away, it runs lower instead of hanging over it */
+  const Rs=R?encWaterSettle(N,Hv,Rv):Rv;for(let k=0;k<N*N;k++){let l=Rs[k];if(E.wl!=null&&Hv[k]<E.wl)l=isNaN(l)?E.wl:Math.max(l,E.wl);L[k]=l;}return L;}
+/* the surface: a vertex at each wet tile at its level; around the edge, one more ring of vertices just under the ground, so the shore is where
+   the land rises through the water. Each vertex carries its depth and which way and how fast the water runs there */
+function encWaterGeo(N,Hv,L,CR){const wet=k=>!isNaN(L[k])&&L[k]>Hv[k]+0.02,vi=new Int32Array(N*N).fill(-1),pos=[],dep=[],flw=[],idx=[],lev=new Float32Array(N*N).fill(NaN);let n=0;const K=ENC_WATER;
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i;let s=0,c=0,low=false;for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N||(!a&&!b))continue;const q=y*N+x;if(wet(q)){s+=L[q];c++;}else if(wet(k)&&Hv[q]<L[k])low=true;}
+    if(wet(k)){lev[k]=low?Hv[k]+(L[k]-Hv[k])*0.5:L[k];continue;}/* toward a low edge the water thins out */
+    if(c){const m=s/c;lev[k]=Hv[k]>=m?m:Hv[k]-K.ring;}}/* past the edge: level with the water where the bank rises above it (the land cuts it along its contour), just under the ground where the land is lower */
+  const lv=(i,j,k0)=>{if(i<0||j<0||i>=N||j>=N)return lev[k0];const v=lev[j*N+i];return isNaN(v)?lev[k0]:v;};
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i;if(isNaN(lev[k]))continue;const gx=(lv(i+1,j,k)-lv(i-1,j,k))/(2*DT),gz=(lv(i,j+1,k)-lv(i,j-1,k))/(2*DT),g=Math.hypot(gx,gz),sp=Math.min(K.speedMax,K.speedK*Math.sqrt(g));
+    vi[k]=n++;pos.push(dwx(i)+(CR?CR.ox[k]:0),lev[k],dwz(j)+(CR?CR.oz[k]:0));dep.push(lev[k]-Hv[k]);flw.push(g>1e-5?-gx/g:0,g>1e-5?-gz/g:0,sp);}
+  for(let j=0;j<N-1;j++)for(let i=0;i<N-1;i++){const a=j*N+i,c4=[a,a+1,a+N,a+N+1];if(c4.some(c=>vi[c]<0)||!c4.some(wet))continue;idx.push(vi[a],vi[a+N],vi[a+1],vi[a+1],vi[a+N],vi[a+N+1]);}
+  return{pos,dep,flw,idx,n};}
+const ENC_WVS=`attribute float aDepth;attribute vec3 aFlow;uniform float uTime;varying float vDepth;varying vec3 vFlow;varying vec3 vW;varying vec2 vP;
+#include <fog_pars_vertex>
+void main(){vec3 p=position;float w=sin(p.x*0.9+uTime*1.3+p.z*0.3)*0.5+sin(p.z*1.1-uTime*1.05)*0.5;p.y+=w*${ENC_WATER.wave.toFixed(3)}*(1.0+aFlow.z)*smoothstep(0.0,0.4,aDepth);
+vDepth=aDepth;vFlow=aFlow;vP=p.xz;vec4 wp=modelMatrix*vec4(p,1.0);vW=wp.xyz;vec4 mvPosition=viewMatrix*wp;gl_Position=projectionMatrix*mvPosition;
+#include <fog_vertex>
+}`;
+const ENC_WFS=`uniform float uTime;uniform vec3 uShallow;uniform vec3 uDeep;uniform vec3 uFoam;uniform vec3 uSky;uniform vec3 uSun;uniform vec3 uTint;uniform vec3 uSunDir;
+varying float vDepth;varying vec3 vFlow;varying vec3 vW;varying vec2 vP;
+#include <fog_pars_fragment>
+float hh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float nz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hh(i),hh(i+vec2(1.0,0.0)),f.x),mix(hh(i+vec2(0.0,1.0)),hh(i+vec2(1.0,1.0)),f.x),f.y);}
+float ws(vec2 p,vec2 o1,vec2 o2){return nz(p*1.6-o1)*0.6+nz(p*3.3+vec2(7.0)-o2)*0.4;}
+void main(){vec2 fl=vFlow.xy*vFlow.z;float t=uTime;vec2 o1=fl*t*0.55+vec2(t*0.03,t*0.02),o2=fl*t*0.85-vec2(t*0.04,-t*0.03);vec2 p=vP*0.45;
+float h0=ws(p,o1,o2),hx=ws(p+vec2(0.06,0.0),o1,o2),hz=ws(p+vec2(0.0,0.06),o1,o2);float amp=(0.35+vFlow.z*0.7)*8.0;
+vec3 n=normalize(vec3(-(hx-h0)*amp,1.0,-(hz-h0)*amp));vec3 V=normalize(cameraPosition-vW);float fres=pow(1.0-max(dot(n,V),0.0),3.0);
+float d=clamp(vDepth/2.6,0.0,1.0);vec3 col=mix(uShallow,uDeep,smoothstep(0.0,1.0,d));col=mix(col,uSky,fres*0.55);
+float spec=pow(max(dot(reflect(-uSunDir,n),V),0.0),90.0)*1.4;
+float shore=smoothstep(0.0,0.06,vDepth)*(1.0-smoothstep(0.06,0.28,vDepth)),rush=smoothstep(1.3,2.4,vFlow.z)*smoothstep(0.45,0.75,nz(p*4.0-fl*t*1.6));float foam=clamp(shore*(0.35+0.5*nz(p*6.0+t*0.4))+rush,0.0,1.0);
+col=mix(col,uFoam,foam);col=col*uTint+uSun*spec;float a=clamp(mix(0.55,0.9,d)+foam*0.25+fres*0.12,0.0,0.96)*smoothstep(-0.01,0.22,vDepth);/* fades out at the water's edge */
+gl_FragColor=vec4(col,a);
+#include <fog_fragment>
+}`;
+function encWaterMat(Pl){const U=THREE.UniformsUtils.merge([THREE.UniformsLib.fog,{uShallow:{value:new THREE.Color(...ENC_WATER.shallow)},uDeep:{value:new THREE.Color(...ENC_WATER.deep)},uFoam:{value:new THREE.Color(...ENC_WATER.foam)},
+  uSky:{value:new THREE.Color(.62,.76,.86)},uSun:{value:new THREE.Color(1,.97,.9)},uTint:{value:new THREE.Color(1,1,1)},uSunDir:{value:new THREE.Vector3(-.45,.8,-.38).normalize()}}]);U.uTime=ENC_WU.uTime;
+  /* the look's own water colour leans the shallows and deeps toward it (green swamp, grey glacier melt...) */
+  if(Pl&&Pl.water){const w=Pl.water;U.uShallow.value.setRGB(ENC_WATER.shallow[0]*0.6+w[0]*0.5,ENC_WATER.shallow[1]*0.6+w[1]*0.5,ENC_WATER.shallow[2]*0.6+w[2]*0.5);U.uDeep.value.setRGB(ENC_WATER.deep[0]*0.7+w[0]*0.25,ENC_WATER.deep[1]*0.7+w[1]*0.25,ENC_WATER.deep[2]*0.7+w[2]*0.25);}
+  return new THREE.ShaderMaterial({uniforms:U,vertexShader:ENC_WVS,fragmentShader:ENC_WFS,transparent:true,depthWrite:false,side:THREE.DoubleSide,fog:true});}
+function encWaterMesh(N,Hv,L,CR,Pl){const G=encWaterGeo(N,Hv,L,CR);if(!G.n||!G.idx.length)return null;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(G.pos,3));g.setAttribute('aDepth',new THREE.Float32BufferAttribute(G.dep,1));g.setAttribute('aFlow',new THREE.Float32BufferAttribute(G.flw,3));g.setIndex(G.idx);
+  const m=new THREE.Mesh(g,encWaterMat(Pl));m.renderOrder=1;m.frustumCulled=false;if(window.__keepMesh)m.userData.dbg=G;return m;}
+function encWaterTint(m,Lt,lk){try{const u=m.material.uniforms;u.uTint.value.setRGB(lk[0],lk[1],lk[2]);if(Lt.sky)u.uSky.value.setRGB(Lt.sky[0]*lk[0]+0.1,Lt.sky[1]*lk[1]+0.1,Lt.sky[2]*lk[2]+0.1);u.uSun.value.setRGB(Lt.sun[0],Lt.sun[1],Lt.sun[2]);u.uSunDir.value.set(Lt.dir[0],Lt.dir[1],Lt.dir[2]).normalize();if(Lt.night)u.uSun.value.multiplyScalar(0.25);}catch(e){}}
+/* ---------- the simulation: depth of water in each cell and the flow through the four "pipes" to its neighbours ---------- */
+function encFlowNew(C){const N=C.N,F={N,d:new Float32Array(N*N),fL:new Float32Array(N*N),fR:new Float32Array(N*N),fT:new Float32Array(N*N),fB:new Float32Array(N*N),t:0,vol:0,out:0};
+  for(let k=0;k<N*N;k++){const w=C.water[k];if(!isNaN(w)&&w>C.H[k])F.d[k]=w-C.H[k];}return F;}
+function encFlowStep(F,H,dt,springs){const N=F.N,d=F.d,fL=F.fL,fR=F.fR,fT=F.fT,fB=F.fB,K=ENC_FLOW,l=DT,A=dt*l*K.g,a2=l*l,dm=K.damp,edge=K.edge?2:0;
+  for(const s of springs||[]){const r=s.rate??K.spring,add=r*dt/(a2*9);for(let b=-1;b<=1;b++)for(let c=-1;c<=1;c++){const x=s.x+c,y=s.y+b;if(x>=0&&y>=0&&x<N&&y<N)d[y*N+x]+=add;}}
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i,h=H[k]+d[k];
+    /* past the edge of the map the land falls away a little, so a river leaves instead of piling up against the border */
+    const hl=i>0?H[k-1]+d[k-1]:H[k]-edge,hr=i<N-1?H[k+1]+d[k+1]:H[k]-edge,ht=j>0?H[k-N]+d[k-N]:H[k]-edge,hb=j<N-1?H[k+N]+d[k+N]:H[k]-edge;
+    let L=Math.max(0,fL[k]*dm+A*(h-hl)),R=Math.max(0,fR[k]*dm+A*(h-hr)),T=Math.max(0,fT[k]*dm+A*(h-ht)),B=Math.max(0,fB[k]*dm+A*(h-hb));
+    const s=(L+R+T+B)*dt,v=d[k]*a2;if(s>v&&s>0){const f=v/s;L*=f;R*=f;T*=f;B*=f;}fL[k]=L;fR[k]=R;fT[k]=T;fB[k]=B;}
+  let out=0;for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i,inn=(i>0?fR[k-1]:0)+(i<N-1?fL[k+1]:0)+(j>0?fB[k-N]:0)+(j<N-1?fT[k+N]:0);
+    if(i===0)out+=fL[k];if(i===N-1)out+=fR[k];if(j===0)out+=fT[k];if(j===N-1)out+=fB[k];
+    let v=d[k]+dt*(inn-fL[k]-fR[k]-fT[k]-fB[k])/a2-K.evap*dt;d[k]=v>0?v:0;}
+  F.t+=dt;F.out+=out*dt;}
+/* is there water here? deep enough to stand in, or a thin fast sheet carrying a real stream (a still film left by rain doesn't count) */
+const encFlowWet=(F,k)=>F.d[k]>=ENC_FLOW.minD||F.d[k]>=ENC_FLOW.thin&&F.fL[k]+F.fR[k]+F.fT[k]+F.fB[k]>=ENC_FLOW.qMin;
+/* what has settled becomes the map's water: a level wherever there's water */
+function encFlowWrite(F,C){const N=F.N;let n=0,vol=0;for(let k=0;k<N*N;k++){const dd=F.d[k];vol+=dd;if(encFlowWet(F,k)){C.water[k]=C.H[k]+Math.max(dd,ENC_FLOW.minD);n++;}else C.water[k]=NaN;}F.vol=vol*DT*DT;return n;}
+/* rain: an even fall over the whole map */
+function encFlowRain(F,m){const d=F.d;for(let k=0;k<d.length;k++)d[k]+=m;}
+/* the water's clock runs through an encounter too */
+dunTick=(f=>(dt,now)=>{if(DUN&&DUN.enc)ENC_WU.uTime.value=(now||performance.now())/1000%3600;f(dt,now);})(dunTick);
 /* ---------- villagers: lightweight schedules (home, work, the inn), work poses, flight from danger, and harm when caught in a fight ---------- */
 const ENC_CIV={max:36,spd:1.45,flee:12,hp:6,hitDps:4,rethink:0.25};
 const ENC_ROLE={smith:{n:'smith',tunic:'#3a3236',hat:null,apron:'#6a4a2a'},farmer:{n:'farmer',tunic:'#7a8a3a',hat:'#d8b860'},miner:{n:'miner',tunic:'#5a5048',hat:'#8a7a50',lamp:1},fisher:{n:'fisher',tunic:'#3a6a9a',hat:'#c8b070'},
@@ -7789,7 +7873,7 @@ dunTick=(f=>(dt,now)=>{f(dt,now);if(DUN&&DUN.enc&&!ENC.cave)try{encCaveTick();}c
 /* ================= Terrain Builder: hand-made maps. A custom map is a set of editable layers; everything else (walking, bridges, the settlement, validation) is worked out from them ================= */
 /* layers: H ground height, path (the trail), water (surface level, NaN for none), blk (1 blocked, 2 forced open), trees, and markers: start, goal (the waystone), camps, settle (a settlement's square), lm (landmarks) */
 function encCustomNew(N,h0){N=Math.max(60,Math.min(160,N|0));const C={v:1,name:'',N,H:new Float32Array(N*N).fill(h0||4),path:new Uint8Array(N*N),water:new Float32Array(N*N).fill(NaN),blk:new Uint8Array(N*N),trees:[],
-  start:{x:Math.round(N/2),y:N-8},goal:{x:Math.round(N/2),y:7},camps:[],settle:null,lm:[],from:null,ox:new Float32Array(N*N),oz:new Float32Array(N*N),caves:[]};
+  start:{x:Math.round(N/2),y:N-8},goal:{x:Math.round(N/2),y:7},camps:[],settle:null,lm:[],from:null,ox:new Float32Array(N*N),oz:new Float32Array(N*N),caves:[],springs:[]};
   for(let y=C.goal.y;y<=C.start.y;y++)for(let a=-2;a<=2;a++)C.path[y*N+C.start.x+a]=1;/* a straight path to begin with */return C;}
 /* any generated map becomes a custom one: its ground, trail, water, forest and markers turned into layers */
 function encCustomFromE(E){const N=E.N,C=encCustomNew(N,0);C.H=new Float32Array(E.Hpre||E.Hv);C.caves=(E.caves||[]).map(c=>({x:c.x,y:c.y,dir:c.dir,seed:c.seed}));/* the ground as it was before its caves were cut; the caves come along as markers */C.path.fill(0);C.from={seed:E.seed,P:E.P,L:E.L};
@@ -7807,14 +7891,14 @@ function encCustomFromE(E){const N=E.N,C=encCustomNew(N,0);C.H=new Float32Array(
     if(l.k==='stairs')o.steps=E.R.main.filter(p=>p.z).filter((p,q)=>q%3===0).map((p,q,A)=>{const n=A[Math.min(A.length-1,q+1)];return[p.x,p.y,p.h,Math.atan2(n.x-p.x,n.y-p.y)];});
     if(l.k==='arch'){o.span=l.span;o.h=l.h;}return o;});
   return C;}
-const encCustomClone=C=>({...C,H:new Float32Array(C.H),path:new Uint8Array(C.path),water:new Float32Array(C.water),blk:new Uint8Array(C.blk),trees:C.trees.map(t=>({...t})),start:{...C.start},goal:{...C.goal},camps:C.camps.map(c=>({...c})),settle:C.settle?{...C.settle}:null,lm:C.lm.map(l=>({...l})),ox:new Float32Array(C.ox||C.N*C.N),oz:new Float32Array(C.oz||C.N*C.N),caves:(C.caves||[]).map(c=>({...c}))});
+const encCustomClone=C=>({...C,H:new Float32Array(C.H),path:new Uint8Array(C.path),water:new Float32Array(C.water),blk:new Uint8Array(C.blk),trees:C.trees.map(t=>({...t})),start:{...C.start},goal:{...C.goal},camps:C.camps.map(c=>({...c})),settle:C.settle?{...C.settle}:null,lm:C.lm.map(l=>({...l})),ox:new Float32Array(C.ox||C.N*C.N),oz:new Float32Array(C.oz||C.N*C.N),caves:(C.caves||[]).map(c=>({...c})),springs:(C.springs||[]).map(c=>({...c}))});
 /* distance (in tiles) from every cell to the nearest trail cell */
 function encPathDist(N,path){const D=new Float32Array(N*N).fill(1e9),Q=[];for(let k=0;k<N*N;k++)if(path[k]){D[k]=0;Q.push(k);}
   for(let h=0;h<Q.length;h++){const k=Q[h],i=k%N,j=(k/N)|0;for(const [a,b,w] of[[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.414],[-1,1,1.414],[1,-1,1.414],[-1,-1,1.414]]){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const kk=y*N+x;if(D[k]+w<D[kk]-1e-6){D[kk]=D[k]+w;Q.push(kk);}}}return D;}
 /* water settles like water (Build 217): water may stand only a little over the dry banks beside it. That limit carries across the water:
    over flat water the lowest shore wins (a lake spills at its lowest notch), and uphill it rises with the ground (a stream keeps running down a slope).
    Never shallower than a thin stream over its bed. */
-const ENC_WMIN=0.35,ENC_WTOL=0.3,ENC_WBANK=3;
+const ENC_WMIN=0.15,ENC_WTOL=0.3,ENC_WBANK=3;
 function encWaterSettle(N,H,Wr){const L=new Float32Array(N*N).fill(NaN),cap=new Float64Array(N*N).fill(Infinity),wet=k=>!isNaN(Wr[k]),hp=[],push=(k,v)=>{hp.push([v,k]);let i=hp.length-1;while(i){const p=(i-1)>>1;if(hp[p][0]<=hp[i][0])break;[hp[p],hp[i]]=[hp[i],hp[p]];i=p;}},
     pop=()=>{const t=hp[0],e=hp.pop();if(hp.length){hp[0]=e;let i=0;for(;;){const l=2*i+1,r=l+1;let m=i;if(l<hp.length&&hp[l][0]<hp[m][0])m=l;if(r<hp.length&&hp[r][0]<hp[m][0])m=r;if(m===i)break;[hp[m],hp[i]]=[hp[i],hp[m]];i=m;}}return t;};
   let any=0;for(let k=0;k<N*N;k++)if(wet(k)){any=1;const i=k%N,j=(k/N)|0;let c=Infinity;for(let b=-ENC_WBANK;b<=ENC_WBANK;b++)for(let a=-ENC_WBANK;a<=ENC_WBANK;a++){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const n=y*N+x;if(!wet(n)&&H[n]<c)c=H[n];}if(c<Infinity){cap[k]=c;push(k,c);}}
@@ -7865,17 +7949,17 @@ function encFromCustom(C,P0){const P=Object.assign({},ENCG,P0||{}),N=C.N,H=new F
     ok('Every cave mouth reachable',caves.every(c=>dist[idx(c.door.x,c.door.y)]>=0),caves.filter(c=>dist[idx(c.door.x,c.door.y)]>=0).length+'/'+caves.length+' (keep the ground in front open and gentle)');
     ok('Every cave leads to a sound cavern',caves.every(c=>!!encCaveDungeon(c.seed)),caves.map(c=>{const d=encCaveDungeon(c.seed);return d?d.name:'none';}).join(', '));}
   const A=TW?encTownAt(TW,P):null;let Ts=T;if(TW){Ts=new Uint8Array(Tb);for(let k=0;k<N*N;k++)if(T[k]!==1&&Tb[k]===1&&dist[k]<0&&!TW.plots.some(p=>p.cells.includes(k))&&!Amax.walls.some(w=>w.k===k))Ts[k]=0;build(Ts,A);const d2=flood(Ts);for(let k=0;k<N*N;k++)if(Ts[k]===1&&d2[k]<0)Ts[k]=0;}
-  const pass=C2.filter(c=>c.ok).length,E={seed,P,L:{},N,H,Hv,T:Ts,Tmax:T,BR,G:H,D,PD,ZN:E0.ZN,R,RV:null,Wg:W,caves,caveMask,cavesBad:(C.caves||[]).filter((c,i)=>caveBad.some(b=>b.startsWith('cave '+(i+1)+':'))),trees,rocks:[],lm,town:TW,townAt:A,stats:encTownStats(TW,P,A),wl:null,sea:0,swUsed:null,checks:C2,ok:pass===C2.length,score:pass,start:st,goal:gl,custom:C,att:0};
+  const pass=C2.filter(c=>c.ok).length,E={seed,P,L:{},N,H,Hv,T:Ts,Tmax:T,BR,G:H,D,PD,ZN:E0.ZN,R,RV:null,Wg:W,springs:(C.springs||[]).map(c=>({...c})),caves,caveMask,cavesBad:(C.caves||[]).filter((c,i)=>caveBad.some(b=>b.startsWith('cave '+(i+1)+':'))),trees,rocks:[],lm,town:TW,townAt:A,stats:encTownStats(TW,P,A),wl:null,sea:0,swUsed:null,checks:C2,ok:pass===C2.length,score:pass,start:st,goal:gl,custom:C,att:0};
   let h=2166136261;for(let k=0;k<N*N;k+=3){h^=Ts[k]+((H[k]*4)|0);h=Math.imul(h,16777619)>>>0;}E.hash=h.toString(16);return E;}
 /* saved custom maps: heights packed at 1/20 of a unit, layers run-length packed, small enough for local storage and for pasting */
 function encPack(C){const N=C.N,h=new Int16Array(N*N);for(let k=0;k<N*N;k++)h[k]=Math.max(-32000,Math.min(32000,Math.round(C.H[k]*20)));const b64=a=>{let s='';const u=new Uint8Array(a.buffer);for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s);};
   const rle=a=>{const o=[];let v=a[0],n=0;for(let k=0;k<a.length;k++){if(a[k]===v&&n<65535)n++;else{o.push(v,n);v=a[k];n=1;}}o.push(v,n);return o;};
   const o8=(X,Z)=>{if(!X)return null;let any=false;const q=new Int8Array(N*N*2);for(let k=0;k<N*N;k++){q[k*2]=Math.max(-127,Math.min(127,Math.round(X[k]*40)));q[k*2+1]=Math.max(-127,Math.min(127,Math.round(Z[k]*40)));if(q[k*2]||q[k*2+1])any=true;}return any?b64(q):null;};
   const wq=new Int16Array(N*N);for(let k=0;k<N*N;k++)wq[k]=isNaN(C.water[k])?-32768:Math.round(C.water[k]*20);
-  return JSON.stringify({v:1,name:C.name,N,h:b64(h),path:rle(C.path),blk:rle(C.blk),w:b64(wq),trees:C.trees.map(t=>[+t.x.toFixed(1),+t.y.toFixed(1),+t.s.toFixed(2)]),start:C.start,goal:C.goal,camps:C.camps,settle:C.settle,lm:C.lm,from:C.from?{seed:C.from.seed}:null,o:o8(C.ox,C.oz),caves:(C.caves||[]).map(c=>({x:c.x,y:c.y,dir:+c.dir.toFixed(4),seed:c.seed>>>0}))});}
+  return JSON.stringify({v:1,name:C.name,N,h:b64(h),path:rle(C.path),blk:rle(C.blk),w:b64(wq),trees:C.trees.map(t=>[+t.x.toFixed(1),+t.y.toFixed(1),+t.s.toFixed(2)]),start:C.start,goal:C.goal,camps:C.camps,settle:C.settle,lm:C.lm,from:C.from?{seed:C.from.seed}:null,o:o8(C.ox,C.oz),caves:(C.caves||[]).map(c=>({x:c.x,y:c.y,dir:+c.dir.toFixed(4),seed:c.seed>>>0})),springs:(C.springs||[]).map(c=>({x:c.x,y:c.y,rate:c.rate}))});}
 function encUnpack(s){const o=typeof s==='string'?JSON.parse(s):s;if(!o||o.v!==1||!o.N)throw new Error('not a terrain');const N=o.N,C=encCustomNew(N,0),ub=(t,T)=>{const bin=atob(t),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new T(u.buffer);};
   const h=ub(o.h,Int16Array);for(let k=0;k<N*N;k++)C.H[k]=h[k]/20;const unr=(r,a)=>{let k=0;for(let i=0;i<r.length;i+=2)for(let n=0;n<r[i+1];n++)a[k++]=r[i];};unr(o.path,C.path);unr(o.blk,C.blk);
-  const w=ub(o.w,Int16Array);for(let k=0;k<N*N;k++)C.water[k]=w[k]===-32768?NaN:w[k]/20;C.trees=o.trees.map(([x,y,s])=>({x,y,s}));Object.assign(C,{name:o.name||'',start:o.start,goal:o.goal,camps:o.camps||[],settle:o.settle||null,lm:o.lm||[],from:o.from||null,caves:o.caves||[]});if(o.o){const q=ub(o.o,Int8Array);for(let k=0;k<N*N;k++){C.ox[k]=q[k*2]/40;C.oz[k]=q[k*2+1]/40;}}return C;}
+  const w=ub(o.w,Int16Array);for(let k=0;k<N*N;k++)C.water[k]=w[k]===-32768?NaN:w[k]/20;C.trees=o.trees.map(([x,y,s])=>({x,y,s}));Object.assign(C,{name:o.name||'',start:o.start,goal:o.goal,camps:o.camps||[],settle:o.settle||null,lm:o.lm||[],from:o.from||null,caves:o.caves||[],springs:o.springs||[]});if(o.o){const q=ub(o.o,Int8Array);for(let k=0;k<N*N;k++){C.ox[k]=q[k*2]/40;C.oz[k]=q[k*2+1]/40;}}return C;}
 /* ================= Encounter Lab: generate, inspect, tune, validate and play wilderness encounters outside the campaign ================= */
 const ELAB={seed:1,P:Object.assign({},ENCG),L:{geo:0,route:0,scen:0,town:0,lm:0,mv:{}},E:null,nav:false,pick:new Set(['kaelen','seren','brannoch']),last:'',ms:0};
 const ELP=[['Geography',[['geo','Terrain','sel',ENC_GEO],['feat','Landform scale',0.6,1.6,0.1],['elev','Elevation',8,40,1]]],
@@ -7934,14 +8018,14 @@ $('elGo').addEventListener('click',()=>elStart(false));$('elVR').addEventListene
 /* ---------- Terrain Builder: sculpt on the 3D land (mouse, touch or Quest controllers) or paint on the map ---------- */
 const ENCED={C:null,E:null,tool:'raise',rad:4,str:0.5,step:2.5,undo:[],redo:[],stroke:false,hit:null,target:null,lmKind:'shrine',mode:'paint',dirty:null,ptr:null,orb:null,setR:12,saved:true,vr:{board:null,hov:-1,tex:null,cv:null,hash:''}};
 const ED_TOOLS=[['raise','Raise','▲'],['lower','Lower','▼'],['flatten','Flatten','▬'],['smooth','Smooth','≈'],['terrace','Terrace','☰'],['rough','Roughen','✶'],['path','Paint trail','⋯'],['unpath','Erase trail','⌫'],
-  ['water','Water','≋'],['drain','Drain','◌'],['forest','Plant trees','♣'],['fell','Clear trees','✂'],['block','Block','■'],['open','Force open','□'],['start','Start','S'],['goal','Waystone','W'],['camp','Monster camp','☠'],['settle','Settlement','⌂'],['landmark','Landmark','◆'],['erase','Remove marker','✗'],['push','Push in','⇥'],['pull','Pull out','⇤'],['cave','Cave mouth','◠']];
-const ED_ONCE=new Set(['start','goal','camp','settle','landmark','erase','cave']);
+  ['water','Water','≋'],['drain','Drain','◌'],['forest','Plant trees','♣'],['fell','Clear trees','✂'],['block','Block','■'],['open','Force open','□'],['start','Start','S'],['goal','Waystone','W'],['camp','Monster camp','☠'],['settle','Settlement','⌂'],['landmark','Landmark','◆'],['erase','Remove marker','✗'],['push','Push in','⇥'],['pull','Pull out','⇤'],['cave','Cave mouth','◠'],['spring','Spring','⛲']];
+const ED_ONCE=new Set(['start','goal','camp','settle','landmark','erase','cave','spring']);
 /* open the builder on a custom map (from the Lab's current map, a blank one, or a saved one) */
 function encEdOpen(C){if(!C)return;ENCED.C=C;ENCED.vrPlaced=false;ENCED.undo=[];ENCED.redo=[];ENCED.saved=!!C.name;audioInit();$('enclab').hidden=true;$('title').hidden=true;$('encEd').hidden=false;
   ENC.prev=ENC.prev||{DGW,DGH};DGW=DGH=C.N;state='encedit';kingdom.visible=false;battle.visible=false;dunG.visible=true;updateModeUI();
   ENC.bg=scene.background;ENC.fog=scene.fog;if(!xrActive){scene.background=new THREE.Color(0x9fc3dc);scene.fog=new THREE.Fog(0x9fc3dc,200,900);}
   encEdRebuild(true);orbit.g=null;orbit.theta=0;orbit.phi=0.9;orbit.r=C.N*DT*0.9;orbit.tx=0;orbit.tz=0;orbit.ty=0;if(xrActive)encEdVrPlace();encEdPanel();showBanner('Terrain Builder');}
-function encEdClose(){if(state!=='encedit')return;const C=ENCED.C;DUN=null;ENCR=null;if(ENC.prev){DGW=ENC.prev.DGW;DGH=ENC.prev.DGH;ENC.prev=null;}scene.background=ENC.bg||null;scene.fog=ENC.fog||null;
+function encEdClose(){if(state!=='encedit')return;if(ENCED.flowOn)encEdFlowStop(true);const C=ENCED.C;DUN=null;ENCR=null;if(ENC.prev){DGW=ENC.prev.DGW;DGH=ENC.prev.DGH;ENC.prev=null;}scene.background=ENC.bg||null;scene.fog=ENC.fog||null;
   dunG.visible=false;while(dunG.children.length)dunG.remove(dunG.children[0]);if(ENCED.vr.board){scene.remove(ENCED.vr.board);ENCED.vr.board=null;}$('encEd').hidden=true;
   state='title';phase='intro';kingdom.visible=true;kingdom.scale.setScalar(KS);kingdom.position.set(0,0,0);updateModeUI();setOrbitGoal({theta:0,phi:0.78,r:84,ty:0,tx:0,tz:0});
   $('title').hidden=false;ELAB.custom=C;$('enclab').hidden=false;elGen();elParams();elCustomList();}
@@ -7970,8 +8054,8 @@ function encEdApply(dt){const C=ENCED.C,N=C.N,h=ENCED.hit;if(!h)return;const ci=
       case 'rough':H[k]+=nz(i/3,j/3,2)*s*5*dt*w;break;
       case 'path':if(d<=r*0.75){C.path[k]=1;const a=(src[k-1]+src[k+1]+src[k-N]+src[k+N])/4;H[k]+=(a-H[k])*Math.min(1,s*5*dt);}break;
       case 'unpath':if(d<=r*0.75)C.path[k]=0;break;
-      case 'water':if(d<=r*0.85){const lv=ENCED.wlev;C.water[k]=lv;if(H[k]>lv-1.0&&H[k]<lv+1.5)H[k]-=Math.min(H[k]-(lv-1.0),s*5*dt*w+0.02);}break;
-      case 'drain':if(d<=r*0.85)C.water[k]=NaN;break;
+      case 'water':if(ENCED.flowOn&&ENCED.flow){ENCED.flow.d[k]+=s*2.4*dt*w;break;}if(d<=r*0.85){const lv=ENCED.wlev;C.water[k]=lv;if(H[k]>lv-1.0&&H[k]<lv+1.5)H[k]-=Math.min(H[k]-(lv-1.0),s*5*dt*w+0.02);}break;
+      case 'drain':if(ENCED.flowOn&&ENCED.flow){ENCED.flow.d[k]=Math.max(0,ENCED.flow.d[k]-s*2.4*dt*w);break;}if(d<=r*0.85)C.water[k]=NaN;break;
       case 'block':if(d<=r*0.8)C.blk[k]=1;break;case 'open':if(d<=r*0.8)C.blk[k]=2;break;}
     if(H[k]<-20)H[k]=-20;if(H[k]>120)H[k]=120;}
   if(t==='forest'){const want=Math.max(1,Math.round(r*r*s*dt*1.5)),rr=Math.random;for(let q=0;q<want;q++){const a=rr()*6.28,dd=Math.sqrt(rr())*r,x=ci+Math.cos(a)*dd,y=cj+Math.sin(a)*dd,k=Math.round(y)*N+Math.round(x);
@@ -7993,10 +8077,11 @@ function encEdPlace(){const C=ENCED.C,N=C.N,h=ENCED.hit;if(!h)return;const i=Mat
   else if(t==='cave'){const u=encEdUphill(C,j*N+i),dir=Math.atan2(u.x,u.z);C.caves=C.caves||[];let at={x:i,y:j},pl=null;
     for(const o of[0,1,-1,2,-2,3,-3,4,5]){const x=Math.round(i+u.x*o),y=Math.round(j+u.z*o),q=encCavePlan(N,C.H,{x,y,dir});if(!pl)pl=q;if(q.ok){at={x,y};pl=q;break;}}/* slide up or down the slope to where it fits */
     C.caves.push({x:at.x,y:at.y,dir,seed:(Math.random()*4294967296)>>>0});if(!pl.ok)showBanner('This cave doesn\'t fit: '+pl.why,true);}
-  else if(t==='erase'){const R=Math.max(3,ENCED.rad);C.caves=C.caves||[];const n0=C.camps.length+C.lm.length+(C.settle?1:0)+C.caves.length;C.caves=C.caves.filter(c=>!near(c,R));C.camps=C.camps.filter(c=>!near(c,R));C.lm=C.lm.filter(l=>!near(l,R));if(C.settle&&near(C.settle,Math.max(R,C.settle.r*0.5)))C.settle=null;if(n0===C.camps.length+C.lm.length+(C.settle?1:0)+C.caves.length)showBanner('Nothing to remove there');}
+  else if(t==='spring'){C.springs=C.springs||[];C.springs.push({x:i,y:j,rate:+(ENC_FLOW.spring*(0.25+ENCED.str*1.5)).toFixed(2)});showBanner('A spring: press ▶ Let it flow to see where its water goes');}
+  else if(t==='erase'){const R=Math.max(3,ENCED.rad);C.caves=C.caves||[];C.springs=C.springs||[];const n0=C.camps.length+C.lm.length+(C.settle?1:0)+C.caves.length+C.springs.length;C.springs=C.springs.filter(c=>!near(c,R));C.caves=C.caves.filter(c=>!near(c,R));C.camps=C.camps.filter(c=>!near(c,R));C.lm=C.lm.filter(l=>!near(l,R));if(C.settle&&near(C.settle,Math.max(R,C.settle.r*0.5)))C.settle=null;if(n0===C.camps.length+C.lm.length+(C.settle?1:0)+C.caves.length+C.springs.length)showBanner('Nothing to remove there');}
   ENCED.saved=false;encEdRebuild();sfx('blip',420);}
-function encEdUndo(){if(!ENCED.undo.length){showBanner('Nothing to undo');return;}ENCED.redo.push(encCustomClone(ENCED.C));ENCED.C=ENCED.undo.pop();encEdRebuild();}
-function encEdRedo(){if(!ENCED.redo.length){showBanner('Nothing to redo');return;}ENCED.undo.push(encCustomClone(ENCED.C));ENCED.C=ENCED.redo.pop();encEdRebuild();}
+function encEdUndo(){if(ENCED.flowOn){ENCED.flowOn=false;ENCED.flow=null;encEdFlowUI();}if(!ENCED.undo.length){showBanner('Nothing to undo');return;}ENCED.redo.push(encCustomClone(ENCED.C));ENCED.C=ENCED.undo.pop();encEdRebuild();}
+function encEdRedo(){if(ENCED.flowOn){ENCED.flowOn=false;ENCED.flow=null;encEdFlowUI();}if(!ENCED.redo.length){showBanner('Nothing to redo');return;}ENCED.undo.push(encCustomClone(ENCED.C));ENCED.C=ENCED.redo.pop();encEdRebuild();}
 /* while a stroke is going: only the touched part of the terrain mesh is moved and recoloured; the whole map is rebuilt when you let go */
 function encEdLive(){const R=ENCED.dirty;if(!R||!DUN||!DUN.terr)return;ENCED.dirty=null;const C=ENCED.C,N=C.N,E=ENCED.E,pos=DUN.terr.geometry.attributes.position,col=DUN.terr.geometry.attributes.color,Lt=DUN.light,dir=new THREE.Vector3(...Lt.dir).normalize();
   for(let j=Math.max(0,R[1]-1);j<=Math.min(N-1,R[3]+1);j++)for(let i=Math.max(0,R[0]-1);i<=Math.min(N-1,R[2]+1);i++){const k=j*N+i,h=C.H[k];pos.setY(k,h);if(DUN.crag&&!(E.caveMask&&E.caveMask[k])){let ox=DUN.crag.ax[k]+C.ox[k],oz=DUN.crag.az[k]+C.oz[k];const l=Math.hypot(ox,oz),m=ENC_CRAG.max*DT;if(l>m){ox*=m/l;oz*=m/l;}pos.setX(k,dwx(i)+ox);pos.setZ(k,dwz(j)+oz);}if(!E.BR[k])E.H[k]=h;
@@ -8004,7 +8089,8 @@ function encEdLive(){const R=ENCED.dirty;if(!R||!DUN||!DUN.terr)return;ENCED.dir
     const T=DUN.encTer,wet=!isNaN(C.water[k]),base=C.path[k]?T.Pl.dirt:wet?T.Pl.bed:sl>1.1?T.Pl.rock:[T.alb[k*3],T.alb[k*3+1],T.alb[k*3+2]];for(let c=0;c<3;c++)col.array[k*3+c]=base[c]*(Lt.amb[c]*0.78+Lt.sun[c]*ndl*0.62);}
   pos.needsUpdate=true;col.needsUpdate=true;DUN.terr.geometry.computeBoundingSphere&&DUN.terr.geometry.computeBoundingSphere();}
 /* ---------- each frame ---------- */
-function encEdTick(dt,now){if(!DUN)return;DUN.t+=dt;try{encAnim(dt);}catch(e){}
+function encEdTick(dt,now){if(!DUN)return;DUN.t+=dt;ENC_WU.uTime.value=(now||performance.now())/1000%3600;try{encAnim(dt);}catch(e){}
+  if(ENCED.flowOn)try{encEdFlowTick(dt);}catch(e){DE4LOG.err(e,'water flow');encEdFlowStop();}
   if(xrActive){encEdVrTick(dt);}
   else if(ENCED.ptr){encEdRay(ENCED.ptr.x,ENCED.ptr.y);}
   if(ENCED.stroke&&!ED_ONCE.has(ENCED.tool))encEdApply(Math.min(dt,0.05));encEdLive();
@@ -8031,7 +8117,7 @@ function encEdPanel(){const P=$('edTools');P.innerHTML=ED_TOOLS.map(([k,n,ic],i)
   P.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ENCED.tool=b.dataset.k;encEdPanel();}));
   $('edRad').value=ENCED.rad;$('edRadV').textContent=ENCED.rad;$('edStr').value=ENCED.str;$('edStrV').textContent=Math.round(ENCED.str*100)+'%';$('edStep').value=ENCED.step;$('edSetR').value=ENCED.setR;$('edSetRV').textContent=ENCED.setR;
   $('edLm').innerHTML=Object.entries(ENC_LM).map(([k,v])=>`<option value="${k}"${ENCED.lmKind===k?' selected':''}>${v.n}</option>`).join('');
-  const t=ENCED.tool;$('edHint').textContent={flatten:'Levels toward the height where you start the stroke (Alt-click to pick a height).',terrace:'Steps the ground into ledges of the step height.',path:'The trail: dirt, smoothed underfoot; over water it becomes a bridge.',push:'Pushes the rock away from where you point: hollows, recesses and overhangs in a cliff. It changes the look only; where you can walk stays the same. Smooth evens it out again.',pull:'Pulls the rock toward you: bulges, ledges and overhangs. Looks only, like Push in.',cave:'Click a steep hillside: a cave mouth is cut straight into the slope. Walking to the back takes the party down into a cavern, under dungeon rules. The hill must rise about '+ENC_CAVE.minH+' m above the mouth a few steps in. Remove marker takes it away.',water:'Water settles like water: it fills up to the lowest bank around it, and runs as a shallow stream down slopes. It digs a bed on ground near the level where you start.',start:'Click where the party arrives.',goal:'Click where the waystone stands.',camp:'Click to place monsters, as wide as the brush.',settle:'Click the centre: the square is levelled and crossed by a road. Kind, stage and the rest come from the Lab’s Settlement settings.',landmark:'Click to place the chosen landmark (one of each kind).',erase:'Click near a camp, landmark or the settlement to remove it.',block:'Paint ground nobody can cross.',open:'Paint ground that stays walkable however steep.'}[t]||'Drag on the land or the map. [ and ] change the size; Ctrl+Z undoes.';
+  const t=ENCED.tool;$('edHint').textContent={flatten:'Levels toward the height where you start the stroke (Alt-click to pick a height).',terrace:'Steps the ground into ledges of the step height.',path:'The trail: dirt, smoothed underfoot; over water it becomes a bridge.',push:'Pushes the rock away from where you point: hollows, recesses and overhangs in a cliff. It changes the look only; where you can walk stays the same. Smooth evens it out again.',pull:'Pulls the rock toward you: bulges, ledges and overhangs. Looks only, like Push in.',cave:'Click a steep hillside: a cave mouth is cut straight into the slope. Walking to the back takes the party down into a cavern, under dungeon rules. The hill must rise about '+ENC_CAVE.minH+' m above the mouth a few steps in. Remove marker takes it away.',spring:'Click to place a spring. When you press ▶ Let it flow, it feeds water that runs downhill, pools and finds its own way, off the edge of the map if it can. Strength sets how much it gives. Remove marker takes it away.',drain:'While water is flowing this soaks water up; otherwise it removes painted water.',water:'While water is flowing this pours water where you paint. Otherwise: water settles like water: it fills up to the lowest bank around it, and runs as a shallow stream down slopes. It digs a bed on ground near the level where you start.',start:'Click where the party arrives.',goal:'Click where the waystone stands.',camp:'Click to place monsters, as wide as the brush.',settle:'Click the centre: the square is levelled and crossed by a road. Kind, stage and the rest come from the Lab’s Settlement settings.',landmark:'Click to place the chosen landmark (one of each kind).',erase:'Click near a camp, landmark or the settlement to remove it.',block:'Paint ground nobody can cross.',open:'Paint ground that stays walkable however steep.'}[t]||'Drag on the land or the map. [ and ] change the size; Ctrl+Z undoes.';
   $('edName').value=ENCED.C.name||'';encEdChecks();}
 function encEdChecks(){const E=ENCED.E;if(!E)return;$('edChk').innerHTML=`<p class="${E.ok?'ok':'no'}"><b>${E.ok?'✓ Playable':'✗ Not playable yet'}</b>${E.stats?' · '+E.stats.name+' ('+ENC_STAGE[E.townAt.st]+', population '+E.stats.pop+')':''}</p><ul>${E.checks.map(c=>`<li class="${c.ok?'ok':'no'}">${c.ok?'✓':'✗'} ${c.n} <span>${c.d}</span></li>`).join('')}</ul>`;
   const img=encMapImage(E,2,{nav:false}),c=$('edMap');c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0);$('edGo').disabled=!E.ok;$('edSaveState').textContent=ENCED.saved?'saved':'unsaved changes';}
@@ -8045,7 +8131,7 @@ $('edStep').addEventListener('input',e=>{ENCED.step=+e.target.value;});$('edSetR
 $('edUndo').addEventListener('click',encEdUndo);$('edRedo').addEventListener('click',encEdRedo);$('edBack').addEventListener('click',()=>{encEdClose();});
 $('edMode').addEventListener('click',()=>{ENCED.mode=ENCED.mode==='paint'?'view':'paint';$('edMode').textContent=ENCED.mode==='paint'?'✎ Painting (tap to move the view)':'✥ Moving the view (tap to paint)';});
 $('edName').addEventListener('input',e=>{ENCED.C.name=e.target.value.slice(0,40);});
-$('edGo').addEventListener('click',()=>{if(!ENCED.E.ok)return;const C=ENCED.C;encEdClose();ELAB.custom=C;elGen();elStart(false);});
+$('edGo').addEventListener('click',()=>{if(ENCED.flowOn)encEdFlowStop();if(!ENCED.E.ok)return;const C=ENCED.C;encEdClose();ELAB.custom=C;elGen();elStart(false);});
 $('elBuild').addEventListener('click',()=>{const E=ELAB.E;if(!E)return;encEdOpen(ELAB.custom&&E.custom?encCustomClone(ELAB.custom):encCustomFromE(E));});
 $('elBlank').addEventListener('click',()=>{const N=Math.round((+$('elBlankN').value||180)/DT);encEdOpen(encCustomNew(N,4));});
 /* ---------- VR: the map sits on the table at a size you can reach over; point with the right hand, hold the trigger to sculpt ---------- */
@@ -8053,7 +8139,7 @@ function encEdVrPlace(){const N=ENCED.C.N;vrTw=null;vrSaved=null;vr.scale=1.3/(N
 function encEdBoard(){const V=ENCED.vr;if(!V.board){V.cv=cv(1024,640);V.tex=tex(V.cv,true);V.board=new THREE.Mesh(new THREE.PlaneGeometry(0.72,0.45),new THREE.MeshBasicMaterial({map:V.tex,transparent:true}));V.board.position.set(-0.72,1.1,-0.45);V.board.rotation.y=0.8;scene.add(V.board);}V.hash='';encEdBoardDraw();}
 const ED_VRB=()=>{const B=[];ED_TOOLS.forEach(([k,n,ic],i)=>B.push({x:20+(i%5)*198,y:64+Math.floor(i/5)*70,w:188,h:62,id:'t:'+k,txt:ic+' '+n,on:ENCED.tool===k}));const y=64+Math.ceil(ED_TOOLS.length/5)*70+8;/* rows grow with the tool list */
   [['rad-','Size −'],['rad+','Size +'],['str-','Strength −'],['str+','Strength +'],['lm','Landmark: '+((ENC_LM[ENCED.lmKind]||{}).n||'')]].forEach(([id,t],i)=>B.push({x:20+i*198,y,w:188,h:64,id,txt:t}));
-  [['undo','↶ Undo (A)'],['redo','↷ Redo'],['save','Save'],['done','Done']].forEach(([id,t],i)=>B.push({x:20+i*248,y:y+76,w:238,h:62,id,txt:t}));return B;};
+  [['undo','↶ Undo (A)'],['redo','↷ Redo'],['flow',ENCED.flowOn?'⏸ Stop water':'▶ Let it flow'],['rain','🌧 Rain'],['save','Save'],['done','Done']].forEach(([id,t],i)=>B.push({x:20+i*165,y:y+76,w:157,h:62,id,txt:t,on:id==='flow'&&ENCED.flowOn}));return B;};
 function encEdBoardDraw(){const V=ENCED.vr;if(!V.cv)return;const E=ENCED.E,h=ENCED.tool+ENCED.rad+ENCED.str+V.hov+ENCED.lmKind+(E&&E.ok)+(ENCED.saved?1:0)+ENCED.undo.length;if(h===V.hash)return;V.hash=h;const x=V.cv.getContext('2d');
   x.fillStyle='rgba(16,12,26,0.94)';x.fillRect(0,0,1024,640);x.strokeStyle='#4a3d63';x.lineWidth=4;x.strokeRect(2,2,1020,636);x.textBaseline='top';x.font='900 30px Silkscreen, monospace';x.fillStyle='#5b8cff';x.fillText('TERRAIN BUILDER',22,18);
   x.font='700 18px Silkscreen, monospace';x.fillStyle=E&&E.ok?'#7fe8a0':'#ff9a7a';x.textAlign='right';x.fillText((E&&E.ok?'PLAYABLE':'NOT PLAYABLE YET')+' · SIZE '+ENCED.rad+' · '+Math.round(ENCED.str*100)+'%'+(ENCED.saved?'':' · UNSAVED'),1000,26);x.textAlign='left';
@@ -8062,7 +8148,7 @@ function encEdBoardDraw(){const V=ENCED.vr;if(!V.cv)return;const E=ENCED.E,h=ENC
   x.font='14px Silkscreen, monospace';x.fillStyle='#a99fb8';x.fillText('Trigger: sculpt / press a button · A: undo · X: next tool · left stick moves the table, right stick turns and sizes it, grips grab it',22,604);V.tex.needsUpdate=true;}
 function encEdBoardClick(i){const b=ED_VRB()[i];if(!b)return;const id=b.id;sfx('blip',500);buzz(0.4,40);
   if(id.startsWith('t:'))ENCED.tool=id.slice(2);else if(id==='rad-')ENCED.rad=Math.max(1,ENCED.rad-1);else if(id==='rad+')ENCED.rad=Math.min(16,ENCED.rad+1);else if(id==='str-')ENCED.str=Math.max(0.1,+(ENCED.str-0.1).toFixed(2));else if(id==='str+')ENCED.str=Math.min(1,+(ENCED.str+0.1).toFixed(2));
-  else if(id==='lm'){const K=Object.keys(ENC_LM);ENCED.lmKind=K[(K.indexOf(ENCED.lmKind)+1)%K.length];ENCED.tool='landmark';}else if(id==='undo')encEdUndo();else if(id==='redo')encEdRedo();else if(id==='save')$('edSave').click();else if(id==='done'){try{const s=renderer.xr.getSession();if(s)s.end();}catch(e){}}
+  else if(id==='lm'){const K=Object.keys(ENC_LM);ENCED.lmKind=K[(K.indexOf(ENCED.lmKind)+1)%K.length];ENCED.tool='landmark';}else if(id==='undo')encEdUndo();else if(id==='redo')encEdRedo();else if(id==='save')$('edSave').click();else if(id==='flow')$('edFlow').click();else if(id==='rain')$('edRain').click();else if(id==='done'){try{const s=renderer.xr.getSession();if(s)s.end();}catch(e){}}
   encEdPanel();encEdBoardDraw();}
 function encEdVrTick(dt){if(!ENCED.vrPlaced)encEdVrPlace();encEdBoardDraw();const paint=!ED_ONCE.has(ENCED.tool);
   if(vrHold&&ENCED.vr.hov<0&&ENCED.hit&&paint&&!ENCED.stroke&&!ENCED.vrBoardPress)encEdBegin();if(!vrHold){if(ENCED.stroke)encEdEnd();ENCED.vrBoardPress=false;}}
@@ -8078,6 +8164,21 @@ function encEdXrEnd(){ENCED.vrPlaced=false;if(ENCED.vr&&ENCED.vr.board){scene.re
 renderer.xr.addEventListener('sessionend',encEdXrEnd);
 /* Quest Browser (flat page): both thumbsticks scroll; left/right turns the view, up/down zooms */
 canvas.addEventListener('wheel',e=>{if(state!=='encedit'||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();e.stopImmediatePropagation();orbit.g=null;orbit.theta+=e.deltaX*0.004;},{capture:true,passive:false});
+/* ---------- water that flows (Build 220): the simulation runs while you watch; stopping freezes what it settled into as the map's water ---------- */
+function encEdFlowStart(){if(ENCED.flowOn)return;const C=ENCED.C;ENCED.undo.push(encCustomClone(C));if(ENCED.undo.length>30)ENCED.undo.shift();ENCED.redo=[];
+  ENCED.flow=encFlowNew(C);ENCED.flowOn=true;ENCED.flowT=0;ENCED.saved=false;encEdFlowUI();}
+function encEdFlowStop(quiet){if(!ENCED.flowOn)return;ENCED.flowOn=false;const n=encFlowWrite(ENCED.flow,ENCED.C);encEdFlowUI();if(!quiet){encEdRebuild();showBanner('Water settled: '+n+' tiles of water'+(ENCED.E&&!ENCED.E.ok?'. Check the list: the map isn\'t playable as it stands':''),!!(ENCED.E&&!ENCED.E.ok));}}
+function encEdFlowTick(dt){const F=ENCED.flow,C=ENCED.C,X=+(($('edFlowX')||{}).value||4),steps=Math.min(xrActive?12:ENC_FLOW.maxSub,/* the headset keeps its frame rate */Math.max(1,Math.round(ENC_FLOW.sub/2*X*Math.min(dt,0.05)/0.016)));
+  for(let q=0;q<steps;q++)encFlowStep(F,C.H,ENC_FLOW.dt,C.springs);ENCED.flowT+=dt;if(ENCED.flowT<0.25)return;ENCED.flowT=0;
+  /* show it: the water surface only, straight from the simulation */
+  const N=C.N,L=new Float32Array(N*N).fill(NaN);let wetN=0;for(let k=0;k<N*N;k++)if(encFlowWet(F,k)){L[k]=C.H[k]+Math.max(F.d[k],ENC_FLOW.minD);wetN++;}
+  for(const W of DUN.encWater||[]){dunG.remove(W.m);try{W.m.geometry.dispose();W.m.material.dispose();}catch(e){}}DUN.encWater=[];
+  const wm=encWaterMesh(N,C.H,L,DUN.crag,DUN.look);if(wm){dunG.add(wm);DUN.encWater.push({m:wm,sh:1});if(DUN.light)encWaterTint(wm,DUN.light,[0,1,2].map(c=>DUN.light.amb[c]*0.75+DUN.light.sun[c]*0.5));}
+  let vol=0;for(let k=0;k<N*N;k++)vol+=F.d[k];const st=$('edFlowSt');if(st)st.textContent=`${Math.floor(F.t/60)}:${String(Math.floor(F.t%60)).padStart(2,'0')} of flow · ${Math.round(vol*DT*DT).toLocaleString()} m³ · ${wetN} tiles wet${F.out>0.5?' · '+Math.round(F.out).toLocaleString()+' m³ ran off the map':''}`;}
+function encEdFlowUI(){const b=$('edFlow');if(b){b.textContent=ENCED.flowOn?'⏸ Stop (keep what settled)':'▶ Let it flow';b.classList.toggle('start',!ENCED.flowOn);}if(!ENCED.flowOn){const st=$('edFlowSt');if(st)st.textContent=(ENCED.C.springs||[]).length?(ENCED.C.springs.length+' spring'+(ENCED.C.springs.length>1?'s':'')):'';}if(ENCED.vr)ENCED.vr.hash='';}
+$('edFlow').addEventListener('click',()=>ENCED.flowOn?encEdFlowStop():encEdFlowStart());
+$('edRain').addEventListener('click',()=>{if(!ENCED.flowOn)encEdFlowStart();encFlowRain(ENCED.flow,ENC_FLOW.rain);showBanner('Rain falls on the whole map');});
+$('edDry').addEventListener('click',()=>{const C=ENCED.C;ENCED.undo.push(encCustomClone(C));ENCED.redo=[];if(ENCED.flowOn){ENCED.flowOn=false;}ENCED.flow=null;C.water.fill(NaN);ENCED.saved=false;encEdFlowUI();encEdRebuild();showBanner('All water gone');});
 /* ================= My maps (Build 219): one library for everything you keep =================
    Saved seeds: a generated map kept exactly as it was made: the seed and every setting, plus a fingerprint, so you can tell if a later build
    makes that seed differently. Loading one always puts away any hand-made terrain.
@@ -8153,8 +8254,8 @@ const elFavs=elStatus,elCustomList=elStatus;
 function elSave(){const v=$('elNote').value.trim();if(ELAB.custom){if(v)ELAB.custom.name=v.slice(0,40);mlSaveTerrain(ELAB.custom);}else mlSaveSeed(v);$('elNote').value='';elStatus();}
 $('elLib').addEventListener('click',mlOpen);$('edLib').addEventListener('click',mlOpen);$('mlClose').addEventListener('click',mlClose);
 $('mlImp').addEventListener('click',()=>mlImport($('mlIO').value));
-$('edSave').addEventListener('click',()=>{const C=ENCED.C;if(!C.name){C.name='Terrain '+new Date().toLocaleDateString();$('edName').value=C.name;}if(mlSaveTerrain(C)){ENCED.saved=true;encEdChecks();}});
-$('edSaveNew').addEventListener('click',()=>{const C=ENCED.C;if(!C.name)C.name='Terrain '+new Date().toLocaleDateString();C.name=C.name.replace(/ \(copy( \d+)?\)$/,'')+' (copy)';$('edName').value=C.name;if(mlSaveTerrain(C,true)){ENCED.saved=true;encEdChecks();}});
+$('edSave').addEventListener('click',()=>{const C=ENCED.C;if(ENCED.flowOn)encEdFlowStop();if(!C.name){C.name='Terrain '+new Date().toLocaleDateString();$('edName').value=C.name;}if(mlSaveTerrain(C)){ENCED.saved=true;encEdChecks();}});
+$('edSaveNew').addEventListener('click',()=>{const C=ENCED.C;if(ENCED.flowOn)encEdFlowStop();if(!C.name)C.name='Terrain '+new Date().toLocaleDateString();C.name=C.name.replace(/ \(copy( \d+)?\)$/,'')+' (copy)';$('edName').value=C.name;if(mlSaveTerrain(C,true)){ENCED.saved=true;encEdChecks();}});
 /* ---------- end of the Encounter Lab modules ---------- */
 $('dlpTr').addEventListener('input',e=>{$('dlpTrV').textContent=e.target.value;});
 $('dhMap').addEventListener('click',()=>{dunMapToggle();dunHud();});$('dsLeave').addEventListener('click',()=>dunSelLeave());$('dsStay').addEventListener('click',()=>dunSelClose());

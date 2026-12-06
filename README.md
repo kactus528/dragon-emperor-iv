@@ -145,6 +145,21 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Realistic water and water physics (Build 220).**
+  - **How water looks (every map):** river, sea, swamp and painted water are now one surface, laid on the ground's own grid and carried a step past the water's edge.
+    - Where a bank rises above the water, the surface stays level and the land cuts it along its contour, so shorelines follow the ground instead of the tiles. Where the land beside it is lower, the water thins out toward the edge.
+    - A shader colours it by depth (pale over the shallows, dark in the deep) and fades it out at the shore with a light foam line. Ripples move downhill along the flow, faster on steeper water, with white water where it drops sharply. It catches the sun and reflects the sky at low angles, follows the time of day and works with fog.
+    - Generated rivers now settle into their channels like painted water, so stretches that hung over lower ground sit lower and read as clear, shallow streams. This changes the look only; walking is as generated.
+    - The minimum depth for painted water drops from 0.35 m to 0.15 m (`ENC_WMIN`), since thin water now shows by itself. That was what made shores ragged.
+    - Settings: `ENC_WATER` (colours, wave height, flow speed). The shader compiles on WebGL 1 and 2, including at lower precision.
+  - **Water physics in the Terrain Builder:** a shallow-water simulation (the "virtual pipes" kind) on the map's grid.
+    - New **Spring** tool: Strength sets how much water it gives, and Remove marker takes it away.
+    - New **Water** row: **▶ Let it flow** runs the water live; **🌧 Rain** falls on the whole map; **Dry out** removes all water; **Speed** ×1, ×4 or ×12. The VR board has Let it flow and Rain too.
+    - Water runs downhill, pools in hollows, fills lakes until they spill at their lowest lip, and runs off the edge of the map. In a test, a spring filled a hollow to 6 cm over its lip and then ran off at its own rate; inflow matched what was held, what ran off and what dried up to within 0.2%.
+    - Sculpting while it flows changes where the water goes. The Water brush pours and Drain soaks it up. A thin stream counts as water as soon as real water runs through it, while a still film left by rain doesn't.
+    - **⏸ Stop** freezes what settled as the map's water and runs all the checks. Save, Save as new and Play stop it first, and one Undo takes back the whole flow.
+    - The simulation only runs in the builder; nothing simulates during play. In VR it's limited to keep the frame rate. Settings: `ENC_FLOW` (time step, damping, evaporation, spring rate, rain, what counts as water).
+  - Tests: three new automatic checks (the spring, lake and outflow with water conserved; the builder's flow controls and undo; shorelines, thinning edges and flow direction).
 - **📁 My maps (Build 219).** One place for everything you keep, opened from **📁 My maps** at the top of the Encounter Lab or in the Terrain Builder. It has two sections:
   - **Saved seeds:** generated maps kept exactly as they were made. Each one stores the seed, every setting (not just the ones that differed from the defaults, which let saved seeds drift when a later build added something), and a fingerprint of the map.
     - **Load** always puts away any hand-made terrain that's showing. Before, clicking a saved seed with a terrain loaded only changed the weather, season and so on on your own map. If a later build makes a seed differently from when you saved it, Load says so.
