@@ -145,6 +145,12 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Test runs for maps that fail their checks (Build 226).**
+  - A map that fails its checks can now be walked as a **test run**, to find where the snags are. In the Lab, Play and Play in VR become **Test it anyway** and **Test it in VR**. In the Terrain Builder they become **Test it** and **🥽 Test it in VR**, and on the VR board **⚔ Test it**.
+  - A test run is labelled as one. A banner names the failed checks, the in-game map shows the walkable ground and the route on foot, and the result starts with "TEST RUN (map not playable: …)".
+  - The map itself stays not playable: running a test doesn't make it count as valid, so the rule against ever accepting an invalid map still holds. Starting a normal game on an invalid map is still refused.
+  - **Fix (live water):** units on a bridge over deep water were treated as standing in the water and drowned (a party deployed on a bridge lost 36 troops in 2 s). On a bridge you're dry now.
+  - Tests: two new automatic checks (test runs, and a bridge keeping troops dry).
 - **Live water in play (Build 225).** The water simulation now keeps running through an encounter: springs keep feeding, streams keep running, hollows fill and spill, and water finds new ways down. A spring you placed but never ran in the builder starts flowing when the encounter begins. The rules, as decided:
   - **Wading:** water shallower than 0.5 m (`ENC_LIVE.wade`) can be crossed, more slowly the deeper it is (down to 45%, `ENC_LIVE.slow`). In a test, 0.15 m of water slowed a step to 83%.
   - **Deep water blocks** the way, even where it has just risen over the trail. Water can cut the route. Walkability updates twice a second (`ENC_LIVE.gridEvery`), and pathfinding follows it.
