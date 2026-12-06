@@ -145,6 +145,22 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Hand-built cave interiors (Build 237).** Any cave mouth on a hand-made map can have an inside you build yourself, instead of a generated cavern.
+  - **Going in:** the World panel lists your caves: press **⛏ Inside cave N**. In VR, point near a cave and press **⛏ Inside a cave** on the board. **▲ Back to the surface** returns you, and the cave keeps what you built. Saving, autosave, Export and Play from inside all save or play the whole map.
+  - **How it works:** an interior is its own 80×80 canvas, saved inside its cave. It has a floor and a rock ceiling (4 m up to start with). Wherever the floor comes within 1.9 m of the ceiling (`ENC_IN.head`), or you paint **Rock wall**, the cave is solid rock, drawn up at the ceiling's height. A new interior is solid rock with one round chamber around the arrival point.
+  - **Cave tools** replace the surface ones while you're inside:
+    - **Dig** cuts rock away down to the floor of the nearest open cave, so passages run level.
+    - **Lower floor** and **Raise floor** reshape the floor.
+    - **Raise ceiling** and **Lower ceiling** give tall halls and low crawlways; lowering the ceiling to the floor closes a passage. In the builder the floor turns orange where the ceiling is low.
+    - Markers: **Arrival** (where the party comes in), **Monster group**, **Treasure chest**, **Way out**.
+    - Water, springs, landmarks, trails, push and pull work as on the surface.
+  - **Way out:** comes up at another cave mouth on the same map, a tunnel through the mountain. Click a way out again to send it to a different mouth. One that leads nowhere is flagged red, and the map can't be played until it's linked.
+  - **New checks inside:** every chest and way out reachable, and every way out linked. On the surface, a cave with an inside counts as a sound cavern only when its inside passes its own checks.
+  - **In play:** walking into the mouth takes the party inside under **dungeon rules**: one general at a time with up to 120 troops (`ENC_IN.troopCap`); the rest wait. Inside it's dark, with the monster groups you placed.
+    - Walk up to a chest to open it (40 gold, `ENC_IN.chestGold`).
+    - Walk back to the arrival point (green light) to come up at the same mouth, or into a way out (blue light) to come up at its mouth.
+    - Retreat and defeat bring everyone back up as with generated caverns. Live water runs inside too.
+  - Tests: one new automatic check (build an inside with a passage, a chest and a way out; go in under dungeon rules, open the chest, come up at the other mouth).
 - **Cheaper water on big worlds (Build 236).** It's the same simulation, with much less work wasted on water that isn't changing.
   - **Settled water sleeps.** A cell whose depth has barely changed for 30 steps (`ENC_FLOW.sleepN`, `sleepEps`), whether a full lake, a steady pool or dry ground beside the water, stops being worked on. It wakes as soon as what flows into it changes, a neighbour's level moves, a spring feeds it, rain falls or you sculpt.
     - In the checks, a river feeding a lake ends up within about 2–6 cm and 3% of the volume of the fully awake result, for a third to half of the work per step.
