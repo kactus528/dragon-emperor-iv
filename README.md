@@ -145,6 +145,12 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Caves walk like the surface (Build 245).** Height no longer decides what's rock inside a cave; slope does, exactly as outside.
+  - You can walk anywhere that isn't too steep and is connected to the arrival point. That ground is drawn brown. Everything else is drawn grey as rock: steep walls, cliffs, painted Rock wall, and high ground you can't get up to (like the tops of the solid rock around a new cave).
+  - A wall more than 2 m high beside the floor (`ENC_IN.cliff`) doesn't make the floor next to it count as a slope, so narrow passages stay walkable right up to their walls.
+  - **⛏ Dig** now cuts a hole straight down with sharp sides (`ENC_IN.dig`, 9 m a second at full strength). To carve a level passage into a wall, start **Flatten** on the floor and sweep it into the rock.
+  - The ceiling no longer affects anything, so the ceiling tools and the ceiling ±2 m buttons are gone. Its data is kept for a roof to come.
+  - Tests: the cave-tools check now covers walking by slope, holes and passages. The ceiling check was removed.
 - **More room under cave ceilings (Build 244).**
   - **New caves** start with the ceiling 8 m up (`ENC_IN.ceil0`, was 4 m). The chamber floor is at 0 and the solid rock around it stands 8 m tall, so you can raise floors, ramps and terraces up to about 6 m before they turn to rock.
   - **Ceiling ±2 m everywhere** (`ENC_IN.ceilStep`): two new buttons in the cave's World panel and on the VR board. They lift or drop the whole ceiling in one go, which is the quick way to turn too-high (grey) ground into floor in a cave you've already built. Undo takes it back.
