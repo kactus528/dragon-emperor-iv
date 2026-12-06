@@ -783,7 +783,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 250';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 251';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -6659,7 +6659,7 @@ function dunTick(dt,now){if(!DUN)return;if(DUN.alarm){if(scene.fog){scene.fog.ne
   if(DUN.riv.length&&DUN.riv.every(g=>g.down)&&DUN.rbench&&DUN.rbench.length)dunRivNext();
   DUN.seenT=(DUN.seenT||0)-dt;if(DUN.seenT<=0){DUN.seenT=0.3;let nw=false;for(const g of [...P,...DUN.us.filter(u=>u.side===0&&u.st==='alive')]){if(g.down)continue;const n=dRoomOf(g.x,g.z);if(n&&!DUN.st.seen[n.id]){DUN.st.seen[n.id]=1;DUN.mapHash='';nw=true;}}if(nw)dunShroud();if(!$('dunMap').hidden||(DUN.mapB&&DUN.mapB.visible))dunMapDraw();}
   for(const g of DUN.allG){const fr=GMF[g.r.d.key][g.face][g.down?3:Math.floor(g.walk*4)%2];g.sp.material=fr.m;g.sp.scale.set(fr.w*0.8,fr.h*0.8,1);g.sp.position.set(g.x,g.lv?dYL(g.x,g.z,1):dY(g.x,g.z),g.z);g.sp.visible=!g.gone;}
-  if(!xrActive){const m=DUN.mouse;DUN.aimR.visible=!!m&&!PHONE;if(m){const dx=m.x-ag.x,dz=m.z-ag.z,L=Math.hypot(dx,dz),k=L>14?14/L:1;DUN.aimR.position.set(ag.x+dx*k,0.05+dY(ag.x+dx*k,ag.z+dz*k),ag.z+dz*k);DUN.aimR.material.color.setHex(ag.scd>0?0x7a6f98:0xf0c055);}}
+  if(!xrActive){const m=DUN.mouse;DUN.aimR.visible=!!m&&!PHONE;if(m){const dx=m.x-ag.x,dz=m.z-ag.z,L=Math.hypot(dx,dz),k=L>14?14/L:1;DUN.aimR.position.set(ag.x+dx*k,0.05+(m.lv?dYL(ag.x+dx*k,ag.z+dz*k,1):dY(ag.x+dx*k,ag.z+dz*k)),ag.z+dz*k);DUN.aimR.material.color.setHex(ag.scd>0?0x7a6f98:0xf0c055);}}
   DUN.ring.position.set(ag.x,0.04+dY(ag.x,ag.z),ag.z);DUN.ring.material.opacity=0.6+Math.sin(now*5)*0.25;
   for(const G of DUN.gates){if(G.cr){G.cr.rotation.y=now*1.5;G.cr.position.y=2.6+Math.sin(now*2)*0.12;}if(G.pl)G.pl.material.opacity=(G.g.k==='seal'?0.4:0.25)+Math.sin(now*3+G.x)*0.08;
     if(G.anim)dunGateAnim(G,dt);
@@ -6731,19 +6731,19 @@ function dunGoreTick(dt){for(const p of DUN.gore){if(p.life<=0)continue;p.life-=
   if(p.y<0.05){if(p.splat&&p.vy<0){dunSplat(p.x,p.z,R(0.9,1.8));p.life=Math.min(p.life,0.05);p.splat=false;}p.y=0.05;p.vy*=-0.3;p.vx*=0.55;p.vz*=0.55;}p.s.position.set(p.x,p.y+dY(p.x,p.z),p.z);}}
 /* a death in the dungeon follows the battlefield's rules: thrown away from the blow (higher by spells), armour chips fly, blood by the Blood slider, Ludicrous gore adds sprays and the odd burst */
 const T_SCORCH=(()=>{const c=cv(128,128),x=c.getContext('2d');for(let k=0;k<9;k++){const a=Math.random()*6.28,r=k?Math.random()*30:0,cx=64+Math.cos(a)*r,cy=64+Math.sin(a)*r,rr=k?14+Math.random()*16:40;const g=x.createRadialGradient(cx,cy,rr*0.2,cx,cy,rr);g.addColorStop(0,'rgba(12,8,6,0.9)');g.addColorStop(0.6,'rgba(30,18,10,0.6)');g.addColorStop(1,'rgba(30,18,10,0)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,rr,0,7);x.fill();}return tex(c,true);})();
-function dunExplode(x,z,rad){const B=DUN.boom||(DUN.boom=[]),spr=(map,add)=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map,transparent:true,depthWrite:false,blending:add?THREE.AdditiveBlending:THREE.NormalBlending}));dunG.add(sp);return sp;};
+function dunExplode(x,z,rad){const BLV=typeof DLV!=='undefined'?DLV:0,B=DUN.boom||(DUN.boom=[]),spr=(map,add)=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map,transparent:true,depthWrite:false,blending:add?THREE.AdditiveBlending:THREE.NormalBlending}));dunG.add(sp);return sp;};
   /* white-hot flash, then the fireball (the battlefield's explosion frames), then the shockwave ring racing out along the floor */
-  B.push({s:spr(glowTex,true),t:0,life:0.16,x,y:1.2,z,s0:rad*2.4,s1:rad*3,fade:true,col:0xfff6d0});
-  for(const [dy,sz,del] of[[1.4,rad*1.5,0],[2.0,rad*1.1,0.06],[1.0,rad*0.9,0.1]])B.push({s:spr(EXPLO[0],false),t:-del,life:0.55,x:x+R(-0.4,0.4),y:dy,z:z+R(-0.4,0.4),s0:sz*0.5,s1:sz*1.2,frames:EXPLO,vy:1.2});
+  B.push({lv:BLV,s:spr(glowTex,true),t:0,life:0.16,x,y:1.2,z,s0:rad*2.4,s1:rad*3,fade:true,col:0xfff6d0});
+  for(const [dy,sz,del] of[[1.4,rad*1.5,0],[2.0,rad*1.1,0.06],[1.0,rad*0.9,0.1]])B.push({lv:BLV,s:spr(EXPLO[0],false),t:-del,life:0.55,x:x+R(-0.4,0.4),y:dy,z:z+R(-0.4,0.4),s0:sz*0.5,s1:sz*1.2,frames:EXPLO,vy:1.2});
   const ring=new THREE.Mesh(new THREE.RingGeometry(0.82,1,48),new THREE.MeshBasicMaterial({color:0xffa040,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.set(x,0.08,z);dunG.add(ring);
-  B.push({s:ring,t:0,life:0.38,x,y:0.08,z,s0:0.4,s1:rad*1.15,fade:true,ring:true});
+  B.push({lv:BLV,s:ring,t:0,life:0.38,x,y:0.08,z,s0:0.4,s1:rad*1.15,fade:true,ring:true});
   for(let i=0;i<28;i++){const a=R(0,6.28),v=R(9,17);dunFx(x,R(0.4,1.2),z,{col:i%3?0xffc060:0xffffff,s:R(0.25,0.45),life:R(0.25,0.45),vx:Math.cos(a)*v,vy:R(1,5),vz:Math.sin(a)*v});}
   for(let i=0;i<8;i++){const a=R(0,6.28),v=R(3,7);dunDrop({x,y:0.8,z,vx:Math.cos(a)*v,vy:R(5,10),vz:Math.sin(a)*v,life:R(0.8,1.4),tex:T_CHIPS[4],w:0.35});}
   if(!DUN.scorch){DUN.scorch={m:new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:T_SCORCH,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}),60),i:0,n:0};DUN.scorch.m.count=0;DUN.scorch.m.frustumCulled=false;dunG.add(DUN.scorch.m);}
   {const S=DUN.scorch;_de.set(-Math.PI/2,0,Math.random()*6.28);_dq.setFromEuler(_de);_dp.set(x,0.025,z);_ds.set(rad*1.6,rad*1.6,1);_dm.compose(_dp,_dq,_ds);S.m.setMatrixAt(S.i,_dm);S.i=(S.i+1)%60;S.n=Math.min(60,S.n+1);S.m.count=S.n;S.m.instanceMatrix.needsUpdate=true;}
   sfx('boom');shake=Math.max(shake,0.9);}
 function dunBoomTick(dt){const B=DUN.boom;if(!B)return;for(let i=B.length-1;i>=0;i--){const b=B[i];b.t+=dt;if(b.t<0){b.s.visible=false;continue;}b.s.visible=true;const k=Math.min(1,b.t/b.life),sc=b.s0+(b.s1-b.s0)*(1-Math.pow(1-k,2));
-  if(b.ring)b.s.scale.set(sc,sc,1);else b.s.scale.set(sc,sc,1);b.y+=(b.vy||0)*dt;b.s.position.set(b.x,b.y+dY(b.x,b.z),b.z);
+  if(b.ring)b.s.scale.set(sc,sc,1);else b.s.scale.set(sc,sc,1);b.y+=(b.vy||0)*dt;b.s.position.set(b.x,b.y+(b.lv?dYL(b.x,b.z,1):dY(b.x,b.z)),b.z);
   if(b.frames){const f=Math.min(b.frames.length-1,Math.floor(k*b.frames.length));if(b.s.material.map!==b.frames[f]){b.s.material.map=b.frames[f];b.s.material.needsUpdate=true;}}
   if(b.fade)b.s.material.opacity=1-k;if(b.col)b.s.material.color.setHex(b.col);
   if(k>=1){dunG.remove(b.s);b.s.material.dispose();if(b.ring)b.s.geometry.dispose();B.splice(i,1);}}}
@@ -6788,14 +6788,14 @@ function dunProjMesh(mage){const P=DUN.pm||(DUN.pm=[]);let m=P.find(o=>!o.visibl
     const fl=new THREE.Mesh(new THREE.BoxGeometry(0.2,0.02,0.18),new THREE.MeshBasicMaterial({color:0xf1e8d4}));fl.position.z=-0.45;m.add(sh,hd,fl);}
   m.userData.mage=mage;dunG.add(m);P.push(m);return m;}
 function dunShot(u,tg,onHit,sty){const mage=u.t==='mage'||sty==='web'||!!(u.m&&u.m.role==='caster'),m=dunProjMesh(mage);if(mage&&m.material)m.material.color.setHex(sty==='web'?0xf4f4f4:u.m?(parseInt((u.m.art.pal[2]||'#c08aff').slice(1),16)):0xc08aff);const d=Math.hypot(tg.x-u.x,tg.z-u.z);m.visible=true;m.position.set(u.x,0.9+dY(u.x,u.z),u.z);
-  DUN.proj.push({x:u.x,z:u.z,y:0.9,g0:dY(u.x,u.z),tg,tx:tg.x,tz:tg.z,t:0,dur:Math.max(0.15,d/(mage?11:17)),arc:mage?0.3:0.25+d*0.06,onHit,m,mage,side:u.side});if(Math.random()<0.5)sfx('arrow');}
+  DUN.proj.push({x:u.x,z:u.z,y:0.9,g0:u.lv?dYL(u.x,u.z,1):dY(u.x,u.z),l1:tg.lv|0,tg,tx:tg.x,tz:tg.z,t:0,dur:Math.max(0.15,d/(mage?11:17)),arc:mage?0.3:0.25+d*0.06,onHit,m,mage,side:u.side});if(Math.random()<0.5)sfx('arrow');}
 function dunProj(dt){const _w=new THREE.Vector3();for(let i=DUN.proj.length-1;i>=0;i--){const p=DUN.proj[i];p.t+=dt;if(p.tg.st==='alive'||p.tg.r){p.tx=p.tg.x;p.tz=p.tg.z;}const k=Math.min(1,p.t/p.dur),ty=p.tg.y??0.8;
-  const g1y=dY(p.tx,p.tz),at=k=>[p.x+(p.tx-p.x)*k,p.y+(ty-p.y)*k+Math.sin(k*Math.PI)*p.arc+(p.g0||0)+(g1y-(p.g0||0))*k,p.z+(p.tz-p.z)*k],c=at(k);p.m.position.set(c[0],c[1],c[2]);
+  const g1y=p.l1?dYL(p.tx,p.tz,1):dY(p.tx,p.tz),at=k=>[p.x+(p.tx-p.x)*k,p.y+(ty-p.y)*k+Math.sin(k*Math.PI)*p.arc+(p.g0||0)+(g1y-(p.g0||0))*k,p.z+(p.tz-p.z)*k],c=at(k);p.m.position.set(c[0],c[1],c[2]);
   if(!p.mage){const n=at(Math.min(1,k+0.04));_w.set(n[0],n[1],n[2]);dunG.localToWorld(_w);p.m.lookAt(_w);}else if(Math.random()<0.5)dunFx(c[0],c[1],c[2],{col:0xb070ff,s:0.35,life:0.25});
   if(k>=1){p.m.visible=false;DUN.proj.splice(i,1);const col=p.mage?0xc08aff:0xfff2b0;for(let j=0;j<(p.mage?7:4);j++)dunFx(p.tx+R(-0.2,0.2),ty+R(-0.1,0.3),p.tz+R(-0.2,0.2),{col,s:p.mage?0.6:0.35,life:0.3,vx:R(-2,2),vy:R(0.5,2.5),vz:R(-2,2)});
     dunFx(p.tx,ty,p.tz,{col:p.mage?0xb070ff:0xff7a5a,s:p.mage?1.2:0.8,life:0.18,grow:1});p.onHit();}}}
-function dunFx(x,y,z,o){if(!DUN.fx)return;const f=DUN.fx.find(f=>f.life<=0&&!DUN.proj.some(p=>p.fx===f));if(!f)return;f.x=x;f.y=y;f.z=z;f.vx=o.vx||0;f.vy=o.vy||0;f.vz=o.vz||0;f.life=f.l0=o.life||0.5;f.sz=o.s||0.5;f.grow=o.grow||0;f.s.material.color.setHex(o.col||0xffffff);f.s.visible=true;f.s.position.set(x,y+dY(x,z),z);f.s.scale.setScalar(f.sz);}
-function dunFxTick(dt){for(const f of DUN.fx){if(f.life<=0||f.l0===undefined)continue;if(DUN.proj.some(p=>p.fx===f))continue;f.life-=dt;if(f.life<=0){f.s.visible=false;f.l0=undefined;continue;}f.x+=f.vx*dt;f.y+=f.vy*dt;f.z+=f.vz*dt;f.s.position.set(f.x,f.y+dY(f.x,f.z),f.z);f.s.material.opacity=Math.min(1,f.life/f.l0*1.5);f.s.scale.setScalar(f.sz*(1+f.grow*(1-f.life/f.l0)));}}
+function dunFx(x,y,z,o){if(!DUN.fx)return;const f=DUN.fx.find(f=>f.life<=0&&!DUN.proj.some(p=>p.fx===f));if(!f)return;f.x=x;f.y=y;f.z=z;f.vx=o.vx||0;f.vy=o.vy||0;f.vz=o.vz||0;f.life=f.l0=o.life||0.5;f.sz=o.s||0.5;f.grow=o.grow||0;f.lv=typeof DLV!=='undefined'?DLV:0;f.s.material.color.setHex(o.col||0xffffff);f.s.visible=true;f.s.position.set(x,y+dY(x,z),z);f.s.scale.setScalar(f.sz);}
+function dunFxTick(dt){for(const f of DUN.fx){if(f.life<=0||f.l0===undefined)continue;if(DUN.proj.some(p=>p.fx===f))continue;f.life-=dt;if(f.life<=0){f.s.visible=false;f.l0=undefined;continue;}f.x+=f.vx*dt;f.y+=f.vy*dt;f.z+=f.vz*dt;f.s.position.set(f.x,f.y+(f.lv?dYL(f.x,f.z,1):dY(f.x,f.z)),f.z);f.s.material.opacity=Math.min(1,f.life/f.l0*1.5);f.s.scale.setScalar(f.sz*(1+f.grow*(1-f.life/f.l0)));}}
 /* ---------- puzzles: one rule for every obstacle ---------- */
 function dunSolve(g,why){if(DUN.st.solved[g.id])return;DUN.st.solved[g.id]=1;for(const [x,y] of g.tiles)DUN.gb[y*DGW+x]=0;const G=DUN.gates[g.id];if(G)dunGateGo(G);
   if(g.k==='chasm'){dunBridge(g);const lv=DUN.ents.find(o=>o.e.k==='lever'&&o.e.gate===g.id);if(lv&&lv.sp){const M=dunEMat('leverD');lv.sp.material=M.m;}}
@@ -6864,12 +6864,12 @@ function dunSendSquad(x,z){const ag=dAct();if(!dPass(x,z,false)){[x,z]=dSnap(x,z
 function dunRetreat(){if(DUN.sel){DUN.swap?dunSelClose():dunSelLeave();return;}dunSwapOpen();}
 function dunCastAim(){const g=dAct();if(!g||g.down)return;if(g.scd>0){showBanner(SPELL[g.r.d.spell]+' recharging');return;}let a=null;if(xrActive&&DUN.aim.valid)a=DUN.aim;else if(!xrActive&&DUN.mouse&&!PHONE)a=DUN.mouse;
   if(PHONE&&!xrActive&&!a){DUN.castMode=!DUN.castMode;DUN.sendMode=false;showBanner(DUN.castMode?'Tap where the spell should land':'Spell cancelled');dunHud();return;}
-  if(a){const dx=a.x-g.x,dz=a.z-g.z,L=Math.hypot(dx,dz),m=14;a=L>m?{x:g.x+dx/L*m,z:g.z+dz/L*m}:{x:a.x,z:a.z};}dunCast(g,a||undefined);}
+  if(a){const dx=a.x-g.x,dz=a.z-g.z,L=Math.hypot(dx,dz),m=14;a=L>m?{x:g.x+dx/L*m,z:g.z+dz/L*m,lv:a.lv|0}:{x:a.x,z:a.z,lv:a.lv|0};}dunCast(g,a||undefined);}
 function dunCast(g,aimAt){g=g||dAct();if(!g||g.down)return;const sp=g.r.d.spell,me=g.side===0,foe=v=>v.side!==g.side&&v.st==='alive';if(g.scd>0){if(me)showBanner(SPELL[sp]+' recharging');return;}
-  const tags=SPELL_TAGS[sp]||[],pw=30+(g.r.lvl||1)*8.5;let tg=aimAt||null,bd=11;if(!tg)for(const v of DUN.us){if(!foe(v)||(v.side===1&&!v.enc.awake&&!me))continue;const d=Math.hypot(v.x-g.x,v.z-g.z);if(d<bd){bd=d;tg={x:v.x,z:v.z};}}
+  const tags=SPELL_TAGS[sp]||[],pw=30+(g.r.lvl||1)*8.5;let tg=aimAt||null,bd=11;if(!tg)for(const v of DUN.us){if(!foe(v)||(v.side===1&&!v.enc.awake&&!me))continue;const d=Math.hypot(v.x-g.x,v.z-g.z);if(d<bd){bd=d;tg={x:v.x,z:v.z,lv:v.lv|0};}}
   if(!tg){bd=11;for(const G of DUN.gates){if(DUN.st.solved[G.g.id]||!GATES[G.g.k].any||!GATES[G.g.k].any.some(t=>tags.includes(t)))continue;const d=Math.hypot(G.x-g.x,G.z-g.z);if(d<bd){bd=d;tg={x:G.x,z:G.z};}}}
-  if(!tg)tg={x:g.x+(g.face?-5:5),z:g.z};g.scd=5;g.face=tg.x<g.x?1:0;
-  const area=(x,z,rad,dm)=>{if(!DUN)return;for(const v of DUN.us){if(!foe(v))continue;const d=Math.hypot(v.x-x,v.z-z);if(d>=rad)continue;dunDmg(v,dm*(1-0.35*d/rad),g,{x,z,p:6+R(0,3),l:R(4,8),dt:SPELL_DT[sp]});if(dm&&d>0.05){const k=(rad-d)*0.45;dMove(v,(v.x-x)/d*k,(v.z-z)/d*k,0.26,v.fly);}}if(dm)for(const o of DUN.allG)if(o.side!==g.side&&!o.down&&Math.hypot(o.x-x,o.z-z)<rad){o.r.hp-=dm*0.12;o.hitBy=g.side;}
+  if(!tg)tg={x:g.x+(g.face?-5:5),z:g.z};g.scd=5;/* two levels (Build 251): the spell's flashes, blasts and damage all belong to the level it was aimed at, even the delayed ones */const TLV=typeof encLvOn==='function'&&encLvOn()?(tg.lv??(g.lv|0)):0;DLV=TLV;const setTimeout=(fn,ms)=>window.setTimeout(()=>{const p0=DLV;DLV=TLV;try{fn();}finally{DLV=p0;}},ms);g.face=tg.x<g.x?1:0;
+  const area=(x,z,rad,dm)=>{if(!DUN)return;const LV=typeof DLV!=='undefined'?DLV:0,lvOk=o=>!(ENCR&&ENCR.roof)||(o.lv|0)===LV;/* two levels: a spell lands on the level it was aimed at */for(const v of DUN.us){if(!foe(v)||!lvOk(v))continue;const d=Math.hypot(v.x-x,v.z-z);if(d>=rad)continue;dunDmg(v,dm*(1-0.35*d/rad),g,{x,z,p:6+R(0,3),l:R(4,8),dt:SPELL_DT[sp]});if(dm&&d>0.05){const k=(rad-d)*0.45;dMove(v,(v.x-x)/d*k,(v.z-z)/d*k,0.26,v.fly);}}if(dm)for(const o of DUN.allG)if(o.side!==g.side&&!o.down&&lvOk(o)&&Math.hypot(o.x-x,o.z-z)<rad){o.r.hp-=dm*0.12;o.hitBy=g.side;}
       if(dm)for(const v of DUN.us)if(v.st==='bones'&&v.side!==g.side&&Math.hypot(v.x-x,v.z-z)<rad)monBonesBreak(v);
       for(const G of DUN.gates){const gg=G.g;if(!DUN.st.solved[gg.id]&&GATES[gg.k].any&&GATES[gg.k].any.some(t=>tags.includes(t))&&Math.hypot(G.x-x,G.z-z)<rad+1.6)dunSolve(gg,me?SPELL[sp]:'rival');}};
   const burst=(x,z,col,n,rad)=>{for(let i=0;i<n;i++)dunFx(x+R(-rad,rad),R(0.2,1.5),z+R(-rad,rad),{col,s:R(0.6,1.3),life:R(0.4,0.9),vy:R(0.5,2.5),grow:1.5});};
@@ -6899,7 +6899,7 @@ function dunPtrDown(e){DUN.pd={x:e.clientX,y:e.clientY,t:performance.now(),b:e.b
 function dunPtrUp(e){const p=DUN&&DUN.pd;if(!p)return;DUN.pd=null;if(Math.hypot(e.clientX-p.x,e.clientY-p.y)>10||performance.now()-p.t>700)return;
   const r=canvas.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);const o=ray.ray.origin,d=ray.ray.direction;if(Math.abs(d.y)<1e-4&&!ENCR)return;const gp=dGround(o,d);if(!gp)return;
   const x=gp.x,z=gp.z;if(DUN.castMode){DUN.castMode=false;DUN.mouse={x,z};const ph=PHONE;PHONE=false;try{dunCastAim();}finally{PHONE=ph;}DUN.mouse=null;}else if(p.b===2||DUN.sendMode){DUN.sendMode=false;dunSendSquad(x,z);}else{DUN.goal={x,z};}}
-canvas.addEventListener('pointermove',e=>{if(state!=='dungeon'||!DUN||xrActive)return;const r=canvas.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);const o=ray.ray.origin,d=ray.ray.direction;const gp=dGround(o,d);DUN.mouse=gp?{x:gp.x,z:gp.z}:null;});
+canvas.addEventListener('pointermove',e=>{if(state!=='dungeon'||!DUN||xrActive)return;const r=canvas.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);const o=ray.ray.origin,d=ray.ray.direction;const gp=dGround(o,d);DUN.mouse=gp?{x:gp.x,z:gp.z,lv:gp.lv|0}:null;});
 canvas.addEventListener('pointerup',e=>{if(state==='dungeon')dunPtrUp(e);});
 function dunStick(f,rt,ax,ay){const v=f.clone().multiplyScalar(-ay).addScaledVector(rt,ax);dunG.getWorldQuaternion(_sq);v.applyQuaternion(_sq.invert());DUN.mv.x=v.x;DUN.mv.z=v.z;}
 xrSelect=(f=>hand=>{if(state==='dungeon'&&DUN){audioInit();if(DUN.alarm){dunAlarmGo();return;}if(DUN.sel){if(hand==='left')return;if(DUN.selHover===101)dunSelClose();else if(DUN.selHover===100)dunSelLeave();else if(DUN.selHover>=0)dunSelPick(DUN.selHover);return;}if(hand==='left')dunQuickSwap();else dunCastAim();return;}
@@ -6914,7 +6914,7 @@ vrAim=(f=>now=>{let rc=null;for(const c of ctrls)if((c.userData.hand||'right')==
     if(DUN.sel&&DUN.selB&&DUN.selB.visible){ray.set(o,d);const h=ray.intersectObject(DUN.selB,false)[0];let hv=-1;if(h&&h.uv){L.scale.z=h.distance;const py=(1-h.uv.y)*640;if(py>640-76&&py<640-20)hv=DUN.swap&&h.uv.x>0.5?101:100;else{const i=Math.floor((py-100)/66);if(i>=0&&i<Math.min(6,DUN.bench.length))hv=i;}}if(hv!==DUN.selHover){DUN.selHover=hv;DUN.selHash='';}L.material.color.set(hv>=0?0xf0c055:0xd8d0e8);return;}
     const lo=dunG.worldToLocal(o.clone()),ld=dunG.worldToLocal(o.clone().add(d)).sub(lo).normalize();const gp=dGround(lo,ld);if(gp){const t=gp.t,x=gp.x,z=gp.z;L.scale.z=t*dunG.getWorldScale(_fv).x;
       /* pointing at (or at the foot of) a closed gate targets the gate itself */let gt=null,gd=2.4;for(const G of DUN.gates){if(DUN.st.solved[G.g.id])continue;const d=Math.hypot(G.x-x,G.z-z);if(d<gd){gd=d;gt=G;}}
-      if(gt){DUN.aim={valid:true,x:gt.x,z:gt.z,gate:gt};L.material.color.set(0xf0c055);}else if(dPass(x,z,false)){DUN.aim={valid:true,x,z};DUN.aimR.visible=true;DUN.aimR.position.set(x,0.05+dY(x,z),z);}}return;}
+      if(gt){DUN.aim={valid:true,x:gt.x,z:gt.z,gate:gt};L.material.color.set(0xf0c055);}else if(dPass(x,z,false)||gp.lv===1){DUN.aim={valid:true,x,z,lv:gp.lv|0};DUN.aimR.visible=true;DUN.aimR.position.set(x,0.05+(gp.lv?dYL(x,z,1):dY(x,z)),z);}}return;}
   return f(now);})(vrAim);
 /* ---------- HUD ---------- */
 function dunHud(force){if(!DUN)return;const ag=dAct(),n=dunNearest(),P=DUN.party;let hint='';
@@ -8825,6 +8825,7 @@ dGround=(f=>(o,d)=>{const r=f(o,d);if(!r||!ENCR||!ENCR.roof||state!=='dungeon'||
   if(best){DHITLV=1;return best;}return r;})(dGround);
 dunTick=(f=>(dt,now)=>{if(DUN&&DUN.goal&&DUN.goal.lv==null&&encLvOn())DUN.goal.lv=DHITLV;f(dt,now);})(dunTick);
 dunSendSquad=(f=>(x,z)=>{f(x,z);const ag=dAct();if(ag)ag.hlv=encLvOn()?DHITLV:0;})(dunSendSquad);
+dunCast=(f=>(...a)=>{try{return f(...a);}finally{DLV=0;}})(dunCast);
 /* ================= My maps (Build 219): one library for everything you keep =================
    Saved seeds: a generated map kept exactly as it was made: the seed and every setting, plus a fingerprint, so you can tell if a later build
    makes that seed differently. Loading one always puts away any hand-made terrain.
