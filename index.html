@@ -412,6 +412,7 @@ html.phone #dunHud .dhkeys{display:none}html.phone #dunHud button{padding:10px 1
 .edbrush{display:grid;gap:4px}.edbrush label{display:grid;grid-template-columns:90px minmax(0,1fr) 34px;gap:6px;align-items:center}.edbrush input,.edbrush select{min-width:0;width:100%}#edName{min-width:0}#edHint{margin:0;color:var(--gold)}#edMap{width:100%;image-rendering:pixelated;border:1px solid var(--line);cursor:crosshair;touch-action:none}
 #edChk ul{list-style:none;padding:0;margin:4px 0;display:grid;gap:2px}#edChk .ok{color:#7fe8a0}#edChk .no{color:#ff9a7a}#edChk li span{color:var(--dim)}#encEd .dim{color:var(--dim);margin:0}.edmode{display:none}
 html.phone #encEd{top:auto;width:auto;right:0;height:46vh;border-right:0;border-top:1px solid var(--line)}html.phone .edmode{display:block}#elCustom{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;align-items:center}#elCustom .ok{color:#7fe8a0}#elCustom .dim{color:var(--dim)}
+#mapLib{position:fixed;inset:0;z-index:40;background:#07060c;overflow:auto;padding:14px;box-sizing:border-box}.mlwrap{max-width:1100px;margin:0 auto;display:grid;gap:14px}.mlhead{display:flex;gap:10px;align-items:center}.mlhead b{font-size:20px;color:var(--gold,#f0c055)}.mlhead button{margin-left:auto}#mlBody{display:grid;grid-template-columns:1fr 1fr;gap:18px}#mlBody h3{margin:0 0 4px}#mlBody section>p{margin:0 0 8px}.mlcard{display:flex;gap:10px;padding:8px;border:1px solid var(--line,#4a3d63);margin-bottom:8px;background:rgba(28,23,48,.6)}.mlcard img,.mlnoimg{width:96px;height:96px;flex:none;image-rendering:pixelated;border:1px solid var(--line,#4a3d63)}.mlnoimg{display:grid;place-items:center;font-size:34px;opacity:.5}.mlmeta{display:grid;gap:3px;min-width:0}.mlmeta span{font-size:12px}.mlbtn{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}.mlio{display:grid;gap:6px}.mlio textarea{width:100%;box-sizing:border-box;font:12px monospace}@media (max-width:760px){#mlBody{grid-template-columns:1fr}}
 #enclab{position:fixed;inset:0;z-index:30;background:rgba(7,6,12,.96);overflow:auto;padding:14px;box-sizing:border-box}#elCv{width:100%;image-rendering:pixelated;border:1px solid var(--line)}
 #elPar{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin-bottom:8px}#elPar fieldset{border:1px solid var(--line);margin:0;padding:4px 8px 6px;display:grid;gap:3px;font-size:12px}#elPar legend{color:var(--gold);font-size:12px}#elPar label{display:grid;grid-template-columns:96px 1fr 34px;align-items:center;gap:6px;color:var(--ink)}#elPar label input[type=checkbox]{justify-self:start}#elPar select{grid-column:2/4}
 #elInfo{font-size:12px;color:var(--ink)}#elInfo p{margin:4px 0;color:var(--dim)}#elInfo p.ok,#elInfo li.ok{color:#7fe8a0}#elInfo p.no,#elInfo li.no{color:#ff9a7a}#elInfo ul{list-style:none;padding:0;margin:6px 0;display:grid;gap:2px}#elInfo li span{color:var(--dim)}
@@ -684,7 +685,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
   <textarea id="dlOut" readonly aria-label="Export"></textarea>
   <div class="dlctl"><button id="dlCopy" class="start">Copy export</button><button id="dlDl">Download .txt</button><button id="dlClear">Clear list</button></div></div></div>
 <div id="enclab" hidden><div class="dlwrap">
-  <div class="dlhead"><b>Encounter Lab</b><button id="elBuild" class="start" title="Open this map in the Terrain Builder and shape it yourself">⛰ Terrain Builder</button><button id="elBlank" title="Start the Terrain Builder from flat ground">New blank terrain</button><select id="elBlankN" aria-label="Blank terrain size"><option value="120">small</option><option value="180" selected>medium</option><option value="240">large</option></select><span>Wilderness roads between castles, built layer by layer from a seed: the land, the trail, the scenery. Rebuild any layer on its own, check the validation, then walk it with your generals.</span><button id="elClose">Close</button></div>
+  <div class="dlhead"><b>Encounter Lab</b><button id="elLib" class="start" title="Your saved seeds and the terrains you made">📁 My maps</button><button id="elBuild" class="start" title="Open this map in the Terrain Builder and shape it yourself">⛰ Terrain Builder</button><button id="elBlank" title="Start the Terrain Builder from flat ground">New blank terrain</button><select id="elBlankN" aria-label="Blank terrain size"><option value="120">small</option><option value="180" selected>medium</option><option value="240">large</option></select><span>Wilderness roads between castles, built layer by layer from a seed: the land, the trail, the scenery. Rebuild any layer on its own, check the validation, then walk it with your generals.</span><button id="elClose">Close</button></div>
   <div class="dlctl"><label>Seed <input id="elSeed" type="number" min="1"></label><button id="elPrev">◀</button><button id="elNext">▶</button><button id="elRand">Random</button>
     <span class="dim">Rebuild:</span><button id="elRegGeo" title="New land, same trail plan">Land</button><button id="elRegRoute" title="New trail on the same land">Trail</button><button id="elRegScen" title="New forest and rocks">Scenery</button><button id="elRegTown" title="Lay the settlement out again">Settlement</button><button id="elRegLm" title="Choose and place landmarks again">Landmarks</button><button id="elReset">Default settings</button>
     <label><input type="checkbox" id="elNav"> Show walkable ground and the route on foot</label><label><input type="checkbox" id="elLabels" checked> Landmark names</label></div>
@@ -699,8 +700,10 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
     <div class="dlctl"><button id="elGo" class="start">Play</button><button id="elVR">Play in VR</button></div><p id="elRes"></p></div>
   <textarea id="elOut" aria-label="Settings export"></textarea>
   <div class="dlctl"><button id="elCopy">Copy settings</button><button id="elLoad">Load pasted settings</button></div></div></div>
+<div id="mapLib" hidden><div class="mlwrap"><div class="mlhead"><b>📁 My maps</b><span id="mlUse" class="dim"></span><button id="mlClose">Close</button></div><div id="mlBody"></div>
+  <div class="mlio"><b>Import</b><span class="dim">Paste a map exported from My maps (or an older Lab export) and press Import. Export on a card copies it.</span><textarea id="mlIO" rows="3" aria-label="Map export"></textarea><button id="mlImp" class="start">Import</button></div></div></div>
 <div id="encEd" hidden><div class="edhead"><b>⛰ Terrain Builder</b><input id="edName" placeholder="Name this terrain" maxlength="40"><span id="edSaveState"></span></div>
-  <div class="dlctl"><button id="edUndo" title="Ctrl+Z">↶ Undo</button><button id="edRedo" title="Ctrl+Y">↷ Redo</button><button id="edSave" class="start">Save</button><button id="edGo" class="start" title="Play it with the party chosen in the Lab">Play</button><button id="edBack">Back to the Lab</button><button id="edVr" class="start" hidden title="Sculpt in the headset: the terrain sits on a table in front of you">🥽 Enter VR</button></div>
+  <div class="dlctl"><button id="edUndo" title="Ctrl+Z">↶ Undo</button><button id="edRedo" title="Ctrl+Y">↷ Redo</button><button id="edSave" class="start" title="Save this terrain, with all the Lab settings, in My maps">Save</button><button id="edSaveNew" title="Keep this as a separate copy">Save as new</button><button id="edLib" title="Your saved seeds and terrains">📁 My maps</button><button id="edGo" class="start" title="Play it with the party chosen in the Lab">Play</button><button id="edBack">Back to the Lab</button><button id="edVr" class="start" hidden title="Sculpt in the headset: the terrain sits on a table in front of you">🥽 Enter VR</button></div>
   <button id="edMode" class="edmode">✎ Painting (tap to move the view)</button>
   <div id="edTools"></div>
   <div class="edbrush"><label>Size <input type="range" id="edRad" min="1" max="16" step="1"><b id="edRadV"></b></label><label>Strength <input type="range" id="edStr" min="0.1" max="1" step="0.05"><b id="edStrV"></b></label>
@@ -778,7 +781,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 218';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 219';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -2727,7 +2730,7 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
       return{ok:a0!==a1&&a2===a0&&out==='title'&&/driven back/.test(res)&&thr&&/reached the waystone/.test($('elRes').textContent),got:a0+' → '+a1+'; '+a1+' falls → '+a2+'; all down → '+out+' ('+res.slice(11,60)+'); at the waystone '+thr};});
     T('Lab: settings rebuild the map, saved seeds and pasted settings bring back the exact map, an invalid map cannot be played',()=>{elOpen();ELAB.seed=1234;ELAB.P=Object.assign({},ENCG);ELAB.L={geo:0,route:0,scen:0};elGen();const h0=ELAB.E.hash;
       ELAB.P.width=6;elGen();const h1=ELAB.E.hash;const ex=elExport();ELAB.seed=9;ELAB.P=Object.assign({},ENCG);elGen();elImport(ex);const h2=ELAB.E.hash;
-      try{localStorage.removeItem('de4-enc-fav');}catch(e){}elSave();ELAB.seed=5;elGen();$('elFav').querySelector('[data-i]').click();const h3=ELAB.E.hash;
+      let keep=null;try{keep=localStorage.getItem('de4-enc-fav');localStorage.removeItem('de4-enc-fav');}catch(e){}mlSaveSeed('test');ELAB.seed=5;elGen();mlLoadSeed(0);const h3=ELAB.E.hash;try{if(keep!=null)localStorage.setItem('de4-enc-fav',keep);else localStorage.removeItem('de4-enc-fav');}catch(e){}
       const bad=Object.assign({},ELAB.E,{ok:false});const r=encEnter(bad,[mkRec(gdef('kaelen'))],{});try{localStorage.removeItem('de4-enc-fav');}catch(e){}$('enclab').hidden=true;
       return{ok:h1!==h0&&h2===h1&&h3===h1&&r===false&&state!=='dungeon',got:'width changes the map '+(h1!==h0)+'; pasted settings same map '+(h2===h1)+'; saved seed same map '+(h3===h1)+'; invalid map refused '+(r===false)};});
     T('VR comfort: the table-follow switch and speed are kept between visits and stop the table from moving on its own',()=>{const c=$('followX'),sp=$('followS');c.checked=false;c.dispatchEvent(new Event('change'));sp.value='1';sp.dispatchEvent(new Event('change'));
@@ -2825,6 +2828,19 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
       const g=DUN.party[0];let n=0;for(const u of DUN.us)if(u.g===g&&u.st==='alive'&&n<20){n+=dmen(u);u.st='dying';u.hp=0;}dunLeave('retreat');const back=DUN.party.map(g=>g.bring),out=!!DUN.enc&&ENCR===E&&DGW===E.N,armed=DUN.caveArm[0];dunTick(0.016,performance.now());const again=!!DUN.caveRet;
       dunLeave('through');const res=$('elRes').textContent;
       return{ok:inC&&grid==='55x44'&&dep[0]===Math.min(400,cap)&&bench[0]===60&&back[0]===400-n&&back[1]===60&&out&&!armed&&!again&&res.includes((460-n)+'/460'),got:'went down '+inC+' ('+grid+'), cap '+cap+', in '+dep+' bench '+bench+'; '+n+' lost; back up '+back+' at the mouth '+out+'; not straight back in '+!again+'; result counts '+(460-n)+'/460 '+res.includes((460-n)+'/460')};});
+    S('My maps');
+    T('My maps: a saved seed loads exactly (even with a hand-made terrain showing); terrains keep every setting; Save updates, Save as new copies; old saves come along; export and import',()=>{const K=['de4-enc-fav','de4-maps-t','de4-maps-mig','de4-enc-custom'],keep={};for(const k of K){try{keep[k]=localStorage.getItem(k);localStorage.removeItem(k);}catch(e){}}const out=[];let ok=true;const chk=(c,m)=>{out.push((c?'✓ ':'✗ ')+m);if(!c)ok=false;};
+      try{elOpen();ELAB.custom=null;ELAB.seed=4321;ELAB.P=Object.assign({},ENCG,{season:'autumn',weather:'fog'});ELAB.L=mlCopy(ML_LV);elGen();const hs=ELAB.E.hash;mlSaveSeed('autumn fog');
+        const C=encCustomFromE(ELAB.E);C.name='My valley';ELAB.P=Object.assign({},ENCG,{season:'winter',weather:'snow',tod:'dusk'});ELAB.custom=C;elGen();mlSaveTerrain(C);mlLoadTerrain(0);const ht=ELAB.E.hash;/* as saved (heights are kept to 5 cm) */
+        mlLoadSeed(0);chk(!ELAB.custom&&ELAB.E.hash===hs&&ELAB.P.season==='autumn'&&ELAB.P.weather==='fog','a saved seed with a terrain showing: the terrain is put away, the seed comes back exactly');
+        ELAB.P=Object.assign({},ENCG);mlLoadTerrain(0);chk(!!ELAB.custom&&ELAB.custom.name==='My valley'&&ELAB.P.season==='winter'&&ELAB.P.weather==='snow'&&ELAB.P.tod==='dusk'&&ELAB.E.hash===ht,'a terrain loads with its own season, weather and time of day, identical');
+        ELAB.custom.H[5000]+=3;mlSaveTerrain(ELAB.custom);chk(mlGet(ML_TERR).length===1,'Save updates the same terrain');mlSaveTerrain(ELAB.custom,true);chk(mlGet(ML_TERR).length===2&&mlGet(ML_TERR)[0].id!==mlGet(ML_TERR)[1].id,'Save as new keeps a separate copy');
+        ELAB.custom=null;ELAB.seed=777;ELAB.P=Object.assign({},ENCG,{caves:0,geo:'valley'});elGen();const ho=ELAB.E.hash;localStorage.setItem('de4-enc-fav',JSON.stringify([{seed:777,P:{geo:'valley'},L:mlCopy(ML_LV),hash:ho}]));chk(mlLoadSeed(0)===true,'a seed saved before caves existed still loads exactly');
+        localStorage.setItem('de4-enc-custom',JSON.stringify([encPack(Object.assign(encCustomNew(80,4),{name:'Old one'}))]));localStorage.removeItem('de4-maps-mig');const n0=mlGet(ML_TERR).length;mlMigrate();mlMigrate();chk(mlGet(ML_TERR).length===n0+1&&mlGet(ML_TERR).some(t=>t.name==='Old one'),'terrains saved before this build move in once');
+        mlAct('exp','t',0);const ex=$('mlIO').value;mlAct('exp','s',0);const es=$('mlIO').value;const a=mlGet(ML_TERR).length,b=mlGet(ML_SEEDS).length;mlImport(ex);mlImport(es);mlImport(JSON.stringify({seed:99,P:{},hash:'x'}));chk(mlGet(ML_TERR).length===a+1&&mlGet(ML_SEEDS).length===b+2,'export and import, including an older Lab export');
+        mlLoadSeed(0,true);chk(state==='encedit'&&!ENCED.C.libId&&mlGet(ML_SEEDS).length===b+2,'shaping a saved seed starts a new terrain and leaves the seed alone');ENCED.saved=true;encEdClose();
+      }catch(e){ok=false;out.push('error '+e.message);}finally{for(const k of K){try{if(keep[k]==null)localStorage.removeItem(k);else localStorage.setItem(k,keep[k]);}catch(e){}}$('enclab').hidden=true;$('title').hidden=true;mlClose();ELAB.custom=null;}
+      return{ok,got:out.join('; ')+' (your own saved maps were set aside and put back)'};});
     S('Ascension');
     const ascSet=(id)=>{initCampaign();const g=GENS.find(r=>r.alive&&r.nat===me);g.rel={a:null,p:null};g.relAp={};g.relAsc={lv:{},pr:{}};g.ascAp=undefined;relSync(g);ascSync(g);if(id)relWear(g,id);relSync(g);g.xp=0;if(g.lvl>=9){g.lvl=3;}return g;};
     T('A level counts only when the relic was worn for at least half of its XP',()=>{const g=ascSet('titans_blood'),L0=g.lvl,need=xpNeed(g.lvl),mul=isHum(g.nat)?DIFF.xp:1;
@@ -7890,11 +7906,7 @@ function elParams(){const el=$('elPar');el.innerHTML=ELP.map(([h,L])=>`<fieldset
 function elParty(){$('elGens').innerHTML=dlpDefs().map(d=>`<label class="dlg${ELAB.pick.has(d.key)?' on':''}" style="border-color:${NATIONS[d.nat]?NATIONS[d.nat].col:'#6a5e86'}"><input type="checkbox" data-k="${d.key}" ${ELAB.pick.has(d.key)?'checked':''}><img src="${portrait(d.key)}" alt=""><b>${d.short}</b><small>${TROOP[d.troop]} · ${SPELL[d.spell]}</small></label>`).join('');
   $('elGens').querySelectorAll('input').forEach(i=>i.addEventListener('change',e=>{const k=e.target.dataset.k;if(e.target.checked){if(ELAB.pick.size>=5){e.target.checked=false;showBanner('Five generals at most');return;}ELAB.pick.add(k);}else ELAB.pick.delete(k);elParty();}));
   $('elTrV').textContent=$('elTr').value;}
-const elFavL=()=>{try{return JSON.parse(localStorage.getItem('de4-enc-fav')||'[]');}catch(e){return[];}};
-function elFavs(){const F=elFavL();$('elFav').innerHTML=F.length?F.map((f,i)=>`<span class="elf"><button data-i="${i}">★ ${f.seed} · ${ENC_GEO[f.P.geo]||''}${f.note?' · '+f.note.replace(/</g,''):''}</button><button data-x="${i}" title="Remove">×</button></span>`).join(''):'<span class="dim">No saved seeds yet.</span>';
-  $('elFav').querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>{const f=elFavL()[+b.dataset.i];if(!f)return;ELAB.seed=f.seed;ELAB.P=Object.assign({},ENCG,f.P);ELAB.L=Object.assign({geo:0,route:0,scen:0,town:0,lm:0,mv:{}},f.L);elParams();elGen();}));
-  $('elFav').querySelectorAll('[data-x]').forEach(b=>b.addEventListener('click',()=>{const F=elFavL();F.splice(+b.dataset.x,1);localStorage.setItem('de4-enc-fav',JSON.stringify(F));elFavs();}));}
-function elSave(){const F=elFavL(),P={};for(const k of Object.keys(ENCG))if(ELAB.P[k]!==ENCG[k])P[k]=ELAB.P[k];P.geo=ELAB.P.geo;F.unshift({seed:ELAB.seed,P,L:Object.assign({},ELAB.L),note:$('elNote').value.trim().slice(0,60),hash:ELAB.E&&ELAB.E.hash});localStorage.setItem('de4-enc-fav',JSON.stringify(F.slice(0,40)));$('elNote').value='';elFavs();showBanner('Seed saved');}
+/* saved seeds and terrains: see 📁 My maps (enclib.js) */
 const elExport=()=>JSON.stringify({custom:ELAB.custom?encPack(ELAB.custom):undefined,seed:ELAB.seed,P:ELAB.P,L:ELAB.L,hash:ELAB.E&&ELAB.E.hash,ok:ELAB.E&&ELAB.E.ok,last:ELAB.last||undefined});
 function elImport(t){try{const o=JSON.parse(t);if(o&&o.v===1&&o.N){ELAB.custom=encUnpack(o);elGen();elCustomList();return true;}if(!o||!o.seed)throw 0;ELAB.custom=o.custom?encUnpack(o.custom):null;ELAB.seed=o.seed>>>0;ELAB.P=Object.assign({},ENCG,o.P||{});ELAB.L=Object.assign({geo:0,route:0,scen:0,town:0,lm:0,mv:{}},o.L||{});elParams();elGen();return true;}catch(e){showBanner('That is not an Encounter Lab export',true);return false;}}
 function elStart(vr){const E=ELAB.E;if(!E||!E.ok){showBanner('This map failed validation',true);return;}if(!ELAB.pick.size){showBanner('Pick at least one general');return;}audioInit();
@@ -8033,16 +8045,7 @@ $('edStep').addEventListener('input',e=>{ENCED.step=+e.target.value;});$('edSetR
 $('edUndo').addEventListener('click',encEdUndo);$('edRedo').addEventListener('click',encEdRedo);$('edBack').addEventListener('click',()=>{encEdClose();});
 $('edMode').addEventListener('click',()=>{ENCED.mode=ENCED.mode==='paint'?'view':'paint';$('edMode').textContent=ENCED.mode==='paint'?'✎ Painting (tap to move the view)':'✥ Moving the view (tap to paint)';});
 $('edName').addEventListener('input',e=>{ENCED.C.name=e.target.value.slice(0,40);});
-$('edSave').addEventListener('click',()=>{const C=ENCED.C;if(!C.name){C.name='Terrain '+new Date().toLocaleDateString();$('edName').value=C.name;}elCustomSave(C);ENCED.saved=true;encEdChecks();showBanner('Saved: '+C.name);});
 $('edGo').addEventListener('click',()=>{if(!ENCED.E.ok)return;const C=ENCED.C;encEdClose();ELAB.custom=C;elGen();elStart(false);});
-/* ---------- saved terrains (local storage) ---------- */
-const elCustomL=()=>{try{return JSON.parse(localStorage.getItem('de4-enc-custom')||'[]');}catch(e){return[];}};
-function elCustomSave(C){const L=elCustomL().filter(s=>{try{return JSON.parse(s).name!==C.name;}catch(e){return false;}});L.unshift(encPack(C));try{localStorage.setItem('de4-enc-custom',JSON.stringify(L.slice(0,20)));}catch(e){showBanner('Could not save: storage is full',true);}elCustomList();}
-function elCustomList(){const el=$('elCustom');if(!el)return;const L=elCustomL();el.innerHTML=(L.length?L.map((s,i)=>{let n='?',N=0;try{const o=JSON.parse(s);n=o.name;N=o.N;}catch(e){}return`<span class="elf"><button data-c="${i}" title="Use this terrain in the Lab">⛰ ${n.replace(/</g,'')} (${N}×${N})</button><button data-e="${i}" title="Edit">✎</button><button data-x="${i}" title="Delete">×</button></span>`;}).join(''):'<span class="dim">No hand-made terrains yet.</span>')+(ELAB.custom?` <span class="ok">Using: ${(ELAB.custom.name||'unsaved terrain').replace(/</g,'')}</span> <button id="elSeeds">Back to seeds</button>`:'');
-  el.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{try{ELAB.custom=encUnpack(elCustomL()[+b.dataset.c]);elGen();elCustomList();}catch(e){showBanner('That terrain could not be read',true);}}));
-  el.querySelectorAll('[data-e]').forEach(b=>b.addEventListener('click',()=>{try{encEdOpen(encUnpack(elCustomL()[+b.dataset.e]));}catch(e){showBanner('That terrain could not be read',true);}}));
-  el.querySelectorAll('[data-x]').forEach(b=>b.addEventListener('click',()=>{const L=elCustomL();if(!confirm('Delete this terrain?'))return;L.splice(+b.dataset.x,1);localStorage.setItem('de4-enc-custom',JSON.stringify(L));elCustomList();}));
-  const sb=$('elSeeds');if(sb)sb.addEventListener('click',()=>{ELAB.custom=null;elGen();elCustomList();});}
 $('elBuild').addEventListener('click',()=>{const E=ELAB.E;if(!E)return;encEdOpen(ELAB.custom&&E.custom?encCustomClone(ELAB.custom):encCustomFromE(E));});
 $('elBlank').addEventListener('click',()=>{const N=Math.round((+$('elBlankN').value||180)/DT);encEdOpen(encCustomNew(N,4));});
 /* ---------- VR: the map sits on the table at a size you can reach over; point with the right hand, hold the trigger to sculpt ---------- */
@@ -8070,106 +8073,89 @@ vrAim=(f=>now=>{if(state!=='encedit')return f(now);let rc=null;for(const c of ct
   const lo=dunG.worldToLocal(o.clone()),ld=dunG.worldToLocal(o.clone().add(d)).sub(lo).normalize(),g=dGround(lo,ld);encEdDir(ld);if(g){ENCED.hit={x:g.x,z:g.z};L.scale.z=g.t*dunG.getWorldScale(_fv).x;}})(vrAim);
 xrSelect=(f=>hand=>{if(state!=='encedit')return f(hand);if(hand==='left')return;const V=ENCED.vr;if(V.hov>=0){ENCED.vrBoardPress=true;encEdBoardClick(V.hov);return;}if(ED_ONCE.has(ENCED.tool)&&ENCED.hit)encEdPlace();})(xrSelect);
 xrFace=(f=>hand=>{if(state!=='encedit')return f(hand);if(hand==='left'){const i=ED_TOOLS.findIndex(t=>t[0]===ENCED.tool);ENCED.tool=ED_TOOLS[(i+1)%ED_TOOLS.length][0];showBanner(ED_TOOLS[(i+1)%ED_TOOLS.length][1]);encEdPanel();}else encEdUndo();})(xrFace);
+/* leaving the headset while building: the tool board goes, and the table is placed afresh next time */
+function encEdXrEnd(){ENCED.vrPlaced=false;if(ENCED.vr&&ENCED.vr.board){scene.remove(ENCED.vr.board);ENCED.vr.board=null;}if(state==='encedit'){orbit.g=null;encEdPanel();}}
+renderer.xr.addEventListener('sessionend',encEdXrEnd);
+/* Quest Browser (flat page): both thumbsticks scroll; left/right turns the view, up/down zooms */
+canvas.addEventListener('wheel',e=>{if(state!=='encedit'||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();e.stopImmediatePropagation();orbit.g=null;orbit.theta+=e.deltaX*0.004;},{capture:true,passive:false});
+/* ================= My maps (Build 219): one library for everything you keep =================
+   Saved seeds: a generated map kept exactly as it was made: the seed and every setting, plus a fingerprint, so you can tell if a later build
+   makes that seed differently. Loading one always puts away any hand-made terrain.
+   My terrains: a map you shaped yourself, kept with every setting it was saved with (land, biome, season, time of day, weather, settlement,
+   landmarks, caves…). Saving again updates it; "Save as new" keeps a separate copy.
+   Both live in this browser's storage; Export and Import move them between devices. */
+const ML_SEEDS='de4-enc-fav',ML_TERR='de4-maps-t',ML_LV={geo:0,route:0,scen:0,town:0,lm:0,mv:{}};
+const mlGet=k=>{try{const L=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(L)?L:[];}catch(e){return[];}};
+function mlPut(k,L){try{localStorage.setItem(k,JSON.stringify(L));return true;}catch(e){showBanner("Couldn't save: this browser's storage for the game is full. Export or delete some maps in 📁 My maps.",true);return false;}}
+const mlId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const mlEsc=s=>String(s==null?'':s).replace(/[<&"]/g,c=>({'<':'&lt;','&':'&amp;','"':'&quot;'})[c]);
+const mlAll=P=>{const o={};for(const k of Object.keys(ENCG))o[k]=P[k];return o;};/* every setting, not just the ones that differ from today's defaults */
+const mlCopy=o=>JSON.parse(JSON.stringify(o||{}));
+/* saves from before Build 219 kept only the settings that differed from that build's defaults; caves didn't exist yet, so they had none */
+const mlSeedP=f=>Object.assign({},ENCG,f.v>=2?{}:{caves:0},f.P||{});
+function mlThumb(E){try{const im=encMapImage(E,1,{}),c=cv(96,96),x=c.getContext('2d');x.imageSmoothingEnabled=true;x.drawImage(im,0,0,96,96);return c.toDataURL('image/jpeg',0.72);}catch(e){return null;}}
+const mlSum=(P,N)=>P?[ENC_GEO[P.geo]||'',(ENC_BIO[P.biome]||{}).n,(ENC_SEASON[P.season]||{}).n,(ENC_TOD[P.tod]||{}).n,(ENC_WEATHER[P.weather]||{}).n,P.set&&P.set!=='none'?(ENC_SET[P.set]||{}).n:'',N?N+'×'+N:''].filter(Boolean).join(' · '):(N?N+'×'+N+' · settings from before Build 219':'');
+/* the hand-made terrains list from before Build 219 moves in once (the old list is left where it was) */
+function mlMigrate(){try{if(localStorage.getItem('de4-maps-mig'))return;const old=mlGet('de4-enc-custom');if(!old.length){localStorage.setItem('de4-maps-mig','1');return;}const T=mlGet(ML_TERR);
+  for(const s of old){try{const o=JSON.parse(s);T.push({v:2,id:mlId(),name:o.name||'Terrain',date:Date.now(),map:s,P:null,L:null,thumb:null,from:o.from?o.from.seed:null});}catch(e){}}
+  if(mlPut(ML_TERR,T))localStorage.setItem('de4-maps-mig','1');}catch(e){}}
+/* ---------- saving ---------- */
+function mlSaveSeed(note){const E=ELAB.E;if(!E||ELAB.custom)return false;const F=mlGet(ML_SEEDS);
+  F.unshift({v:2,seed:ELAB.seed,P:mlAll(ELAB.P),L:mlCopy(ELAB.L),note:(note||'').slice(0,60),hash:E.hash,ok:E.ok,date:Date.now(),thumb:mlThumb(E),build:BUILD});
+  const ok=mlPut(ML_SEEDS,F.slice(0,80));if(ok)showBanner('Seed '+ELAB.seed+' saved in 📁 My maps');return ok;}
+function mlSaveTerrain(C,asNew){if(!C)return false;const T=mlGet(ML_TERR);if(asNew||!C.libId||!T.some(t=>t.id===C.libId))C.libId=mlId();if(!C.name)C.name='Terrain '+new Date().toLocaleDateString();
+  let E=null;try{E=encFromCustom(C,ELAB.P);}catch(e){}
+  const t={v:2,id:C.libId,name:C.name,date:Date.now(),map:encPack(C),P:mlAll(ELAB.P),L:mlCopy(ELAB.L),thumb:E?mlThumb(E):null,from:C.from?C.from.seed:null,ok:E?E.ok:false,build:BUILD};
+  const i=T.findIndex(x=>x.id===t.id);if(i>=0)T.splice(i,1);T.unshift(t);const ok=mlPut(ML_TERR,T);if(ok)showBanner('Saved in 📁 My maps: '+C.name+(asNew?' (a new copy)':''));if(!$('mapLib').hidden)mlDraw();return ok;}
+/* ---------- loading ---------- */
+function mlLoadSeed(i,edit){const f=mlGet(ML_SEEDS)[i];if(!f)return;if(!mlLeaveEd())return;ELAB.custom=null;ELAB.seed=f.seed>>>0;ELAB.P=mlSeedP(f);ELAB.L=Object.assign(mlCopy(ML_LV),f.L||{});
+  if(state==='encedit')encEdClose();$('enclab').hidden=false;elParams();elGen();mlClose();elStatus();const same=!f.hash||ELAB.E.hash===f.hash;
+  showBanner(same?'Seed '+f.seed+' loaded, exactly as saved':'Seed '+f.seed+' loaded, but this build makes it a little differently from when you saved it',!same);
+  if(edit)encEdOpen(encCustomFromE(ELAB.E));return same;}
+function mlTerr(i){const t=mlGet(ML_TERR)[i];if(!t)return null;const C=encUnpack(t.map);C.libId=t.id;C.name=t.name;if(t.P){ELAB.P=Object.assign({},ENCG,t.P);ELAB.L=Object.assign(mlCopy(ML_LV),t.L||{});}return C;}
+function mlLoadTerrain(i,edit){if(!mlLeaveEd())return;let C;try{C=mlTerr(i);}catch(e){C=null;}if(!C){showBanner("That terrain couldn't be read",true);return;}mlClose();
+  if(state==='encedit')encEdClose();if(edit){elParams();encEdOpen(C);}else{ELAB.custom=C;$('enclab').hidden=false;elParams();elGen();elStatus();}showBanner((edit?'Building: ':'Loaded: ')+C.name);}
+const mlLeaveEd=()=>state!=='encedit'||ENCED.saved||confirm('Leave the terrain you are building without saving it?');
+/* ---------- the library panel ---------- */
+function mlOpen(){mlMigrate();$('mapLib').hidden=false;mlDraw();}
+function mlClose(){$('mapLib').hidden=true;}
+function mlCard(kind,i,o){const th=o.thumb?`<img src="${o.thumb}" alt="">`:'<span class="mlnoimg">⛰</span>',d=o.date?new Date(o.date).toLocaleDateString():'',isS=kind==='s';
+  let N=0;if(!isS){try{N=JSON.parse(o.map).N;}catch(e){}}const name=isS?('Seed '+o.seed+(o.note?' · '+mlEsc(o.note):'')):mlEsc(o.name),sum=mlEsc(isS?mlSum(mlSeedP(o)):mlSum(o.P,N));
+  return `<div class="mlcard">${th}<div class="mlmeta"><b>${name}</b><span>${sum}</span><span class="dim">${d}${o.build?' · '+mlEsc(o.build):''}${o.ok===false?' · <i class="no">not playable as saved</i>':''}</span>
+    <div class="mlbtn"><button class="start" data-a="load" data-k="${kind}" data-i="${i}">Load</button><button data-a="edit" data-k="${kind}" data-i="${i}" title="${isS?'Shape it yourself: it becomes a new terrain; this seed stays as it is':'Open it in the Terrain Builder'}">✎ ${isS?'Shape it':'Edit'}</button><button data-a="ren" data-k="${kind}" data-i="${i}">${isS?'Note':'Rename'}</button><button data-a="exp" data-k="${kind}" data-i="${i}">Export</button><button data-a="del" data-k="${kind}" data-i="${i}" title="Delete">×</button></div></div></div>`;}
+function mlDraw(){const S=mlGet(ML_SEEDS),T=mlGet(ML_TERR),el=$('mlBody');let used=0;try{for(const k of[ML_SEEDS,ML_TERR])used+=(localStorage.getItem(k)||'').length;}catch(e){}
+  el.innerHTML=`<section><h3>Saved seeds <span class="dim">${S.length}</span></h3><p class="dim">Generated maps, kept exactly as they were made: the seed and every setting.</p>${S.length?S.map((f,i)=>mlCard('s',i,f)).join(''):'<p class="dim">None yet. In the Lab, press ★ Save seed.</p>'}</section>
+    <section><h3>My terrains <span class="dim">${T.length}</span></h3><p class="dim">Maps you shaped yourself, each with every setting it was saved with.</p>${T.length?T.map((t,i)=>mlCard('t',i,t)).join(''):'<p class="dim">None yet. Open the ⛰ Terrain Builder, shape a map and press Save.</p>'}</section>`;
+  $('mlUse').textContent=`Stored in this browser: about ${Math.round(used/1024)} KB`;
+  el.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>mlAct(b.dataset.a,b.dataset.k,+b.dataset.i)));}
+function mlAct(a,k,i){const key=k==='s'?ML_SEEDS:ML_TERR,L=mlGet(key),o=L[i];if(!o)return;
+  if(a==='load')k==='s'?mlLoadSeed(i):mlLoadTerrain(i);
+  else if(a==='edit')k==='s'?mlLoadSeed(i,true):mlLoadTerrain(i,true);
+  else if(a==='ren'){const v=prompt(k==='s'?'Note for this seed':'Name for this terrain',k==='s'?o.note||'':o.name);if(v==null)return;if(k==='s')o.note=v.slice(0,60);else{o.name=v.slice(0,40)||o.name;try{const m=JSON.parse(o.map);m.name=o.name;o.map=JSON.stringify(m);}catch(e){}}mlPut(key,L);mlDraw();}
+  else if(a==='exp'){const t=$('mlIO');t.value=JSON.stringify(Object.assign({de4map:1,kind:k==='s'?'seed':'terrain'},o));t.select();try{navigator.clipboard.writeText(t.value).catch(()=>{});}catch(e){}showBanner('Copied. Paste it into 📁 My maps → Import on another device');}
+  else if(a==='del'){if(!confirm('Delete '+(k==='s'?'seed '+o.seed:o.name)+'?'))return;L.splice(i,1);mlPut(key,L);mlDraw();}}
+/* Import takes this library's exports, and the Lab's older exports and terrains too */
+function mlImport(t){let o;try{o=JSON.parse(t);}catch(e){showBanner("That isn't a map export",true);return false;}
+  const addT=e=>{const T=mlGet(ML_TERR);T.unshift(Object.assign(e,{v:2,id:mlId()}));return mlPut(ML_TERR,T);},addS=e=>{const F=mlGet(ML_SEEDS);F.unshift(e);return mlPut(ML_SEEDS,F);};let ok=false;
+  try{if(o&&o.de4map&&o.kind==='seed'){delete o.de4map;delete o.kind;ok=addS(o);}
+    else if(o&&o.de4map&&o.kind==='terrain'){delete o.de4map;delete o.kind;encUnpack(o.map);ok=addT(o);}
+    else if(o&&o.v===1&&o.N){encUnpack(o);ok=addT({name:o.name||'Imported terrain',date:Date.now(),map:t,P:null,L:null,thumb:null});}
+    else if(o&&o.seed&&o.custom){const C=encUnpack(o.custom);ok=addT({name:C.name||'Imported terrain',date:Date.now(),map:o.custom,P:Object.assign({},ENCG,o.P||{}),L:o.L||null,thumb:null});}
+    else if(o&&o.seed){ok=addS({v:2,seed:o.seed>>>0,P:Object.assign({},ENCG,o.P||{}),L:o.L||null,note:'imported',hash:o.hash,date:Date.now(),thumb:null});}
+    else throw 0;}catch(e){showBanner("That isn't a map export",true);return false;}
+  if(ok){showBanner('Imported into 📁 My maps');$('mlIO').value='';mlDraw();}return ok;}
+/* ---------- the Lab: what is showing, and one Save button that does the right thing ---------- */
+function elStatus(){const el=$('elFav');if(!el)return;const C=ELAB.custom;
+  el.innerHTML=C?`<span class="ok">Showing your terrain: <b>${mlEsc(C.name||'unsaved terrain')}</b></span> <button id="elSeeds">Back to generated maps</button>`:`<span class="dim">Showing a generated map: seed ${ELAB.seed}</span>`;
+  const sb=$('elSeeds');if(sb)sb.addEventListener('click',()=>{ELAB.custom=null;elGen();elStatus();});
+  $('elSave').textContent=C?'💾 Save terrain':'★ Save seed';$('elNote').placeholder=C?'Name (optional)':'Note for this seed (optional)';$('elCustom').innerHTML='';}
+const elFavs=elStatus,elCustomList=elStatus;
+function elSave(){const v=$('elNote').value.trim();if(ELAB.custom){if(v)ELAB.custom.name=v.slice(0,40);mlSaveTerrain(ELAB.custom);}else mlSaveSeed(v);$('elNote').value='';elStatus();}
+$('elLib').addEventListener('click',mlOpen);$('edLib').addEventListener('click',mlOpen);$('mlClose').addEventListener('click',mlClose);
+$('mlImp').addEventListener('click',()=>mlImport($('mlIO').value));
+$('edSave').addEventListener('click',()=>{const C=ENCED.C;if(!C.name){C.name='Terrain '+new Date().toLocaleDateString();$('edName').value=C.name;}if(mlSaveTerrain(C)){ENCED.saved=true;encEdChecks();}});
+$('edSaveNew').addEventListener('click',()=>{const C=ENCED.C;if(!C.name)C.name='Terrain '+new Date().toLocaleDateString();C.name=C.name.replace(/ \(copy( \d+)?\)$/,'')+' (copy)';$('edName').value=C.name;if(mlSaveTerrain(C,true)){ENCED.saved=true;encEdChecks();}});
 /* ---------- end of the Encounter Lab modules ---------- */
-/* leaving the headset while building: the tool board goes, and the table is placed afresh next time */
-function encEdXrEnd(){ENCED.vrPlaced=false;if(ENCED.vr&&ENCED.vr.board){scene.remove(ENCED.vr.board);ENCED.vr.board=null;}if(state==='encedit'){orbit.g=null;encEdPanel();}}
-renderer.xr.addEventListener('sessionend',encEdXrEnd);
-/* Quest Browser (flat page): both thumbsticks scroll; left/right turns the view, up/down zooms */
-canvas.addEventListener('wheel',e=>{if(state!=='encedit'||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();e.stopImmediatePropagation();orbit.g=null;orbit.theta+=e.deltaX*0.004;},{capture:true,passive:false});
-/* leaving the headset while building: the tool board goes, and the table is placed afresh next time */
-function encEdXrEnd(){ENCED.vrPlaced=false;if(ENCED.vr&&ENCED.vr.board){scene.remove(ENCED.vr.board);ENCED.vr.board=null;}if(state==='encedit'){orbit.g=null;encEdPanel();}}
-renderer.xr.addEventListener('sessionend',encEdXrEnd);
-/* Quest Browser (flat page): both thumbsticks scroll; left/right turns the view, up/down zooms */
-canvas.addEventListener('wheel',e=>{if(state!=='encedit'||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();e.stopImmediatePropagation();orbit.g=null;orbit.theta+=e.deltaX*0.004;},{capture:true,passive:false});
-/* leaving the headset while building: the tool board goes, and the table is placed afresh next time */
-function encEdXrEnd(){ENCED.vrPlaced=false;if(ENCED.vr&&ENCED.vr.board){scene.remove(ENCED.vr.board);ENCED.vr.board=null;}if(state==='encedit'){orbit.g=null;encEdPanel();}}
-renderer.xr.addEventListener('sessionend',encEdXrEnd);
-/* Quest Browser (flat page): both thumbsticks scroll; left/right turns the view, up/down zooms */
-canvas.addEventListener('wheel',e=>{if(state!=='encedit'||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();e.stopImmediatePropagation();orbit.g=null;orbit.theta+=e.deltaX*0.004;},{capture:true,passive:false});
-/* leaving the headset while building: the tool board goes, and the table is placed afresh next time */
-function encEdXrEnd(){ENCED.vrPlaced=false;if(ENCED.vr&&ENCED.vr.board){scene.remove(ENCED.vr.board);ENCED.vr.board=null;}if(state==='encedit'){orbit.g=null;encEdPanel();}}
-renderer.xr.addEventListener('sessionend',encEdXrEnd);
-/* Quest Browser (flat page): both thumbsticks scroll; left/right turns the view, up/down zooms */
-canvas.addEventListener('wheel',e=>{if(state!=='encedit'||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();e.stopImmediatePropagation();orbit.g=null;orbit.theta+=e.deltaX*0.004;},{capture:true,passive:false});
-/* leaving the headset while building: the tool board goes, and the table is placed afresh next time */
-function encEdXrEnd(){ENCED.vrPlaced=false;if(ENCED.vr&&ENCED.vr.board){scene.remove(ENCED.vr.board);ENCED.vr.board=null;}if(state==='encedit'){orbit.g=null;encEdPanel();}}
-renderer.xr.addEventListener('sessionend',encEdXrEnd);
-/* Quest Browser (flat page): both thumbsticks scroll; left/right turns the view, up/down zooms */
-canvas.addEventListener('wheel',e=>{if(state!=='encedit'||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();e.stopImmediatePropagation();orbit.g=null;orbit.theta+=e.deltaX*0.004;},{capture:true,passive:false});
-/* leaving the headset while building: the tool board goes, and the table is placed afresh next time */
-function encEdXrEnd(){ENCED.vrPlaced=false;if(ENCED.vr&&ENCED.vr.board){scene.remove(ENCED.vr.board);ENCED.vr.board=null;}if(state==='encedit'){orbit.g=null;encEdPanel();}}
-renderer.xr.addEventListener('sessionend',encEdXrEnd);
-/* Quest Browser (flat page): both thumbsticks scroll; left/right turns the view, up/down zooms */
-canvas.addEventListener('wheel',e=>{if(state!=='encedit'||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();e.stopImmediatePropagation();orbit.g=null;orbit.theta+=e.deltaX*0.004;},{capture:true,passive:false});
-/* leaving the headset while building: the tool board goes, and the table is placed afresh next time */
-function encEdXrEnd(){ENCED.vrPlaced=false;if(ENCED.vr&&ENCED.vr.board){scene.remove(ENCED.vr.board);ENCED.vr.board=null;}if(state==='encedit'){orbit.g=null;encEdPanel();}}
-renderer.xr.addEventListener('sessionend',encEdXrEnd);
-/* Quest Browser (flat page): both thumbsticks scroll; left/right turns the view, up/down zooms */
-canvas.addEventListener('wheel',e=>{if(state!=='encedit'||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();e.stopImmediatePropagation();orbit.g=null;orbit.theta+=e.deltaX*0.004;},{capture:true,passive:false});
-/* leaving the headset while building: the tool board goes, and the table is placed afresh next time */
-function encEdXrEnd(){ENCED.vrPlaced=false;if(ENCED.vr&&ENCED.vr.board){scene.remove(ENCED.vr.board);ENCED.vr.board=null;}if(state==='encedit'){orbit.g=null;encEdPanel();}}
-renderer.xr.addEventListener('sessionend',encEdXrEnd);
-/* Quest Browser (flat page): both thumbsticks scroll; left/right turns the view, up/down zooms */
-canvas.addEventListener('wheel',e=>{if(state!=='encedit'||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();e.stopImmediatePropagation();orbit.g=null;orbit.theta+=e.deltaX*0.004;},{capture:true,passive:false});
-/* leaving the headset while building: the tool board goes, and the table is placed afresh next time */
-function encEdXrEnd(){ENCED.vrPlaced=false;if(ENCED.vr&&ENCED.vr.board){scene.remove(ENCED.vr.board);ENCED.vr.board=null;}if(state==='encedit'){orbit.g=null;encEdPanel();}}
-renderer.xr.addEventListener('sessionend',encEdXrEnd);
-/* Quest Browser (flat page): both thumbsticks scroll; left/right turns the view, up/down zooms */
-canvas.addEventListener('wheel',e=>{if(state!=='encedit'||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();e.stopImmediatePropagation();orbit.g=null;orbit.theta+=e.deltaX*0.004;},{capture:true,passive:false});
-/* leaving the headset while building: the tool board goes, and the table is placed afresh next time */
-function encEdXrEnd(){ENCED.vrPlaced=false;if(ENCED.vr&&ENCED.vr.board){scene.remove(ENCED.vr.board);ENCED.vr.board=null;}if(state==='encedit'){orbit.g=null;encEdPanel();}}
-renderer.xr.addEventListener('sessionend',encEdXrEnd);
-/* Quest Browser (flat page): both thumbsticks scroll; left/right turns the view, up/down zooms */
-canvas.addEventListener('wheel',e=>{if(state!=='encedit'||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();e.stopImmediatePropagation();orbit.g=null;orbit.theta+=e.deltaX*0.004;},{capture:true,passive:false});
-/* leaving the headset while building: the tool board goes, and the table is placed afresh next time */
-function encEdXrEnd(){ENCED.vrPlaced=false;if(ENCED.vr&&ENCED.vr.board){scene.remove(ENCED.vr.board);ENCED.vr.board=null;}if(state==='encedit'){orbit.g=null;encEdPanel();}}
-renderer.xr.addEventListener('sessionend',encEdXrEnd);
-/* Quest Browser (flat page): both thumbsticks scroll; left/right turns the view, up/down zooms */
-canvas.addEventListener('wheel',e=>{if(state!=='encedit'||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();e.stopImmediatePropagation();orbit.g=null;orbit.theta+=e.deltaX*0.004;},{capture:true,passive:false});
-/* leaving the headset while building: the tool board goes, and the table is placed afresh next time */
-function encEdXrEnd(){ENCED.vrPlaced=false;if(ENCED.vr&&ENCED.vr.board){scene.remove(ENCED.vr.board);ENCED.vr.board=null;}if(state==='encedit'){orbit.g=null;encEdPanel();}}
-renderer.xr.addEventListener('sessionend',encEdXrEnd);
-/* Quest Browser (flat page): both thumbsticks scroll; left/right turns the view, up/down zooms */
-canvas.addEventListener('wheel',e=>{if(state!=='encedit'||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();e.stopImmediatePropagation();orbit.g=null;orbit.theta+=e.deltaX*0.004;},{capture:true,passive:false});
-/* leaving the headset while building: the tool board goes, and the table is placed afresh next time */
-function encEdXrEnd(){ENCED.vrPlaced=false;if(ENCED.vr&&ENCED.vr.board){scene.remove(ENCED.vr.board);ENCED.vr.board=null;}if(state==='encedit'){orbit.g=null;encEdPanel();}}
-renderer.xr.addEventListener('sessionend',encEdXrEnd);
-/* Quest Browser (flat page): both thumbsticks scroll; left/right turns the view, up/down zooms */
-canvas.addEventListener('wheel',e=>{if(state!=='encedit'||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();e.stopImmediatePropagation();orbit.g=null;orbit.theta+=e.deltaX*0.004;},{capture:true,passive:false});
-/* leaving the headset while building: the tool board goes, and the table is placed afresh next time */
-function encEdXrEnd(){ENCED.vrPlaced=false;if(ENCED.vr&&ENCED.vr.board){scene.remove(ENCED.vr.board);ENCED.vr.board=null;}if(state==='encedit'){orbit.g=null;encEdPanel();}}
-renderer.xr.addEventListener('sessionend',encEdXrEnd);
-/* Quest Browser (flat page): both thumbsticks scroll; left/right turns the view, up/down zooms */
-canvas.addEventListener('wheel',e=>{if(state!=='encedit'||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();e.stopImmediatePropagation();orbit.g=null;orbit.theta+=e.deltaX*0.004;},{capture:true,passive:false});
-/* leaving the headset while building: the tool board goes, and the table is placed afresh next time */
-function encEdXrEnd(){ENCED.vrPlaced=false;if(ENCED.vr&&ENCED.vr.board){scene.remove(ENCED.vr.board);ENCED.vr.board=null;}if(state==='encedit'){orbit.g=null;encEdPanel();}}
-renderer.xr.addEventListener('sessionend',encEdXrEnd);
-/* Quest Browser (flat page): both thumbsticks scroll; left/right turns the view, up/down zooms */
-canvas.addEventListener('wheel',e=>{if(state!=='encedit'||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();e.stopImmediatePropagation();orbit.g=null;orbit.theta+=e.deltaX*0.004;},{capture:true,passive:false});
-/* leaving the headset while building: the tool board goes, and the table is placed afresh next time */
-function encEdXrEnd(){ENCED.vrPlaced=false;if(ENCED.vr&&ENCED.vr.board){scene.remove(ENCED.vr.board);ENCED.vr.board=null;}if(state==='encedit'){orbit.g=null;encEdPanel();}}
-renderer.xr.addEventListener('sessionend',encEdXrEnd);
-/* Quest Browser (flat page): both thumbsticks scroll; left/right turns the view, up/down zooms */
-canvas.addEventListener('wheel',e=>{if(state!=='encedit'||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();e.stopImmediatePropagation();orbit.g=null;orbit.theta+=e.deltaX*0.004;},{capture:true,passive:false});
-/* leaving the headset while building: the tool board goes, and the table is placed afresh next time */
-function encEdXrEnd(){ENCED.vrPlaced=false;if(ENCED.vr&&ENCED.vr.board){scene.remove(ENCED.vr.board);ENCED.vr.board=null;}if(state==='encedit'){orbit.g=null;encEdPanel();}}
-renderer.xr.addEventListener('sessionend',encEdXrEnd);
-/* Quest Browser (flat page): both thumbsticks scroll; left/right turns the view, up/down zooms */
-canvas.addEventListener('wheel',e=>{if(state!=='encedit'||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();e.stopImmediatePropagation();orbit.g=null;orbit.theta+=e.deltaX*0.004;},{capture:true,passive:false});
-/* leaving the headset while building: the tool board goes, and the table is placed afresh next time */
-function encEdXrEnd(){ENCED.vrPlaced=false;if(ENCED.vr&&ENCED.vr.board){scene.remove(ENCED.vr.board);ENCED.vr.board=null;}if(state==='encedit'){orbit.g=null;encEdPanel();}}
-renderer.xr.addEventListener('sessionend',encEdXrEnd);
-/* Quest Browser (flat page): both thumbsticks scroll; left/right turns the view, up/down zooms */
-canvas.addEventListener('wheel',e=>{if(state!=='encedit'||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();e.stopImmediatePropagation();orbit.g=null;orbit.theta+=e.deltaX*0.004;},{capture:true,passive:false});
-/* leaving the headset while building: the tool board goes, and the table is placed afresh next time */
-function encEdXrEnd(){ENCED.vrPlaced=false;if(ENCED.vr&&ENCED.vr.board){scene.remove(ENCED.vr.board);ENCED.vr.board=null;}if(state==='encedit'){orbit.g=null;encEdPanel();}}
-renderer.xr.addEventListener('sessionend',encEdXrEnd);
-/* Quest Browser (flat page): both thumbsticks scroll; left/right turns the view, up/down zooms */
-canvas.addEventListener('wheel',e=>{if(state!=='encedit'||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();e.stopImmediatePropagation();orbit.g=null;orbit.theta+=e.deltaX*0.004;},{capture:true,passive:false});
-/* leaving the headset while building: the tool board goes, and the table is placed afresh next time */
-renderer.xr.addEventListener('sessionend',()=>{ENCED.vrPlaced=false;if(ENCED.vr&&ENCED.vr.board){scene.remove(ENCED.vr.board);ENCED.vr.board=null;}if(state==='encedit'){orbit.g=null;encEdPanel();}});
-/* Quest Browser (flat page): both thumbsticks scroll; left/right turns the view, up/down zooms */
-canvas.addEventListener('wheel',e=>{if(state!=='encedit'||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();e.stopImmediatePropagation();orbit.g=null;orbit.theta+=e.deltaX*0.004;},{capture:true,passive:false});
 $('dlpTr').addEventListener('input',e=>{$('dlpTrV').textContent=e.target.value;});
 $('dhMap').addEventListener('click',()=>{dunMapToggle();dunHud();});$('dsLeave').addEventListener('click',()=>dunSelLeave());$('dsStay').addEventListener('click',()=>dunSelClose());
 
