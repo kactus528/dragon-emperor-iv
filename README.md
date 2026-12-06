@@ -145,6 +145,12 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Cheaper water on big worlds (Build 236).** It's the same simulation, with much less work wasted on water that isn't changing.
+  - **Settled water sleeps.** A cell whose depth has barely changed for 30 steps (`ENC_FLOW.sleepN`, `sleepEps`), whether a full lake, a steady pool or dry ground beside the water, stops being worked on. It wakes as soon as what flows into it changes, a neighbour's level moves, a spring feeds it, rain falls or you sculpt.
+    - In the checks, a river feeding a lake ends up within about 2–6 cm and 3% of the volume of the fully awake result, for a third to half of the work per step.
+  - **Drawing and wading look only near the water.** The water mesh, the current and the depth checks for wading used to go over the whole map every few tenths of a second; on a 5-block world that caused a stutter each time. Now they visit only the cells near water, and the mesh isn't rebuilt at all while everything is asleep. In the harness the worst frame during play went from 43 ms to 19 ms.
+  - **A time budget per frame** (`ENC_FLOW.budget` 6 ms on the desktop, `budgetVR` 3 ms in the headset). On a big world the water may run a little slower than real time instead of dropping the frame rate.
+  - Tests: one new automatic check (sleeping versus fully awake on a river and lake: nearly the same water, much less work).
 - **Autosave in the Terrain Builder, and the likely cause of the crashes fixed (Build 235).**
   - **Autosave.** Your map saves itself 20 s after a change (`ML_AUTO.every`), and straight away when the page is hidden or closed: taking the headset off, leaving the browser, or a tab switch.
     - A map that's already in 📁 My maps keeps its own entry up to date.
