@@ -783,7 +783,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 248';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 249';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -8746,18 +8746,26 @@ dunTick=(f=>(dt,now)=>{f(dt,now);if(DUN&&DUN.inside&&state==='dungeon')try{encIn
    the builder it's always half see-through so you can work inside. */
 const ENC_TUN={minRoof:3.5,fade:0.25,edit:0.45,rate:4};
 (function(){const add=L=>{if(!L.some(t=>t[0]==='tunnel'))L.push(['tunnel','Tunnel','⌒'],['fill','Fill tunnel','◙']);};add(ED_TOOLS_SURF);add(ED_TOOLS_IN);if(ED_TOOLS!==ED_TOOLS_IN)ED_TOOLS=ED_TOOLS_SURF;})();
-/* the roof as a mesh: every corner with a roof, and next to it the hill that holds it up (high ground, not the low ground in front of a mouth) */
-function encRoofMesh(E,Pl){const R=E.roof;if(!R)return null;const N=E.N,H=E.Hv,pos=[],col=[],idx=[],vi=new Int32Array(N*N).fill(-1),nz=encNoise(0x7f4a7c15^N);let any=false;
-  const top=k=>{if(!isNaN(R[k]))return R[k];return null;};
+/* the roof as a mesh: every corner with a roof, and next to it the hill that holds it up (high ground, not the low ground in front of a mouth).
+   Build 249: it is coloured, shaded and placed exactly as the land would be at its height, and its hillside corners are the very same points as
+   the land's, so the top of a tunnel or arch is just more of the hill. */
+function encRoofMesh(E,Pl){const R=E.roof;if(!R||!DUN.encTer)return null;const N=E.N,Hv=E.Hv,T=DUN.encTer,CR=DUN.crag,pos=[],idx=[],al=[],nr=[],ao=[],vi=new Int32Array(N*N).fill(-1);let any=false;
+  const top=k=>isNaN(R[k])?Hv[k]:R[k],nz=encNoise(E.seed^0x3c6ef372),BI=ENC_BIO[E.P.biome]||ENC_BIO.temperate;let mx=-1e9,mn=1e9;for(const h of Hv){if(h>mx)mx=h;if(h<mn)mn=h;}const snowH=mx*BI.snow,snowC=[.95,.97,.99],mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+  const vert=c=>{if(vi[c]>=0)return vi[c];const ci=c%N,cj=(c/N)|0;vi[c]=pos.length/3;
+    if(isNaN(R[c])){/* the hillside: the land's own point, colour and shading */pos.push(dwx(ci)+(CR?CR.ox[c]:0),Hv[c],dwz(cj)+(CR?CR.oz[c]:0));al.push(T.alb[c*3],T.alb[c*3+1],T.alb[c*3+2]);nr.push(T.nrm[c*3],T.nrm[c*3+1],T.nrm[c*3+2]);ao.push(T.ao[c]);return vi[c];}
+    const h=R[c],g=(a,b)=>top(Math.max(0,Math.min(N-1,cj+b))*N+Math.max(0,Math.min(N-1,ci+a))),hl=g(-1,0),hr=g(1,0),hu=g(0,-1),hd=g(0,1),nx=-(hr-hl)/(2*DT),nzv=-(hd-hu)/(2*DT),nl=Math.hypot(nx,1,nzv),sl=Math.hypot(hr-hl,hd-hu)/(2*DT),v=(h-mn)/Math.max(1,mx-mn);
+    const n1=nz(ci/5,cj/5,2),n2=nz(ci/17+40,cj/17,2);let col=mix(Pl.lo,Pl.hi,Math.max(0,Math.min(1,v*1.3+n2*0.25)));col=col.map((x,q)=>x*(1+n1*0.1)+(q===0?n2*0.03:q===2?-n2*0.03:0));
+    col=mix(col,Pl.rock,encSS(0.9,1.6,sl));if(h>snowH)col=mix(col,snowC,encSS(snowH,snowH+4,h)*(1-encSS(1,1.6,sl)));if(Pl.snowCover)col=mix(col,snowC,Pl.snowCover*(1-encSS(0.5,1.2,sl))*(0.75+n1*0.4));if(Pl.weather&&Pl.weather.wet)col=col.map(x=>x*Pl.weather.wet);
+    if(E.inside)col=E.rock&&E.rock[c]?ENC_PAL.cave.rockW:ENC_PAL.cave.lo;/* a cave's own stone */
+    pos.push(dwx(ci),h,dwz(cj));al.push(col[0],col[1],col[2]);nr.push(nx/nl,1/nl,nzv/nl);ao.push(Math.max(0.72,Math.min(1.08,1-((hl+hr+hu+hd)/4-h)*0.12)));return vi[c];};
   for(let j=0;j<N-1;j++)for(let i=0;i<N-1;i++){const a=j*N+i,c4=[a,a+1,a+N,a+N+1];let rmin=1e9,n=0;for(const c of c4)if(!isNaN(R[c])){n++;rmin=Math.min(rmin,R[c]);}if(!n)continue;
-    if(!c4.every(c=>!isNaN(R[c])||H[c]>=rmin-1.5))continue;/* a corner on the low ground in front of a mouth: leave the opening open */
-    const v=c4.map(c=>{if(vi[c]<0){const ci=c%N,cj=(c/N)|0,y=isNaN(R[c])?H[c]:R[c],g=0.85+nz(ci/5,cj/5,2)*0.15,cc=isNaN(R[c])?Pl.rock||[.6,.58,.54]:Pl.lo;vi[c]=pos.length/3;pos.push(dwx(ci),y+0.02,dwz(cj));col.push(cc[0]*g,cc[1]*g,cc[2]*g);}return vi[c];});
-    idx.push(v[0],v[2],v[1],v[1],v[2],v[3]);any=true;}
-  if(!any)return null;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setIndex(idx);g.computeBoundingSphere();
-  const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,transparent:true,opacity:DUN.edit?ENC_TUN.edit:1,depthWrite:!DUN.edit}));m.renderOrder=3;return m;}
-/* light the roof like the land (a flat share of the sun) */
-function encRoofLight(){const m=DUN&&DUN.roofM;if(!m||!DUN.light)return;const Lt=DUN.light,c=m.geometry.attributes.color;if(!m.userData.base)m.userData.base=Float32Array.from(c.array);const B=m.userData.base;
-  for(let q=0;q<c.count;q++)for(let t=0;t<3;t++)c.array[q*3+t]=B[q*3+t]*(Lt.amb[t]*0.78+Lt.sun[t]*0.5);c.needsUpdate=true;}
+    if(!c4.every(c=>!isNaN(R[c])||Hv[c]>=rmin-1.5))continue;/* a corner on the low ground in front of a mouth: leave the opening open */
+    const v=c4.map(vert);idx.push(v[0],v[2],v[1],v[1],v[2],v[3]);any=true;}
+  if(!any)return null;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(new Float32Array(pos.length),3));g.setIndex(idx);g.computeBoundingSphere();
+  const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,transparent:true,opacity:DUN.edit?ENC_TUN.edit:1,depthWrite:!DUN.edit}));m.renderOrder=3;m.userData={al,nr,ao};return m;}
+/* lit exactly like the land */
+function encRoofLight(){const m=DUN&&DUN.roofM;if(!m||!DUN.light)return;const Lt=DUN.light,c=m.geometry.attributes.color,U=m.userData,dir=new THREE.Vector3(...Lt.dir).normalize();if(!U.al)return;
+  for(let q=0;q<c.count;q++){const ndl=Math.max(0,U.nr[q*3]*dir.x+U.nr[q*3+1]*dir.y+U.nr[q*3+2]*dir.z),a=U.ao[q];for(let t=0;t<3;t++)c.array[q*3+t]=U.al[q*3+t]*(Lt.amb[t]*0.78+Lt.sun[t]*ndl*0.62)*a;}c.needsUpdate=true;}
 encBuildScene=(f=>()=>{f();DUN.roofM=null;const E=DUN.enc;if(E&&E.roof){const m=encRoofMesh(E,DUN.look||{});if(m){dunG.add(m);DUN.roofM=m;encRoofLight();}}})(encBuildScene);
 encRelight=(f=>force=>{f(force);try{if(force)encRoofLight();}catch(e){}})(encRelight);
 /* in play: is anyone of yours under the roof? then it fades */
@@ -8765,6 +8773,10 @@ function encRoofTick(dt){const m=DUN.roofM,R=DUN.enc.roof;if(!m||!R)return;const
   let u=false;for(const g of DUN.party)if(!g.down&&!g.lv&&under(g.x,g.z)){u=true;break;}if(!u)for(const s of DUN.us)if(s.side===0&&s.st==='alive'&&!s.lv&&under(s.x,s.z)){u=true;break;}/* only troops in the tunnel, not on top of it */
   const want=u?ENC_TUN.fade:1,o=m.material.opacity;m.material.opacity=o+(want-o)*Math.min(1,dt*ENC_TUN.rate);m.material.depthWrite=m.material.opacity>0.95;}
 dunTick=(f=>(dt,now)=>{f(dt,now);if(DUN&&DUN.enc&&DUN.roofM&&state==='dungeon')try{encRoofTick(dt);}catch(e){}})(dunTick);
+/* in the builder the roof is solid like the rest of the hill, and goes see-through only while you're working on a tunnel: the Tunnel or Fill
+   tool in hand, or the pointer on ground under a roof (Build 249) */
+encEdTick=(f=>(...a)=>{const r=f(...a);try{const m=DUN&&DUN.roofM;if(m&&state==='encedit'){const E=ENCED.E,h=ENCED.hit;let under=false;if(h&&E&&E.roof){const k=encEdIdx(h);under=!isNaN(E.roof[k]);}
+  const want=ENCED.tool==='tunnel'||ENCED.tool==='fill'||under?ENC_TUN.edit:1,o=m.material.opacity;m.material.opacity=o+(want-o)*0.2;m.material.depthWrite=m.material.opacity>0.95;}}catch(e){}return r;})(encEdTick);
 /* ================= Two levels: walking over and under (Build 247) =================
    On a map with a roof (tunnels, arches, overhangs) every roofed tile has two levels: the floor below and the top of the roof above. Each unit
    knows which level it is on (u.lv: 0 floor, 1 roof). It changes level only where the surfaces meet: walking from the hill onto the roof, or out
