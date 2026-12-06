@@ -783,7 +783,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 229';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 230';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -2802,7 +2802,7 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
       return{ok:E.ok&&!!E.town&&E.town.plots.length>=Math.max(3,E0.town.plots.length*0.5)&&E.trees.length>0,got:'playable '+E.ok+'; buildings '+(E.town?E.town.plots.length:0)+' (seed had '+E0.town.plots.length+'); trees '+E.trees.length+'; landmarks '+E.lm.length};});
     T('VR tool board: buttons pick tools, change size and strength within limits, and cycle landmarks',()=>{const B=ED_VRB(),f=id=>B.findIndex(b=>b.id===id);const s0={tool:ENCED.tool,rad:ENCED.rad,str:ENCED.str,lm:ENCED.lmKind};ENCED.vr=ENCED.vr||{};
       encEdBoardClick(f('t:water'));const t=ENCED.tool;ENCED.rad=16;encEdBoardClick(f('rad+'));const r=ENCED.rad;ENCED.str=0.1;encEdBoardClick(f('str-'));const st=ENCED.str;const l0=ENCED.lmKind;encEdBoardClick(f('lm'));const l1=ENCED.lmKind,tl=ENCED.tool;
-      Object.assign(ENCED,{tool:s0.tool,rad:s0.rad,str:s0.str,lmKind:s0.lm});return{ok:t==='water'&&r===16&&st===0.1&&l1!==l0&&tl==='landmark'&&B.length===ED_TOOLS.length+19,/* + the World row (Build 229) */got:B.length+' buttons; tool '+t+'; size capped '+r+'; strength floored '+st+'; landmark '+l0+' → '+l1};});
+      Object.assign(ENCED,{tool:s0.tool,rad:s0.rad,str:s0.str,lmKind:s0.lm});return{ok:t==='water'&&r===16&&st===0.1&&l1!==l0&&tl==='landmark'&&B.length===ED_TOOLS.length+15+encEdVrPlan().cells.length,/* + the World section: its plan and three buttons (Build 229) */got:B.length+' buttons; tool '+t+'; size capped '+r+'; strength floored '+st+'; landmark '+l0+' → '+l1};});
     T('Water settles: painted from a hilltop it runs down the slope as a stream instead of hanging in the air',()=>{const C=encCustomNew(100),N=C.N;for(let j=0;j<N;j++)for(let i=0;i<N;i++)C.H[j*N+i]=20-18*j/(N-1);const top=C.H[10*N+50]+0.8;for(let j=10;j<90;j++)for(let i=48;i<=52;i++)C.water[j*N+i]=top;
       const E=encFromCustom(C);let mx=0;for(let j=10;j<90;j++)for(let i=48;i<=52;i++){const k=j*N+i;mx=Math.max(mx,E.Wg[k]-E.Hv[k]);}return{ok:mx<=1.0&&E.ok,got:'deepest water over its bed '+mx.toFixed(2)+' m (painted at one level it would hang '+(top-C.H[89*N+50]).toFixed(1)+' m over the low end)'};});
     T('Water settles: a lake fills to its banks and spills at its lowest notch; a waterfall falls from its water to the water below',()=>{const C=encCustomNew(100,6),N=C.N;for(let j=30;j<=70;j++)for(let i=30;i<=70;i++)if(Math.hypot(i-50,j-50)<=15){C.H[j*N+i]=2;C.water[j*N+i]=5;}
@@ -8257,8 +8257,8 @@ function encEdWorldUI(){const el=$('edWorld');if(!el)return;const C=ENCED.C,W=en
   el.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{ENCED.wsel=+b.dataset.q;encEdWorldUI();}));
   el.querySelectorAll('[data-x]').forEach(b=>b.addEventListener('click',()=>encEdWorld('add',+b.dataset.x,+b.dataset.y)));
   el.querySelectorAll('[data-w]').forEach(b=>b.addEventListener('click',()=>encEdWorld(b.dataset.w)));}
-function encEdWorld(a,x,y){if(ENCED.flowOn)encEdFlowStop(true);ENCED.vel=null;const C=ENCED.C,q=ENCED.wsel|0;
-  const r=a==='add'?encWorldAdd(C,x,y):a==='rm'?(confirm('Remove block '+(q+1)+' and everything on it?')?encWorldRemove(C,q):null):encWorldLift(C,q,a==='up'?1:-1);if(!r)return;
+function encEdWorld(a,x,y,sure){if(ENCED.flowOn)encEdFlowStop(true);ENCED.vel=null;const C=ENCED.C,q=ENCED.wsel|0;
+  const r=a==='add'?encWorldAdd(C,x,y):a==='rm'?(sure||confirm('Remove block '+(q+1)+' and everything on it?')?encWorldRemove(C,q):null):encWorldLift(C,q,a==='up'?1:-1);if(!r)return;
   if(r.err){showBanner(r.err,true);return;}
   ENCED.undo.push(C);encEdUndoTrim();ENCED.redo=[];ENCED.C=r.C;ENCED.saved=false;
   if(a==='add'){const W=encWorldOf(r.C);ENCED.wsel=W.blocks.length-1;}else if(a==='rm')ENCED.wsel=0;
@@ -8453,30 +8453,41 @@ $('elBuild').addEventListener('click',()=>{const E=ELAB.E;if(!E)return;encEdOpen
 $('elBlank').addEventListener('click',()=>{const N=Math.round((+$('elBlankN').value||180)/DT);encEdOpen(encCustomNew(N,4));});
 /* ---------- VR: the map sits on the table at a size you can reach over; point with the right hand, hold the trigger to sculpt ---------- */
 function encEdVrPlace(){const N=ENCED.C.N;vrTw=null;vrSaved=null;vr.scale=1.3/(N*DT);vr.yaw=0;vr.pos.set(0,0.78,-0.85);ENCED.vrPlaced=true;encEdBoard();}
-function encEdBoard(){const V=ENCED.vr;if(!V.board){V.cv=cv(1024,640);V.tex=tex(V.cv,true);V.board=new THREE.Mesh(new THREE.PlaneGeometry(0.72,0.45),new THREE.MeshBasicMaterial({map:V.tex,transparent:true}));V.board.position.set(-0.72,1.1,-0.45);V.board.rotation.y=0.8;scene.add(V.board);}V.hash='';encEdBoardDraw();}
+function encEdBoard(){const V=ENCED.vr;if(!V.board){V.cv=cv(1024,ED_VRH);V.tex=tex(V.cv,true);V.board=new THREE.Mesh(new THREE.PlaneGeometry(0.72,0.72*ED_VRH/1024),new THREE.MeshBasicMaterial({map:V.tex,transparent:true}));V.board.position.set(-0.72,1.14,-0.45);V.board.rotation.y=0.8;scene.add(V.board);}V.hash='';encEdBoardDraw();}
+const ED_VRH=840;/* the board's height in pixels: the World section sits under the buttons */
+/* where the plan's squares go: each block, and a + on every free side, scaled to fit the space left of the World buttons */
+function encEdVrPlan(){const W=encWorldOf(ENCED.C),full=W.blocks.length>=ENC_WORLD.max;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const b of W.blocks){x0=Math.min(x0,b.bx-1);y0=Math.min(y0,b.by-1);x1=Math.max(x1,b.bx+1);y1=Math.max(y1,b.by+1);}
+  const cols=x1-x0+1,rows=y1-y0+1,s=Math.max(26,Math.min(64,Math.floor(500/cols),Math.floor(200/rows))),ox=20+Math.floor((520-cols*s)/2),oy=64+Math.ceil(ED_TOOLS.length/5)*70+8+170+Math.floor((210-rows*s)/2),cells=[];
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const q=W.blocks.findIndex(b=>b.bx===x&&b.by===y);if(q>=0||(!full&&W.blocks.some(b=>Math.abs(b.bx-x)+Math.abs(b.by-y)===1)))cells.push({x:ox+(x-x0)*s,y:oy+(y-y0)*s,s,q,bx:x,by:y});}return cells.length?{cells}:{cells:[]};}
 const ED_VRB=()=>{const B=[];ED_TOOLS.forEach(([k,n,ic],i)=>B.push({x:20+(i%5)*198,y:64+Math.floor(i/5)*70,w:188,h:62,id:'t:'+k,txt:ic+' '+n,on:ENCED.tool===k}));const y=64+Math.ceil(ED_TOOLS.length/5)*70+8;/* rows grow with the tool list */
   [['rad-','Size −'],['rad+','Size +'],['str-','Strength −'],['str+','Strength +'],['lm','Landmark: '+((ENC_LM[ENCED.lmKind]||{}).n||'')]].forEach(([id,t],i)=>B.push({x:20+i*198,y,w:188,h:64,id,txt:t}));
   [['undo','↶ Undo (A)'],['redo','↷ Redo'],['flow',ENCED.flowOn?'⏸ Stop':'▶ Flow'],['rain','🌧 Rain'],['save','Save'],['play',ENCED.E&&!ENCED.E.ok?'⚔ Test it':'⚔ Play it'],['done','Done']].forEach(([id,t],i)=>B.push({x:20+i*141,y:y+76,w:134,h:62,id,txt:t,on:id==='flow'&&ENCED.flowOn}));
-  /* the world (Build 229): pick a block, raise or lower it, or add one beside it */
-  {const W=encWorldOf(ENCED.C),q=Math.min(ENCED.wsel|0,W.blocks.length-1),l=(W.blocks[q].lift||0)*ENC_WORLD.step;[['wsel','Block '+(q+1)+'/'+W.blocks.length+' '+(l>0?'+':'')+l+'m'],['wup','▲ Raise'],['wdn','▼ Lower'],['wa:0,-1','+ North'],['wa:1,0','+ East'],['wa:0,1','+ South'],['wa:-1,0','+ West']].forEach(([id,t],i)=>B.push({x:20+i*141,y:y+146,w:134,h:52,id,txt:t}));}
+  /* the world (Build 229, laid out properly in 229b): a plan of the blocks you can point at (+ adds a block there, a block picks it), and its buttons */
+  {const W=encWorldOf(ENCED.C),q=Math.min(ENCED.wsel|0,W.blocks.length-1),y0=y+170,G=encEdVrPlan();
+    for(const c of G.cells)B.push({x:c.x,y:c.y,w:c.s-4,h:c.s-4,id:c.q>=0?'wq:'+c.q:'wa:'+c.bx+','+c.by,txt:c.q>=0?((W.blocks[c.q].lift||0)*ENC_WORLD.step>0?'+':'')+(W.blocks[c.q].lift||0)*ENC_WORLD.step:'+',on:c.q===q,plan:1,ghost:c.q<0});
+    [['wup','▲ Raise block'],['wdn','▼ Lower block'],['wrm',ENCED.wrmArm&&performance.now()-ENCED.wrmArm<3000?'Tap again: remove':'✕ Remove block']].forEach(([id,t],i)=>B.push({x:560+(i%2)*226,y:y0+Math.floor(i/2)*70,w:216,h:60,id,txt:t}));}
   return B;};
-function encEdBoardDraw(){const V=ENCED.vr;if(!V.cv)return;const E=ENCED.E,h=ENCED.tool+ENCED.rad+ENCED.str+V.hov+ENCED.lmKind+(E&&E.ok)+(ENCED.saved?1:0)+ENCED.undo.length+'|'+(ENCED.wsel|0)+JSON.stringify(encWorldOf(ENCED.C).blocks);if(h===V.hash)return;V.hash=h;const x=V.cv.getContext('2d');
-  x.fillStyle='rgba(16,12,26,0.94)';x.fillRect(0,0,1024,640);x.strokeStyle='#4a3d63';x.lineWidth=4;x.strokeRect(2,2,1020,636);x.textBaseline='top';x.font='900 30px Silkscreen, monospace';x.fillStyle='#5b8cff';x.fillText('TERRAIN BUILDER',22,18);
+function encEdBoardDraw(){const V=ENCED.vr;if(!V.cv)return;const E=ENCED.E,h=ENCED.tool+ENCED.rad+ENCED.str+V.hov+ENCED.lmKind+(E&&E.ok)+(ENCED.saved?1:0)+ENCED.undo.length+'|'+(ENCED.wsel|0)+JSON.stringify(encWorldOf(ENCED.C).blocks)+(ENCED.wrmArm&&performance.now()-ENCED.wrmArm<3000?'arm':'');if(h===V.hash)return;V.hash=h;const x=V.cv.getContext('2d');
+  x.fillStyle='rgba(16,12,26,0.94)';x.fillRect(0,0,1024,ED_VRH);x.strokeStyle='#4a3d63';x.lineWidth=4;x.strokeRect(2,2,1020,ED_VRH-4);x.textBaseline='top';x.font='900 30px Silkscreen, monospace';x.fillStyle='#5b8cff';x.fillText('TERRAIN BUILDER',22,18);
   x.font='700 18px Silkscreen, monospace';x.fillStyle=E&&E.ok?'#7fe8a0':'#ff9a7a';x.textAlign='right';x.fillText((E&&E.ok?'PLAYABLE':'NOT PLAYABLE YET')+' · SIZE '+ENCED.rad+' · '+Math.round(ENCED.str*100)+'%'+(ENCED.saved?'':' · UNSAVED'),1000,26);x.textAlign='left';
-  ED_VRB().forEach((b,i)=>{const hv=V.hov===i;x.fillStyle=b.on?'rgba(240,192,85,0.35)':hv?'rgba(240,192,85,0.18)':'#1c1730';x.fillRect(b.x,b.y,b.w,b.h);x.strokeStyle=b.on||hv?'#f0c055':'#4a3d63';x.lineWidth=3;x.strokeRect(b.x,b.y,b.w,b.h);
+  {const W=encWorldOf(ENCED.C),wy=64+Math.ceil(ED_TOOLS.length/5)*70+8+146;x.strokeStyle='#4a3d63';x.lineWidth=2;x.beginPath();x.moveTo(20,wy);x.lineTo(1004,wy);x.stroke();x.font='900 22px Silkscreen, monospace';x.fillStyle='#5b8cff';x.fillText('WORLD',22,wy+8);
+    x.font='700 15px Silkscreen, monospace';x.fillStyle='#a99fb8';x.fillText(W.blocks.length+'/'+ENC_WORLD.max+' BLOCKS OF '+W.B+'×'+W.B+' · POINT AT + TO ADD A BLOCK, AT A BLOCK TO PICK IT',130,wy+12);}
+  ED_VRB().forEach((b,i)=>{const hv=V.hov===i;x.fillStyle=b.on?'rgba(240,192,85,0.35)':hv?'rgba(240,192,85,0.18)':b.ghost?'rgba(28,23,48,0.5)':'#1c1730';x.fillRect(b.x,b.y,b.w,b.h);x.strokeStyle=b.on||hv?'#f0c055':b.ghost?'#6a5d83':'#4a3d63';x.lineWidth=3;if(b.ghost)x.setLineDash([6,5]);x.strokeRect(b.x,b.y,b.w,b.h);x.setLineDash([]);
+    if(b.plan){x.textAlign='center';x.font='700 '+Math.max(12,Math.min(22,b.w*0.36|0))+'px Silkscreen, monospace';x.fillStyle=b.ghost?'#a99fb8':'#f1e8d4';x.fillText(b.txt,b.x+b.w/2,b.y+b.h/2-9);x.textAlign='left';return;}
     x.font='700 17px Silkscreen, monospace';x.fillStyle='#f1e8d4';x.fillText(b.txt.slice(0,20),b.x+10,b.y+b.h/2-9);});
-  x.font='12px Silkscreen, monospace';x.fillStyle='#a99fb8';x.fillText('Trigger: sculpt / press a button · A: undo · X: next tool · left stick moves the table, right stick turns and sizes it, grips grab it',22,622);V.tex.needsUpdate=true;}
+  x.font='12px Silkscreen, monospace';x.fillStyle='#a99fb8';x.fillText('Trigger: sculpt / press a button · A: undo · X: next tool · left stick moves the table, right stick turns and sizes it, grips grab it',22,ED_VRH-18);V.tex.needsUpdate=true;}
 function encEdBoardClick(i){const b=ED_VRB()[i];if(!b)return;const id=b.id;sfx('blip',500);buzz(0.4,40);
   if(id.startsWith('t:'))ENCED.tool=id.slice(2);else if(id==='rad-')ENCED.rad=Math.max(1,ENCED.rad-1);else if(id==='rad+')ENCED.rad=Math.min(16,ENCED.rad+1);else if(id==='str-')ENCED.str=Math.max(0.1,+(ENCED.str-0.1).toFixed(2));else if(id==='str+')ENCED.str=Math.min(1,+(ENCED.str+0.1).toFixed(2));
   else if(id==='lm'){const K=Object.keys(ENC_LM);ENCED.lmKind=K[(K.indexOf(ENCED.lmKind)+1)%K.length];ENCED.tool='landmark';}else if(id==='undo')encEdUndo();else if(id==='redo')encEdRedo();else if(id==='save')$('edSave').click();else if(id==='flow')$('edFlow').click();else if(id==='play')encEdPlay(true);else if(id==='rain')$('edRain').click();else if(id==='done'){try{const s=renderer.xr.getSession();if(s)s.end();}catch(e){}}
-  else if(id==='wsel'){ENCED.wsel=((ENCED.wsel|0)+1)%encWorldOf(ENCED.C).blocks.length;}else if(id==='wup'||id==='wdn')encEdWorld(id==='wup'?'up':'dn');
-  else if(id.startsWith('wa:')){const [dx,dy]=id.slice(3).split(',').map(Number),W=encWorldOf(ENCED.C),b=W.blocks[Math.min(ENCED.wsel|0,W.blocks.length-1)];encEdWorld('add',b.bx+dx,b.by+dy);}
+  else if(id.startsWith('wq:'))ENCED.wsel=+id.slice(3);else if(id==='wup'||id==='wdn')encEdWorld(id==='wup'?'up':'dn');
+  else if(id==='wrm'){if(ENCED.wrmArm&&performance.now()-ENCED.wrmArm<3000){ENCED.wrmArm=0;encEdWorld('rm',0,0,true);}else{ENCED.wrmArm=performance.now();showBanner('Tap ✕ again to remove block '+((ENCED.wsel|0)+1)+' and everything on it');}}
+  else if(id.startsWith('wa:')){const [bx,by]=id.slice(3).split(',').map(Number);encEdWorld('add',bx,by);}
   encEdPanel();encEdBoardDraw();}
 function encEdVrTick(dt){if(!ENCED.vrPlaced)encEdVrPlace();encEdBoardDraw();const paint=!ED_ONCE.has(ENCED.tool);
   if(vrHold&&ENCED.vr.hov<0&&ENCED.hit&&paint&&!ENCED.stroke&&!ENCED.vrBoardPress)encEdBegin();if(!vrHold){if(ENCED.stroke)encEdEnd();ENCED.vrBoardPress=false;}}
 vrAim=(f=>now=>{if(state!=='encedit')return f(now);let rc=null;for(const c of ctrls)if((c.userData.hand||'right')==='right')rc=c;for(const c of ctrls)c.userData.laser.visible=false;hoverRing.visible=false;reticle.visible=false;aim.valid=false;ENCED.hit=null;if(!rc)return;
   world.updateMatrixWorld(true);rc.updateMatrixWorld(true);const o=new THREE.Vector3().setFromMatrixPosition(rc.matrixWorld),d=new THREE.Vector3(0,0,-1).transformDirection(rc.matrixWorld),L=rc.userData.laser;L.visible=true;L.scale.z=3;
-  const V=ENCED.vr;let hv=-1;if(V.board){ray.set(o,d);const h=ray.intersectObject(V.board,false)[0];if(h&&h.uv){L.scale.z=h.distance;const px=h.uv.x*1024,py=(1-h.uv.y)*640;hv=ED_VRB().findIndex(b=>px>=b.x&&px<=b.x+b.w&&py>=b.y&&py<=b.y+b.h);}}
+  const V=ENCED.vr;let hv=-1;if(V.board){ray.set(o,d);const h=ray.intersectObject(V.board,false)[0];if(h&&h.uv){L.scale.z=h.distance;const px=h.uv.x*1024,py=(1-h.uv.y)*ED_VRH;hv=ED_VRB().findIndex(b=>px>=b.x&&px<=b.x+b.w&&py>=b.y&&py<=b.y+b.h);}}
   if(hv!==V.hov){V.hov=hv;}L.material.color.set(hv>=0?0xf0c055:0x7fe8c8);if(hv>=0&&!ENCED.stroke)return;
   const lo=dunG.worldToLocal(o.clone()),ld=dunG.worldToLocal(o.clone().add(d)).sub(lo).normalize(),g=dGround(lo,ld);encEdDir(ld);if(g){ENCED.hit={x:g.x,z:g.z};L.scale.z=g.t*dunG.getWorldScale(_fv).x;}})(vrAim);
 xrSelect=(f=>hand=>{if(state!=='encedit')return f(hand);if(hand==='left')return;const V=ENCED.vr;if(V.hov>=0){ENCED.vrBoardPress=true;encEdBoardClick(V.hov);return;}if(ED_ONCE.has(ENCED.tool)&&ENCED.hit)encEdPlace();})(xrSelect);
@@ -10134,6 +10145,7 @@ function loopInner(tms){
   if(SIM&&!SIMC.pause)simTick(dt);try{repTick(bdt);}catch(e){}simBoardTick();
   // XR sticks
   if(SKIPR)return;/* fast-forward sub-steps simulate only; view, input and drawing run once per real frame */
+  {const enc=state==='encedit'||!!(DUN&&DUN.enc);sky.visible=sunS.visible=!enc;}/* encounters and the Terrain Builder: no gradient sky backdrop (Build 229b) */
   if(xrActive){if(vrTw||vrSaved)vrTweenStep(dt);else vrInput(dt);applyWorldXform();vrAim(now);tickHoldFire();if(vrMsgT>0||Math.random()<0.05)drawVrHud();DE4LOG.beat('render xr');faceUp();if(DE4LOG.tracing())DE4LOG.mark('draw '+particleCount()+'p');renderer.render(scene,camera);if(DE4LOG.tracing())DE4LOG.mark('drawn');DE4LOG.beat('frame end');return;}
   // desktop camera
   if(state==='title')orbit.theta=0.4*Math.sin(now*0.12);
