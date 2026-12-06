@@ -782,7 +782,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 220';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 221';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -2857,6 +2857,22 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
       const S=new Float32Array(N*N),W=new Float32Array(N*N).fill(NaN);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i;S[k]=10-j*0.3;if(Math.abs(i-20)<2)W[k]=S[k]+0.4;}const G2=encWaterGeo(N,S,W,null);let down=0,cnt=0;for(let q=0;q<G2.n;q++){const i=Math.round(G2.pos[q*3]/DT+N/2-0.5),j=Math.round(G2.pos[q*3+2]/DT+N/2-0.5);if(i===20&&j>2&&j<N-3){cnt++;if(G2.flw[q*3+1]>0.9)down++;}}
       let edge=0;for(let q=0;q<G2.n;q++){const i=Math.round(G2.pos[q*3]/DT+N/2-0.5);if(Math.abs(i-20)===1&&G2.dep[q]<0.4)edge++;}
       return{ok:ringOk&&ringN>0&&down===cnt&&cnt>0&&edge>0,got:ringN+' shore vertices beyond a rising bank sit level with the lake '+ringOk+'; on a slope '+down+'/'+cnt+' points flow downhill; '+edge+' edge vertices thinned'};}
+    T('River physics: steady flow down a straight channel settles to the depth and speed Manning\'s formula gives',()=>{const N=60,H=new Float32Array(N*N),mask=new Uint8Array(N*N),S=0.05;for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i;H[k]=20-j*DT*S;if(i>=28&&i<32)mask[k]=1;}
+      const act=[];for(let k=0;k<N*N;k++)if(mask[k])act.push(k);const F={N,mask,act:Int32Array.from(act),sea:null,noEvap:true,d:new Float32Array(N*N),fL:new Float32Array(N*N),fR:new Float32Array(N*N),fT:new Float32Array(N*N),fB:new Float32Array(N*N),t:0,out:0};
+      const Q=4,src=[29,30].map(x=>({x,y:2,rate:Q/2}));for(let q=0;q<6000;q++)encFlowStep(F,H,ENC_FLOW.dt,src);const V=encFlowVel(F);let dd=0,vv=0,c=0;for(let j=25;j<35;j++)for(let i=29;i<=30;i++){const k=j*N+i;dd+=F.d[k];vv+=V.vz[k];c++;}dd/=c;vv/=c;
+      const W=4*DT,de=Math.pow(Q*ENC_FLOW.manning/(W*Math.sqrt(S)),3/5),ve=Q/(W*de);
+      return{ok:Math.abs(dd-de)/de<0.25&&Math.abs(vv-ve)/ve<0.25,got:'depth '+dd.toFixed(3)+' m (Manning '+de.toFixed(3)+'), speed '+vv.toFixed(2)+' m/s (Manning '+ve.toFixed(2)+')'};});
+    T('Rivers by real physics: a generated river is solved from a source at its head along its own course, runs downstream, and is white only where it outruns its waves',()=>{const pw=DGW,ph=DGH;try{const E=encGen(21,{set:'none'});DGW=DGH=E.N;const N=E.N,L=encWaterLevels(E),S=encWaterSolve(E,L);if(!S)return{ok:false,got:'no solve'};
+      const P=E.RV.pts.filter(p=>p.x>=1&&p.y>=1&&p.x<=N-2&&p.y<=N-2);let along=0,n=0,wet=0,white=0;for(let q=2;q<P.length-2;q+=2){const p=P[q],nx=P[q+2],k=Math.round(p.y)*N+Math.round(p.x),dx=nx.x-p.x,dy=nx.y-p.y;if(S.d[k]<0.02)continue;n++;if(S.vx[k]*dx+S.vz[k]*dy>0)along++;}
+      for(let k=0;k<N*N;k++){if(!S.mask[k]||S.d[k]<0.05)continue;wet++;if(Math.hypot(S.vx[k],S.vz[k])/Math.sqrt(9.8*Math.max(S.d[k],0.03))>ENC_WATER.froude[0])white++;}const again=encWaterSolve(E,L)===S;
+      return{ok:along>=n*0.85&&n>10&&white<wet*0.75&&again&&S.d.every(Number.isFinite),got:'source '+S.src[0].rate+' m³/s; '+along+'/'+n+' points along the river flow downstream; white water on '+white+' of '+wet+' wet tiles; solved in '+Math.round(S.ms)+' ms and kept for next time '+again};}finally{DGW=pw;DGH=ph;}});
+    T('Rivers by real physics on hand-made maps: a converted seed keeps its river as a spring; a stream with no spring gets one at its top; a still lake stays still; a lake fed by a stream never rises over its banks',()=>{const pw=DGW,ph=DGH;try{const E0=encGen(21,{set:'none'}),C=encCustomFromE(E0);const sp=C.springs.length===1;DGW=DGH=C.N;
+      const E1=encFromCustom(C,ENCG),S1=encWaterSolve(E1,encWaterLevels(E1));C.springs=[];const E2=encFromCustom(C,ENCG);E2.hash+='x';const S2=encWaterSolve(E2,encWaterLevels(E2));
+      const N=60,K=encCustomNew(N,8);for(let j=0;j<N;j++)for(let i=0;i<N;i++)if(Math.hypot(i-30,j-30)<10){K.H[j*N+i]=5;K.water[j*N+i]=7;}K.start={x:5,y:55};K.goal={x:55,y:55};DGW=DGH=N;const E3=encFromCustom(K,ENCG),S3=encWaterSolve(E3,encWaterLevels(E3));
+      for(let j=0;j<N;j++)for(let i=0;i<N;i++){if(i===30&&j<20){K.H[j*N+i]=5+(20-j)*0.4;K.water[j*N+i]=K.H[j*N+i]+0.3;}}const E4=encFromCustom(K,ENCG),L4=encWaterLevels(E4),S4=encWaterSolve(E4,L4);let over=0;if(S4)for(let k=0;k<N*N;k++)if(S4.mask[k]&&E4.Hv[k]+S4.d[k]>L4[k]+0.16)over++;
+      return{ok:sp&&!!S1&&!!S2&&S2.src.length>=1&&S3===null&&!!S4&&over===0,got:'spring at the head '+sp+'; solved with it '+!!S1+'; without it, a spring is implied at the top '+!!(S2&&S2.src.length)+'; still lake left still '+(S3===null)+'; a fed lake over its saved level on '+over+' tiles'};}finally{DGW=pw;DGH=ph;}});
+    T('Turning a seed into a terrain keeps it playable and walkable as generated (caves included)',()=>{const out=[];let ok=true;for(const s of [3,21,44,77]){const E0=encGen(s,{set:'none'}),C=encCustomFromE(E0),E=encFromCustom(C,ENCG);let a=0,b=0,lost=0;for(let k=0;k<E.N*E.N;k++){if(E0.T[k]===1)a++;if(E.T[k]===1)b++;if(E0.T[k]===1&&E.T[k]!==1)lost++;}
+      const good=E.ok&&lost<=a*0.03;if(!good)ok=false;out.push(s+': '+(E.ok?'playable':'not playable')+', walkable '+a+' → '+b+' ('+lost+' lost)');}return{ok,got:out.join('; ')};});
     S('Ascension');
     const ascSet=(id)=>{initCampaign();const g=GENS.find(r=>r.alive&&r.nat===me);g.rel={a:null,p:null};g.relAp={};g.relAsc={lv:{},pr:{}};g.ascAp=undefined;relSync(g);ascSync(g);if(id)relWear(g,id);relSync(g);g.xp=0;if(g.lvl>=9){g.lvl=3;}return g;};
     T('A level counts only when the relic was worn for at least half of its XP',()=>{const g=ascSet('titans_blood'),L0=g.lvl,need=xpNeed(g.lvl),mul=isHum(g.nat)?DIFF.xp:1;
@@ -7583,7 +7599,11 @@ function encBuildScene(){const E=DUN.enc,N=E.N,Pl=encLook(E),Hv=E.Hv;while(dunG.
   for(const cv of E.caves||[]){const T=encCaveTunnel(cv,Pl),tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.Float32BufferAttribute(T.pos,3));tg.setAttribute('color',new THREE.Float32BufferAttribute(T.col,3));tg.setIndex(T.idx);dunG.add(new THREE.Mesh(tg,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide})));}
   if(window.__keepMesh)DUN.meshDbg={pos,col:null,idx,tun:(E.caves||[]).map(cv=>encCaveTunnel(cv,Pl))};
   /* water (Build 220): one surface for river, sea, swamp and painted water, cut by the land along its contours; coloured and moved by a shader */
-  const wcol=Pl.water;DUN.encWater=[];{const wm=encWaterMesh(N,E.Hv,encWaterLevels(E),CR,Pl);if(wm){dunG.add(wm);DUN.encWater.push({m:wm,sh:1});}}
+  const wcol=Pl.water;DUN.encWater=[];{let WL=encWaterLevels(E),S=null;
+    /* in play the flowing water is solved (once per map); in the builder that would stall every stroke, so it shows the last flow you ran, or the surface's own slope */
+    if(state!=='encedit'){try{S=encWaterSolve(E,WL);}catch(e){DE4LOG.err(e,'water solve');S=null;}if(S){WL=encWaterApply(E,WL,S);DE4LOG.info('water solved: '+S.cells+' cells in '+Math.round(S.ms)+' ms');}}
+    else if(ENCED.vel&&ENCED.vel.N===N)S=ENCED.vel;
+    const wm=encWaterMesh(N,E.Hv,WL,CR,Pl,S);if(wm){dunG.add(wm);DUN.encWater.push({m:wm,sh:1});}}
   /* bridges */
   {const B=[];for(let k=0;k<N*N;k++)if(E.BR[k])B.push(k);if(B.length){const deck=new THREE.InstancedMesh(new THREE.BoxGeometry(DT*1.02,0.28,DT*1.02),new THREE.MeshBasicMaterial({color:0xffffff}),B.length),m=new THREE.Matrix4(),cc=new THREE.Color();
       B.forEach((k,q)=>{const i=k%N,j=(k/N)|0;m.makeTranslation(dwx(i),E.H[k]-0.14,dwz(j));deck.setMatrixAt(q,m);cc.setRGB(.54,.35,.17).multiplyScalar(0.85+((i*7+j*3)%5)*0.06);deck.setColorAt(q,cc);});dunG.add(deck);
@@ -7644,8 +7664,8 @@ const ENC_CLOCK={hph:180};/* game hours per real hour when the clock runs: 180 =
    Physics: in the Terrain Builder, water can flow for real (a shallow-water simulation on the map's grid, the "virtual pipes" kind): springs
    feed it, rain falls on everything, it runs downhill, pools in hollows, fills lakes until they spill and runs off the edge of the map.
    When it stops, what it settled into becomes the map's water and is checked like any map. Nothing simulates during play. */
-const ENC_WATER={shallow:[.42,.72,.74],deep:[.07,.24,.40],foam:[.92,.96,.97],ring:0.06,wave:0.035,speedK:3.2,speedMax:2.6};
-const ENC_FLOW={g:9.8,dt:0.05,sub:6,damp:0.996,minD:0.05,qMin:0.35,thin:0.004,evap:0.0003,spring:4,rain:0.12,maxSub:48,edge:true};
+const ENC_WATER={shallow:[.42,.72,.74],deep:[.07,.24,.40],foam:[.92,.96,.97],ring:0.06,wave:0.03,speedK:1.2,speedMax:2.0,froude:[1.6,3.2],scale:0.18};
+const ENC_FLOW={g:9.8,dt:0.05,sub:6,damp:0.999,manning:0.035,minD:0.05,qMin:0.35,thin:0.004,evap:0.0003,solveSteps:2400,spring:4,rain:0.12,maxSub:48,edge:true};
 const ENC_WU={uTime:{value:0}};
 /* the water level of every tile (NaN where dry), whatever kind of map it is */
 function encWaterLevels(E){const N=E.N,Hv=E.Hv;if(E.Wg)return E.Wg;const L=new Float32Array(N*N).fill(NaN),R=E.RV;
@@ -7654,13 +7674,14 @@ function encWaterLevels(E){const N=E.N,Hv=E.Hv;if(E.Wg)return E.Wg;const L=new F
   const Rs=R?encWaterSettle(N,Hv,Rv):Rv;for(let k=0;k<N*N;k++){let l=Rs[k];if(E.wl!=null&&Hv[k]<E.wl)l=isNaN(l)?E.wl:Math.max(l,E.wl);L[k]=l;}return L;}
 /* the surface: a vertex at each wet tile at its level; around the edge, one more ring of vertices just under the ground, so the shore is where
    the land rises through the water. Each vertex carries its depth and which way and how fast the water runs there */
-function encWaterGeo(N,Hv,L,CR){const wet=k=>!isNaN(L[k])&&L[k]>Hv[k]+0.02,vi=new Int32Array(N*N).fill(-1),pos=[],dep=[],flw=[],idx=[],lev=new Float32Array(N*N).fill(NaN);let n=0;const K=ENC_WATER;
+function encWaterGeo(N,Hv,L,CR,S){const wet=k=>!isNaN(L[k])&&L[k]>Hv[k]+0.02,vi=new Int32Array(N*N).fill(-1),pos=[],dep=[],flw=[],idx=[],lev=new Float32Array(N*N).fill(NaN);let n=0;const K=ENC_WATER;
   for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i;let s=0,c=0,low=false;for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N||(!a&&!b))continue;const q=y*N+x;if(wet(q)){s+=L[q];c++;}else if(wet(k)&&Hv[q]<L[k])low=true;}
     if(wet(k)){lev[k]=low?Hv[k]+(L[k]-Hv[k])*0.5:L[k];continue;}/* toward a low edge the water thins out */
     if(c){const m=s/c;lev[k]=Hv[k]>=m?m:Hv[k]-K.ring;}}/* past the edge: level with the water where the bank rises above it (the land cuts it along its contour), just under the ground where the land is lower */
   const lv=(i,j,k0)=>{if(i<0||j<0||i>=N||j>=N)return lev[k0];const v=lev[j*N+i];return isNaN(v)?lev[k0]:v;};
-  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i;if(isNaN(lev[k]))continue;const gx=(lv(i+1,j,k)-lv(i-1,j,k))/(2*DT),gz=(lv(i,j+1,k)-lv(i,j-1,k))/(2*DT),g=Math.hypot(gx,gz),sp=Math.min(K.speedMax,K.speedK*Math.sqrt(g));
-    vi[k]=n++;pos.push(dwx(i)+(CR?CR.ox[k]:0),lev[k],dwz(j)+(CR?CR.oz[k]:0));dep.push(lev[k]-Hv[k]);flw.push(g>1e-5?-gx/g:0,g>1e-5?-gz/g:0,sp);}
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i;if(isNaN(lev[k]))continue;let fx,fz,sp;if(S&&S.mask[k]){const vx=S.vx[k],vz=S.vz[k],v=Math.hypot(vx,vz);sp=Math.min(8,v);fx=v>1e-4?vx/v:0;fz=v>1e-4?vz/v:0;}/* the real current */
+    else{const gx=(lv(i+1,j,k)-lv(i-1,j,k))/(2*DT),gz=(lv(i,j+1,k)-lv(i,j-1,k))/(2*DT),g=Math.hypot(gx,gz);sp=Math.min(K.speedMax,K.speedK*Math.sqrt(g));fx=g>1e-5?-gx/g:0;fz=g>1e-5?-gz/g:0;}/* no solve: guessed from the surface's slope */
+    vi[k]=n++;pos.push(dwx(i)+(CR?CR.ox[k]:0),lev[k],dwz(j)+(CR?CR.oz[k]:0));dep.push(lev[k]-Hv[k]);flw.push(fx,fz,sp);}
   for(let j=0;j<N-1;j++)for(let i=0;i<N-1;i++){const a=j*N+i,c4=[a,a+1,a+N,a+N+1];if(c4.some(c=>vi[c]<0)||!c4.some(wet))continue;idx.push(vi[a],vi[a+N],vi[a+1],vi[a+1],vi[a+N],vi[a+N+1]);}
   return{pos,dep,flw,idx,n};}
 const ENC_WVS=`attribute float aDepth;attribute vec3 aFlow;uniform float uTime;varying float vDepth;varying vec3 vFlow;varying vec3 vW;varying vec2 vP;
@@ -7675,13 +7696,16 @@ varying float vDepth;varying vec3 vFlow;varying vec3 vW;varying vec2 vP;
 float hh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float nz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hh(i),hh(i+vec2(1.0,0.0)),f.x),mix(hh(i+vec2(0.0,1.0)),hh(i+vec2(1.0,1.0)),f.x),f.y);}
 float ws(vec2 p,vec2 o1,vec2 o2){return nz(p*1.6-o1)*0.6+nz(p*3.3+vec2(7.0)-o2)*0.4;}
-void main(){vec2 fl=vFlow.xy*vFlow.z;float t=uTime;vec2 o1=fl*t*0.55+vec2(t*0.03,t*0.02),o2=fl*t*0.85-vec2(t*0.04,-t*0.03);vec2 p=vP*0.45;
-float h0=ws(p,o1,o2),hx=ws(p+vec2(0.06,0.0),o1,o2),hz=ws(p+vec2(0.0,0.06),o1,o2);float amp=(0.35+vFlow.z*0.7)*8.0;
-vec3 n=normalize(vec3(-(hx-h0)*amp,1.0,-(hz-h0)*amp));vec3 V=normalize(cameraPosition-vW);float fres=pow(1.0-max(dot(n,V),0.0),3.0);
-float d=clamp(vDepth/2.6,0.0,1.0);vec3 col=mix(uShallow,uDeep,smoothstep(0.0,1.0,d));col=mix(col,uSky,fres*0.55);
-float spec=pow(max(dot(reflect(-uSunDir,n),V),0.0),90.0)*1.4;
-float shore=smoothstep(0.0,0.06,vDepth)*(1.0-smoothstep(0.06,0.28,vDepth)),rush=smoothstep(1.3,2.4,vFlow.z)*smoothstep(0.45,0.75,nz(p*4.0-fl*t*1.6));float foam=clamp(shore*(0.35+0.5*nz(p*6.0+t*0.4))+rush,0.0,1.0);
-col=mix(col,uFoam,foam);col=col*uTint+uSun*spec;float a=clamp(mix(0.55,0.9,d)+foam*0.25+fres*0.12,0.0,0.96)*smoothstep(-0.01,0.22,vDepth);/* fades out at the water's edge */
+void main(){float sp=vFlow.z,t=uTime;vec2 dir=length(vFlow.xy)>0.01?normalize(vFlow.xy):vec2(1.0,0.0),pr=vec2(-dir.y,dir.x);
+/* in the current's own frame: stretched along it and carried downstream, so moving water shows streaks, still water a slow shimmer */
+vec2 q=vec2(dot(vP,dir),dot(vP,pr));float st=1.0+min(sp,4.0)*0.6;float sc=${ENC_WATER.scale.toFixed(3)};vec2 q1=vec2(q.x/st-sp*t*0.9,q.y)*sc+vec2(t*0.02,0.0),q2=vec2(q.x/st-sp*t*1.3,q.y)*sc*1.9+vec2(3.1,-t*0.025);/* features a few metres across: still readable when the map is a table in front of you */
+float h0=nz(q1)*0.6+nz(q2)*0.4,hx=nz(q1+vec2(0.05,0.0))*0.6+nz(q2+vec2(0.095,0.0))*0.4,hz=nz(q1+vec2(0.0,0.05))*0.6+nz(q2+vec2(0.0,0.095))*0.4;float amp=1.1+min(sp,3.0)*0.5;
+vec2 gq=vec2(hx-h0,hz-h0)*amp;vec2 gw=dir*gq.x+pr*gq.y;vec3 n=normalize(vec3(-gw.x,1.0,-gw.y));vec3 V=normalize(cameraPosition-vW);float fres=pow(1.0-max(dot(n,V),0.0),3.0);
+float d=clamp(vDepth/1.8,0.0,1.0);vec3 col=mix(uShallow,uDeep,smoothstep(0.0,1.0,sqrt(d)));col=mix(col,uSky,fres*0.5);float spec=pow(max(dot(reflect(-uSunDir,n),V),0.0),60.0)*0.7;
+/* white water: where the current outruns its own waves (Froude number over 1): drops, chutes, the lip of a fall */
+float fr=sp/sqrt(9.8*max(vDepth,0.03)),wh=smoothstep(${ENC_WATER.froude[0].toFixed(2)},${ENC_WATER.froude[1].toFixed(2)},fr);float rush=wh*smoothstep(0.3,0.75,nz(vec2(q.x/(1.0+sp*0.5)-sp*t*1.2,q.y*1.4)*sc*1.6))+wh*wh*0.3;
+float shore=smoothstep(0.0,0.06,vDepth)*(1.0-smoothstep(0.06,0.28,vDepth));float foam=clamp(shore*(0.3+0.45*nz(q*sc*3.0+t*0.3))+rush,0.0,1.0);
+col=mix(col,uFoam,foam);col=col*uTint+uSun*spec*(1.0-foam);float a=clamp(mix(0.55,0.9,d)+foam*0.3+fres*0.1,0.0,0.96)*smoothstep(-0.01,0.22,vDepth);
 gl_FragColor=vec4(col,a);
 #include <fog_fragment>
 }`;
@@ -7690,23 +7714,32 @@ function encWaterMat(Pl){const U=THREE.UniformsUtils.merge([THREE.UniformsLib.fo
   /* the look's own water colour leans the shallows and deeps toward it (green swamp, grey glacier melt...) */
   if(Pl&&Pl.water){const w=Pl.water;U.uShallow.value.setRGB(ENC_WATER.shallow[0]*0.6+w[0]*0.5,ENC_WATER.shallow[1]*0.6+w[1]*0.5,ENC_WATER.shallow[2]*0.6+w[2]*0.5);U.uDeep.value.setRGB(ENC_WATER.deep[0]*0.7+w[0]*0.25,ENC_WATER.deep[1]*0.7+w[1]*0.25,ENC_WATER.deep[2]*0.7+w[2]*0.25);}
   return new THREE.ShaderMaterial({uniforms:U,vertexShader:ENC_WVS,fragmentShader:ENC_WFS,transparent:true,depthWrite:false,side:THREE.DoubleSide,fog:true});}
-function encWaterMesh(N,Hv,L,CR,Pl){const G=encWaterGeo(N,Hv,L,CR);if(!G.n||!G.idx.length)return null;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(G.pos,3));g.setAttribute('aDepth',new THREE.Float32BufferAttribute(G.dep,1));g.setAttribute('aFlow',new THREE.Float32BufferAttribute(G.flw,3));g.setIndex(G.idx);
+function encWaterMesh(N,Hv,L,CR,Pl,S){const G=encWaterGeo(N,Hv,L,CR,S);if(!G.n||!G.idx.length)return null;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(G.pos,3));g.setAttribute('aDepth',new THREE.Float32BufferAttribute(G.dep,1));g.setAttribute('aFlow',new THREE.Float32BufferAttribute(G.flw,3));g.setIndex(G.idx);
   const m=new THREE.Mesh(g,encWaterMat(Pl));m.renderOrder=1;m.frustumCulled=false;if(window.__keepMesh)m.userData.dbg=G;return m;}
 function encWaterTint(m,Lt,lk){try{const u=m.material.uniforms;u.uTint.value.setRGB(lk[0],lk[1],lk[2]);if(Lt.sky)u.uSky.value.setRGB(Lt.sky[0]*lk[0]+0.1,Lt.sky[1]*lk[1]+0.1,Lt.sky[2]*lk[2]+0.1);u.uSun.value.setRGB(Lt.sun[0],Lt.sun[1],Lt.sun[2]);u.uSunDir.value.set(Lt.dir[0],Lt.dir[1],Lt.dir[2]).normalize();if(Lt.night)u.uSun.value.multiplyScalar(0.25);}catch(e){}}
 /* ---------- the simulation: depth of water in each cell and the flow through the four "pipes" to its neighbours ---------- */
-function encFlowNew(C){const N=C.N,F={N,d:new Float32Array(N*N),fL:new Float32Array(N*N),fR:new Float32Array(N*N),fT:new Float32Array(N*N),fB:new Float32Array(N*N),t:0,vol:0,out:0};
+function encFlowNew(C){const N=C.N,F={N,mask:null,act:null,sea:null,d:new Float32Array(N*N),fL:new Float32Array(N*N),fR:new Float32Array(N*N),fT:new Float32Array(N*N),fB:new Float32Array(N*N),t:0,vol:0,out:0};
   for(let k=0;k<N*N;k++){const w=C.water[k];if(!isNaN(w)&&w>C.H[k])F.d[k]=w-C.H[k];}return F;}
-function encFlowStep(F,H,dt,springs){const N=F.N,d=F.d,fL=F.fL,fR=F.fR,fT=F.fT,fB=F.fB,K=ENC_FLOW,l=DT,A=dt*l*K.g,a2=l*l,dm=K.damp,edge=K.edge?2:0;
-  for(const s of springs||[]){const r=s.rate??K.spring,add=r*dt/(a2*9);for(let b=-1;b<=1;b++)for(let c=-1;c<=1;c++){const x=s.x+c,y=s.y+b;if(x>=0&&y>=0&&x<N&&y<N)d[y*N+x]+=add;}}
-  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i,h=H[k]+d[k];
-    /* past the edge of the map the land falls away a little, so a river leaves instead of piling up against the border */
-    const hl=i>0?H[k-1]+d[k-1]:H[k]-edge,hr=i<N-1?H[k+1]+d[k+1]:H[k]-edge,ht=j>0?H[k-N]+d[k-N]:H[k]-edge,hb=j<N-1?H[k+N]+d[k+N]:H[k]-edge;
-    let L=Math.max(0,fL[k]*dm+A*(h-hl)),R=Math.max(0,fR[k]*dm+A*(h-hr)),T=Math.max(0,fT[k]*dm+A*(h-ht)),B=Math.max(0,fB[k]*dm+A*(h-hb));
+/* one step. Friction (Manning's n, as for a natural stream bed) holds water back in proportion to how fast and how shallow it runs, so on a slope
+   it settles to a real depth and speed instead of thinning into an ever-faster sheet. F.mask (optional) confines the water to some cells:
+   the rest are banks it can't cross. F.act lists the cells to work on (all of them when there's no mask). */
+function encFlowStep(F,H,dt,springs){const N=F.N,d=F.d,fL=F.fL,fR=F.fR,fT=F.fT,fB=F.fB,K=ENC_FLOW,l=DT,A=dt*l*K.g,a2=l*l,dm=K.damp,edge=K.edge?2:0,M=F.mask,act=F.act,nA=act?act.length:N*N,fr=dt*K.g*K.manning*K.manning;
+  for(const s of springs||[]){const r=s.rate??K.spring,add=r*dt/(a2*9);for(let b=-1;b<=1;b++)for(let c=-1;c<=1;c++){const x=s.x+c,y=s.y+b;if(x>=0&&y>=0&&x<N&&y<N&&(!M||M[y*N+x]))d[y*N+x]+=add;}}
+  const hh=(k,q,ok)=>ok&&(!M||M[q])?H[q]+d[q]:(ok?Infinity:H[k]-edge);/* a bank outside the mask is a wall; past the map's edge the land falls away */
+  const fric=(f,k,q)=>{if(f<=0)return 0;const da=Math.max(0.02,(d[k]+(q>=0?d[q]:d[k]))*0.5),v=f/(l*da);return f/(1+fr*v*l/(da*da*Math.cbrt(da)));};/* at a steady flow this gives Manning: drop over one cell = l·n²·v²/d^(4/3) */
+  for(let a=0;a<nA;a++){const k=act?act[a]:a,i=k%N,j=(k/N)|0,h=H[k]+d[k];
+    const hl=hh(k,k-1,i>0),hr=hh(k,k+1,i<N-1),ht=hh(k,k-N,j>0),hb=hh(k,k+N,j<N-1);
+    let L=fric(Math.max(0,fL[k]*dm+A*(h-hl)),k,i>0?k-1:-1),R=fric(Math.max(0,fR[k]*dm+A*(h-hr)),k,i<N-1?k+1:-1),T=fric(Math.max(0,fT[k]*dm+A*(h-ht)),k,j>0?k-N:-1),B=fric(Math.max(0,fB[k]*dm+A*(h-hb)),k,j<N-1?k+N:-1);
     const s=(L+R+T+B)*dt,v=d[k]*a2;if(s>v&&s>0){const f=v/s;L*=f;R*=f;T*=f;B*=f;}fL[k]=L;fR[k]=R;fT[k]=T;fB[k]=B;}
-  let out=0;for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i,inn=(i>0?fR[k-1]:0)+(i<N-1?fL[k+1]:0)+(j>0?fB[k-N]:0)+(j<N-1?fT[k+N]:0);
+  let out=0;for(let a=0;a<nA;a++){const k=act?act[a]:a,i=k%N,j=(k/N)|0,inn=(i>0?fR[k-1]:0)+(i<N-1?fL[k+1]:0)+(j>0?fB[k-N]:0)+(j<N-1?fT[k+N]:0);
     if(i===0)out+=fL[k];if(i===N-1)out+=fR[k];if(j===0)out+=fT[k];if(j===N-1)out+=fB[k];
-    let v=d[k]+dt*(inn-fL[k]-fR[k]-fT[k]-fB[k])/a2-K.evap*dt;d[k]=v>0?v:0;}
+    let v=d[k]+dt*(inn-fL[k]-fR[k]-fT[k]-fB[k])/a2-(F.noEvap?0:K.evap*dt);d[k]=v>0?v:0;}
+  if(F.sea!=null)for(let a=0;a<nA;a++){const k=act?act[a]:a;if(H[k]<F.sea)d[k]=F.sea-H[k];}/* the sea holds its level */
+  if(F.cap)for(let a=0;a<nA;a++){const k=act?act[a]:a,m=F.cap[k]-H[k];if(d[k]>m)d[k]=Math.max(0,m);}/* never above a set level (a hand-made map's own water): the rest seeps away */
   F.t+=dt;F.out+=out*dt;}
+/* how fast and which way the water runs in each cell, from the flow through its pipes */
+function encFlowVel(F){const N=F.N,vx=new Float32Array(N*N),vz=new Float32Array(N*N),l=DT;for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i,dd=F.d[k];if(dd<0.01)continue;
+  const inL=i>0?F.fR[k-1]:0,inR=i<N-1?F.fL[k+1]:0,inT=j>0?F.fB[k-N]:0,inB=j<N-1?F.fT[k+N]:0;vx[k]=(inL-F.fL[k]+F.fR[k]-inR)/(2*l*dd);vz[k]=(inT-F.fT[k]+F.fB[k]-inB)/(2*l*dd);}return{vx,vz};}
 /* is there water here? deep enough to stand in, or a thin fast sheet carrying a real stream (a still film left by rain doesn't count) */
 const encFlowWet=(F,k)=>F.d[k]>=ENC_FLOW.minD||F.d[k]>=ENC_FLOW.thin&&F.fL[k]+F.fR[k]+F.fT[k]+F.fB[k]>=ENC_FLOW.qMin;
 /* what has settled becomes the map's water: a level wherever there's water */
@@ -7715,6 +7748,39 @@ function encFlowWrite(F,C){const N=F.N;let n=0,vol=0;for(let k=0;k<N*N;k++){cons
 function encFlowRain(F,m){const d=F.d;for(let k=0;k<d.length;k++)d[k]+=m;}
 /* the water's clock runs through an encounter too */
 dunTick=(f=>(dt,now)=>{if(DUN&&DUN.enc)ENC_WU.uTime.value=(now||performance.now())/1000%3600;f(dt,now);})(dunTick);
+/* ---------- rivers by real physics (Build 221) ----------
+   When a map is built for play, its flowing water is solved: the river gets its source at its head (a generated river) or its springs feed it
+   (a hand-made one; a sloping stream with no spring gets one at its top), the simulation runs along the water's own course until it has
+   settled, and the surface is drawn from that: how deep it really is and which way and how fast it really runs. Lakes with nothing flowing in
+   stay still. Solved once per map and kept; nothing simulates during play. */
+const ENC_WSOL=new Map();
+/* how much a channel carries: Manning's formula for its width, depth and slope */
+const encManningQ=(w,dep,slope)=>Math.max(2,Math.min(25,w*dep*(1/ENC_FLOW.manning)*Math.pow(Math.max(0.02,dep),2/3)*Math.sqrt(Math.max(0.002,slope))));
+function encRiverSource(E){const R=E.RV,N=E.N;if(!R)return null;const P=R.pts.filter(p=>p.x>=1&&p.y>=1&&p.x<=N-2&&p.y<=N-2);if(P.length<4)return null;let len=0;for(let q=1;q<P.length;q++)len+=Math.hypot(P[q].x-P[q-1].x,P[q].y-P[q-1].y);
+  const slope=(P[0].h-P[P.length-1].h)/Math.max(1,len*DT);return{x:Math.round(P[0].x),y:Math.round(P[0].y),rate:+encManningQ(2*R.rw*DT,R.depth*0.55,slope).toFixed(1)};}
+function encWaterSolve(E,L){const N=E.N,Hv=E.Hv,key=(E.hash||'')+'|'+N+'|'+(E.custom?'c':'g');if(ENC_WSOL.has(key))return ENC_WSOL.get(key);const t0=performance.now();
+  const mask=new Uint8Array(N*N),src=[];let sea=null;
+  if(E.custom){for(let k=0;k<N*N;k++)if(!isNaN(L[k])&&L[k]>Hv[k]+0.02)mask[k]=1;
+    for(const s of E.springs||[]){let best=null,bd=1e9;for(let b=-4;b<=4;b++)for(let a=-4;a<=4;a++){const x=s.x+a,y=s.y+b;if(x<0||y<0||x>=N||y>=N||!mask[y*N+x])continue;const dd=a*a+b*b;if(dd<bd){bd=dd;best={x,y};}}if(best)src.push({x:best.x,y:best.y,rate:s.rate??ENC_FLOW.spring});}
+    /* a sloping stream with no spring of its own gets one at its top, sized to its width and depth there */
+    const seen=new Uint8Array(N*N);for(let k0=0;k0<N*N;k0++){if(!mask[k0]||seen[k0])continue;const C=[k0];seen[k0]=1;for(let h=0;h<C.length;h++){const k=C[h],i=k%N,j=(k/N)|0;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const q=y*N+x;if(mask[q]&&!seen[q]){seen[q]=1;C.push(q);}}}
+      let hi=-1e9,lo=1e9,top=-1;for(const k of C){if(L[k]>hi){hi=L[k];top=k;}lo=Math.min(lo,L[k]);}if(hi-lo<1||src.some(s=>C.includes(s.y*N+s.x)))continue;
+      const ti=top%N,tj=(top/N)|0;let w=0;for(let b=-2;b<=2;b++)for(let a=-2;a<=2;a++){const x=ti+a,y=tj+b;if(x>=0&&y>=0&&x<N&&y<N&&mask[y*N+x])w++;}src.push({x:ti,y:tj,rate:encManningQ(Math.max(1.5,w/5*DT),Math.max(0.15,L[top]-Hv[top]),(hi-lo)/Math.max(1,C.length/Math.max(1,w/5)*DT))});}}
+  else if(E.RV){const R=E.RV;for(let k=0;k<N*N;k++)if(R.bedAt[k]<1e8&&R.near[k]<=R.rw*1.08+1.5)mask[k]=1;const s=encRiverSource(E);if(s)src.push(s);if(E.wl!=null)sea=E.wl;}
+  if(!src.length){ENC_WSOL.set(key,null);return null;}
+  const act=[];for(let k=0;k<N*N;k++)if(mask[k])act.push(k);
+  const F={N,mask,act:Int32Array.from(act),sea,noEvap:true,d:new Float32Array(N*N),fL:new Float32Array(N*N),fR:new Float32Array(N*N),fT:new Float32Array(N*N),fB:new Float32Array(N*N),t:0,out:0};
+  for(const k of act){const l=L[k];if(!isNaN(l)&&l>Hv[k])F.d[k]=l-Hv[k];}
+  if(E.custom){F.cap=new Float32Array(N*N);for(const k of act)F.cap[k]=L[k]+0.15;}/* a hand-made map's water is where it was saved: the flow can't lift it over its banks */
+  for(let q=0;q<ENC_FLOW.solveSteps;q++)encFlowStep(F,Hv,ENC_FLOW.dt,src);
+  const V=encFlowVel(F),S={d:F.d,vx:V.vx,vz:V.vz,mask,src,ms:performance.now()-t0,cells:act.length};ENC_WSOL.set(key,S);if(ENC_WSOL.size>12)ENC_WSOL.delete(ENC_WSOL.keys().next().value);return S;}
+/* the levels to draw, once the flowing water has been solved: inside its course, the bed plus the water that's really there */
+function encWaterApply(E,L,S){if(!S)return L;const N=E.N,Hv=E.Hv,O=new Float32Array(L);for(let k=0;k<N*N;k++){if(!S.mask[k])continue;const dd=S.d[k],keep=E.T[k]===2||!isNaN(L[k])&&L[k]>Hv[k]+0.02&&E.custom;
+  const runs=dd>=0.004&&Math.hypot(S.vx[k],S.vz[k])*dd>=0.04;/* a thin chute that carries real water is still river */
+  O[k]=dd>=0.05||runs?Hv[k]+Math.max(dd,0.05):keep?Hv[k]+Math.max(dd,0.04):NaN;}
+  /* the simulated surface is a little lumpy from cell to cell; two gentle passes even it out (never below the bed) */
+  for(let pass=0;pass<2;pass++){const P=new Float32Array(O);for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const k=j*N+i;if(!S.mask[k]||isNaN(P[k]))continue;let s=P[k]*2,c=2;for(const q of[k-1,k+1,k-N,k+N])if(!isNaN(P[q])&&S.mask[q]){s+=P[q];c++;}O[k]=Math.max(Hv[k]+0.03,s/c);}}
+  return O;}
 /* ---------- villagers: lightweight schedules (home, work, the inn), work poses, flight from danger, and harm when caught in a fight ---------- */
 const ENC_CIV={max:36,spd:1.45,flee:12,hp:6,hitDps:4,rethink:0.25};
 const ENC_ROLE={smith:{n:'smith',tunic:'#3a3236',hat:null,apron:'#6a4a2a'},farmer:{n:'farmer',tunic:'#7a8a3a',hat:'#d8b860'},miner:{n:'miner',tunic:'#5a5048',hat:'#8a7a50',lamp:1},fisher:{n:'fisher',tunic:'#3a6a9a',hat:'#c8b070'},
@@ -7876,7 +7942,9 @@ function encCustomNew(N,h0){N=Math.max(60,Math.min(160,N|0));const C={v:1,name:'
   start:{x:Math.round(N/2),y:N-8},goal:{x:Math.round(N/2),y:7},camps:[],settle:null,lm:[],from:null,ox:new Float32Array(N*N),oz:new Float32Array(N*N),caves:[],springs:[]};
   for(let y=C.goal.y;y<=C.start.y;y++)for(let a=-2;a<=2;a++)C.path[y*N+C.start.x+a]=1;/* a straight path to begin with */return C;}
 /* any generated map becomes a custom one: its ground, trail, water, forest and markers turned into layers */
-function encCustomFromE(E){const N=E.N,C=encCustomNew(N,0);C.H=new Float32Array(E.Hpre||E.Hv);C.caves=(E.caves||[]).map(c=>({x:c.x,y:c.y,dir:c.dir,seed:c.seed}));/* the ground as it was before its caves were cut; the caves come along as markers */C.path.fill(0);C.from={seed:E.seed,P:E.P,L:E.L};
+function encCustomFromE(E){const N=E.N,C=encCustomNew(N,0);C.H=new Float32Array(E.Hpre||E.Hv);C.caves=(E.caves||[]).map(c=>({x:c.x,y:c.y,dir:c.dir,seed:c.seed}));{const sp=encRiverSource(E);if(sp)C.springs.push(sp);}
+  /* walking stays as generated: where the generator lets you walk but the hand-made slope rule wouldn't (it measures more strictly), the tile is marked force-open */
+  {const H=E.H,sm=(E.P||ENCG).smax;for(let k=0;k<N*N;k++){if(E.T[k]!==1)continue;const i=k%N,j=(k/N)|0;if(i<1||j<1||i>=N-1||j>=N-1)continue;let m=0;for(const q of[k-1,k+1,k-N,k+N])m=Math.max(m,Math.abs(H[q]-H[k]));if(m/DT>sm)C.blk[k]=2;}}/* its river's head becomes a spring, so ▶ Let it flow brings the river back *//* the ground as it was before its caves were cut; the caves come along as markers */C.path.fill(0);C.from={seed:E.seed,P:E.P,L:E.L};
   /* the trail is the road itself (its centre line and width), not the clearings and squares it swells into */
   const W=E.P.width/2;for(const L of[E.R.main,...E.R.br.map(b=>b.pts)])for(let q=0;q<L.length;q+=2){const p=L[q];for(let j=Math.floor(p.y-W);j<=Math.ceil(p.y+W);j++)for(let i=Math.floor(p.x-W);i<=Math.ceil(p.x+W);i++){if(i<0||j<0||i>=N||j>=N)continue;if(Math.hypot(i-p.x,j-p.y)<=W)C.path[j*N+i]=1;}}
   for(let k=0;k<N*N;k++){if(E.BR[k])C.path[k]=1;
@@ -8080,8 +8148,8 @@ function encEdPlace(){const C=ENCED.C,N=C.N,h=ENCED.hit;if(!h)return;const i=Mat
   else if(t==='spring'){C.springs=C.springs||[];C.springs.push({x:i,y:j,rate:+(ENC_FLOW.spring*(0.25+ENCED.str*1.5)).toFixed(2)});showBanner('A spring: press ▶ Let it flow to see where its water goes');}
   else if(t==='erase'){const R=Math.max(3,ENCED.rad);C.caves=C.caves||[];C.springs=C.springs||[];const n0=C.camps.length+C.lm.length+(C.settle?1:0)+C.caves.length+C.springs.length;C.springs=C.springs.filter(c=>!near(c,R));C.caves=C.caves.filter(c=>!near(c,R));C.camps=C.camps.filter(c=>!near(c,R));C.lm=C.lm.filter(l=>!near(l,R));if(C.settle&&near(C.settle,Math.max(R,C.settle.r*0.5)))C.settle=null;if(n0===C.camps.length+C.lm.length+(C.settle?1:0)+C.caves.length+C.springs.length)showBanner('Nothing to remove there');}
   ENCED.saved=false;encEdRebuild();sfx('blip',420);}
-function encEdUndo(){if(ENCED.flowOn){ENCED.flowOn=false;ENCED.flow=null;encEdFlowUI();}if(!ENCED.undo.length){showBanner('Nothing to undo');return;}ENCED.redo.push(encCustomClone(ENCED.C));ENCED.C=ENCED.undo.pop();encEdRebuild();}
-function encEdRedo(){if(ENCED.flowOn){ENCED.flowOn=false;ENCED.flow=null;encEdFlowUI();}if(!ENCED.redo.length){showBanner('Nothing to redo');return;}ENCED.undo.push(encCustomClone(ENCED.C));ENCED.C=ENCED.redo.pop();encEdRebuild();}
+function encEdUndo(){ENCED.vel=null;if(ENCED.flowOn){ENCED.flowOn=false;ENCED.flow=null;encEdFlowUI();}if(!ENCED.undo.length){showBanner('Nothing to undo');return;}ENCED.redo.push(encCustomClone(ENCED.C));ENCED.C=ENCED.undo.pop();encEdRebuild();}
+function encEdRedo(){ENCED.vel=null;if(ENCED.flowOn){ENCED.flowOn=false;ENCED.flow=null;encEdFlowUI();}if(!ENCED.redo.length){showBanner('Nothing to redo');return;}ENCED.undo.push(encCustomClone(ENCED.C));ENCED.C=ENCED.redo.pop();encEdRebuild();}
 /* while a stroke is going: only the touched part of the terrain mesh is moved and recoloured; the whole map is rebuilt when you let go */
 function encEdLive(){const R=ENCED.dirty;if(!R||!DUN||!DUN.terr)return;ENCED.dirty=null;const C=ENCED.C,N=C.N,E=ENCED.E,pos=DUN.terr.geometry.attributes.position,col=DUN.terr.geometry.attributes.color,Lt=DUN.light,dir=new THREE.Vector3(...Lt.dir).normalize();
   for(let j=Math.max(0,R[1]-1);j<=Math.min(N-1,R[3]+1);j++)for(let i=Math.max(0,R[0]-1);i<=Math.min(N-1,R[2]+1);i++){const k=j*N+i,h=C.H[k];pos.setY(k,h);if(DUN.crag&&!(E.caveMask&&E.caveMask[k])){let ox=DUN.crag.ax[k]+C.ox[k],oz=DUN.crag.az[k]+C.oz[k];const l=Math.hypot(ox,oz),m=ENC_CRAG.max*DT;if(l>m){ox*=m/l;oz*=m/l;}pos.setX(k,dwx(i)+ox);pos.setZ(k,dwz(j)+oz);}if(!E.BR[k])E.H[k]=h;
@@ -8165,20 +8233,20 @@ renderer.xr.addEventListener('sessionend',encEdXrEnd);
 /* Quest Browser (flat page): both thumbsticks scroll; left/right turns the view, up/down zooms */
 canvas.addEventListener('wheel',e=>{if(state!=='encedit'||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();e.stopImmediatePropagation();orbit.g=null;orbit.theta+=e.deltaX*0.004;},{capture:true,passive:false});
 /* ---------- water that flows (Build 220): the simulation runs while you watch; stopping freezes what it settled into as the map's water ---------- */
-function encEdFlowStart(){if(ENCED.flowOn)return;const C=ENCED.C;ENCED.undo.push(encCustomClone(C));if(ENCED.undo.length>30)ENCED.undo.shift();ENCED.redo=[];
+function encEdFlowStart(){if(ENCED.flowOn)return;ENCED.vel=null;const C=ENCED.C;ENCED.undo.push(encCustomClone(C));if(ENCED.undo.length>30)ENCED.undo.shift();ENCED.redo=[];
   ENCED.flow=encFlowNew(C);ENCED.flowOn=true;ENCED.flowT=0;ENCED.saved=false;encEdFlowUI();}
-function encEdFlowStop(quiet){if(!ENCED.flowOn)return;ENCED.flowOn=false;const n=encFlowWrite(ENCED.flow,ENCED.C);encEdFlowUI();if(!quiet){encEdRebuild();showBanner('Water settled: '+n+' tiles of water'+(ENCED.E&&!ENCED.E.ok?'. Check the list: the map isn\'t playable as it stands':''),!!(ENCED.E&&!ENCED.E.ok));}}
+function encEdFlowStop(quiet){if(!ENCED.flowOn)return;ENCED.flowOn=false;const n=encFlowWrite(ENCED.flow,ENCED.C);{const V=encFlowVel(ENCED.flow);ENCED.vel={N:ENCED.C.N,mask:new Uint8Array(ENCED.C.N*ENCED.C.N).fill(1),vx:V.vx,vz:V.vz};}encEdFlowUI();if(!quiet){encEdRebuild();showBanner('Water settled: '+n+' tiles of water'+(ENCED.E&&!ENCED.E.ok?'. Check the list: the map isn\'t playable as it stands':''),!!(ENCED.E&&!ENCED.E.ok));}}
 function encEdFlowTick(dt){const F=ENCED.flow,C=ENCED.C,X=+(($('edFlowX')||{}).value||4),steps=Math.min(xrActive?12:ENC_FLOW.maxSub,/* the headset keeps its frame rate */Math.max(1,Math.round(ENC_FLOW.sub/2*X*Math.min(dt,0.05)/0.016)));
   for(let q=0;q<steps;q++)encFlowStep(F,C.H,ENC_FLOW.dt,C.springs);ENCED.flowT+=dt;if(ENCED.flowT<0.25)return;ENCED.flowT=0;
   /* show it: the water surface only, straight from the simulation */
   const N=C.N,L=new Float32Array(N*N).fill(NaN);let wetN=0;for(let k=0;k<N*N;k++)if(encFlowWet(F,k)){L[k]=C.H[k]+Math.max(F.d[k],ENC_FLOW.minD);wetN++;}
   for(const W of DUN.encWater||[]){dunG.remove(W.m);try{W.m.geometry.dispose();W.m.material.dispose();}catch(e){}}DUN.encWater=[];
-  const wm=encWaterMesh(N,C.H,L,DUN.crag,DUN.look);if(wm){dunG.add(wm);DUN.encWater.push({m:wm,sh:1});if(DUN.light)encWaterTint(wm,DUN.light,[0,1,2].map(c=>DUN.light.amb[c]*0.75+DUN.light.sun[c]*0.5));}
+  const V=encFlowVel(F),wm=encWaterMesh(N,C.H,L,DUN.crag,DUN.look,{mask:new Uint8Array(N*N).fill(1),vx:V.vx,vz:V.vz});if(wm){dunG.add(wm);DUN.encWater.push({m:wm,sh:1});if(DUN.light)encWaterTint(wm,DUN.light,[0,1,2].map(c=>DUN.light.amb[c]*0.75+DUN.light.sun[c]*0.5));}
   let vol=0;for(let k=0;k<N*N;k++)vol+=F.d[k];const st=$('edFlowSt');if(st)st.textContent=`${Math.floor(F.t/60)}:${String(Math.floor(F.t%60)).padStart(2,'0')} of flow · ${Math.round(vol*DT*DT).toLocaleString()} m³ · ${wetN} tiles wet${F.out>0.5?' · '+Math.round(F.out).toLocaleString()+' m³ ran off the map':''}`;}
 function encEdFlowUI(){const b=$('edFlow');if(b){b.textContent=ENCED.flowOn?'⏸ Stop (keep what settled)':'▶ Let it flow';b.classList.toggle('start',!ENCED.flowOn);}if(!ENCED.flowOn){const st=$('edFlowSt');if(st)st.textContent=(ENCED.C.springs||[]).length?(ENCED.C.springs.length+' spring'+(ENCED.C.springs.length>1?'s':'')):'';}if(ENCED.vr)ENCED.vr.hash='';}
 $('edFlow').addEventListener('click',()=>ENCED.flowOn?encEdFlowStop():encEdFlowStart());
 $('edRain').addEventListener('click',()=>{if(!ENCED.flowOn)encEdFlowStart();encFlowRain(ENCED.flow,ENC_FLOW.rain);showBanner('Rain falls on the whole map');});
-$('edDry').addEventListener('click',()=>{const C=ENCED.C;ENCED.undo.push(encCustomClone(C));ENCED.redo=[];if(ENCED.flowOn){ENCED.flowOn=false;}ENCED.flow=null;C.water.fill(NaN);ENCED.saved=false;encEdFlowUI();encEdRebuild();showBanner('All water gone');});
+$('edDry').addEventListener('click',()=>{const C=ENCED.C;ENCED.vel=null;ENCED.undo.push(encCustomClone(C));ENCED.redo=[];if(ENCED.flowOn){ENCED.flowOn=false;}ENCED.flow=null;C.water.fill(NaN);ENCED.saved=false;encEdFlowUI();encEdRebuild();showBanner('All water gone');});
 /* ================= My maps (Build 219): one library for everything you keep =================
    Saved seeds: a generated map kept exactly as it was made: the seed and every setting, plus a fingerprint, so you can tell if a later build
    makes that seed differently. Loading one always puts away any hand-made terrain.

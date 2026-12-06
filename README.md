@@ -145,6 +145,20 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Rivers by real physics (Build 221).**
+  - **Friction:** the water simulation now has bed friction (Manning's n = 0.035, a natural stream). Water on a slope settles to a real depth and speed instead of an ever-faster thin sheet. In a test channel at 5% slope carrying 4 m³/s, it ran 0.25 m deep at 2.4 m/s against Manning's 0.26 m and 2.6 m/s. This applies to the builder's Let it flow too.
+  - **Rivers are solved:** when a map is built for play, its flowing water is simulated along its own course until it settles, and the surface is drawn from that.
+    - A generated river is fed at its head, at a rate from the Manning formula for its channel, and kept within its course.
+    - On a hand-made map, springs feed it. A sloping stream with no spring gets one at its top, sized to its width and depth there. Its water can't rise more than 15 cm above where it was saved, so a lake fed by a stream never goes over its banks. Still lakes stay still.
+    - It's solved once per map (about 0.3 s, then kept). The builder doesn't solve on every stroke; it shows the current from the last flow you ran. Nothing simulates during play.
+  - **What you see:**
+    - Depth and current come from the simulation. A thin chute carrying real water is still drawn as river, and the surface is smoothed over two gentle passes.
+    - White water appears only where the current outruns its own waves (Froude number 1.6 to 3.2): drops, chutes and the lip of a fall, not the whole river.
+    - Ripples run as streaks along the current, and their detail is 4 to 6 times larger than before. On a table-sized map in VR the old detail became glittery speckle.
+    - Moderate depths read bluer, and the sun glints are softer.
+  - **Turning a seed into a terrain:** its river's head becomes a spring, so ▶ Let it flow brings the river back. Walking now stays exactly as generated: tiles the generator lets you walk but the hand-made slope rule (which measures more strictly) wouldn't are marked force-open. Before, some converted seeds with caves couldn't be played, because the strip in front of the cave became too steep to walk and the cave was cut off.
+  - Settings: `ENC_FLOW.manning`, `ENC_FLOW.solveSteps`, `ENC_WATER.froude`, `ENC_WATER.scale`.
+  - Tests: four new automatic checks (Manning's formula, a generated river's solve, hand-made rivers and lakes, converting seeds).
 - **Realistic water and water physics (Build 220).**
   - **How water looks (every map):** river, sea, swamp and painted water are now one surface, laid on the ground's own grid and carried a step past the water's edge.
     - Where a bank rises above the water, the surface stays level and the land cuts it along its contour, so shorelines follow the ground instead of the tiles. Where the land beside it is lower, the water thins out toward the edge.
