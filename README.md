@@ -145,6 +145,12 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Cave tools work exactly like the surface tools (Build 240).** A cave interior is now plain ground drawn as it is, the same as the surface. Any ground that stands within 1.9 m of the ceiling (`ENC_IN.head`) is rock: grey and impassable. Lower ground is cave floor.
+  - So **Raise, Lower, Flatten, Smooth, Terrace and Roughen behave just as they do outside.** Raise a wall to make it taller, Lower it to bring it down, and Flatten from the floor to level rock away.
+  - Build 239 drew rock up at the ceiling's height, so the tools acted on hidden ground under what you could see. That's why Raise seemed to work only on the upper tier, and why Dig and Flatten seemed to do nothing.
+  - **⛏ Dig** stays as a shortcut: it only removes rock, with a firm edge, down to the floor you start from (or the nearest floor), so passages run level.
+  - **Raise ceiling / Lower ceiling** move where rock begins. The floor turns orange where the ceiling is low.
+  - Tests: the cave-tools check now also covers Flatten.
 - **Cave tools work on what you point at (Build 239).** The tools inside a cave now behave like the surface tools.
   - **▲ Raise:** on the floor it lifts the floor (lift it far enough and it becomes rock); on a rock wall it makes the wall taller.
   - **▼ Lower:** on the floor it sinks the floor and leaves the walls alone. Started on a rock wall, it digs the wall away down to the floor beside it.
