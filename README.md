@@ -145,6 +145,10 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Clearer cave messages (Build 243).**
+  - A hand-built cave whose inside fails its checks now says why on its marker, for example "Inside: start area is open, enough room to fight", instead of "No cavern behind this cave".
+  - Playing into such a cave goes in as a test run, with the snag markers shown inside.
+  - The VR builder board shows the build number next to the frame rate, so you can check that the newest version has loaded.
 - **Play from inside a cave starts in the cave (Build 242).** Pressing Play or Play in VR while you're building a cave's inside starts the run in that cave, at its arrival point, under dungeon rules as usual. Walking back to the arrival point (or a way out) brings the party up onto the surface. If the cave doesn't fit its hillside yet, the run starts outside and says so. An inside that fails its checks still goes in as a test run.
   - Tests: one new automatic check.
 - **Rock and floor look different inside caves (Build 241).** Rock (any ground within 1.9 m of the ceiling) was a dark brown almost the same as the floor, so in the dark a cave looked open where it wasn't. Rock is now cold grey stone and the floor warm brown, in the builder and in play. If you want grey ground to be walkable, lower it or raise the ceiling over it.
