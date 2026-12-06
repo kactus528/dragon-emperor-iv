@@ -409,7 +409,7 @@ html.phone #dunHud .dhkeys{display:none}html.phone #dunHud button{padding:10px 1
 #encEd{position:fixed;left:0;top:0;bottom:0;width:360px;max-width:100vw;overflow-x:hidden;z-index:20;background:rgba(10,8,16,.92);border-right:1px solid var(--line);overflow:auto;padding:10px;box-sizing:border-box;display:grid;gap:8px;align-content:start;font-size:12px;color:var(--ink)}#encEd[hidden]{display:none}
 .edhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.edhead b{color:#b6a4e6;font-size:15px}#edName{flex:1;min-width:120px}#edSaveState{color:var(--dim);font-size:11px}
 #encEd button{min-width:0}#encEd .dlctl button{padding:5px 9px}#edTools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.edt{display:grid;gap:1px;padding:4px 2px;font-size:9px;line-height:1.1;text-align:center;overflow:hidden;min-width:0}.edt b{font-size:16px}.edt.on{border-color:var(--gold);background:rgba(240,192,85,.2)}
-.edbrush{display:grid;gap:4px}.edbrush label{display:grid;grid-template-columns:90px minmax(0,1fr) 34px;gap:6px;align-items:center}.edbrush input,.edbrush select{min-width:0;width:100%}#edName{min-width:0}#edHint{margin:0;color:var(--gold)}#edMap{width:100%;image-rendering:pixelated;border:1px solid var(--line);cursor:crosshair;touch-action:none}
+.edworld{display:grid;gap:4px;border:1px solid rgba(240,200,120,.25);border-radius:6px;padding:6px}.edworld .wgrid{display:grid;gap:3px;justify-content:start;margin:2px 0}.edworld .wrow{display:flex;gap:3px}.edworld .wb{width:38px;height:38px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;line-height:1}.edworld .wb small{font-size:9px;opacity:.7}.edworld .wb.on{outline:2px solid var(--gold);background:rgba(240,200,120,.25)}.edworld .wb.add{opacity:.55;border-style:dashed;font-size:18px}.edworld .wb.add:hover{opacity:1}.edworld .wb.no{visibility:hidden}.edbrush{display:grid;gap:4px}.edbrush label{display:grid;grid-template-columns:90px minmax(0,1fr) 34px;gap:6px;align-items:center}.edbrush input,.edbrush select{min-width:0;width:100%}#edName{min-width:0}#edHint{margin:0;color:var(--gold)}#edMap{width:100%;image-rendering:pixelated;border:1px solid var(--line);cursor:crosshair;touch-action:none}
 #edChk ul{list-style:none;padding:0;margin:4px 0;display:grid;gap:2px}#edChk .ok{color:#7fe8a0}#edChk .no{color:#ff9a7a}#edChk li span{color:var(--dim)}#encEd .dim{color:var(--dim);margin:0}.edmode{display:none}
 html.phone #encEd{top:auto;width:auto;right:0;height:46vh;border-right:0;border-top:1px solid var(--line)}html.phone .edmode{display:block}#elCustom{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;align-items:center}#elCustom .ok{color:#7fe8a0}#elCustom .dim{color:var(--dim)}
 #mapLib{position:fixed;inset:0;z-index:40;background:#07060c;overflow:auto;padding:14px;box-sizing:border-box}.mlwrap{max-width:1100px;margin:0 auto;display:grid;gap:14px}.mlhead{display:flex;gap:10px;align-items:center}.mlhead b{font-size:20px;color:var(--gold,#f0c055)}.mlhead button{margin-left:auto}#mlBody{display:grid;grid-template-columns:1fr 1fr;gap:18px}#mlBody h3{margin:0 0 4px}#mlBody section>p{margin:0 0 8px}.mlcard{display:flex;gap:10px;padding:8px;border:1px solid var(--line,#4a3d63);margin-bottom:8px;background:rgba(28,23,48,.6)}.mlcard img,.mlnoimg{width:96px;height:96px;flex:none;image-rendering:pixelated;border:1px solid var(--line,#4a3d63)}.mlnoimg{display:grid;place-items:center;font-size:34px;opacity:.5}.mlmeta{display:grid;gap:3px;min-width:0}.mlmeta span{font-size:12px}.mlbtn{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}.mlio{display:grid;gap:6px}.mlio textarea{width:100%;box-sizing:border-box;font:12px monospace}@media (max-width:760px){#mlBody{grid-template-columns:1fr}}
@@ -707,6 +707,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
   <button id="edMode" class="edmode">✎ Painting (tap to move the view)</button>
   <div id="edTools"></div>
   <div class="dlctl edflow"><b>Water</b><button id="edFlow" class="start" title="Run the water: springs feed it, it runs downhill and pools. Stop keeps what settled">▶ Let it flow</button><button id="edRain" title="Rain on the whole map (starts the flow)">🌧 Rain</button><button id="edDry" title="Take away all the water">Dry out</button><button id="edNoSprings" title="Remove every spring on the map">Remove all springs</button><label>Speed <select id="edFlowX"><option value="1">×1</option><option value="4" selected>×4</option><option value="12">×12</option></select></label><span id="edFlowSt" class="dim"></span></div>
+  <div id="edWorld" class="edworld"></div>
   <div class="edbrush"><label>Size <input type="range" id="edRad" min="1" max="16" step="1"><b id="edRadV"></b></label><label>Strength <input type="range" id="edStr" min="0.1" max="1" step="0.05"><b id="edStrV"></b></label>
     <label>Terrace step <input type="range" id="edStep" min="1" max="6" step="0.5"></label><label>Settlement size <input type="range" id="edSetR" min="5" max="16" step="1"><b id="edSetRV"></b></label><label>Landmark <select id="edLm"></select></label></div>
   <p id="edHint"></p><canvas id="edMap" title="Paint here too"></canvas><div id="edChk"></div>
@@ -782,7 +783,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 228';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 229';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -2801,7 +2802,7 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
       return{ok:E.ok&&!!E.town&&E.town.plots.length>=Math.max(3,E0.town.plots.length*0.5)&&E.trees.length>0,got:'playable '+E.ok+'; buildings '+(E.town?E.town.plots.length:0)+' (seed had '+E0.town.plots.length+'); trees '+E.trees.length+'; landmarks '+E.lm.length};});
     T('VR tool board: buttons pick tools, change size and strength within limits, and cycle landmarks',()=>{const B=ED_VRB(),f=id=>B.findIndex(b=>b.id===id);const s0={tool:ENCED.tool,rad:ENCED.rad,str:ENCED.str,lm:ENCED.lmKind};ENCED.vr=ENCED.vr||{};
       encEdBoardClick(f('t:water'));const t=ENCED.tool;ENCED.rad=16;encEdBoardClick(f('rad+'));const r=ENCED.rad;ENCED.str=0.1;encEdBoardClick(f('str-'));const st=ENCED.str;const l0=ENCED.lmKind;encEdBoardClick(f('lm'));const l1=ENCED.lmKind,tl=ENCED.tool;
-      Object.assign(ENCED,{tool:s0.tool,rad:s0.rad,str:s0.str,lmKind:s0.lm});return{ok:t==='water'&&r===16&&st===0.1&&l1!==l0&&tl==='landmark'&&B.length===ED_TOOLS.length+12,got:B.length+' buttons; tool '+t+'; size capped '+r+'; strength floored '+st+'; landmark '+l0+' → '+l1};});
+      Object.assign(ENCED,{tool:s0.tool,rad:s0.rad,str:s0.str,lmKind:s0.lm});return{ok:t==='water'&&r===16&&st===0.1&&l1!==l0&&tl==='landmark'&&B.length===ED_TOOLS.length+19,/* + the World row (Build 229) */got:B.length+' buttons; tool '+t+'; size capped '+r+'; strength floored '+st+'; landmark '+l0+' → '+l1};});
     T('Water settles: painted from a hilltop it runs down the slope as a stream instead of hanging in the air',()=>{const C=encCustomNew(100),N=C.N;for(let j=0;j<N;j++)for(let i=0;i<N;i++)C.H[j*N+i]=20-18*j/(N-1);const top=C.H[10*N+50]+0.8;for(let j=10;j<90;j++)for(let i=48;i<=52;i++)C.water[j*N+i]=top;
       const E=encFromCustom(C);let mx=0;for(let j=10;j<90;j++)for(let i=48;i<=52;i++){const k=j*N+i;mx=Math.max(mx,E.Wg[k]-E.Hv[k]);}return{ok:mx<=1.0&&E.ok,got:'deepest water over its bed '+mx.toFixed(2)+' m (painted at one level it would hang '+(top-C.H[89*N+50]).toFixed(1)+' m over the low end)'};});
     T('Water settles: a lake fills to its banks and spills at its lowest notch; a waterfall falls from its water to the water below',()=>{const C=encCustomNew(100,6),N=C.N;for(let j=30;j<=70;j++)for(let i=30;i<=70;i++)if(Math.hypot(i-50,j-50)<=15){C.H[j*N+i]=2;C.water[j*N+i]=5;}
@@ -2878,6 +2879,16 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
       return{ok:Math.abs(b-a-1)<1e-6&&Math.abs(d-c-0.5)<1e-6,got:'one game second moves the water '+(b-a).toFixed(3)+' s in play; half a second in the builder moves it '+(d-c).toFixed(3)+' s'};});
     T('Terrain Builder: Play takes the terrain straight into an encounter with the Lab\'s party (or the usual one if none is chosen); in the headset it carries straight on',()=>{elOpen();elGen();$('elBuild').click();const keep=ELAB.pick;ELAB.pick=new Set();encEdPlay(false);const ok1=state==='dungeon'&&!!(DUN&&DUN.enc&&DUN.enc.custom)&&DUN.party.length===3;const who=DUN?DUN.party.map(g=>g.r.d.short).join(', '):'';encLeave('retreat');ELAB.pick=keep;$('enclab').hidden=true;$('title').hidden=true;
       return{ok:ok1&&!!$('edGoVr'),got:'in an encounter on the hand-made map '+ok1+' with '+who+'; Play in VR button present '+!!$('edGoVr')};});
+    T('Worlds: blocks join edge to edge in any arrangement (a U shape here), each can be raised in steps with its seams easing into its neighbours; the void between them is off the map',()=>{const N0=80,C=encCustomNew(N0,4);for(let j=0;j<N0;j++)for(let i=0;i<N0;i++)C.H[j*N0+i]=4+Math.sin(i*0.1);
+      let W=C;const add=(dx,dy)=>{const b=encWorldOf(W).blocks[0],r=encWorldAdd(W,b.bx+dx,b.by+dy);if(r.err)throw new Error(r.err);W=r.C;};add(1,0);add(2,0);add(0,1);add(2,1);const b0=W.world.blocks[0],mid=W.world.blocks.findIndex(b=>b.bx===b0.bx+1&&b.by===b0.by);
+      for(let q=0;q<4;q++)W=encWorldLift(W,mid,1).C;const N=W.N;let mx=0;for(let j=0;j<N;j++)for(let i=0;i<N-1;i++){const k=j*N+i;if(!W.vd[k]&&!W.vd[k+1])mx=Math.max(mx,Math.abs(W.H[k+1]-W.H[k]));}
+      const E=encFromCustom(W,ENCG);let tv=0,land=0;for(let k=0;k<N*N;k++){if(E.vd[k]&&E.T[k])tv++;if(!W.vd[k])land++;}const U=encUnpack(encPack(W));let dh=0;for(let k=0;k<N*N;k++)if(!U.vd[k])dh=Math.max(dh,Math.abs(U.H[k]-W.H[k]));
+      const tooMany=(()=>{let X=W;for(const [x,y] of[[1,1],[3,0],[3,1],[4,0]]){const b=X.world.blocks[0],r=encWorldAdd(X,b.bx+x,b.by+y);if(r.err)return r.err;X=r.C;}return '';})();
+      return{ok:N===240&&W.world.blocks.length===5&&land===5*N0*N0&&mx<1.5&&tv===0&&E.ok&&U.world.blocks.length===5&&dh<0.03&&/at most/.test(tooMany),got:`${W.world.blocks.length} blocks on ${N}×${N}, ${land} land tiles; raised 8 m, steepest step ${mx.toFixed(2)} m; ${tv} walkable void tiles; playable ${E.ok}; saved and read back within ${dh.toFixed(3)} m; ninth block: ${tooMany}`};});
+    T('Worlds: water runs off a block into the void and is gone; only the cells near water are worked on, so a big world flows as cheaply as a small one',()=>{const N0=80,C=encCustomNew(N0,4);for(let j=0;j<N0;j++)for(let i=0;i<N0;i++)C.H[j*N0+i]=8-i*0.06;
+      let W=encWorldAdd(C,-1,0).C;W=encWorldLift(W,1,1).C;const N=W.N,R=encWorldRect(W.world,W.world.blocks[0]);W.springs=[{x:R.i0+40,y:R.j0+40,rate:6}];const F=encFlowNew(W);for(let q=0;q<1200;q++)encFlowStep(F,W.H,ENC_FLOW.dt,W.springs);
+      let wv=0,wet=0;for(let k=0;k<N*N;k++){if(W.vd[k]&&F.d[k]>0)wv++;if(F.d[k]>0.02)wet++;}
+      return{ok:wv===0&&wet>20&&F.out>1&&F.act.length<N*N*0.3,got:`${wet} tiles wet, ${wv} in the void; ${Math.round(F.out)} m³ ran off the edge; working on ${F.act.length} of ${N*N} cells`};});
     T('Fed water finds its level: a hollow on a river\'s way fills to its rim and the river runs on; a still pond keeps its level; a hollow off the water\'s way stays dry',()=>{const N=80,C=encCustomNew(N,4);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i;let h=30-j*0.3;const r=Math.hypot(i-40,j-40);if(r<6)h-=2.5*(1-r/6);const r2=Math.hypot(i-15,j-60);if(r2<5)h-=2*(1-r2/5);C.H[k]=h;}
       for(let j=5;j<34;j++)for(let i=39;i<=41;i++)C.water[j*N+i]=C.H[j*N+i]+0.3;for(let j=46;j<75;j++)for(let i=39;i<=41;i++)C.water[j*N+i]=C.H[j*N+i]+0.3;C.start={x:10,y:70};C.goal={x:70,y:70};C.path.fill(0);
       const E=encFromCustom(C,ENCG),pool=E.Wg[41*N+41],rim=30-46*0.3,side=E.Wg[60*N+15];
@@ -7439,7 +7450,7 @@ const ENCPAL={day:{sky:0x9fc3dc,lo:[0.46,0.66,0.32],hi:[0.66,0.72,0.42],rock:[0.
 function encMapImage(E,px,o){o=o||{};const N=E.N,c=cv(N*px,N*px),x=c.getContext('2d'),im=x.createImageData(N*px,N*px),A=im.data;let mx=-1e9,mn=1e9;for(const h of E.Hv){if(h>mx)mx=h;if(h<mn)mn=h;}
   for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i,h=E.Hv[k],hx=(i<N-1?E.Hv[k+1]:h)-h,hy=(j<N-1?E.Hv[k+N]:h)-h,sh=Math.max(0.3,Math.min(1.3,0.88-(hx+hy)*0.3)),v=(h-mn)/Math.max(1,mx-mn);
     let r=70+v*120,g=104+v*90,b=60+v*60;const T=E.T[k];if(E.D[k]<=0.2&&T===1){r=196;g=166;b=112;}else if(T===1&&o.nav){r=r*0.7+20;g=g*0.7+70;b=b*0.7+20;}
-    if(E.RV&&E.RV.near[k]<=E.RV.rw&&!E.BR[k]||E.Wg&&!isNaN(E.Wg[k])&&E.Wg[k]>E.Hv[k]+0.05&&!E.BR[k]||E.T[k]===2){r=58;g=110;b=178;}if(E.BR[k]){r=150;g=100;b=52;}if(o.nav&&T!==1&&E.D[k]<=E.P.bound){r*=0.55;g*=0.5;b*=0.5;}
+    if(E.RV&&E.RV.near[k]<=E.RV.rw&&!E.BR[k]||E.Wg&&!isNaN(E.Wg[k])&&E.Wg[k]>E.Hv[k]+0.05&&!E.BR[k]||E.T[k]===2){r=58;g=110;b=178;}if(E.BR[k]){r=150;g=100;b=52;}if(E.vd&&E.vd[k]){r=24;g=26;b=32;}/* a world's void */if(o.nav&&T!==1&&E.D[k]<=E.P.bound){r*=0.55;g*=0.5;b*=0.5;}
     r*=sh;g*=sh;b*=sh;for(let q=0;q<px;q++)for(let p=0;p<px;p++){const a=((j*px+q)*N*px+i*px+p)*4;A[a]=r;A[a+1]=g;A[a+2]=b;A[a+3]=255;}}
   x.putImageData(im,0,0);const TA=E.townAt,cut=TA?new Set(TA.stumps):null;x.fillStyle='rgba(20,60,30,0.85)';for(const t of E.trees){if(cut&&cut.has(t))continue;x.fillRect(t.x*px-1,t.y*px-1,Math.max(2,px*0.8),Math.max(2,px*0.8));}
   /* the settlement at its stage: fields, buildings (pale when lived in, grey when derelict, rubble when ruined), walls, docks, the mine */
@@ -7634,9 +7645,9 @@ function encBuildScene(){const E=DUN.enc,N=E.N,Pl=encLook(E),Hv=E.Hv;while(dunG.
     if(Pl.snowCover)c=mix(c,snowC,Pl.snowCover*(1-encSS(0.5,1.2,sl))*(0.75+n1*0.4));
     if(Pl.season.bloom&&D>1&&sl<0.5&&((i*73856093^j*19349663)>>>0)%37===0)c=bloomC[(i+j)%4];
     if(Pl.weather.wet)c=c.map(x=>x*Pl.weather.wet);    alb[k*3]=c[0];alb[k*3+1]=c[1];alb[k*3+2]=c[2];pos.push(dwx(i)+CR.ox[k],h,dwz(j)+CR.oz[k]);}
-  for(let j=0;j<N-1;j++)for(let i=0;i<N-1;i++){const a=j*N+i,cn=[a,a+1,a+N,a+N+1];if(cn.some(c=>under[c])&&cn.some(c=>open[c])&&cn.every(c=>under[c]||open[c]))continue;/* the opening of a cave mouth */idx.push(a,a+N,a+1,a+1,a+N,a+N+1);}
+  const VD=E.vd;for(let j=0;j<N-1;j++)for(let i=0;i<N-1;i++){const a=j*N+i,cn=[a,a+1,a+N,a+N+1];if(VD&&(VD[a]||VD[a+1]||VD[a+N]||VD[a+N+1]))continue;/* a world's void: no ground */if(cn.some(c=>under[c])&&cn.some(c=>open[c])&&cn.every(c=>under[c]||open[c]))continue;/* the opening of a cave mouth */idx.push(a,a+N,a+1,a+1,a+N,a+N+1);}
   const base=mn-6,sk=(i,j)=>{pos.push(dwx(i),base,dwz(j));return pos.length/3-1;},skirt=[];const edge=list=>{let pb=null,pt=null;for(const [i,j] of list){const t=j*N+i,b=sk(i,j);skirt.push(b);if(pb!=null)idx.push(pt,pb,t,t,pb,b);pb=b;pt=t;}};
-  const E1=[],E2=[],E3=[],E4=[];for(let i=0;i<N;i++){E1.push([i,0]);E3.push([N-1-i,N-1]);}for(let j=0;j<N;j++){E2.push([N-1,j]);E4.push([0,N-1-j]);}[E1,E2,E3,E4].forEach(edge);
+  if(E.world&&VD)encWorldEdges(N,E.world,VD).forEach(edge);/* each block's open sides */else{const E1=[],E2=[],E3=[],E4=[];for(let i=0;i<N;i++){E1.push([i,0]);E3.push([N-1-i,N-1]);}for(let j=0;j<N;j++){E2.push([N-1,j]);E4.push([0,N-1-j]);}[E1,E2,E3,E4].forEach(edge);}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(new Float32Array(pos.length),3));g.setIndex(idx);
   const terr=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}));dunG.add(terr);DUN.terr=terr;DUN.encTer={alb,nrm,ao,nV,skirt,Pl};
   for(const cv of E.caves||[]){const T=encCaveTunnel(cv,Pl),tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.Float32BufferAttribute(T.pos,3));tg.setAttribute('color',new THREE.Float32BufferAttribute(T.col,3));tg.setIndex(T.idx);dunG.add(new THREE.Mesh(tg,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide})));}
@@ -7708,7 +7719,7 @@ const ENC_CLOCK={hph:180};/* game hours per real hour when the clock runs: 180 =
    feed it, rain falls on everything, it runs downhill, pools in hollows, fills lakes until they spill and runs off the edge of the map.
    When it stops, what it settled into becomes the map's water and is checked like any map. Nothing simulates during play. */
 const ENC_WATER={shallow:[.30,.62,.66],deep:[.07,.24,.40],foam:[.92,.96,.97],ring:0.06,wave:0.03,speedK:1.2,speedMax:2.0,froude:[1.6,3.2],scale:0.18,flowVis:3.0,wind:0.9,bands:0.45};
-const ENC_FLOW={g:9.8,dt:0.05,sub:6,damp:0.999,manning:0.035,minD:0.05,qMin:0.35,thin:0.004,evap:0.0003,solveSteps:2400,spring:4,rain:0.12,maxSub:48,edge:true};
+const ENC_FLOW={g:9.8,dt:0.05,sub:6,damp:0.999,manning:0.035,minD:0.05,qMin:0.35,thin:0.004,evap:0.0003,solveSteps:2400,spring:4,rain:0.12,maxSub:48,edge:true,dynR:6};
 const ENC_WU={uTime:{value:0}};
 /* the water level of every tile (NaN where dry), whatever kind of map it is */
 function encWaterLevels(E){const N=E.N,Hv=E.Hv;if(E.Wg)return E.Wg;const L=new Float32Array(N*N).fill(NaN),R=E.RV;
@@ -7769,25 +7780,34 @@ function encWaterMesh(N,Hv,L,CR,Pl,S){const G=encWaterGeo(N,Hv,L,CR,S);if(!G.n||
   const m=new THREE.Mesh(g,encWaterMat(Pl));m.renderOrder=1;m.frustumCulled=false;if(window.__keepMesh)m.userData.dbg=G;return m;}
 function encWaterTint(m,Lt,lk){try{const u=m.material.uniforms;u.uTint.value.setRGB(lk[0],lk[1],lk[2]);if(Lt.sky)u.uSky.value.setRGB(Lt.sky[0]*lk[0]+0.1,Lt.sky[1]*lk[1]+0.1,Lt.sky[2]*lk[2]+0.1);u.uSun.value.setRGB(Lt.sun[0],Lt.sun[1],Lt.sun[2]);u.uSunDir.value.set(Lt.dir[0],Lt.dir[1],Lt.dir[2]).normalize();if(Lt.night)u.uSun.value.multiplyScalar(0.25);}catch(e){}}
 /* ---------- the simulation: depth of water in each cell and the flow through the four "pipes" to its neighbours ---------- */
-function encFlowNew(C){const N=C.N,F={N,mask:null,act:null,sea:null,d:new Float32Array(N*N),fL:new Float32Array(N*N),fR:new Float32Array(N*N),fT:new Float32Array(N*N),fB:new Float32Array(N*N),t:0,vol:0,out:0};
+function encFlowNew(C){const N=C.N,F={N,mask:null,act:null,dyn:true,vd:C.world?C.vd:null,sea:null,d:new Float32Array(N*N),fL:new Float32Array(N*N),fR:new Float32Array(N*N),fT:new Float32Array(N*N),fB:new Float32Array(N*N),t:0,vol:0,out:0};
   for(let k=0;k<N*N;k++){const w=C.water[k];if(!isNaN(w)&&w>C.H[k])F.d[k]=w-C.H[k];}return F;}
 /* one step. Friction (Manning's n, as for a natural stream bed) holds water back in proportion to how fast and how shallow it runs, so on a slope
    it settles to a real depth and speed instead of thinning into an ever-faster sheet. F.mask (optional) confines the water to some cells:
    the rest are banks it can't cross. F.act lists the cells to work on (all of them when there's no mask). */
-function encFlowStep(F,H,dt,springs){const N=F.N,d=F.d,fL=F.fL,fR=F.fR,fT=F.fT,fB=F.fB,K=ENC_FLOW,l=DT,A=dt*l*K.g,a2=l*l,dm=K.damp,edge=K.edge?2:0,M=F.mask,act=F.act,nA=act?act.length:N*N,fr=dt*K.g*K.manning*K.manning;
-  for(const s of springs||[]){const r=s.rate??K.spring,add=r*dt/(a2*9);for(let b=-1;b<=1;b++)for(let c=-1;c<=1;c++){const x=s.x+c,y=s.y+b;if(x>=0&&y>=0&&x<N&&y<N&&(!M||M[y*N+x]))d[y*N+x]+=add;}}
-  const hh=(k,q,ok)=>ok&&(!M||M[q])?H[q]+d[q]:(ok?Infinity:H[k]-edge);/* a bank outside the mask is a wall; past the map's edge the land falls away */
+function encFlowStep(F,H,dt,springs){if(F.dyn){if(!(F.dynC>0))encFlowAct(F,springs);F.dynC--;}const V=F.vd,N=F.N,d=F.d,fL=F.fL,fR=F.fR,fT=F.fT,fB=F.fB,K=ENC_FLOW,l=DT,A=dt*l*K.g,a2=l*l,dm=K.damp,edge=K.edge?2:0,M=F.mask,act=F.act,nA=act?act.length:N*N,fr=dt*K.g*K.manning*K.manning;
+  for(const s of springs||[]){const r=s.rate??K.spring,add=r*dt/(a2*9);for(let b=-1;b<=1;b++)for(let c=-1;c<=1;c++){const x=s.x+c,y=s.y+b;if(x>=0&&y>=0&&x<N&&y<N&&(!M||M[y*N+x])&&!(V&&V[y*N+x]))d[y*N+x]+=add;}}
+  const hh=(k,q,ok)=>{if(ok&&V&&V[q])ok=false;return ok&&(!M||M[q])?H[q]+d[q]:(ok?Infinity:H[k]-edge);};/* a world's void (Build 229) is the edge of the map *//* a bank outside the mask is a wall; past the map's edge the land falls away */
   const fric=(f,k,q)=>{if(f<=0)return 0;const da=Math.max(0.02,(d[k]+(q>=0?d[q]:d[k]))*0.5),v=f/(l*da);return f/(1+fr*v*l/(da*da*Math.cbrt(da)));};/* at a steady flow this gives Manning: drop over one cell = l·n²·v²/d^(4/3) */
   for(let a=0;a<nA;a++){const k=act?act[a]:a,i=k%N,j=(k/N)|0,h=H[k]+d[k];
     const hl=hh(k,k-1,i>0),hr=hh(k,k+1,i<N-1),ht=hh(k,k-N,j>0),hb=hh(k,k+N,j<N-1);
     let L=fric(Math.max(0,fL[k]*dm+A*(h-hl)),k,i>0?k-1:-1),R=fric(Math.max(0,fR[k]*dm+A*(h-hr)),k,i<N-1?k+1:-1),T=fric(Math.max(0,fT[k]*dm+A*(h-ht)),k,j>0?k-N:-1),B=fric(Math.max(0,fB[k]*dm+A*(h-hb)),k,j<N-1?k+N:-1);
     const s=(L+R+T+B)*dt,v=d[k]*a2;if(s>v&&s>0){const f=v/s;L*=f;R*=f;T*=f;B*=f;}fL[k]=L;fR[k]=R;fT[k]=T;fB[k]=B;}
   let out=0;for(let a=0;a<nA;a++){const k=act?act[a]:a,i=k%N,j=(k/N)|0,inn=(i>0?fR[k-1]:0)+(i<N-1?fL[k+1]:0)+(j>0?fB[k-N]:0)+(j<N-1?fT[k+N]:0);
-    if(i===0)out+=fL[k];if(i===N-1)out+=fR[k];if(j===0)out+=fT[k];if(j===N-1)out+=fB[k];
+    if(i===0||V&&V[k-1])out+=fL[k];if(i===N-1||V&&V[k+1])out+=fR[k];if(j===0||V&&V[k-N])out+=fT[k];if(j===N-1||V&&V[k+N])out+=fB[k];
     let v=d[k]+dt*(inn-fL[k]-fR[k]-fT[k]-fB[k])/a2-(F.noEvap?0:K.evap*dt);d[k]=v>0?v:0;}
   if(F.sea!=null)for(let a=0;a<nA;a++){const k=act?act[a]:a;if(H[k]<F.sea)d[k]=F.sea-H[k];}/* the sea holds its level */
   if(F.cap)for(let a=0;a<nA;a++){const k=act?act[a]:a,m=F.cap[k]-H[k];if(d[k]>m)d[k]=Math.max(0,m);}/* never above a set level (a hand-made map's own water): the rest seeps away */
   F.t+=dt;F.out+=out*dt;}
+/* the cells worth working on (Build 229): the wet ones and a ring ENC_FLOW.dynR wide around them (water moves at most one cell a step, and the
+   ring is rebuilt every dynR-2 steps, so it is exact). Dry ground far from any water costs nothing, which is what lets a big world flow. */
+function encFlowAct(F,src){const N=F.N,d=F.d,V=F.vd,R=ENC_FLOW.dynR,st=F.st||(F.st=new Uint32Array(N*N)),g=F.gen=(F.gen||0)+1,Q=[],old=F.act;
+  const add=k=>{if(st[k]!==g&&!(V&&V[k])){st[k]=g;Q.push(k);}};
+  if(F.dynFull||!old){for(let k=0;k<N*N;k++)if(d[k]>0)add(k);F.dynFull=false;}else for(let a=0;a<old.length;a++){const k=old[a];if(d[k]>0)add(k);}
+  for(const s of src||[])for(let b=-1;b<=1;b++)for(let c=-1;c<=1;c++){const x=s.x+c,y=s.y+b;if(x>=0&&y>=0&&x<N&&y<N)add(y*N+x);}
+  let lo=0;for(let r=0;r<R;r++){const hi=Q.length;for(let h=lo;h<hi;h++){const k=Q[h],i=k%N,j=(k/N)|0;if(i>0)add(k-1);if(i<N-1)add(k+1);if(j>0)add(k-N);if(j<N-1)add(k+N);}lo=hi;}
+  if(old)for(let a=0;a<old.length;a++){const k=old[a];if(st[k]!==g){F.fL[k]=F.fR[k]=F.fT[k]=F.fB[k]=0;}}/* cells dropped from the set carry nothing */
+  F.act=Int32Array.from(Q);F.dynC=Math.max(1,R-2);}
 /* how fast and which way the water runs in each cell, from the flow through its pipes */
 function encFlowVel(F){const N=F.N,vx=new Float32Array(N*N),vz=new Float32Array(N*N),l=DT;for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i,dd=F.d[k];if(dd<0.01)continue;
   const inL=i>0?F.fR[k-1]:0,inR=i<N-1?F.fL[k+1]:0,inT=j>0?F.fB[k-N]:0,inB=j<N-1?F.fT[k+N]:0;vx[k]=(inL-F.fL[k]+F.fR[k]-inR)/(2*l*dd);vz[k]=(inT-F.fT[k]+F.fB[k]-inB)/(2*l*dd);}return{vx,vz};}
@@ -7796,7 +7816,7 @@ const encFlowWet=(F,k)=>F.d[k]>=ENC_FLOW.minD||F.d[k]>=ENC_FLOW.thin&&F.fL[k]+F.
 /* what has settled becomes the map's water: a level wherever there's water */
 function encFlowWrite(F,C){const N=F.N;let n=0,vol=0;for(let k=0;k<N*N;k++){const dd=F.d[k];vol+=dd;if(encFlowWet(F,k)){C.water[k]=C.H[k]+Math.max(dd,ENC_FLOW.minD);n++;}else C.water[k]=NaN;}F.vol=vol*DT*DT;return n;}
 /* rain: an even fall over the whole map */
-function encFlowRain(F,m){const d=F.d;for(let k=0;k<d.length;k++)d[k]+=m;}
+function encFlowRain(F,m){const d=F.d,V=F.vd;for(let k=0;k<d.length;k++)if(!(V&&V[k]))d[k]+=m;F.dynFull=true;F.dynC=0;}
 /* the water's clock runs through an encounter too */
 dunTick=(f=>(dt,now)=>{if(DUN&&DUN.enc)ENC_WU.uTime.value=(now!=null?now:performance.now()/1000)%3600;/* the main loop's clock is in seconds */f(dt,now);})(dunTick);
 /* ---------- rivers by real physics (Build 221) ----------
@@ -7835,12 +7855,12 @@ function encWaterSources(N,Hv,L,springs){const mask=new Uint8Array(N*N),src=[];f
    ground it soaks in (no new streams are drawn across the land). Still water with nothing flowing in is left as it is. A basin deeper than
    ENC_FILL.maxDepth or wider than ENC_FILL.maxArea is left alone: in a dry spell a big hollow never fills to its brim. */
 const ENC_FILL={maxDepth:4,maxArea:400,gap:12};
-function encWaterFill(N,H,L,springs){const src=encWaterSources(N,H,L,springs),O=new Float32Array(L);if(!src.length)return{L:O,filled:0,src};
+function encWaterFill(N,H,L,springs,vd){const src=encWaterSources(N,H,L,springs),O=new Float32Array(L);if(!src.length)return{L:O,filled:0,src};
   const wet=k=>!isNaN(O[k])&&O[k]>H[k]+0.02,F=new Float64Array(N*N).fill(Infinity),par=new Int32Array(N*N).fill(-1),done=new Uint8Array(N*N),hp=[],
     push=(k,v)=>{hp.push([v,k]);let i=hp.length-1;while(i){const p=(i-1)>>1;if(hp[p][0]<=hp[i][0])break;[hp[p],hp[i]]=[hp[i],hp[p]];i=p;}},
     pop=()=>{const t=hp[0],e=hp.pop();if(hp.length){hp[0]=e;let i=0;for(;;){const l=2*i+1,r=l+1;let m=i;if(l<hp.length&&hp[l][0]<hp[m][0])m=l;if(r<hp.length&&hp[r][0]<hp[m][0])m=r;if(m===i)break;[hp[m],hp[i]]=[hp[i],hp[m]];i=m;}}return t;};
   /* how high water must stand anywhere before it can drain off the edge of the map, and which way it goes (a priority flood from the edge) */
-  for(let k=0;k<N*N;k++){const i=k%N,j=(k/N)|0;if(i===0||j===0||i===N-1||j===N-1){F[k]=H[k];push(k,H[k]);}}
+  for(let k=0;k<N*N;k++){const i=k%N,j=(k/N)|0;if(vd&&vd[k]){done[k]=1;continue;}if(i===0||j===0||i===N-1||j===N-1||vd&&(vd[k-1]||vd[k+1]||vd[k-N]||vd[k+N])){F[k]=H[k];push(k,H[k]);}}/* a world's void is an edge too: water runs off a block into it */
   while(hp.length){const [v,k]=pop();if(done[k])continue;done[k]=1;const i=k%N,j=(k/N)|0;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const q=y*N+x;if(done[q])continue;const nv=Math.max(H[q],v);if(nv<F[q]){F[q]=nv;par[q]=k;push(q,nv);}}}
   let filled=0;const seen=new Uint8Array(N*N),inB=new Uint8Array(N*N);
   const basin=k0=>{/* the whole hollow k0 lies in: every cell under the same spill level, joined to it */const lv=F[k0],B=[k0];inB[k0]=1;for(let h=0;h<B.length;h++){const k=B[h],i=k%N,j=(k/N)|0;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const q=y*N+x;if(inB[q]||Math.abs(F[q]-lv)>1e-6||F[q]<=H[q]+0.01)continue;inB[q]=1;B.push(q);if(B.length>ENC_FILL.maxArea*4)return null;}}return B;};
@@ -7871,7 +7891,7 @@ const ENC_LIVE={on:true,wade:1.3,slow:0.2,swim:0.25,head:1.4,drown:0.08,drownGen
 function encLiveStart(E,S,L,still){if(!DUN||!DUN.enc)return;const N=E.N,Hv=E.Hv,live={N,acc:0,meshT:0,gridT:0,warned:{},still:!!still||!ENC_LIVE.on};/* still: the water doesn't move, but you still wade it by its depth */
   let src=[],mask=null;if(E.custom)src=encWaterSources(N,Hv,L,E.springs);else if(E.RV){const s=encRiverSource(E);if(s)src=[s];mask=S?S.mask:null;}
   const act=mask?Int32Array.from([...mask.keys()].filter(k=>mask[k])):null;
-  const F={N,mask,act,sea:E.wl!=null?E.wl:null,d:new Float32Array(N*N),fL:new Float32Array(N*N),fR:new Float32Array(N*N),fT:new Float32Array(N*N),fB:new Float32Array(N*N),t:0,out:0};
+  const F={N,mask,act,dyn:!mask,vd:E.vd||null,sea:E.wl!=null?E.wl:null,d:new Float32Array(N*N),fL:new Float32Array(N*N),fR:new Float32Array(N*N),fT:new Float32Array(N*N),fB:new Float32Array(N*N),t:0,out:0};
   for(let k=0;k<N*N;k++){const l=L[k];if(!isNaN(l)&&l>Hv[k])F.d[k]=l-Hv[k];}
   /* the ground as it is without any water: walkable where it's gentle (bridges always) */
   const T0=new Uint8Array(E.T),H=E.H;for(let k=0;k<N*N;k++){if(E.T[k]!==2)continue;const i=k%N,j=(k/N)|0;if(i<1||j<1||i>=N-1||j>=N-1){T0[k]=0;continue;}let m=0;for(const q of[k-1,k+1,k-N,k+N])m=Math.max(m,Math.abs(H[q]-H[k]));T0[k]=m/DT<=E.P.smax?1:0;}
@@ -8054,7 +8074,7 @@ dunLeave=(f=>why=>{if(DUN&&DUN.caveRet){encCaveReturn(why);return;}f(why);})(dun
 dunTick=(f=>(dt,now)=>{f(dt,now);if(DUN&&DUN.enc&&!ENC.cave)try{encCaveTick();}catch(e){DE4LOG.err(e,'cave tick');}})(dunTick);
 /* ================= Terrain Builder: hand-made maps. A custom map is a set of editable layers; everything else (walking, bridges, the settlement, validation) is worked out from them ================= */
 /* layers: H ground height, path (the trail), water (surface level, NaN for none), blk (1 blocked, 2 forced open), trees, and markers: start, goal (the waystone), camps, settle (a settlement's square), lm (landmarks) */
-function encCustomNew(N,h0){N=Math.max(60,Math.min(160,N|0));const C={v:1,name:'',N,H:new Float32Array(N*N).fill(h0||4),path:new Uint8Array(N*N),water:new Float32Array(N*N).fill(NaN),blk:new Uint8Array(N*N),trees:[],
+function encCustomNew(N,h0,big){N=Math.max(60,Math.min(big?ENC_WORLD.maxSide:160,N|0));const C={v:1,name:'',N,H:new Float32Array(N*N).fill(h0||4),path:new Uint8Array(N*N),water:new Float32Array(N*N).fill(NaN),blk:new Uint8Array(N*N),trees:[],
   start:{x:Math.round(N/2),y:N-8},goal:{x:Math.round(N/2),y:7},camps:[],settle:null,lm:[],from:null,ox:new Float32Array(N*N),oz:new Float32Array(N*N),caves:[],springs:[]};
   for(let y=C.goal.y;y<=C.start.y;y++)for(let a=-2;a<=2;a++)C.path[y*N+C.start.x+a]=1;/* a straight path to begin with */return C;}
 /* any generated map becomes a custom one: its ground, trail, water, forest and markers turned into layers */
@@ -8075,10 +8095,11 @@ function encCustomFromE(E){const N=E.N,C=encCustomNew(N,0);C.H=new Float32Array(
     if(l.k==='stairs')o.steps=E.R.main.filter(p=>p.z).filter((p,q)=>q%3===0).map((p,q,A)=>{const n=A[Math.min(A.length-1,q+1)];return[p.x,p.y,p.h,Math.atan2(n.x-p.x,n.y-p.y)];});
     if(l.k==='arch'){o.span=l.span;o.h=l.h;}return o;});
   return C;}
-const encCustomClone=C=>({...C,H:new Float32Array(C.H),path:new Uint8Array(C.path),water:new Float32Array(C.water),blk:new Uint8Array(C.blk),trees:C.trees.map(t=>({...t})),start:{...C.start},goal:{...C.goal},camps:C.camps.map(c=>({...c})),settle:C.settle?{...C.settle}:null,lm:C.lm.map(l=>({...l})),ox:new Float32Array(C.ox||C.N*C.N),oz:new Float32Array(C.oz||C.N*C.N),caves:(C.caves||[]).map(c=>({...c})),springs:(C.springs||[]).map(c=>({...c}))});
+const encCustomClone=C=>({...C,H:new Float32Array(C.H),path:new Uint8Array(C.path),water:new Float32Array(C.water),blk:new Uint8Array(C.blk),trees:C.trees.map(t=>({...t})),start:{...C.start},goal:{...C.goal},camps:C.camps.map(c=>({...c})),settle:C.settle?{...C.settle}:null,lm:C.lm.map(l=>({...l})),ox:new Float32Array(C.ox||C.N*C.N),oz:new Float32Array(C.oz||C.N*C.N),world:C.world?{B:C.world.B,blocks:C.world.blocks.map(b=>({...b}))}:undefined,vd:C.vd?new Uint8Array(C.vd):null,caves:(C.caves||[]).map(c=>({...c})),springs:(C.springs||[]).map(c=>({...c}))});
 /* distance (in tiles) from every cell to the nearest trail cell */
-function encPathDist(N,path){const D=new Float32Array(N*N).fill(1e9),Q=[];for(let k=0;k<N*N;k++)if(path[k]){D[k]=0;Q.push(k);}
-  for(let h=0;h<Q.length;h++){const k=Q[h],i=k%N,j=(k/N)|0;for(const [a,b,w] of[[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.414],[-1,1,1.414],[1,-1,1.414],[-1,-1,1.414]]){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const kk=y*N+x;if(D[k]+w<D[kk]-1e-6){D[kk]=D[k]+w;Q.push(kk);}}}return D;}
+function encPathDist(N,path){const D=new Float32Array(N*N).fill(1e9),d2=1.414;for(let k=0;k<N*N;k++)if(path[k])D[k]=0;/* two sweeps of a chamfer distance (Build 229: the old search was slow on big worlds); the same 1 / 1.414 steps */
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i;let v=D[k];if(i>0)v=Math.min(v,D[k-1]+1);if(j>0){v=Math.min(v,D[k-N]+1);if(i>0)v=Math.min(v,D[k-N-1]+d2);if(i<N-1)v=Math.min(v,D[k-N+1]+d2);}D[k]=v;}
+  for(let j=N-1;j>=0;j--)for(let i=N-1;i>=0;i--){const k=j*N+i;let v=D[k];if(i<N-1)v=Math.min(v,D[k+1]+1);if(j<N-1){v=Math.min(v,D[k+N]+1);if(i<N-1)v=Math.min(v,D[k+N+1]+d2);if(i>0)v=Math.min(v,D[k+N-1]+d2);}D[k]=v;}return D;}
 /* water settles like water (Build 217): water may stand only a little over the dry banks beside it. That limit carries across the water:
    over flat water the lowest shore wins (a lake spills at its lowest notch), and uphill it rises with the ground (a stream keeps running down a slope).
    Never shallower than a thin stream over its bed. */
@@ -8093,7 +8114,7 @@ function encWaterSettle(N,H,Wr){const L=new Float32Array(N*N).fill(NaN),cap=new 
 function encFallFrom(N,W,l){let top=-Infinity,bot=Infinity,bx=l.x,by=l.y;for(let b=-9;b<=9;b++)for(let a=-9;a<=9;a++){const x=Math.round(l.x)+a,y=Math.round(l.y)+b;if(x<0||y<0||x>=N||y>=N)continue;const w=W[y*N+x];if(isNaN(w))continue;const d=Math.hypot(a,b);if(d<=2.5&&w>top)top=w;if(d<=9&&w<bot){bot=w;bx=x;by=y;}}
   if(!isFinite(top)||!isFinite(bot)||top-bot<0.8)return{top:0,bot:0,bx,by,w:0};return{top,bot,bx,by,w:2.2};}
 /* the playable map from the layers: same shape as a generated one, so the Lab, the renderer and the encounter all take it as it is */
-function encFromCustom(C,P0){const P=Object.assign({},ENCG,P0||{}),N=C.N,H=new Float32Array(C.H),Hv=new Float32Array(C.H),W=encWaterFill(N,C.H,encWaterSettle(N,C.H,C.water),C.springs).L,/* settled, then fed water finds its level: basins along its way fill and spill */T=new Uint8Array(N*N),BR=new Uint8Array(N*N),PD=encPathDist(N,C.path),D=new Float32Array(N*N);
+function encFromCustom(C,P0){const P=Object.assign({},ENCG,P0||{}),N=C.N,vd=C.world?C.vd&&C.vd.length===N*N?C.vd:encWorldVoid(C):null,/* a world's void (Build 229) */H=encWorldFillVoid(N,vd,new Float32Array(C.H)),Hv=new Float32Array(H),W=encWaterFill(N,Hv,encWaterSettle(N,Hv,C.water),C.springs,vd).L,/* settled, then fed water finds its level: basins along its way fill and spill */T=new Uint8Array(N*N),BR=new Uint8Array(N*N),PD=encPathDist(N,C.path),D=new Float32Array(N*N);
   const wet=k=>!isNaN(W[k])&&W[k]>Hv[k]+0.05;for(let k=0;k<N*N;k++)D[k]=C.path[k]?-1:PD[k]-0.5;
   /* bridges: trail over water gets a deck at the height of the trail either side, kept above the water */
   for(let k=0;k<N*N;k++)if(C.path[k]&&wet(k))BR[k]=1;
@@ -8103,9 +8124,9 @@ function encFromCustom(C,P0){const P=Object.assign({},ENCG,P0||{}),N=C.N,H=new F
     const cv=encCaveCarve(N,H,Hv,[],{x:c.x,y:c.y,dir:c.dir,id:caves.length,seed:c.seed>>>0||((seed0^0x3c6ef372^(i*0x9e3779b1))>>>0)},pl,P.smax);caves.push(cv);for(const k of cv.cells)caveMask[k]=1;});
   /* walking: gentle slopes, not open water (bridges excepted), not blocked; paint can force ground open */
   const slope=k=>{const i=k%N,j=(k/N)|0;let m=0;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const kk=y*N+x;if(BR[k]!==BR[kk]&&(BR[k]||BR[kk]))continue;m=Math.max(m,Math.abs(H[kk]-H[k]));}return m/DT;};
-  for(let k=0;k<N*N;k++){const i=k%N,j=(k/N)|0;if(i<1||j<1||i>=N-1||j>=N-1)continue;if(wet(k)&&!BR[k]){T[k]=2;continue;}if(C.blk[k]===2||BR[k]||slope(k)<=P.smax)T[k]=1;if(C.blk[k]===1)T[k]=0;}
+  for(let k=0;k<N*N;k++){const i=k%N,j=(k/N)|0;if(i<1||j<1||i>=N-1||j>=N-1)continue;if(vd&&(vd[k]||vd[k-1]||vd[k+1]||vd[k-N]||vd[k+N]))continue;/* a block's very edge is the brink: nobody stands on it */if(wet(k)&&!BR[k]){T[k]=2;continue;}if(C.blk[k]===2||BR[k]||slope(k)<=P.smax)T[k]=1;if(C.blk[k]===1)T[k]=0;}
   for(const cv of caves)for(const k of cv.floor)if(T[k]!==2)T[k]=1;
-  const trees=C.trees.filter(t=>{const k=Math.round(t.y)*N+Math.round(t.x);return isNaN(W[k])&&!caveMask[k];}).map(t=>({x:t.x,y:t.y,s:t.s,h:Hv[Math.round(t.y)*N+Math.round(t.x)]}));for(const t of trees){const k=Math.round(t.y)*N+Math.round(t.x);if(T[k]===1&&!C.path[k]&&C.blk[k]!==2)T[k]=0;}
+  const trees=C.trees.filter(t=>{const k=Math.round(t.y)*N+Math.round(t.x);return isNaN(W[k])&&!caveMask[k]&&!(vd&&vd[k]);}).map(t=>({x:t.x,y:t.y,s:t.s,h:Hv[Math.round(t.y)*N+Math.round(t.x)]}));for(const t of trees){const k=Math.round(t.y)*N+Math.round(t.x);if(T[k]===1&&!C.path[k]&&C.blk[k]!==2)T[k]=0;}
   const st={x:C.start.x,y:C.start.y,h:H[C.start.y*N+C.start.x],r:5,kind:'start',s:0},gl={x:C.goal.x,y:C.goal.y,h:H[C.goal.y*N+C.goal.x],r:5,kind:'goal',s:1};
   const clear=[st,gl,...C.camps.map(c=>({x:c.x,y:c.y,r:c.r||6,h:H[c.y*N+c.x],kind:'clearing',s:-1}))];
   const site=C.settle&&P.set!=='none'?{x:C.settle.x,y:C.settle.y,r:C.settle.r,h:H[C.settle.y*N+C.settle.x]}:null;if(site)clear.push({x:site.x,y:site.y,r:site.r,h:site.h,kind:'town',s:-1});
@@ -8127,23 +8148,129 @@ function encFromCustom(C,P0){const P=Object.assign({},ENCG,P0||{}),N=C.N,H=new F
   ok('Start and waystone apart',Math.hypot(st.x-gl.x,st.y-gl.y)>=12,Math.round(Math.hypot(st.x-gl.x,st.y-gl.y))+' tiles',[{x:st.x,y:st.y,t:'Start'},{x:gl.x,y:gl.y,t:'Waystone too close'}]);
   ok('Every monster camp reachable',C.camps.every(reach),C.camps.filter(reach).length+'/'+C.camps.length,C.camps.filter(c=>!reach(c)).map(c=>({x:c.x,y:c.y,t:'Camp out of reach'})));
   if(site)ok('Settlement fits its site',!!TW&&TW.plots.length>0,TW?TW.plots.length+' building plots (level the ground and keep it off the trail for more)':'no settlement',C.settle?[{x:C.settle.x,y:C.settle.y,t:'Settlement: no room to build'}]:[]);
-  {let walk=0;for(let k=0;k<N*N;k++)if(T[k]===1)walk++;ok('Enough room to fight',walk>N*N*0.04,walk+' walkable tiles',[{x:st.x,y:st.y,t:'Too little open ground'}]);}
+  {let walk=0,land=0;for(let k=0;k<N*N;k++){if(T[k]===1)walk++;if(!(vd&&vd[k]))land++;}ok('Enough room to fight',walk>land*0.04,walk+' walkable tiles',[{x:st.x,y:st.y,t:'Too little open ground'}]);}
   ok('No trapped pockets',true,pockets+' cut off and closed');
   if((C.caves||[]).length){ok('Every cave fits its hillside',!caveBad.length,caveBad.join('; ')||caves.length+' cave'+(caves.length>1?'s':''),(C.caves||[]).filter((c,i)=>caveBad.some(b=>b.startsWith('cave '+(i+1)+':'))).map(c=>({x:c.x,y:c.y,t:'Cave does not fit'})));
     ok('Every cave mouth reachable',caves.every(c=>dist[idx(c.door.x,c.door.y)]>=0),caves.filter(c=>dist[idx(c.door.x,c.door.y)]>=0).length+'/'+caves.length+' (keep the ground in front open and gentle)',caves.filter(c=>dist[idx(c.door.x,c.door.y)]<0).map(c=>({x:c.x,y:c.y,t:'Cave mouth out of reach'})));
     ok('Every cave leads to a sound cavern',caves.every(c=>!!encCaveDungeon(c.seed)),caves.map(c=>{const d=encCaveDungeon(c.seed);return d?d.name:'none';}).join(', '),caves.filter(c=>!encCaveDungeon(c.seed)).map(c=>({x:c.x,y:c.y,t:'No cavern behind this cave'})));}
   const A=TW?encTownAt(TW,P):null;let Ts=T;if(TW){Ts=new Uint8Array(Tb);for(let k=0;k<N*N;k++)if(T[k]!==1&&Tb[k]===1&&dist[k]<0&&!TW.plots.some(p=>p.cells.includes(k))&&!Amax.walls.some(w=>w.k===k))Ts[k]=0;build(Ts,A);const d2=flood(Ts);for(let k=0;k<N*N;k++)if(Ts[k]===1&&d2[k]<0)Ts[k]=0;}
-  const pass=C2.filter(c=>c.ok).length,E={seed,P,L:{},N,H,Hv,T:Ts,Tmax:T,BR,G:H,D,PD,ZN:E0.ZN,R,RV:null,Wg:W,springs:(C.springs||[]).map(c=>({...c})),caves,caveMask,cavesBad:(C.caves||[]).filter((c,i)=>caveBad.some(b=>b.startsWith('cave '+(i+1)+':'))),trees,rocks:[],lm,town:TW,townAt:A,stats:encTownStats(TW,P,A),wl:null,sea:0,swUsed:null,checks:C2,ok:pass===C2.length,score:pass,start:st,goal:gl,custom:C,att:0};
+  const pass=C2.filter(c=>c.ok).length,E={seed,P,L:{},N,H,Hv,T:Ts,Tmax:T,BR,G:H,D,PD,ZN:E0.ZN,R,RV:null,Wg:W,springs:(C.springs||[]).map(c=>({...c})),caves,caveMask,cavesBad:(C.caves||[]).filter((c,i)=>caveBad.some(b=>b.startsWith('cave '+(i+1)+':'))),trees,rocks:[],lm,town:TW,townAt:A,stats:encTownStats(TW,P,A),wl:null,sea:0,swUsed:null,checks:C2,ok:pass===C2.length,vd,world:C.world||null,score:pass,start:st,goal:gl,custom:C,att:0};
   let h=2166136261;for(let k=0;k<N*N;k+=3){h^=Ts[k]+((H[k]*4)|0);h=Math.imul(h,16777619)>>>0;}E.hash=h.toString(16);return E;}
-/* saved custom maps: heights packed at 1/20 of a unit, layers run-length packed, small enough for local storage and for pasting */
-function encPack(C){const N=C.N,h=new Int16Array(N*N);for(let k=0;k<N*N;k++)h[k]=Math.max(-32000,Math.min(32000,Math.round(C.H[k]*20)));const b64=a=>{let s='';const u=new Uint8Array(a.buffer);for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s);};
+/* saved custom maps: heights packed at 1/20 of a unit, layers run-length packed, small enough for local storage and for pasting.
+   A world (Build 229) keeps its blocks and packs only the cells inside them, in canvas order */
+function encPack(C){const N=C.N,vd=C.world?(C.vd&&C.vd.length===N*N?C.vd:encWorldVoid(C)):null,ix=[];for(let k=0;k<N*N;k++)if(!vd||!vd[k])ix.push(k);const M=ix.length,pick=(A,T)=>{const o=new T(M);for(let q=0;q<M;q++)o[q]=A[ix[q]];return o;};
+  const h=new Int16Array(M);for(let q=0;q<M;q++)h[q]=Math.max(-32000,Math.min(32000,Math.round(C.H[ix[q]]*20)));const b64=a=>{let s='';const u=new Uint8Array(a.buffer);for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s);};
   const rle=a=>{const o=[];let v=a[0],n=0;for(let k=0;k<a.length;k++){if(a[k]===v&&n<65535)n++;else{o.push(v,n);v=a[k];n=1;}}o.push(v,n);return o;};
-  const o8=(X,Z)=>{if(!X)return null;let any=false;const q=new Int8Array(N*N*2);for(let k=0;k<N*N;k++){q[k*2]=Math.max(-127,Math.min(127,Math.round(X[k]*40)));q[k*2+1]=Math.max(-127,Math.min(127,Math.round(Z[k]*40)));if(q[k*2]||q[k*2+1])any=true;}return any?b64(q):null;};
-  const wq=new Int16Array(N*N);for(let k=0;k<N*N;k++)wq[k]=isNaN(C.water[k])?-32768:Math.round(C.water[k]*20);
-  return JSON.stringify({v:1,name:C.name,N,h:b64(h),path:rle(C.path),blk:rle(C.blk),w:b64(wq),trees:C.trees.map(t=>[+t.x.toFixed(1),+t.y.toFixed(1),+t.s.toFixed(2)]),start:C.start,goal:C.goal,camps:C.camps,settle:C.settle,lm:C.lm,from:C.from?{seed:C.from.seed}:null,o:o8(C.ox,C.oz),caves:(C.caves||[]).map(c=>({x:c.x,y:c.y,dir:+c.dir.toFixed(4),seed:c.seed>>>0})),springs:(C.springs||[]).map(c=>({x:c.x,y:c.y,rate:c.rate}))});}
-function encUnpack(s){const o=typeof s==='string'?JSON.parse(s):s;if(!o||o.v!==1||!o.N)throw new Error('not a terrain');const N=o.N,C=encCustomNew(N,0),ub=(t,T)=>{const bin=atob(t),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new T(u.buffer);};
-  const h=ub(o.h,Int16Array);for(let k=0;k<N*N;k++)C.H[k]=h[k]/20;const unr=(r,a)=>{let k=0;for(let i=0;i<r.length;i+=2)for(let n=0;n<r[i+1];n++)a[k++]=r[i];};unr(o.path,C.path);unr(o.blk,C.blk);
-  const w=ub(o.w,Int16Array);for(let k=0;k<N*N;k++)C.water[k]=w[k]===-32768?NaN:w[k]/20;C.trees=o.trees.map(([x,y,s])=>({x,y,s}));Object.assign(C,{name:o.name||'',start:o.start,goal:o.goal,camps:o.camps||[],settle:o.settle||null,lm:o.lm||[],from:o.from||null,caves:o.caves||[],springs:o.springs||[]});if(o.o){const q=ub(o.o,Int8Array);for(let k=0;k<N*N;k++){C.ox[k]=q[k*2]/40;C.oz[k]=q[k*2+1]/40;}}return C;}
+  const o8=(X,Z)=>{if(!X)return null;let any=false;const q=new Int8Array(M*2);for(let c=0;c<M;c++){const k=ix[c];q[c*2]=Math.max(-127,Math.min(127,Math.round(X[k]*40)));q[c*2+1]=Math.max(-127,Math.min(127,Math.round(Z[k]*40)));if(q[c*2]||q[c*2+1])any=true;}return any?b64(q):null;};
+  const wq=new Int16Array(M);let wet=0;for(let q=0;q<M;q++){const w=C.water[ix[q]];wq[q]=isNaN(w)?-32768:Math.round(w*20);if(!isNaN(w))wet++;}
+  return JSON.stringify({v:1,name:C.name,N,world:C.world?{B:C.world.B,blocks:C.world.blocks.map(b=>({bx:b.bx,by:b.by,lift:b.lift||0}))}:undefined,h:b64(h),path:rle(pick(C.path,Uint8Array)),blk:rle(pick(C.blk,Uint8Array)),
+    /* mostly dry: the water as runs (big worlds stay small) */w:vd&&wet<M*0.3?undefined:b64(wq),wr:vd&&wet<M*0.3?rle(wq):undefined,
+    trees:C.trees.map(t=>[+t.x.toFixed(1),+t.y.toFixed(1),+t.s.toFixed(2)]),start:C.start,goal:C.goal,camps:C.camps,settle:C.settle,lm:C.lm,from:C.from?{seed:C.from.seed}:null,o:o8(C.ox,C.oz),caves:(C.caves||[]).map(c=>({x:c.x,y:c.y,dir:+c.dir.toFixed(4),seed:c.seed>>>0})),springs:(C.springs||[]).map(c=>({x:c.x,y:c.y,rate:c.rate}))});}
+function encUnpack(s){const o=typeof s==='string'?JSON.parse(s):s;if(!o||o.v!==1||!o.N)throw new Error('not a terrain');const N=o.N,C=encCustomNew(N,0,!!o.world),ub=(t,T)=>{const bin=atob(t),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new T(u.buffer);};
+  if(C.N!==N)throw new Error('terrain too big');C.path.fill(0);if(o.world){C.world={B:o.world.B,blocks:o.world.blocks.map(b=>({bx:b.bx,by:b.by,lift:b.lift||0}))};encWorldVoid(C);}
+  const ix=[];for(let k=0;k<N*N;k++)if(!C.vd||!C.vd[k])ix.push(k);const M=ix.length,put=(A,src)=>{for(let q=0;q<M;q++)A[ix[q]]=src[q];};
+  const h=ub(o.h,Int16Array);for(let q=0;q<M;q++)C.H[ix[q]]=h[q]/20;const unr=(r,a)=>{let k=0;for(let i=0;i<r.length;i+=2)for(let n=0;n<r[i+1];n++)a[k++]=r[i];};
+  {const a=new Uint8Array(M);unr(o.path,a);put(C.path,a);const b=new Uint8Array(M);unr(o.blk,b);put(C.blk,b);}
+  {const w=o.w?ub(o.w,Int16Array):(()=>{const a=new Int16Array(M);unr(o.wr,a);return a;})();for(let q=0;q<M;q++)C.water[ix[q]]=w[q]===-32768?NaN:w[q]/20;}
+  C.trees=o.trees.map(([x,y,s])=>({x,y,s}));Object.assign(C,{name:o.name||'',start:o.start,goal:o.goal,camps:o.camps||[],settle:o.settle||null,lm:o.lm||[],from:o.from||null,caves:o.caves||[],springs:o.springs||[]});if(o.o){const q=ub(o.o,Int8Array);for(let c=0;c<M;c++){C.ox[ix[c]]=q[c*2]/40;C.oz[ix[c]]=q[c*2+1]/40;}}
+  if(C.vd){/* the void keeps the height of the nearest ground, so a block's edge doesn't see a cliff into nothing */encWorldFillVoid(N,C.vd,C.H);}return C;}
+/* ================= Worlds (Build 229): a terrain made of blocks. Every block is the same size (the first map's size); they join edge to edge in any
+   arrangement, up to ENC_WORLD.max, and each can sit higher or lower than its neighbours. Underneath it is still one square canvas: the blocks are
+   laid out on it and the canvas cells outside every block are void (C.vd = 1): nothing is drawn there, nobody walks there and water falls off into it. ================= */
+const ENC_WORLD={max:8,maxSide:640,step:2,blend:12,undoCells:4e6};/* step: metres per ▲/▼; blend: tiles over which a raised block eases into its neighbours */
+/* the world of a map: a map made before Build 229 (or a single block) is a world of one block, the size of the map */
+const encWorldOf=C=>C.world||{B:C.N,blocks:[{bx:0,by:0,lift:0}]};
+const encWorldRect=(W,b)=>({i0:b.bx*W.B,j0:b.by*W.B,i1:b.bx*W.B+W.B-1,j1:b.by*W.B+W.B-1});
+/* the void layer, from the blocks (it is never saved: the blocks say it all) */
+function encWorldVoid(C){if(!C.world){C.vd=null;return null;}const N=C.N,W=C.world,B=W.B,vd=new Uint8Array(N*N).fill(1);
+  for(const b of W.blocks)for(let j=0;j<B;j++){const r=(b.by*B+j)*N+b.bx*B;vd.fill(0,r,r+B);}C.vd=vd;return vd;}
+/* which block a cell is in (-1 for void) */
+function encWorldBlockAt(C,i,j){const W=encWorldOf(C);for(let q=0;q<W.blocks.length;q++){const R=encWorldRect(W,W.blocks[q]);if(i>=R.i0&&i<=R.i1&&j>=R.j0&&j<=R.j1)return q;}return -1;}
+const encWorldIsVoid=(C,k)=>!!(C.vd&&C.vd[k]);
+/* lay the blocks out on a new canvas. blocks: [{bx,by,lift,old}] in any whole-number block coordinates; old is where that block's ground is now
+   (null for a new block, which grows out of its neighbours). Everything on the map moves with its block; anything left on void goes. */
+function encWorldLayout(C,blocks){const W0=encWorldOf(C),B=W0.B,N0=C.N;
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const b of blocks){x0=Math.min(x0,b.bx);y0=Math.min(y0,b.by);x1=Math.max(x1,b.bx);y1=Math.max(y1,b.by);}
+  const cols=x1-x0+1,rows=y1-y0+1,side=Math.max(cols,rows),N=side*B;if(N>ENC_WORLD.maxSide)return{err:'That would make the world '+N+' tiles across; the most is '+ENC_WORLD.maxSide+' ('+Math.floor(ENC_WORLD.maxSide/B)+' blocks of this size in a row)'};
+  const ox=Math.floor((side-cols)/2)-x0,oy=Math.floor((side-rows)/2)-y0;/* the blocks sit in the middle of the canvas, so the view centres on them */
+  const nb=blocks.map(b=>({bx:b.bx+ox,by:b.by+oy,lift:b.lift||0,old:b.old||null}));
+  const C2=Object.assign({},C,{N,H:new Float32Array(N*N),path:new Uint8Array(N*N),water:new Float32Array(N*N).fill(NaN),blk:new Uint8Array(N*N),ox:new Float32Array(N*N),oz:new Float32Array(N*N)});
+  /* the ground of every block that already has some */
+  for(const b of nb){if(!b.old)continue;const si=b.old.bx*B,sj=b.old.by*B,di=b.bx*B,dj=b.by*B;
+    for(let j=0;j<B;j++){const s=(sj+j)*N0+si,d=(dj+j)*N+di;C2.H.set(C.H.subarray(s,s+B),d);C2.path.set(C.path.subarray(s,s+B),d);C2.water.set(C.water.subarray(s,s+B),d);C2.blk.set(C.blk.subarray(s,s+B),d);
+      if(C.ox)C2.ox.set(C.ox.subarray(s,s+B),d);if(C.oz)C2.oz.set(C.oz.subarray(s,s+B),d);}}
+  const keep=nb.find(b=>b.old),dx=keep?(keep.bx-keep.old.bx)*B:0,dy=keep?(keep.by-keep.old.by)*B:0;
+  C2.world={B,blocks:nb.map(b=>({bx:b.bx,by:b.by,lift:b.lift}))};encWorldVoid(C2);
+  /* new blocks: the land runs on out of the blocks beside it, easing toward their average height further in */
+  for(const b of nb){if(b.old)continue;const R=encWorldRect(C2.world,b),H=C2.H,sides=[];
+    if(R.i0>0&&!C2.vd[R.j0*N+R.i0-1])sides.push('w');if(R.i1<N-1&&!C2.vd[R.j0*N+R.i1+1])sides.push('e');if(R.j0>0&&!C2.vd[(R.j0-1)*N+R.i0])sides.push('n');if(R.j1<N-1&&!C2.vd[(R.j1+1)*N+R.i0])sides.push('s');
+    let m=0,c=0;const edge=(s,t)=>s==='w'?H[(R.j0+t)*N+R.i0-1]:s==='e'?H[(R.j0+t)*N+R.i1+1]:s==='n'?H[(R.j0-1)*N+R.i0+t]:H[(R.j1+1)*N+R.i0+t];
+    const PS={};for(const s of sides){const a=new Float64Array(B+1);for(let t=0;t<B;t++){const e=edge(s,t);a[t+1]=a[t]+e;m+=e;c++;}PS[s]=a;}m=c?m/c:4;
+    /* the edge's profile, averaged over a span that widens the further in you go: features at the seam carry on, then soften into the mean */
+    const prof=(s,t,d)=>{const r=Math.max(0,Math.round(d*0.8)),a=Math.max(0,t-r),z=Math.min(B-1,t+r);return(PS[s][z+1]-PS[s][a])/(z-a+1);},nz=encNoise(((b.bx*73856093)^(b.by*19349663)^0x2545f491)>>>0);
+    for(let v=0;v<B;v++)for(let u=0;u<B;u++){let sw=0,sh=0,dm=1e9;for(const s of sides){const d=s==='w'?u+1:s==='e'?B-u:s==='n'?v+1:B-v,t=s==='w'||s==='e'?v:u,w=1/(d*d);sw+=w;sh+=w*prof(s,t,d);dm=Math.min(dm,d);}
+      const h=sw?sh/sw:m,gx=R.i0+u,gy=R.j0+v;H[gy*N+gx]=h+(m-h)*encSS(0,B*0.45,dm)+nz(gx/23,gy/23,2)*1.2*encSS(0,B*0.3,dm);/* and a gentle roll to the land, away from the seam */}}
+  /* markers move with their blocks */
+  const mv=o=>{if(!o)return o;o.x+=dx;o.y+=dy;return o;},onMap=o=>{const i=Math.round(o.x),j=Math.round(o.y);return i>=1&&j>=1&&i<N-1&&j<N-1&&!C2.vd[j*N+i];};
+  C2.trees=C.trees.map(t=>mv({...t})).filter(onMap);C2.camps=C.camps.map(c=>mv({...c})).filter(onMap);C2.caves=(C.caves||[]).map(c=>mv({...c})).filter(onMap);C2.springs=(C.springs||[]).map(c=>mv({...c})).filter(onMap);
+  C2.lm=C.lm.map(l=>{const o=mv({...l});if(o.bx!=null){o.bx+=dx;o.by+=dy;}if(o.steps)o.steps=o.steps.map(s=>[s[0]+dx,s[1]+dy,s[2],s[3]]);return o;}).filter(onMap);
+  C2.settle=C.settle&&onMap(mv({...C.settle}))?mv({...C.settle}):null;C2.start=mv({...C.start});C2.goal=mv({...C.goal});
+  if(!onMap(C2.start)||!onMap(C2.goal))return{err:'The start or the waystone is on that block: move it onto another block first'};
+  encWorldFillVoid(N,C2.vd,C2.H);
+  if(nb.length===1&&N===B){delete C2.world;C2.vd=null;}/* back to a plain map */
+  return{C:C2};}
+/* the editing actions; each returns a new map (or an error to show), the builder keeps the old one for Undo */
+function encWorldAdd(C,bx,by){const W=encWorldOf(C);if(W.blocks.length>=ENC_WORLD.max)return{err:'A world has at most '+ENC_WORLD.max+' blocks'};
+  if(W.blocks.some(b=>b.bx===bx&&b.by===by))return{err:'There is a block there already'};
+  const nbr=W.blocks.find(b=>Math.abs(b.bx-bx)+Math.abs(b.by-by)===1);if(!nbr)return{err:'A new block has to join an edge of one you have'};
+  return encWorldLayout(C,[...W.blocks.map(b=>({...b,old:{bx:b.bx,by:b.by}})),{bx,by,lift:nbr.lift,old:null}]);}
+function encWorldRemove(C,q){const W=encWorldOf(C);if(W.blocks.length<=1)return{err:'The last block stays'};
+  return encWorldLayout(C,W.blocks.filter((b,i)=>i!==q).map(b=>({...b,old:{bx:b.bx,by:b.by}})));}
+/* raise or lower one block by a step: the whole block moves, and over ENC_WORLD.blend tiles either side of each seam the ground eases from one
+   height to the other (half the step each side), so a few steps make a gentle rise and many make a steep one. Water on it moves with it. */
+function encWorldLift(C,q,dir){const W=encWorldOf(C),b=W.blocks[q];if(!b)return{err:'No block there'};const C2=encCustomClone(C);if(!C2.world)C2.world={B:W.B,blocks:W.blocks.map(x=>({...x}))};
+  const N=C2.N,B=W.B,dh=dir*ENC_WORLD.step,w=Math.max(1,Math.min(ENC_WORLD.blend,B/2)),R=encWorldRect(W,b),others=W.blocks.filter((x,i)=>i!==q).map(x=>encWorldRect(W,x));
+  const dist=(i,j,S)=>Math.hypot(Math.max(S.i0-i,0,i-S.i1),Math.max(S.j0-j,0,j-S.j1));
+  const add=(k,f)=>{C2.H[k]+=dh*f;if(!isNaN(C2.water[k]))C2.water[k]+=dh*f;};
+  for(let j=R.j0;j<=R.j1;j++)for(let i=R.i0;i<=R.i1;i++){let dn=1e9;for(const S of others)dn=Math.min(dn,dist(i,j,S));add(j*N+i,dn>=1e9?1:0.5+0.5*encSS(0,1,(dn-0.5)/w));}
+  for(const S of others){/* the neighbours' side of each seam */const i0=Math.max(S.i0,R.i0-Math.ceil(w)),i1=Math.min(S.i1,R.i1+Math.ceil(w)),j0=Math.max(S.j0,R.j0-Math.ceil(w)),j1=Math.min(S.j1,R.j1+Math.ceil(w));
+    for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const d=dist(i,j,R);if(d>=w+0.5)continue;add(j*N+i,0.5-0.5*encSS(0,1,(d-0.5)/w));}}
+  if(C2.vd)encWorldFillVoid(N,C2.vd,C2.H);C2.world.blocks[q].lift=(C2.world.blocks[q].lift||0)+dir;return{C:C2};}
+/* for the parts of the game that loop over the map: void cells take the height of the nearest ground, so slopes, normals and shading at a block's
+   edge see the edge itself rather than a cliff into nothing */
+function encWorldFillVoid(N,vd,A){if(!vd)return A;const Q=[],seen=new Uint8Array(N*N);for(let k=0;k<N*N;k++)if(!vd[k]){seen[k]=1;const i=k%N,j=(k/N)|0;if(i>0&&vd[k-1]||i<N-1&&vd[k+1]||j>0&&vd[k-N]||j<N-1&&vd[k+N])Q.push(k);}
+  for(let h=0;h<Q.length;h++){const k=Q[h],i=k%N,j=(k/N)|0;for(const [q,ok] of[[k-1,i>0],[k+1,i<N-1],[k-N,j>0],[k+N,j<N-1]]){if(!ok||seen[q])continue;seen[q]=1;A[q]=A[k];Q.push(q);}}return A;}
+/* the outline of each block where it meets void (or the canvas edge), as runs of cells along that side, for the skirts under the land */
+function encWorldEdges(N,W,vd){const out=[];for(const b of W.blocks){const R=encWorldRect(W,b),B=W.B,open=(i,j)=>i<0||j<0||i>=N||j>=N||vd&&vd[j*N+i];
+    const run=(pts)=>{let cur=[];for(const p of pts){if(p.o){cur.push([p.i,p.j]);}else{if(cur.length>1)out.push(cur);cur=[];}}if(cur.length>1)out.push(cur);};
+    const T=[],Rr=[],Bt=[],L=[];for(let t=0;t<B;t++){T.push({i:R.i0+t,j:R.j0,o:open(R.i0+t,R.j0-1)});Rr.push({i:R.i1,j:R.j0+t,o:open(R.i1+1,R.j0+t)});Bt.push({i:R.i1-t,j:R.j1,o:open(R.i1-t,R.j1+1)});L.push({i:R.i0,j:R.j1-t,o:open(R.i0-1,R.j1-t)});}
+    run(T);run(Rr);run(Bt);run(L);}return out;}
+/* ---------- the builder's World panel: the blocks as a little plan; click a ghost to add one there, click a block to pick it, then ▲ ▼ or remove ---------- */
+function encEdWorldUI(){const el=$('edWorld');if(!el)return;const C=ENCED.C,W=encWorldOf(C),sel=Math.min(ENCED.wsel|0,W.blocks.length-1);ENCED.wsel=sel;encEdWorldMark();
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const b of W.blocks){x0=Math.min(x0,b.bx-1);y0=Math.min(y0,b.by-1);x1=Math.max(x1,b.bx+1);y1=Math.max(y1,b.by+1);}
+  const has=(x,y)=>W.blocks.findIndex(b=>b.bx===x&&b.by===y),full=W.blocks.length>=ENC_WORLD.max;let g='';
+  for(let y=y0;y<=y1;y++){g+='<div class="wrow">';for(let x=x0;x<=x1;x++){const q=has(x,y);
+      if(q>=0){const l=W.blocks[q].lift||0;g+=`<button class="wb${q===sel?' on':''}" data-q="${q}" title="Block ${q+1}: ${l>0?'+':''}${l*ENC_WORLD.step} m">${l>0?'+':''}${l*ENC_WORLD.step}<small>m</small></button>`;}
+      else if(!full&&W.blocks.some(b=>Math.abs(b.bx-x)+Math.abs(b.by-y)===1))g+=`<button class="wb add" data-x="${x}" data-y="${y}" title="Add a block here">+</button>`;else g+='<span class="wb no"></span>';}g+='</div>';}
+  el.innerHTML=`<b>World</b> <span class="dim">${W.blocks.length}/${ENC_WORLD.max} blocks of ${W.B}×${W.B} · ${C.N}×${C.N} in all</span><div class="wgrid">${g}</div>
+    <div class="dlctl"><button data-w="up" title="Raise the picked block ${ENC_WORLD.step} m; its seams ease into the blocks beside it">▲ Raise</button><button data-w="dn" title="Lower the picked block ${ENC_WORLD.step} m">▼ Lower</button><button data-w="rm"${W.blocks.length<=1?' disabled':''} title="Take the picked block away (and everything on it)">✕ Remove block</button></div>`;
+  el.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{ENCED.wsel=+b.dataset.q;encEdWorldUI();}));
+  el.querySelectorAll('[data-x]').forEach(b=>b.addEventListener('click',()=>encEdWorld('add',+b.dataset.x,+b.dataset.y)));
+  el.querySelectorAll('[data-w]').forEach(b=>b.addEventListener('click',()=>encEdWorld(b.dataset.w)));}
+function encEdWorld(a,x,y){if(ENCED.flowOn)encEdFlowStop(true);ENCED.vel=null;const C=ENCED.C,q=ENCED.wsel|0;
+  const r=a==='add'?encWorldAdd(C,x,y):a==='rm'?(confirm('Remove block '+(q+1)+' and everything on it?')?encWorldRemove(C,q):null):encWorldLift(C,q,a==='up'?1:-1);if(!r)return;
+  if(r.err){showBanner(r.err,true);return;}
+  ENCED.undo.push(C);encEdUndoTrim();ENCED.redo=[];ENCED.C=r.C;ENCED.saved=false;
+  if(a==='add'){const W=encWorldOf(r.C);ENCED.wsel=W.blocks.length-1;}else if(a==='rm')ENCED.wsel=0;
+  const big=r.C.N!==C.N;DGW=DGH=r.C.N;encEdRebuild();if(big){orbit.r=Math.max(orbit.r,r.C.N*DT*0.7);if(xrActive)encEdVrPlace();}
+  encEdWorldUI();sfx('blip',a==='dn'?330:520);showBanner(a==='add'?'Block added: '+encWorldOf(r.C).blocks.length+' in this world':a==='rm'?'Block removed':(a==='up'?'Raised ':'Lowered ')+ENC_WORLD.step+' m');}
+/* undo keeps as many steps as fit in about ENC_WORLD.undoCells cells, so a big world doesn't fill memory with copies */
+function encEdUndoTrim(){const lim=Math.max(4,Math.min(30,Math.floor(ENC_WORLD.undoCells/(ENCED.C.N*ENCED.C.N))));while(ENCED.undo.length>lim)ENCED.undo.shift();}
+/* the picked block, outlined on the land */
+function encEdWorldMark(){if(ENCED.wline){dunG.remove(ENCED.wline);try{ENCED.wline.geometry.dispose();}catch(e){}ENCED.wline=null;}const C=ENCED.C,E=ENCED.E;if(!C||!C.world||!E||E.N!==C.N)return;
+  const W=C.world,q=Math.min(ENCED.wsel|0,W.blocks.length-1),R=encWorldRect(W,W.blocks[q]),N=C.N,P=[],at=(i,j)=>P.push(dwx(i),E.Hv[j*N+i]+0.4,dwz(j));
+  for(let i=R.i0;i<R.i1;i+=2)at(i,R.j0);for(let j=R.j0;j<R.j1;j+=2)at(R.i1,j);for(let i=R.i1;i>R.i0;i-=2)at(i,R.j1);for(let j=R.j1;j>R.j0;j-=2)at(R.i0,j);
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));const L=new THREE.LineLoop(g,new THREE.LineBasicMaterial({color:0xf0c055,transparent:true,opacity:0.85,depthTest:false}));L.renderOrder=21;dunG.add(L);ENCED.wline=L;}
 /* ================= Encounter Lab: generate, inspect, tune, validate and play wilderness encounters outside the campaign ================= */
 const ELAB={seed:1,P:Object.assign({},ENCG),L:{geo:0,route:0,scen:0,town:0,lm:0,mv:{}},E:null,nav:false,pick:new Set(['kaelen','seren','brannoch']),last:'',ms:0};
 const ELP=[['Geography',[['geo','Terrain','sel',ENC_GEO],['feat','Landform scale',0.6,1.6,0.1],['elev','Elevation',8,40,1]]],
@@ -8205,7 +8332,7 @@ const ED_TOOLS=[['raise','Raise','▲'],['lower','Lower','▼'],['flatten','Flat
   ['water','Water','≋'],['drain','Drain','◌'],['forest','Plant trees','♣'],['fell','Clear trees','✂'],['block','Block','■'],['open','Force open','□'],['start','Start','S'],['goal','Waystone','W'],['camp','Monster camp','☠'],['settle','Settlement','⌂'],['landmark','Landmark','◆'],['erase','Remove marker','✗'],['push','Push in','⇥'],['pull','Pull out','⇤'],['cave','Cave mouth','◠'],['spring','Spring','⛲'],['unspring','Remove spring','⊘']];
 const ED_ONCE=new Set(['start','goal','camp','settle','landmark','erase','cave','spring','unspring']);
 /* open the builder on a custom map (from the Lab's current map, a blank one, or a saved one) */
-function encEdOpen(C){if(!C)return;ENCED.C=C;ENCED.vrPlaced=false;ENCED.undo=[];ENCED.redo=[];ENCED.saved=!!C.name;audioInit();$('enclab').hidden=true;$('title').hidden=true;$('encEd').hidden=false;
+function encEdOpen(C){if(!C)return;if(C.world&&!(C.vd&&C.vd.length===C.N*C.N))encWorldVoid(C);ENCED.C=C;ENCED.wsel=0;ENCED.vrPlaced=false;ENCED.undo=[];ENCED.redo=[];ENCED.saved=!!C.name;audioInit();$('enclab').hidden=true;$('title').hidden=true;$('encEd').hidden=false;
   ENC.prev=ENC.prev||{DGW,DGH};DGW=DGH=C.N;state='encedit';kingdom.visible=false;battle.visible=false;dunG.visible=true;updateModeUI();
   ENC.bg=scene.background;ENC.fog=scene.fog;if(!xrActive){scene.background=new THREE.Color(0x9fc3dc);scene.fog=new THREE.Fog(0x9fc3dc,200,900);}
   encEdRebuild(true);orbit.g=null;orbit.theta=0;orbit.phi=0.9;orbit.r=C.N*DT*0.9;orbit.tx=0;orbit.tz=0;orbit.ty=0;if(xrActive)encEdVrPlace();encEdPanel();showBanner('Terrain Builder');}
@@ -8214,7 +8341,7 @@ function encEdClose(){if(state!=='encedit')return;if(ENCED.flowOn)encEdFlowStop(
   state='title';phase='intro';kingdom.visible=true;kingdom.scale.setScalar(KS);kingdom.position.set(0,0,0);updateModeUI();setOrbitGoal({theta:0,phi:0.78,r:84,ty:0,tx:0,tz:0});
   $('title').hidden=false;ELAB.custom=C;$('enclab').hidden=false;elGen();elParams();elCustomList();}
 /* the playable map from the layers, and the scene from that; the camera stays where it is */
-function encEdRebuild(first){const E=encFromCustom(ENCED.C,ELAB.P);ENCED.E=E;ENCR=E;
+function encEdRebuild(first){DGW=DGH=ENCED.C.N;/* a world can change size */const E=encFromCustom(ENCED.C,ELAB.P);ENCED.E=E;ENCR=E;
   DUN={enc:E,edit:true,mv:{x:0,z:0},aim:{valid:false},goal:null,D:{nodes:[],encs:[],gates:[],ents:[]},st:{seen:{},open:{},solved:{},dead:{}},us:[],proj:[],party:[],allG:[],riv:[],ai:0,t:0,flow:new Map(),T:E.T,gb:new Int16Array(E.N*E.N),hour:DUN&&DUN.hour};
   encBuildScene();const ring=new THREE.Mesh(new THREE.RingGeometry(0.92,1,40),new THREE.MeshBasicMaterial({color:0xffe08a,transparent:true,opacity:0.9,depthTest:false,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.renderOrder=20;ring.visible=false;dunG.add(ring);ENCED.ring=ring;
   for(const [k,c] of[['start',0x7fe8a0],['goal',0xff9a7a]]){const m=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.5,6,10),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:0.7}));const p=ENCED.C[k];m.position.set(dwx(p.x),dY(dwx(p.x),dwz(p.y))+3,dwz(p.y));dunG.add(m);}
@@ -8223,14 +8350,14 @@ function encEdRebuild(first){const E=encFromCustom(ENCED.C,ELAB.P);ENCED.E=E;ENC
   encSnagMarks(E,false);/* where it goes wrong, right on the terrain */
   if(!first)encEdPanel();else encEdChecks();}
 /* ---------- brushes ---------- */
-function encEdBegin(){ENCED.undo.push(encCustomClone(ENCED.C));if(ENCED.undo.length>30)ENCED.undo.shift();ENCED.redo=[];ENCED.stroke=true;ENCED.saved=false;const h=ENCED.hit;ENCED.target=h?ENCED.C.H[encEdIdx(h)]:null;
+function encEdBegin(){ENCED.undo.push(encCustomClone(ENCED.C));encEdUndoTrim();ENCED.redo=[];ENCED.stroke=true;ENCED.saved=false;const h=ENCED.hit;ENCED.target=h?ENCED.C.H[encEdIdx(h)]:null;
   if(ENCED.tool==='water'&&h)ENCED.wlev=ENCED.C.H[encEdIdx(h)]+0.8;}
 function encEdEnd(){if(!ENCED.stroke)return;ENCED.stroke=false;encEdRebuild();}
 const encEdIdx=h=>{const N=ENCED.C.N,i=Math.max(0,Math.min(N-1,Math.round(h.x/DT+N/2-0.5))),j=Math.max(0,Math.min(N-1,Math.round(h.z/DT+N/2-0.5)));return j*N+i;};
 function encEdApply(dt){const C=ENCED.C,N=C.N,h=ENCED.hit;if(!h)return;const ci=h.x/DT+N/2-0.5,cj=h.z/DT+N/2-0.5,r=ENCED.rad,s=ENCED.str,t=ENCED.tool,H=C.H;
   const i0=Math.max(1,Math.floor(ci-r)),i1=Math.min(N-2,Math.ceil(ci+r)),j0=Math.max(1,Math.floor(cj-r)),j1=Math.min(N-2,Math.ceil(cj+r));if(i0>i1||j0>j1)return;
   const src=t==='smooth'||t==='path'?new Float32Array(H):null,sox=t==='smooth'?new Float32Array(C.ox):null,soz=t==='smooth'?new Float32Array(C.oz):null,hk=encEdIdx(h),hy=H[hk],hd=ENCED.hdir||encEdUphill(C,hk),mo=ENC_CRAG.max*DT,nz=t==='rough'?encNoise(((Date.now()/400)|0)^0x5bd1e995):null;
-  for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const d=Math.hypot(i-ci,j-cj);if(d>r)continue;const w=(1-(d/r)**2)**2,k=j*N+i;
+  const VD=C.world?C.vd:null;for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const d=Math.hypot(i-ci,j-cj);if(d>r)continue;const w=(1-(d/r)**2)**2,k=j*N+i;if(VD&&VD[k])continue;/* nothing to shape in the void */
     switch(t){case 'raise':H[k]+=s*7*dt*w;break;case 'lower':H[k]-=s*7*dt*w;break;
       case 'flatten':if(ENCED.target!=null)H[k]+=(ENCED.target-H[k])*Math.min(1,s*9*dt*w);break;
       case 'smooth':{const a=(src[k-1]+src[k+1]+src[k-N]+src[k+N]+src[k-N-1]+src[k-N+1]+src[k+N-1]+src[k+N+1])/8,f=Math.min(1,s*12*dt*w);H[k]+=(a-H[k])*f;C.ox[k]+=((sox[k-1]+sox[k+1]+sox[k-N]+sox[k+N])/4-C.ox[k])*f;C.oz[k]+=((soz[k-1]+soz[k+1]+soz[k-N]+soz[k+N])/4-C.oz[k])*f;break;}
@@ -8251,7 +8378,7 @@ function encEdApply(dt){const C=ENCED.C,N=C.N,h=ENCED.hit;if(!h)return;const ci=
 function encEdDir(d){const l=Math.hypot(d.x,d.z);ENCED.hdir=l>1e-3?{x:d.x/l,z:d.z/l}:null;}
 function encEdUphill(C,k){const N=C.N,i=k%N,j=(k/N)|0,H=C.H,a=Math.max(1,i-2),b=Math.min(N-2,i+2),c=Math.max(1,j-2),e=Math.min(N-2,j+2),gx=H[j*N+b]-H[j*N+a],gz=H[e*N+i]-H[c*N+i],l=Math.hypot(gx,gz);return l>1e-4?{x:gx/l,z:gz/l}:{x:0,z:-1};}
 /* one-click tools: markers, the settlement's square (levelled for you), landmarks, removal */
-function encEdPlace(){const C=ENCED.C,N=C.N,h=ENCED.hit;if(!h)return;const i=Math.round(h.x/DT+N/2-0.5),j=Math.round(h.z/DT+N/2-0.5);if(i<2||j<2||i>N-3||j>N-3)return;encEdBegin();ENCED.stroke=false;
+function encEdPlace(){const C=ENCED.C,N=C.N,h=ENCED.hit;if(!h)return;const i=Math.round(h.x/DT+N/2-0.5),j=Math.round(h.z/DT+N/2-0.5);if(i<2||j<2||i>N-3||j>N-3)return;if(C.world&&C.vd&&C.vd[j*N+i]){showBanner('That is off the edge of the world: add a block there under World',true);return;}encEdBegin();ENCED.stroke=false;
   const t=ENCED.tool,near=(o,r)=>Math.hypot(o.x-i,o.y-j)<=r;
   if(t==='start'||t==='goal'){C[t]={x:i,y:j};}
   else if(t==='camp'){C.camps.push({x:i,y:j,r:Math.max(3,Math.round(ENCED.rad))});}
@@ -8304,9 +8431,9 @@ function encEdPanel(){const P=$('edTools');P.innerHTML=ED_TOOLS.map(([k,n,ic],i)
   $('edRad').value=ENCED.rad;$('edRadV').textContent=ENCED.rad;$('edStr').value=ENCED.str;$('edStrV').textContent=Math.round(ENCED.str*100)+'%';$('edStep').value=ENCED.step;$('edSetR').value=ENCED.setR;$('edSetRV').textContent=ENCED.setR;
   $('edLm').innerHTML=Object.entries(ENC_LM).map(([k,v])=>`<option value="${k}"${ENCED.lmKind===k?' selected':''}>${v.n}</option>`).join('');
   const t=ENCED.tool;$('edHint').textContent={flatten:'Levels toward the height where you start the stroke (Alt-click to pick a height).',terrace:'Steps the ground into ledges of the step height.',path:'The trail: dirt, smoothed underfoot; over water it becomes a bridge.',push:'Pushes the rock away from where you point: hollows, recesses and overhangs in a cliff. It changes the look only; where you can walk stays the same. Smooth evens it out again.',pull:'Pulls the rock toward you: bulges, ledges and overhangs. Looks only, like Push in.',cave:'Click a steep hillside: a cave mouth is cut straight into the slope. Walking to the back takes the party down into a cavern, under dungeon rules. The hill must rise about '+ENC_CAVE.minH+' m above the mouth a few steps in. Remove marker takes it away.',unspring:'Click a spring (the ring of stones) to remove it. Remove all springs, in the Water row, clears every one.',spring:'Click to place a spring. When you press ▶ Let it flow, it feeds water that runs downhill, pools and finds its own way, off the edge of the map if it can. Strength sets how much it gives. Remove marker takes it away.',drain:'While water is flowing this soaks water up; otherwise it removes painted water.',water:'While water is flowing this pours water where you paint. Otherwise: water settles like water: it fills up to the lowest bank around it, and runs as a shallow stream down slopes. It digs a bed on ground near the level where you start.',start:'Click where the party arrives.',goal:'Click where the waystone stands.',camp:'Click to place monsters, as wide as the brush.',settle:'Click the centre: the square is levelled and crossed by a road. Kind, stage and the rest come from the Lab’s Settlement settings.',landmark:'Click to place the chosen landmark (one of each kind).',erase:'Click near a camp, landmark or the settlement to remove it.',block:'Paint ground nobody can cross.',open:'Paint ground that stays walkable however steep.'}[t]||'Drag on the land or the map. [ and ] change the size; Ctrl+Z undoes.';
-  $('edName').value=ENCED.C.name||'';encEdChecks();}
+  $('edName').value=ENCED.C.name||'';encEdWorldUI();encEdChecks();}
 function encEdChecks(){const E=ENCED.E;if(!E)return;$('edChk').innerHTML=`<p class="${E.ok?'ok':'no'}"><b>${E.ok?'✓ Playable':'✗ Not playable yet'}</b>${E.stats?' · '+E.stats.name+' ('+ENC_STAGE[E.townAt.st]+', population '+E.stats.pop+')':''}</p><ul>${E.checks.map(c=>`<li class="${c.ok?'ok':'no'}">${c.ok?'✓':'✗'} ${c.n} <span>${c.d}</span></li>`).join('')}</ul>`;
-  const img=encMapImage(E,2,{nav:false}),c=$('edMap');c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0);$('edGo').disabled=false;$('edGo').textContent=E.ok?'Play':'Test it';$('edGoVr').textContent=E.ok?'🥽 Play in VR':'🥽 Test it in VR';$('edSaveState').textContent=ENCED.saved?'saved':'unsaved changes';}
+  const img=encMapImage(E,E.N>200?1:2,{nav:false}),c=$('edMap');c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0);$('edGo').disabled=false;$('edGo').textContent=E.ok?'Play':'Test it';$('edGoVr').textContent=E.ok?'🥽 Play in VR':'🥽 Test it in VR';$('edSaveState').textContent=ENCED.saved?'saved':'unsaved changes';}
 /* painting on the map works like painting on the land */
 {const mapHit=e=>{ENCED.hdir=null;const c=$('edMap'),r=c.getBoundingClientRect(),N=ENCED.C.N,i=(e.clientX-r.left)/r.width*N,j=(e.clientY-r.top)/r.height*N;ENCED.hit={x:(i-N/2)*DT,z:(j-N/2)*DT};};
   $('edMap').addEventListener('pointerdown',e=>{if(state!=='encedit')return;$('edMap').setPointerCapture(e.pointerId);mapHit(e);ENCED.mapPaint=true;ENCED.ptr=null;if(ED_ONCE.has(ENCED.tool)){encEdPlace();ENCED.mapPaint=false;return;}encEdBegin();});
@@ -8329,16 +8456,21 @@ function encEdVrPlace(){const N=ENCED.C.N;vrTw=null;vrSaved=null;vr.scale=1.3/(N
 function encEdBoard(){const V=ENCED.vr;if(!V.board){V.cv=cv(1024,640);V.tex=tex(V.cv,true);V.board=new THREE.Mesh(new THREE.PlaneGeometry(0.72,0.45),new THREE.MeshBasicMaterial({map:V.tex,transparent:true}));V.board.position.set(-0.72,1.1,-0.45);V.board.rotation.y=0.8;scene.add(V.board);}V.hash='';encEdBoardDraw();}
 const ED_VRB=()=>{const B=[];ED_TOOLS.forEach(([k,n,ic],i)=>B.push({x:20+(i%5)*198,y:64+Math.floor(i/5)*70,w:188,h:62,id:'t:'+k,txt:ic+' '+n,on:ENCED.tool===k}));const y=64+Math.ceil(ED_TOOLS.length/5)*70+8;/* rows grow with the tool list */
   [['rad-','Size −'],['rad+','Size +'],['str-','Strength −'],['str+','Strength +'],['lm','Landmark: '+((ENC_LM[ENCED.lmKind]||{}).n||'')]].forEach(([id,t],i)=>B.push({x:20+i*198,y,w:188,h:64,id,txt:t}));
-  [['undo','↶ Undo (A)'],['redo','↷ Redo'],['flow',ENCED.flowOn?'⏸ Stop':'▶ Flow'],['rain','🌧 Rain'],['save','Save'],['play',ENCED.E&&!ENCED.E.ok?'⚔ Test it':'⚔ Play it'],['done','Done']].forEach(([id,t],i)=>B.push({x:20+i*141,y:y+76,w:134,h:62,id,txt:t,on:id==='flow'&&ENCED.flowOn}));return B;};
-function encEdBoardDraw(){const V=ENCED.vr;if(!V.cv)return;const E=ENCED.E,h=ENCED.tool+ENCED.rad+ENCED.str+V.hov+ENCED.lmKind+(E&&E.ok)+(ENCED.saved?1:0)+ENCED.undo.length;if(h===V.hash)return;V.hash=h;const x=V.cv.getContext('2d');
+  [['undo','↶ Undo (A)'],['redo','↷ Redo'],['flow',ENCED.flowOn?'⏸ Stop':'▶ Flow'],['rain','🌧 Rain'],['save','Save'],['play',ENCED.E&&!ENCED.E.ok?'⚔ Test it':'⚔ Play it'],['done','Done']].forEach(([id,t],i)=>B.push({x:20+i*141,y:y+76,w:134,h:62,id,txt:t,on:id==='flow'&&ENCED.flowOn}));
+  /* the world (Build 229): pick a block, raise or lower it, or add one beside it */
+  {const W=encWorldOf(ENCED.C),q=Math.min(ENCED.wsel|0,W.blocks.length-1),l=(W.blocks[q].lift||0)*ENC_WORLD.step;[['wsel','Block '+(q+1)+'/'+W.blocks.length+' '+(l>0?'+':'')+l+'m'],['wup','▲ Raise'],['wdn','▼ Lower'],['wa:0,-1','+ North'],['wa:1,0','+ East'],['wa:0,1','+ South'],['wa:-1,0','+ West']].forEach(([id,t],i)=>B.push({x:20+i*141,y:y+146,w:134,h:52,id,txt:t}));}
+  return B;};
+function encEdBoardDraw(){const V=ENCED.vr;if(!V.cv)return;const E=ENCED.E,h=ENCED.tool+ENCED.rad+ENCED.str+V.hov+ENCED.lmKind+(E&&E.ok)+(ENCED.saved?1:0)+ENCED.undo.length+'|'+(ENCED.wsel|0)+JSON.stringify(encWorldOf(ENCED.C).blocks);if(h===V.hash)return;V.hash=h;const x=V.cv.getContext('2d');
   x.fillStyle='rgba(16,12,26,0.94)';x.fillRect(0,0,1024,640);x.strokeStyle='#4a3d63';x.lineWidth=4;x.strokeRect(2,2,1020,636);x.textBaseline='top';x.font='900 30px Silkscreen, monospace';x.fillStyle='#5b8cff';x.fillText('TERRAIN BUILDER',22,18);
   x.font='700 18px Silkscreen, monospace';x.fillStyle=E&&E.ok?'#7fe8a0':'#ff9a7a';x.textAlign='right';x.fillText((E&&E.ok?'PLAYABLE':'NOT PLAYABLE YET')+' · SIZE '+ENCED.rad+' · '+Math.round(ENCED.str*100)+'%'+(ENCED.saved?'':' · UNSAVED'),1000,26);x.textAlign='left';
   ED_VRB().forEach((b,i)=>{const hv=V.hov===i;x.fillStyle=b.on?'rgba(240,192,85,0.35)':hv?'rgba(240,192,85,0.18)':'#1c1730';x.fillRect(b.x,b.y,b.w,b.h);x.strokeStyle=b.on||hv?'#f0c055':'#4a3d63';x.lineWidth=3;x.strokeRect(b.x,b.y,b.w,b.h);
     x.font='700 17px Silkscreen, monospace';x.fillStyle='#f1e8d4';x.fillText(b.txt.slice(0,20),b.x+10,b.y+b.h/2-9);});
-  x.font='14px Silkscreen, monospace';x.fillStyle='#a99fb8';x.fillText('Trigger: sculpt / press a button · A: undo · X: next tool · left stick moves the table, right stick turns and sizes it, grips grab it',22,604);V.tex.needsUpdate=true;}
+  x.font='12px Silkscreen, monospace';x.fillStyle='#a99fb8';x.fillText('Trigger: sculpt / press a button · A: undo · X: next tool · left stick moves the table, right stick turns and sizes it, grips grab it',22,622);V.tex.needsUpdate=true;}
 function encEdBoardClick(i){const b=ED_VRB()[i];if(!b)return;const id=b.id;sfx('blip',500);buzz(0.4,40);
   if(id.startsWith('t:'))ENCED.tool=id.slice(2);else if(id==='rad-')ENCED.rad=Math.max(1,ENCED.rad-1);else if(id==='rad+')ENCED.rad=Math.min(16,ENCED.rad+1);else if(id==='str-')ENCED.str=Math.max(0.1,+(ENCED.str-0.1).toFixed(2));else if(id==='str+')ENCED.str=Math.min(1,+(ENCED.str+0.1).toFixed(2));
   else if(id==='lm'){const K=Object.keys(ENC_LM);ENCED.lmKind=K[(K.indexOf(ENCED.lmKind)+1)%K.length];ENCED.tool='landmark';}else if(id==='undo')encEdUndo();else if(id==='redo')encEdRedo();else if(id==='save')$('edSave').click();else if(id==='flow')$('edFlow').click();else if(id==='play')encEdPlay(true);else if(id==='rain')$('edRain').click();else if(id==='done'){try{const s=renderer.xr.getSession();if(s)s.end();}catch(e){}}
+  else if(id==='wsel'){ENCED.wsel=((ENCED.wsel|0)+1)%encWorldOf(ENCED.C).blocks.length;}else if(id==='wup'||id==='wdn')encEdWorld(id==='wup'?'up':'dn');
+  else if(id.startsWith('wa:')){const [dx,dy]=id.slice(3).split(',').map(Number),W=encWorldOf(ENCED.C),b=W.blocks[Math.min(ENCED.wsel|0,W.blocks.length-1)];encEdWorld('add',b.bx+dx,b.by+dy);}
   encEdPanel();encEdBoardDraw();}
 function encEdVrTick(dt){if(!ENCED.vrPlaced)encEdVrPlace();encEdBoardDraw();const paint=!ED_ONCE.has(ENCED.tool);
   if(vrHold&&ENCED.vr.hov<0&&ENCED.hit&&paint&&!ENCED.stroke&&!ENCED.vrBoardPress)encEdBegin();if(!vrHold){if(ENCED.stroke)encEdEnd();ENCED.vrBoardPress=false;}}
@@ -8355,7 +8487,7 @@ renderer.xr.addEventListener('sessionend',encEdXrEnd);
 /* Quest Browser (flat page): both thumbsticks scroll; left/right turns the view, up/down zooms */
 canvas.addEventListener('wheel',e=>{if(state!=='encedit'||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();e.stopImmediatePropagation();orbit.g=null;orbit.theta+=e.deltaX*0.004;},{capture:true,passive:false});
 /* ---------- water that flows (Build 220): the simulation runs while you watch; stopping freezes what it settled into as the map's water ---------- */
-function encEdFlowStart(){if(ENCED.flowOn)return;ENCED.vel=null;const C=ENCED.C;ENCED.undo.push(encCustomClone(C));if(ENCED.undo.length>30)ENCED.undo.shift();ENCED.redo=[];/* one Undo takes back the flow and any springs it added */
+function encEdFlowStart(){if(ENCED.flowOn)return;ENCED.vel=null;const C=ENCED.C;ENCED.undo.push(encCustomClone(C));encEdUndoTrim();ENCED.redo=[];/* one Undo takes back the flow and any springs it added */
   /* a running stream with no spring would just drain away: give it one at its head (a real spring, shown and removable) */
   {const N=C.N,L=encWaterSettle(N,C.H,C.water),S=encWaterSources(N,C.H,L,C.springs).filter(s=>s.implied);if(S.length){C.springs=C.springs||[];for(const s of S)C.springs.push({x:s.x,y:s.y,rate:s.rate});showBanner(S.length+' spring'+(S.length>1?'s':'')+' added at the head of running water, so it keeps flowing');}}
   ENCED.flow=encFlowNew(C);ENCED.flowOn=true;ENCED.flowT=0;ENCED.saved=false;encEdFlowUI();}
@@ -8379,6 +8511,15 @@ $('edNoSprings').addEventListener('click',()=>{const C=ENCED.C;if(!(C.springs||[
    landmarks, caves…). Saving again updates it; "Save as new" keeps a separate copy.
    Both live in this browser's storage; Export and Import move them between devices. */
 const ML_SEEDS='de4-enc-fav',ML_TERR='de4-maps-t',ML_LV={geo:0,route:0,scen:0,town:0,lm:0,mv:{}};
+/* big maps (worlds, Build 229) keep their ground in IndexedDB, which has room; the list in local storage keeps the name, the settings and the
+   picture. Everything is read into memory when the game starts, so loading stays instant. */
+const ML_BIG=200000,ML_IDB={db:null,cache:new Map(),ready:false,err:null};
+(function mlIdbOpen(){try{const r=indexedDB.open('de4-maps',1);r.onupgradeneeded=()=>r.result.createObjectStore('maps');
+  r.onsuccess=()=>{ML_IDB.db=r.result;try{const t=ML_IDB.db.transaction('maps').objectStore('maps'),c=t.openCursor();c.onsuccess=()=>{const q=c.result;if(q){ML_IDB.cache.set(q.key,q.value);q.continue();}else ML_IDB.ready=true;};c.onerror=()=>{ML_IDB.ready=true;};}catch(e){ML_IDB.ready=true;}};
+  r.onerror=()=>{ML_IDB.err=r.error;ML_IDB.ready=true;};}catch(e){ML_IDB.err=e;ML_IDB.ready=true;}})();
+const mlMapOf=t=>t.map||(t.idb?ML_IDB.cache.get(t.id)||null:null);
+function mlSetMap(t,map){if(map.length<=ML_BIG||!ML_IDB.db){if(t.idb)mlDropMap(t);t.map=map;delete t.idb;return;}delete t.map;t.idb=1;ML_IDB.cache.set(t.id,map);try{ML_IDB.db.transaction('maps','readwrite').objectStore('maps').put(map,t.id);}catch(e){DE4LOG.err(e,'map store');}}
+function mlDropMap(t){if(!t.idb)return;ML_IDB.cache.delete(t.id);try{ML_IDB.db.transaction('maps','readwrite').objectStore('maps').delete(t.id);}catch(e){}}
 const mlGet=k=>{try{const L=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(L)?L:[];}catch(e){return[];}};
 function mlPut(k,L){try{localStorage.setItem(k,JSON.stringify(L));return true;}catch(e){showBanner("Couldn't save: this browser's storage for the game is full. Export or delete some maps in 📁 My maps.",true);return false;}}
 const mlId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -8399,14 +8540,14 @@ function mlSaveSeed(note){const E=ELAB.E;if(!E||ELAB.custom)return false;const F
   const ok=mlPut(ML_SEEDS,F.slice(0,80));if(ok)showBanner('Seed '+ELAB.seed+' saved in 📁 My maps');return ok;}
 function mlSaveTerrain(C,asNew){if(!C)return false;const T=mlGet(ML_TERR);if(asNew||!C.libId||!T.some(t=>t.id===C.libId))C.libId=mlId();if(!C.name)C.name='Terrain '+new Date().toLocaleDateString();
   let E=null;try{E=encFromCustom(C,ELAB.P);}catch(e){}
-  const t={v:2,id:C.libId,name:C.name,date:Date.now(),map:encPack(C),P:mlAll(ELAB.P),L:mlCopy(ELAB.L),thumb:E?mlThumb(E):null,from:C.from?C.from.seed:null,ok:E?E.ok:false,build:BUILD};
-  const i=T.findIndex(x=>x.id===t.id);if(i>=0)T.splice(i,1);T.unshift(t);const ok=mlPut(ML_TERR,T);if(ok)showBanner('Saved in 📁 My maps: '+C.name+(asNew?' (a new copy)':''));if(!$('mapLib').hidden)mlDraw();return ok;}
+  const t={v:2,id:C.libId,name:C.name,date:Date.now(),N:C.N,blocks:C.world?C.world.blocks.length:0,P:mlAll(ELAB.P),L:mlCopy(ELAB.L),thumb:E?mlThumb(E):null,from:C.from?C.from.seed:null,ok:E?E.ok:false,build:BUILD};
+  mlSetMap(t,encPack(C));const i=T.findIndex(x=>x.id===t.id);if(i>=0)T.splice(i,1);T.unshift(t);const ok=mlPut(ML_TERR,T);if(ok)showBanner('Saved in 📁 My maps: '+C.name+(asNew?' (a new copy)':''));if(!$('mapLib').hidden)mlDraw();return ok;}
 /* ---------- loading ---------- */
 function mlLoadSeed(i,edit){const f=mlGet(ML_SEEDS)[i];if(!f)return;if(!mlLeaveEd())return;ELAB.custom=null;ELAB.seed=f.seed>>>0;ELAB.P=mlSeedP(f);ELAB.L=Object.assign(mlCopy(ML_LV),f.L||{});
   if(state==='encedit')encEdClose();$('enclab').hidden=false;elParams();elGen();mlClose();elStatus();const same=!f.hash||ELAB.E.hash===f.hash;
   showBanner(same?'Seed '+f.seed+' loaded, exactly as saved':'Seed '+f.seed+' loaded, but this build makes it a little differently from when you saved it',!same);
   if(edit)encEdOpen(encCustomFromE(ELAB.E));return same;}
-function mlTerr(i){const t=mlGet(ML_TERR)[i];if(!t)return null;const C=encUnpack(t.map);C.libId=t.id;C.name=t.name;if(t.P){ELAB.P=Object.assign({},ENCG,t.P);ELAB.L=Object.assign(mlCopy(ML_LV),t.L||{});}return C;}
+function mlTerr(i){const t=mlGet(ML_TERR)[i];if(!t)return null;const m=mlMapOf(t);if(!m){showBanner(ML_IDB.ready?'This terrain\'s ground is missing from this browser\'s storage':'Still reading your maps: try again in a moment',true);return null;}const C=encUnpack(m);C.libId=t.id;C.name=t.name;if(t.P){ELAB.P=Object.assign({},ENCG,t.P);ELAB.L=Object.assign(mlCopy(ML_LV),t.L||{});}return C;}
 function mlLoadTerrain(i,edit){if(!mlLeaveEd())return;let C;try{C=mlTerr(i);}catch(e){C=null;}if(!C){showBanner("That terrain couldn't be read",true);return;}mlClose();
   if(state==='encedit')encEdClose();if(edit){elParams();encEdOpen(C);}else{ELAB.custom=C;$('enclab').hidden=false;elParams();elGen();elStatus();}showBanner((edit?'Building: ':'Loaded: ')+C.name);}
 const mlLeaveEd=()=>state!=='encedit'||ENCED.saved||confirm('Leave the terrain you are building without saving it?');
@@ -8414,7 +8555,7 @@ const mlLeaveEd=()=>state!=='encedit'||ENCED.saved||confirm('Leave the terrain y
 function mlOpen(){mlMigrate();$('mapLib').hidden=false;mlDraw();}
 function mlClose(){$('mapLib').hidden=true;}
 function mlCard(kind,i,o){const th=o.thumb?`<img src="${o.thumb}" alt="">`:'<span class="mlnoimg">⛰</span>',d=o.date?new Date(o.date).toLocaleDateString():'',isS=kind==='s';
-  let N=0;if(!isS){try{N=JSON.parse(o.map).N;}catch(e){}}const name=isS?('Seed '+o.seed+(o.note?' · '+mlEsc(o.note):'')):mlEsc(o.name),sum=mlEsc(isS?mlSum(mlSeedP(o)):mlSum(o.P,N));
+  let N=o.N||0;if(!isS&&!N){try{N=JSON.parse(mlMapOf(o)).N;}catch(e){}}const name=isS?('Seed '+o.seed+(o.note?' · '+mlEsc(o.note):'')):mlEsc(o.name),sum=mlEsc(isS?mlSum(mlSeedP(o)):mlSum(o.P,N)+(o.blocks>1?' · a world of '+o.blocks+' blocks':''));
   return `<div class="mlcard">${th}<div class="mlmeta"><b>${name}</b><span>${sum}</span><span class="dim">${d}${o.build?' · '+mlEsc(o.build):''}${o.ok===false?' · <i class="no">not playable as saved</i>':''}</span>
     <div class="mlbtn"><button class="start" data-a="load" data-k="${kind}" data-i="${i}">Load</button><button data-a="edit" data-k="${kind}" data-i="${i}" title="${isS?'Shape it yourself: it becomes a new terrain; this seed stays as it is':'Open it in the Terrain Builder'}">✎ ${isS?'Shape it':'Edit'}</button><button data-a="ren" data-k="${kind}" data-i="${i}">${isS?'Note':'Rename'}</button><button data-a="exp" data-k="${kind}" data-i="${i}">Export</button><button data-a="del" data-k="${kind}" data-i="${i}" title="Delete">×</button></div></div></div>`;}
 function mlDraw(){const S=mlGet(ML_SEEDS),T=mlGet(ML_TERR),el=$('mlBody');let used=0;try{for(const k of[ML_SEEDS,ML_TERR])used+=(localStorage.getItem(k)||'').length;}catch(e){}
@@ -8425,12 +8566,12 @@ function mlDraw(){const S=mlGet(ML_SEEDS),T=mlGet(ML_TERR),el=$('mlBody');let us
 function mlAct(a,k,i){const key=k==='s'?ML_SEEDS:ML_TERR,L=mlGet(key),o=L[i];if(!o)return;
   if(a==='load')k==='s'?mlLoadSeed(i):mlLoadTerrain(i);
   else if(a==='edit')k==='s'?mlLoadSeed(i,true):mlLoadTerrain(i,true);
-  else if(a==='ren'){const v=prompt(k==='s'?'Note for this seed':'Name for this terrain',k==='s'?o.note||'':o.name);if(v==null)return;if(k==='s')o.note=v.slice(0,60);else{o.name=v.slice(0,40)||o.name;try{const m=JSON.parse(o.map);m.name=o.name;o.map=JSON.stringify(m);}catch(e){}}mlPut(key,L);mlDraw();}
-  else if(a==='exp'){const t=$('mlIO');t.value=JSON.stringify(Object.assign({de4map:1,kind:k==='s'?'seed':'terrain'},o));t.select();try{navigator.clipboard.writeText(t.value).catch(()=>{});}catch(e){}showBanner('Copied. Paste it into 📁 My maps → Import on another device');}
-  else if(a==='del'){if(!confirm('Delete '+(k==='s'?'seed '+o.seed:o.name)+'?'))return;L.splice(i,1);mlPut(key,L);mlDraw();}}
+  else if(a==='ren'){const v=prompt(k==='s'?'Note for this seed':'Name for this terrain',k==='s'?o.note||'':o.name);if(v==null)return;if(k==='s')o.note=v.slice(0,60);else{o.name=v.slice(0,40)||o.name;try{const m=JSON.parse(mlMapOf(o));m.name=o.name;mlSetMap(o,JSON.stringify(m));}catch(e){}}mlPut(key,L);mlDraw();}
+  else if(a==='exp'){const t=$('mlIO');const ex=Object.assign({de4map:1,kind:k==='s'?'seed':'terrain'},o);if(k!=='s'){ex.map=mlMapOf(o);delete ex.idb;}t.value=JSON.stringify(ex);t.select();try{navigator.clipboard.writeText(t.value).catch(()=>{});}catch(e){}showBanner('Copied. Paste it into 📁 My maps → Import on another device');}
+  else if(a==='del'){if(!confirm('Delete '+(k==='s'?'seed '+o.seed:o.name)+'?'))return;if(k!=='s')mlDropMap(o);L.splice(i,1);mlPut(key,L);mlDraw();}}
 /* Import takes this library's exports, and the Lab's older exports and terrains too */
 function mlImport(t){let o;try{o=JSON.parse(t);}catch(e){showBanner("That isn't a map export",true);return false;}
-  const addT=e=>{const T=mlGet(ML_TERR);T.unshift(Object.assign(e,{v:2,id:mlId()}));return mlPut(ML_TERR,T);},addS=e=>{const F=mlGet(ML_SEEDS);F.unshift(e);return mlPut(ML_SEEDS,F);};let ok=false;
+  const addT=e=>{const T=mlGet(ML_TERR);Object.assign(e,{v:2,id:mlId()});if(e.map){const m=typeof e.map==='string'?e.map:JSON.stringify(e.map);delete e.map;try{const q=JSON.parse(m);e.N=q.N;e.blocks=q.world?q.world.blocks.length:0;}catch(x){}mlSetMap(e,m);}T.unshift(e);return mlPut(ML_TERR,T);},addS=e=>{const F=mlGet(ML_SEEDS);F.unshift(e);return mlPut(ML_SEEDS,F);};let ok=false;
   try{if(o&&o.de4map&&o.kind==='seed'){delete o.de4map;delete o.kind;ok=addS(o);}
     else if(o&&o.de4map&&o.kind==='terrain'){delete o.de4map;delete o.kind;encUnpack(o.map);ok=addT(o);}
     else if(o&&o.v===1&&o.N){encUnpack(o);ok=addT({name:o.name||'Imported terrain',date:Date.now(),map:t,P:null,L:null,thumb:null});}
