@@ -145,6 +145,17 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Live water in play (Build 225).** The water simulation now keeps running through an encounter: springs keep feeding, streams keep running, hollows fill and spill, and water finds new ways down. A spring you placed but never ran in the builder starts flowing when the encounter begins. The rules, as decided:
+  - **Wading:** water shallower than 0.5 m (`ENC_LIVE.wade`) can be crossed, more slowly the deeper it is (down to 45%, `ENC_LIVE.slow`). In a test, 0.15 m of water slowed a step to 83%.
+  - **Deep water blocks** the way, even where it has just risen over the trail. Water can cut the route. Walkability updates twice a second (`ENC_LIVE.gridEvery`), and pathfinding follows it.
+  - **Caught in deep water**, a unit swims for a way out at 35% speed (`ENC_LIVE.swim`).
+  - **In over their heads** (deeper than 1.4 m, `ENC_LIVE.head`), units take damage. A squad loses 8% of its full strength a second (`ENC_LIVE.drown`), a general 4% of his HP a second (`ENC_LIVE.drownGen`). This applies to monsters too, but not to fliers. A banner warns when your troops or a general are in deep water.
+  - **A drowned general** goes down and is carried out by his troops. Water takes no prisoners: the capture roll only follows blows from an enemy.
+  - Bridges stay bridges. A hand-made map's water moves freely; a generated river stays within its own course.
+  - The surface follows the water as it moves (refreshed every 0.4 s, `ENC_LIVE.meshEvery`). Live water pauses while the party is down in a cave.
+  - The Lab has a **Live water** checkbox (on by default) to play with still water instead.
+  - Cost: about 0.8 ms a frame on a 120-tile map on a desktop.
+  - Tests: one new automatic check covering all of the above.
 - **Basins fill, and springs you can delete (Build 224).**
   - **Fed water finds its level:** when a hand-made map is built, water is followed from each source (springs, and the top of any running stream) down the way the land drains. Every basin on its way fills to the rim where it would spill, and the water carries on from there. Dry runs of up to 12 tiles between pools are bridged (the stream running down into the next pool). Where the water runs out onto dry ground it soaks in, so no new streams appear across the land.
     - Still water with nothing flowing in keeps the level you gave it.
