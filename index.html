@@ -783,7 +783,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 233';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 234';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -7665,11 +7665,20 @@ function encBuildScene(){const E=DUN.enc,N=E.N,Pl=encLook(E),Hv=E.Hv;while(dunG.
     if(Pl.snowCover)c=mix(c,snowC,Pl.snowCover*(1-encSS(0.5,1.2,sl))*(0.75+n1*0.4));
     if(Pl.season.bloom&&D>1&&sl<0.5&&((i*73856093^j*19349663)>>>0)%37===0)c=bloomC[(i+j)%4];
     if(Pl.weather.wet)c=c.map(x=>x*Pl.weather.wet);    alb[k*3]=c[0];alb[k*3+1]=c[1];alb[k*3+2]=c[2];pos.push(dwx(i)+CR.ox[k],h,dwz(j)+CR.oz[k]);}
-  const VD=E.vd;for(let j=0;j<N-1;j++)for(let i=0;i<N-1;i++){const a=j*N+i,cn=[a,a+1,a+N,a+N+1];if(VD&&(VD[a]||VD[a+1]||VD[a+N]||VD[a+N+1]))continue;/* a world's void: no ground */if(cn.some(c=>under[c])&&cn.some(c=>open[c])&&cn.every(c=>under[c]||open[c]))continue;/* the opening of a cave mouth */idx.push(a,a+N,a+1,a+1,a+N,a+N+1);}
-  const base=mn-6,sk=(i,j)=>{pos.push(dwx(i),base,dwz(j));return pos.length/3-1;},skirt=[];const edge=list=>{let pb=null,pt=null;for(const [i,j] of list){const t=j*N+i,b=sk(i,j);skirt.push(b);if(pb!=null)idx.push(pt,pb,t,t,pb,b);pb=b;pt=t;}};
+  /* the land in square chunks (Build 234): what's out of view isn't drawn, and a brush stroke re-sends only the chunks it touches */
+  const CH=ENC_CHUNK,nC=Math.max(1,Math.ceil((N-1)/CH)),cidx=[];for(let c=0;c<nC*nC;c++)cidx.push([]);
+  const VD=E.vd;for(let j=0;j<N-1;j++)for(let i=0;i<N-1;i++){const a=j*N+i,cn=[a,a+1,a+N,a+N+1];if(VD&&(VD[a]||VD[a+1]||VD[a+N]||VD[a+N+1]))continue;/* a world's void: no ground */if(cn.some(c=>under[c])&&cn.some(c=>open[c])&&cn.every(c=>under[c]||open[c]))continue;/* the opening of a cave mouth */idx.push(a,a+N,a+1,a+1,a+N,a+N+1);
+    const cx=Math.floor(i/CH),cy=Math.floor(j/CH),w=Math.min(N-1,cx*CH+CH)-cx*CH+1,L=(ii,jj)=>(jj-cy*CH)*w+(ii-cx*CH);cidx[cy*nC+cx].push(L(i,j),L(i,j+1),L(i+1,j),L(i+1,j),L(i,j+1),L(i+1,j+1));}
+  const mat=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}),terr=new THREE.Group(),chunks=new Array(nC*nC).fill(null);
+  for(let cy=0;cy<nC;cy++)for(let cx=0;cx<nC;cx++){const ci=cidx[cy*nC+cx];if(!ci.length)continue;const i0=cx*CH,j0=cy*CH,w=Math.min(N-1,i0+CH)-i0+1,h=Math.min(N-1,j0+CH)-j0+1,P=new Float32Array(w*h*3);
+    for(let jj=0;jj<h;jj++)for(let ii=0;ii<w;ii++){const k=(j0+jj)*N+i0+ii,q=(jj*w+ii)*3;P[q]=pos[k*3];P[q+1]=pos[k*3+1];P[q+2]=pos[k*3+2];}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(w*h*3),3));g.setIndex(ci);g.computeBoundingSphere();
+    const m=new THREE.Mesh(g,mat);terr.add(m);chunks[cy*nC+cx]={m,i0,j0,w,h};}
+  /* the skirts under the land's open edges: their own mesh */
+  const mn0=mn-6,sp=[],si=[],edge=list=>{let pb=-1;for(const [i,j] of list){const k=j*N+i,t=sp.length/3;sp.push(pos[k*3],pos[k*3+1],pos[k*3+2],dwx(i),mn0,dwz(j));if(pb>=0)si.push(pb,pb+1,t,t,pb+1,t+1);pb=t;}};
   if(E.world&&VD)encWorldEdges(N,E.world,VD).forEach(edge);/* each block's open sides */else{const E1=[],E2=[],E3=[],E4=[];for(let i=0;i<N;i++){E1.push([i,0]);E3.push([N-1-i,N-1]);}for(let j=0;j<N;j++){E2.push([N-1,j]);E4.push([0,N-1-j]);}[E1,E2,E3,E4].forEach(edge);}
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(new Float32Array(pos.length),3));g.setIndex(idx);
-  const terr=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}));dunG.add(terr);DUN.terr=terr;DUN.encTer={alb,nrm,ao,nV,skirt,Pl};
+  let skirtM=null;if(si.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(sp),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(sp.length),3));g.setIndex(si);skirtM=new THREE.Mesh(g,mat);terr.add(skirtM);}
+  dunG.add(terr);DUN.terr=terr;DUN.encTer={alb,nrm,ao,nV,Pl,CH,nC,chunks,skirtM,col:new Float32Array(nV*3),N};
   for(const cv of E.caves||[]){const T=encCaveTunnel(cv,Pl),tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.Float32BufferAttribute(T.pos,3));tg.setAttribute('color',new THREE.Float32BufferAttribute(T.col,3));tg.setIndex(T.idx);dunG.add(new THREE.Mesh(tg,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide})));}
   if(window.__keepMesh)DUN.meshDbg={pos,col:null,idx,tun:(E.caves||[]).map(cv=>encCaveTunnel(cv,Pl))};
   /* water (Build 220): one surface for river, sea, swamp and painted water, cut by the land along its contours; coloured and moved by a shader */
@@ -7712,9 +7721,9 @@ function encBuildInst(){const K=encKit(),m=new THREE.Matrix4(),q=new THREE.Quate
   for(const I of DUN.encInst)if(I.list[0]&&I.list[0].t==='quad')I.im.material.side=THREE.DoubleSide;}
 /* light for the hour: terrain, water, trees and buildings recoloured; windows glow after dark; the sky follows */
 function encRelight(force){const P=DUN.enc.P,Pl=DUN.look,Lt=P.tod==='blood'?ENC_TOD.blood:encLightAt(DUN.hour),key=Math.round(DUN.hour*4);if(!force&&key===DUN.lightKey)return;DUN.lightKey=key;DUN.light=Lt;
-  const T=DUN.encTer,dir=new THREE.Vector3(...Lt.dir).normalize(),col=DUN.terr.geometry.attributes.color,A=col.array;
+  const T=DUN.encTer,dir=new THREE.Vector3(...Lt.dir).normalize(),A=T.col;
   for(let k=0;k<T.nV;k++){const ndl=Math.max(0,T.nrm[k*3]*dir.x+T.nrm[k*3+1]*dir.y+T.nrm[k*3+2]*dir.z),a=T.ao[k];for(let c=0;c<3;c++)A[k*3+c]=T.alb[k*3+c]*(Lt.amb[c]*0.78+Lt.sun[c]*ndl*0.62)*a;}
-  for(const s of T.skirt){A[s*3]=T.Pl.skirt[0]*Lt.amb[0]*0.7;A[s*3+1]=T.Pl.skirt[1]*Lt.amb[1]*0.7;A[s*3+2]=T.Pl.skirt[2]*Lt.amb[2]*0.7;}col.needsUpdate=true;
+  encTerFlushAll();if(T.skirtM){const S=T.skirtM.geometry.attributes.color;for(let q=0;q<S.count;q++)S.setXYZ(q,T.Pl.skirt[0]*Lt.amb[0]*0.7,T.Pl.skirt[1]*Lt.amb[1]*0.7,T.Pl.skirt[2]*Lt.amb[2]*0.7);S.needsUpdate=true;}
   const lk=[0,1,2].map(c=>Lt.amb[c]*0.75+Lt.sun[c]*0.5),cc=new THREE.Color();
   for(const W of DUN.encWater){if(W.sh){encWaterTint(W.m,Lt,lk);continue;}if(W.sheet)W.m.material.color.setRGB(W.sheet[0]*lk[0],W.sheet[1]*lk[1],W.sheet[2]*lk[2]);else{const a=W.m.geometry.attributes.color;for(let i=0;i<a.count;i++)a.setXYZ(i,W.base[i*3]*lk[0],W.base[i*3+1]*lk[1],W.base[i*3+2]*lk[2]);a.needsUpdate=true;}}
   const night=Lt.night||P.tod==='blood';for(const I of DUN.encInst){I.list.forEach((o,k)=>{let c;
@@ -7730,6 +7739,12 @@ function encAnim(dt){const E=DUN.enc,Pl=DUN.look;if(Pl.cycle){DUN.hour=(DUN.hour
       if(o.fire&&Math.random()<0.6)dunFx(o.p[0]+R(-0.2,0.2),o.p[1]+0.5-dY(o.p[0],o.p[2]),o.p[2]+R(-0.2,0.2),{col:0xff8a30,s:0.5,life:0.5,vy:1.4});
       if(o.mist&&Math.random()<0.3)dunFx(o.p[0]+R(-1,1),o.p[1]+0.4-dY(o.p[0],o.p[2]),o.p[2]+R(-1,1),{col:0xd8e8ff,s:1.6,life:1.4,vy:0.6,grow:1});}}}
 const ENC_CLOCK={hph:180};/* game hours per real hour when the clock runs: 180 = an hour every 20 seconds */
+/* the land's chunks (Build 234): a vertex on a chunk's edge is in up to four chunks; these write it to each and remember which chunks changed */
+const ENC_CHUNK=48;
+function encTerEach(i,j,f){const T=DUN.encTer,CH=T.CH,nC=T.nC,xs=[Math.floor(i/CH)],ys=[Math.floor(j/CH)];if(i%CH===0)xs.push(i/CH-1);if(j%CH===0)ys.push(j/CH-1);
+  for(const cy of ys){if(cy<0||cy>=nC)continue;for(const cx of xs){if(cx<0||cx>=nC)continue;const c=T.chunks[cy*nC+cx];if(!c)continue;const ii=i-c.i0,jj=j-c.j0;if(ii<0||jj<0||ii>=c.w||jj>=c.h)continue;f(c,jj*c.w+ii);}}}
+/* every chunk's colours from the whole map's (after a relight) */
+function encTerFlushAll(){const T=DUN.encTer,N=T.N,A=T.col;for(const c of T.chunks){if(!c)continue;const C=c.m.geometry.attributes.color.array;for(let jj=0;jj<c.h;jj++){const r=((c.j0+jj)*N+c.i0)*3;C.set(A.subarray(r,r+c.w*3),jj*c.w*3);}c.m.geometry.attributes.color.needsUpdate=true;}}
 /* ================= Water (Build 220): a surface that looks like water, and water that moves like water =================
    Look: one surface for every kind of water (river, sea, swamp, painted, simulated), laid on the same grid as the ground and carried a step
    past the water's edge, so the ground cuts it along its own contours: shorelines follow the land, not the tiles. A shader colours it by depth
@@ -8363,7 +8378,7 @@ function encEdClose(){if(state!=='encedit')return;if(ENCED.flowOn)encEdFlowStop(
   state='title';phase='intro';kingdom.visible=true;kingdom.scale.setScalar(KS);kingdom.position.set(0,0,0);updateModeUI();setOrbitGoal({theta:0,phi:0.78,r:84,ty:0,tx:0,tz:0});
   $('title').hidden=false;ELAB.custom=C;$('enclab').hidden=false;elGen();elParams();elCustomList();}
 /* the playable map from the layers, and the scene from that; the camera stays where it is */
-function encEdRebuild(first){DGW=DGH=ENCED.C.N;/* a world can change size */const E=encFromCustom(ENCED.C,ELAB.P);ENCED.E=E;ENCR=E;
+function encEdRebuild(first){ENCED.pend=0;DGW=DGH=ENCED.C.N;/* a world can change size */const E=encFromCustom(ENCED.C,ELAB.P);ENCED.E=E;ENCR=E;
   DUN={enc:E,edit:true,mv:{x:0,z:0},aim:{valid:false},goal:null,D:{nodes:[],encs:[],gates:[],ents:[]},st:{seen:{},open:{},solved:{},dead:{}},us:[],proj:[],party:[],allG:[],riv:[],ai:0,t:0,flow:new Map(),T:E.T,gb:new Int16Array(E.N*E.N),hour:DUN&&DUN.hour};
   encBuildScene();const ring=new THREE.Mesh(new THREE.RingGeometry(0.92,1,40),new THREE.MeshBasicMaterial({color:0xffe08a,transparent:true,opacity:0.9,depthTest:false,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.renderOrder=20;ring.visible=false;dunG.add(ring);ENCED.ring=ring;
   for(const [k,c] of[['start',0x7fe8a0],['goal',0xff9a7a]]){const m=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.5,6,10),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:0.7}));const p=ENCED.C[k];m.position.set(dwx(p.x),dY(dwx(p.x),dwz(p.y))+3,dwz(p.y));dunG.add(m);}
@@ -8374,7 +8389,9 @@ function encEdRebuild(first){DGW=DGH=ENCED.C.N;/* a world can change size */cons
 /* ---------- brushes ---------- */
 function encEdBegin(){ENCED.undo.push(encCustomClone(ENCED.C));dGround.H=ENCED.E?new Float32Array(ENCED.E.H):null;/* the pointer aims at the land as it was when the stroke began */encEdUndoTrim();ENCED.redo=[];ENCED.stroke=true;ENCED.saved=false;const h=ENCED.hit;ENCED.target=h?ENCED.C.H[encEdIdx(h)]:null;
   if(ENCED.tool==='water'&&h)ENCED.wlev=ENCED.C.H[encEdIdx(h)]+0.8;}
-function encEdEnd(){dGround.H=null;if(!ENCED.stroke)return;ENCED.stroke=false;encEdRebuild();}
+/* performance (Build 234): in the headset the full rebuild after a stroke waits until you've let go for a moment, so strokes in a row don't stall */
+const ENC_PERF={rebuildDelay:0.7,fov:1};
+function encEdEnd(){dGround.H=null;if(!ENCED.stroke)return;ENCED.stroke=false;if(xrActive&&ENC_PERF.rebuildDelay>0){ENCED.pend=ENC_PERF.rebuildDelay;return;}encEdRebuild();}
 const encEdIdx=h=>{const N=ENCED.C.N,i=Math.max(0,Math.min(N-1,Math.round(h.x/DT+N/2-0.5))),j=Math.max(0,Math.min(N-1,Math.round(h.z/DT+N/2-0.5)));return j*N+i;};
 function encEdApply(dt){const C=ENCED.C,N=C.N,h=ENCED.hit;if(!h)return;const ci=h.x/DT+N/2-0.5,cj=h.z/DT+N/2-0.5,r=ENCED.rad,s=ENCED.str,t=ENCED.tool,H=C.H;
   const i0=Math.max(1,Math.floor(ci-r)),i1=Math.min(N-2,Math.ceil(ci+r)),j0=Math.max(1,Math.floor(cj-r)),j1=Math.min(N-2,Math.ceil(cj+r));if(i0>i1||j0>j1)return;
@@ -8418,17 +8435,19 @@ function encEdPlace(){const C=ENCED.C,N=C.N,h=ENCED.hit;if(!h)return;const i=Mat
 function encEdUndo(){ENCED.vel=null;if(ENCED.flowOn){ENCED.flowOn=false;ENCED.flow=null;encEdFlowUI();}if(!ENCED.undo.length){showBanner('Nothing to undo');return;}ENCED.redo.push(encCustomClone(ENCED.C));ENCED.C=ENCED.undo.pop();encEdRebuild();}
 function encEdRedo(){ENCED.vel=null;if(ENCED.flowOn){ENCED.flowOn=false;ENCED.flow=null;encEdFlowUI();}if(!ENCED.redo.length){showBanner('Nothing to redo');return;}ENCED.undo.push(encCustomClone(ENCED.C));ENCED.C=ENCED.redo.pop();encEdRebuild();}
 /* while a stroke is going: only the touched part of the terrain mesh is moved and recoloured; the whole map is rebuilt when you let go */
-function encEdLive(){const R=ENCED.dirty;if(!R||!DUN||!DUN.terr)return;ENCED.dirty=null;const C=ENCED.C,N=C.N,E=ENCED.E,pos=DUN.terr.geometry.attributes.position,col=DUN.terr.geometry.attributes.color,Lt=DUN.light,dir=new THREE.Vector3(...Lt.dir).normalize();
-  for(let j=Math.max(0,R[1]-1);j<=Math.min(N-1,R[3]+1);j++)for(let i=Math.max(0,R[0]-1);i<=Math.min(N-1,R[2]+1);i++){const k=j*N+i,h=C.H[k];pos.setY(k,h);if(DUN.crag&&!(E.caveMask&&E.caveMask[k])){let ox=DUN.crag.ax[k]+C.ox[k],oz=DUN.crag.az[k]+C.oz[k];const l=Math.hypot(ox,oz),m=ENC_CRAG.max*DT;if(l>m){ox*=m/l;oz*=m/l;}pos.setX(k,dwx(i)+ox);pos.setZ(k,dwz(j)+oz);}if(!E.BR[k])E.H[k]=h;if(E.hBox&&h>E.hBox[1]-50)E.hBox[1]=h+200;/* the pointer's search box grows with the land */
+function encEdLive(){const R=ENCED.dirty;if(!R||!DUN||!DUN.terr||!DUN.encTer||!DUN.encTer.chunks)return;ENCED.dirty=null;const C=ENCED.C,N=C.N,E=ENCED.E,Lt=DUN.light,dir=new THREE.Vector3(...Lt.dir).normalize(),T=DUN.encTer,dirty=new Set();
+  for(let j=Math.max(0,R[1]-1);j<=Math.min(N-1,R[3]+1);j++)for(let i=Math.max(0,R[0]-1);i<=Math.min(N-1,R[2]+1);i++){const k=j*N+i,h=C.H[k];let px=dwx(i),pz=dwz(j);if(DUN.crag&&!(E.caveMask&&E.caveMask[k])){let ox=DUN.crag.ax[k]+C.ox[k],oz=DUN.crag.az[k]+C.oz[k];const l=Math.hypot(ox,oz),m=ENC_CRAG.max*DT;if(l>m){ox*=m/l;oz*=m/l;}px+=ox;pz+=oz;}if(!E.BR[k])E.H[k]=h;if(E.hBox&&h>E.hBox[1]-50)E.hBox[1]=h+200;/* the pointer's search box grows with the land */
     const hl=C.H[j*N+Math.max(0,i-1)],hr=C.H[j*N+Math.min(N-1,i+1)],hu=C.H[Math.max(0,j-1)*N+i],hd=C.H[Math.min(N-1,j+1)*N+i],nx=-(hr-hl)/(2*DT),nzv=-(hd-hu)/(2*DT),nl=Math.hypot(nx,1,nzv),ndl=Math.max(0,(nx*dir.x+dir.y+nzv*dir.z)/nl),sl=Math.hypot(hr-hl,hd-hu)/(2*DT);
-    const T=DUN.encTer,wet=!isNaN(C.water[k]),base=C.path[k]?T.Pl.dirt:wet?T.Pl.bed:sl>1.1?T.Pl.rock:[T.alb[k*3],T.alb[k*3+1],T.alb[k*3+2]];for(let c=0;c<3;c++)col.array[k*3+c]=base[c]*(Lt.amb[c]*0.78+Lt.sun[c]*ndl*0.62);}
-  pos.needsUpdate=true;col.needsUpdate=true;DUN.terr.geometry.computeBoundingSphere&&DUN.terr.geometry.computeBoundingSphere();}
+    const wet=!isNaN(C.water[k]),base=C.path[k]?T.Pl.dirt:wet?T.Pl.bed:sl>1.1?T.Pl.rock:[T.alb[k*3],T.alb[k*3+1],T.alb[k*3+2]],cr=base[0]*(Lt.amb[0]*0.78+Lt.sun[0]*ndl*0.62),cg=base[1]*(Lt.amb[1]*0.78+Lt.sun[1]*ndl*0.62),cb=base[2]*(Lt.amb[2]*0.78+Lt.sun[2]*ndl*0.62);
+    T.col[k*3]=cr;T.col[k*3+1]=cg;T.col[k*3+2]=cb;encTerEach(i,j,(c,q)=>{const P=c.m.geometry.attributes.position.array,Q=c.m.geometry.attributes.color.array;P[q*3]=px;P[q*3+1]=h;P[q*3+2]=pz;Q[q*3]=cr;Q[q*3+1]=cg;Q[q*3+2]=cb;dirty.add(c);});}
+  for(const c of dirty){const g=c.m.geometry;g.attributes.position.needsUpdate=true;g.attributes.color.needsUpdate=true;g.computeBoundingSphere();}}
 /* ---------- each frame ---------- */
 function encEdTick(dt,now){if(!DUN)return;DUN.t+=dt;ENC_WU.uTime.value=(now!=null?now:performance.now()/1000)%3600;try{encAnim(dt);}catch(e){}
   if(ENCED.flowOn)try{encEdFlowTick(dt);}catch(e){DE4LOG.err(e,'water flow');encEdFlowStop();}
   if(xrActive){encEdVrTick(dt);}
   else if(ENCED.ptr){encEdRay(ENCED.ptr.x,ENCED.ptr.y);}
-  if(ENCED.stroke&&!ED_ONCE.has(ENCED.tool))encEdApply(Math.min(dt,0.05));encEdLive();
+  if(ENCED.stroke&&!ED_ONCE.has(ENCED.tool))encEdApply(Math.min(dt,0.05));encEdLive();if(ENCED.pend>0&&!ENCED.stroke){ENCED.pend-=dt;if(ENCED.pend<=0)encEdRebuild();}
+  ENCED.fps=ENCED.fps?ENCED.fps*0.95+(1/Math.max(1e-3,dt))*0.05:60;
   const r=ENCED.ring,h=ENCED.hit;if(r){r.visible=!!h;if(h){const rad=ED_ONCE.has(ENCED.tool)?(ENCED.tool==='settle'?ENCED.setR:Math.max(1.5,ENCED.tool==='camp'||ENCED.tool==='erase'?ENCED.rad:1.5)):ENCED.rad;r.scale.set(rad*DT,rad*DT,1);r.position.set(h.x,dY(h.x,h.z)+0.25,h.z);}}
   if(!xrActive&&scene.fog){const d=orbit.r;scene.fog.near=d*1.6;scene.fog.far=d*5;}}
 function encEdRay(cx,cy){const r=canvas.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((cx-r.left)/r.width*2-1,-(cy-r.top)/r.height*2+1),camera);const g=dGround(ray.ray.origin,ray.ray.direction);ENCED.hit=g?{x:g.x,z:g.z}:null;encEdDir(ray.ray.direction);}
@@ -8467,7 +8486,7 @@ $('edUndo').addEventListener('click',encEdUndo);$('edRedo').addEventListener('cl
 $('edMode').addEventListener('click',()=>{ENCED.mode=ENCED.mode==='paint'?'view':'paint';$('edMode').textContent=ENCED.mode==='paint'?'✎ Painting (tap to move the view)':'✥ Moving the view (tap to paint)';});
 $('edName').addEventListener('input',e=>{ENCED.C.name=e.target.value.slice(0,40);});
 /* play what you built, in the headset: from the desktop it puts the headset on; from inside it, it carries straight on */
-function encEdPlay(vr){if(ENCED.flowOn)encEdFlowStop();if(!ENCED.E)return;/* not playable yet: it goes in as a test run */const C=ENCED.C;encEdClose();ELAB.custom=C;elGen();
+function encEdPlay(vr){if(ENCED.pend>0)encEdRebuild();if(ENCED.flowOn)encEdFlowStop();if(!ENCED.E)return;/* not playable yet: it goes in as a test run */const C=ENCED.C;encEdClose();ELAB.custom=C;elGen();
   if(!ELAB.pick.size)ELAB.pick=new Set(['kaelen','seren','brannoch']);/* nobody chosen in the Lab: the usual party */elStart(!!vr);}
 $('edGoVr').addEventListener('click',()=>encEdPlay(true));
 $('edGo').addEventListener('click',()=>encEdPlay(false));
@@ -8489,9 +8508,9 @@ const ED_VRB=()=>{const B=[];ED_TOOLS.forEach(([k,n,ic],i)=>B.push({x:20+(i%5)*1
     for(const c of G.cells)B.push({x:c.x,y:c.y,w:c.s-4,h:c.s-4,id:c.q>=0?'wq:'+c.q:'wa:'+c.bx+','+c.by,txt:c.q>=0?((W.blocks[c.q].lift||0)*ENC_WORLD.step>0?'+':'')+(W.blocks[c.q].lift||0)*ENC_WORLD.step:'+',on:c.q===q,plan:1,ghost:c.q<0});
     [['wup','▲ Raise block'],['wdn','▼ Lower block'],['wrm',ENCED.wrmArm&&performance.now()-ENCED.wrmArm<3000?'Tap again: remove':'✕ Remove block']].forEach(([id,t],i)=>B.push({x:560+(i%2)*226,y:y0+Math.floor(i/2)*70,w:216,h:60,id,txt:t}));}
   return B;};
-function encEdBoardDraw(){const V=ENCED.vr;if(!V.cv)return;const E=ENCED.E,h=ENCED.tool+ENCED.rad+ENCED.str+V.hov+ENCED.lmKind+(E&&E.ok)+(ENCED.saved?1:0)+ENCED.undo.length+'|'+(ENCED.wsel|0)+JSON.stringify(encWorldOf(ENCED.C).blocks)+(ENCED.wrmArm&&performance.now()-ENCED.wrmArm<3000?'arm':'');if(h===V.hash)return;V.hash=h;const x=V.cv.getContext('2d');
+function encEdBoardDraw(){const V=ENCED.vr;if(!V.cv)return;const E=ENCED.E,h=ENCED.tool+ENCED.rad+ENCED.str+V.hov+ENCED.lmKind+(E&&E.ok)+(ENCED.saved?1:0)+ENCED.undo.length+'|'+(ENCED.wsel|0)+JSON.stringify(encWorldOf(ENCED.C).blocks)+(ENCED.wrmArm&&performance.now()-ENCED.wrmArm<3000?'arm':'')+(V.perf||'');{const t=performance.now();if(!V.perfT||t-V.perfT>2000){V.perfT=t;let tr=0;try{tr=renderer.info.render.triangles;}catch(e){}V.perf=Math.round(ENCED.fps||0)+' FPS · '+Math.round(tr/1000)+'K TRIANGLES';}}if(h===V.hash)return;V.hash=h;const x=V.cv.getContext('2d');
   x.fillStyle='rgba(16,12,26,0.94)';x.fillRect(0,0,1024,ED_VRH);x.strokeStyle='#4a3d63';x.lineWidth=4;x.strokeRect(2,2,1020,ED_VRH-4);x.textBaseline='top';x.font='900 30px Silkscreen, monospace';x.fillStyle='#5b8cff';x.fillText('TERRAIN BUILDER',22,18);
-  x.font='700 18px Silkscreen, monospace';x.fillStyle=E&&E.ok?'#7fe8a0':'#ff9a7a';x.textAlign='right';x.fillText((E&&E.ok?'PLAYABLE':'NOT PLAYABLE YET')+' · SIZE '+ENCED.rad+' · '+Math.round(ENCED.str*100)+'%'+(ENCED.saved?'':' · UNSAVED'),1000,26);x.textAlign='left';
+  x.font='700 18px Silkscreen, monospace';x.fillStyle=E&&E.ok?'#7fe8a0':'#ff9a7a';x.textAlign='right';x.fillText((E&&E.ok?'PLAYABLE':'NOT PLAYABLE YET')+' · SIZE '+ENCED.rad+' · '+Math.round(ENCED.str*100)+'%'+(ENCED.saved?'':' · UNSAVED'),1000,26);x.font='700 13px Silkscreen, monospace';x.fillStyle='#a99fb8';x.fillText(V.perf||'',1000,48);x.textAlign='left';
   {const W=encWorldOf(ENCED.C),wy=64+Math.ceil(ED_TOOLS.length/5)*70+8+146;x.strokeStyle='#4a3d63';x.lineWidth=2;x.beginPath();x.moveTo(20,wy);x.lineTo(1004,wy);x.stroke();x.font='900 22px Silkscreen, monospace';x.fillStyle='#5b8cff';x.fillText('WORLD',22,wy+8);
     x.font='700 15px Silkscreen, monospace';x.fillStyle='#a99fb8';x.fillText(W.blocks.length+'/'+ENC_WORLD.max+' BLOCKS OF '+W.B+'×'+W.B+' · POINT AT + TO ADD A BLOCK, AT A BLOCK TO PICK IT',130,wy+12);}
   ED_VRB().forEach((b,i)=>{const hv=V.hov===i;x.fillStyle=b.on?'rgba(240,192,85,0.35)':hv?'rgba(240,192,85,0.18)':b.ghost?'rgba(28,23,48,0.5)':'#1c1730';x.fillRect(b.x,b.y,b.w,b.h);x.strokeStyle=b.on||hv?'#f0c055':b.ghost?'#6a5d83':'#4a3d63';x.lineWidth=3;if(b.ghost)x.setLineDash([6,5]);x.strokeRect(b.x,b.y,b.w,b.h);x.setLineDash([]);
@@ -10167,7 +10186,7 @@ function loopInner(tms){
   if(SIM&&!SIMC.pause)simTick(dt);try{repTick(bdt);}catch(e){}simBoardTick();
   // XR sticks
   if(SKIPR)return;/* fast-forward sub-steps simulate only; view, input and drawing run once per real frame */
-  {const enc=state==='encedit'||!!(DUN&&DUN.enc);sky.visible=sunS.visible=!enc;}/* encounters and the Terrain Builder: no gradient sky backdrop (Build 229b) */
+  {const enc=state==='encedit'||!!(DUN&&DUN.enc);sky.visible=sunS.visible=!enc;}if(xrActive){try{const bl=renderer.xr.getSession().renderState.baseLayer;if(bl&&'fixedFoveation' in bl&&bl.fixedFoveation!==ENC_PERF.fov)bl.fixedFoveation=ENC_PERF.fov;}catch(e){}}/* the Quest draws the edges of view at lower resolution (Build 234) *//* encounters and the Terrain Builder: no gradient sky backdrop (Build 229b) */
   if(xrActive){if(vrTw||vrSaved)vrTweenStep(dt);else vrInput(dt);applyWorldXform();vrAim(now);tickHoldFire();if(vrMsgT>0||Math.random()<0.05)drawVrHud();DE4LOG.beat('render xr');faceUp();if(DE4LOG.tracing())DE4LOG.mark('draw '+particleCount()+'p');renderer.render(scene,camera);if(DE4LOG.tracing())DE4LOG.mark('drawn');DE4LOG.beat('frame end');return;}
   // desktop camera
   if(state==='title')orbit.theta=0.4*Math.sin(now*0.12);
