@@ -145,6 +145,14 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Two levels: walk over a tunnel and through it (Build 247).** Every roofed tile now has two levels: the tunnel floor below and the top of the roof above. Each unit knows which one it's on.
+  - **Getting on top:** anywhere the roof meets the surrounding ground at about the same height (within 1.5 m, `ENC_LV.step`), you can walk straight across, as onto a bridge. Your units stay on the surface nearest their feet (within 1.6 m, `ENC_LV.climb`): walking over the hill takes you onto the roof, and walking in through a mouth takes you under it.
+  - **Pathfinding** covers both levels, so troops find their own way up onto a roof or round and down into the tunnel. Orders keep the level you pointed at: while the roof is drawn solid, pointing at it means its top; while it's faded, the floor beneath.
+  - **Fighting:** swords only reach the same level. Archers and mages on top can shoot down into a tunnel; from below they can't shoot up. Generals fight only on their own level.
+  - The roof fades only while your troops are under it, not while they're standing on it. Troops on top stay dry and can't drown if the tunnel floods.
+  - Ground right beside a tunnel counts its height against the roof rather than the tunnel floor, so the hill around a tunnel stays walkable up to its edge. Inside a tunnel, the walls rising beside the floor don't make the floor count as a slope.
+  - Maps without a roof run exactly as before.
+  - Tests: one new automatic check (up onto the roof and back down into the tunnel, the roof fading, pointing at the top, an archer shooting down, a sword unable to reach up).
 - **Tunnels (Build 246).** Two new tools, on the surface and inside caves: **⌒ Tunnel** and **◙ Fill tunnel**.
   - **Tunnel:** start the stroke on the floor in front of a hill and sweep into it. The floor is carved level with where you started. Where the ground above stood at least 3.5 m higher (`ENC_TUN.minRoof`), the old surface stays on top as a roof, so the passage runs under the hill and out the other side. Lower ground is simply cut open.
     - Because the tunnel opening is left open, you get mouths at both ends.
