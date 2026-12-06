@@ -783,7 +783,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 241';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 242';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -2924,6 +2924,10 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
       const a=show(k(40,40));stroke('lower',40,40,10);const sink=show(k(40,40))<a-1,b=show(k(20,40));stroke('raise',20,40,10);const tall=show(k(20,40))>b+1;stroke('raise',40,30,20);const built=ENCED.E.rock[k(40,30)]===1;
       stroke('lower',40,30,20);const back=ENCED.E.T[k(40,30)]===1;stroke('dig',53,40,20);const dug=ENCED.E.T[k(54,40)]===1&&Math.abs(ENCED.C.H[k(54,40)])<0.05;ENCED.tool='flatten';ENCED.rad=4;ENCED.str=1;ENCED.hit={x:dwx(40),z:dwz(46)};encEdBegin();const tg=ENCED.target;ENCED.hit={x:dwx(40),z:dwz(52)};for(let f=0;f<40;f++)encEdApply(1/30);encEdEnd();if(ENCED.pend>0)encEdRebuild();const flat=Math.abs(ENCED.C.H[k(40,53)]-tg)<0.3&&ENCED.E.T[k(40,53)]===1;encEdClose();$('enclab').hidden=true;$('title').hidden=true;
       return{ok:sink&&tall&&built&&back&&dug&&flat,got:`floor sinks ${sink}; wall grows ${tall}; floor built into rock ${built}; dug back ${back}; Dig carves level ${dug}; Flatten brings rock down to the floor ${flat}`};});
+    T('Play from inside a cave starts the run in that cave at its arrival point, and coming back up leads out of its mouth',()=>{const N=100,C=encCustomNew(N,4);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const r=Math.max(0,1-Math.abs(j-35)/14);C.H[j*N+i]=4+16*r*r*(3-2*r);}
+      C.start={x:50,y:90};C.goal={x:50,y:75};C.path.fill(0);elOpen();encEdOpen(C);ENCED.tool='cave';ENCED.hit={x:dwx(30),z:dwz(47)};encEdPlace();encEdInside(0);encEdPlay(false);const g=dAct(),Ei=DUN.enc,inn=!!(DUN.inside&&Ei.inside),at=Math.hypot(g.x-dwx(Ei.start.x),g.z-dwz(Ei.start.y));
+      for(let q=0;q<5;q++){g.x=dwx(Ei.start.x+9);g.z=dwz(Ei.start.y);dunTick(1/30,performance.now()/1000);}for(let q=0;q<10&&DUN.inside;q++){g.x=dwx(Ei.start.x);g.z=dwz(Ei.start.y);dunTick(1/30,performance.now()/1000);}const up=!DUN.inside&&DUN.enc&&!DUN.enc.inside;try{dunLeave('back');}catch(e){}$('enclab').hidden=true;$('title').hidden=true;
+      return{ok:inn&&at<1&&up,got:`started inside ${inn}, ${at.toFixed(1)} m from the arrival point; came up the mouth ${up}`};});
     T('Worlds: water runs off a block into the void and is gone; only the cells near water are worked on, so a big world flows as cheaply as a small one',()=>{const N0=80,C=encCustomNew(N0,4);for(let j=0;j<N0;j++)for(let i=0;i<N0;i++)C.H[j*N0+i]=8-i*0.06;
       let W=encWorldAdd(C,-1,0).C;W=encWorldLift(W,1,1).C;const N=W.N,R=encWorldRect(W.world,W.world.blocks[0]);W.springs=[{x:R.i0+40,y:R.j0+40,rate:6}];const F=encFlowNew(W);for(let q=0;q<1200;q++)encFlowStep(F,W.H,ENC_FLOW.dt,W.springs);
       let wv=0,wet=0;for(let k=0;k<N*N;k++){if(W.vd[k]&&F.d[k]>0)wv++;if(F.d[k]>0.02)wet++;}
@@ -8672,14 +8676,16 @@ encEdWorldUI=(f=>()=>{const el=$('edWorld');if(!el)return;if(ENCED.C.inside){f()
   f();const cs=ENCED.C.caves||[];if(cs.length){const d=document.createElement('div');d.className='dlctl';d.innerHTML='<span class="dim">Caves:</span> '+cs.map((c,i)=>`<button data-in="${i}" title="Build the inside of ${encCaveName(ENCED.C,i)}">⛏ Inside ${encCaveName(ENCED.C,i)}${c.inside?' ✓':''}</button>`).join('');
     d.querySelectorAll('[data-in]').forEach(b=>b.addEventListener('click',()=>encEdInside(+b.dataset.in)));el.appendChild(d);}})(encEdWorldUI);
 encEdClose=(f=>(...a)=>{if(ENCED.up)encEdSurface();return f(...a);})(encEdClose);
-encEdPlay=(f=>(...a)=>{if(ENCED.up)encEdSurface();return f(...a);})(encEdPlay);
+/* Play from inside a cave (Build 242) starts the run in that cave, at its arrival point; coming up takes you out at its mouth as usual */
+encEdPlay=(f=>(...a)=>{const seed=ENCED.up?ENCED.up.seed:null;if(ENCED.up)encEdSurface();const r=f(...a);
+  if(seed!=null&&state==='dungeon'&&DUN&&DUN.enc&&!DUN.inside){const cv=(DUN.enc.caves||[]).find(c=>(c.seed>>>0)===seed&&c.inside);if(cv)encInsideEnter(cv,true);else showBanner('That cave doesn\'t fit its hillside yet, so the run starts outside',true);}return r;})(encEdPlay);
 /* chests and ways out, and no waystone, in the builder's view of an interior */
 encEdRebuild=(f=>first=>{f(first);const C=ENCED.C;if(!C.inside)return;
   for(const c of C.chests||[]){const m=new THREE.Mesh(new THREE.BoxGeometry(1.1,0.8,0.8),new THREE.MeshBasicMaterial({color:0xf0c055}));m.position.set(dwx(c.x),dY(dwx(c.x),dwz(c.y))+0.4,dwz(c.y));dunG.add(m);}
   for(const x of C.exits||[]){const ok=x.to!=null&&(!C.upSeeds||C.upSeeds.includes(x.to>>>0)),m=new THREE.Mesh(new THREE.CylinderGeometry(0.7,0.7,6,12),new THREE.MeshBasicMaterial({color:ok?0x6fd6ff:0xff6a5a,transparent:true,opacity:0.6}));m.position.set(dwx(x.x),dY(dwx(x.x),dwz(x.y))+3,dwz(x.y));dunG.add(m);}})(encEdRebuild);
 /* ---------- going in, in play ---------- */
 encCaveEnter=(f=>cv=>{if(cv.inside)return encInsideEnter(cv);return f(cv);})(encCaveEnter);
-function encInsideEnter(cv){const O=DUN,E=O.enc;let Ei=null;try{Ei=encInsideE(cv.inside,E.P);}catch(e){DE4LOG.err(e,'cave inside');}O.caveArm[cv.id]=false;if(!Ei||!Ei.ok){showBanner('Rubble chokes the way in',true);return;}
+function encInsideEnter(cv,test){const O=DUN,E=O.enc;let Ei=null;try{Ei=encInsideE(cv.inside,E.P);}catch(e){DE4LOG.err(e,'cave inside');}O.caveArm=O.caveArm||{};O.caveArm[cv.id]=false;if(!Ei||!Ei.ok&&!test){showBanner('Rubble chokes the way in',true);return;}
   const go=O.party.filter(g=>!g.down);if(!go.length)return;const lead=dAct(),ord=[lead,...go.filter(g=>g!==lead)].filter(g=>g&&!g.down),gone=new Set(ord);
   const gs=ord.map(g=>{const men=dunSurvivors(g);g.r.troops=men;return g.r;});
   for(const u of O.us)if(gone.has(u.g))dunG.remove(u.sp);for(const g of ord)dunG.remove(g.sp);
