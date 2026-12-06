@@ -145,6 +145,12 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Wading up to the neck (Build 228).**
+  - Water up to 1.3 m (`ENC_LIVE.wade`) can now be waded, slower the deeper it is: full speed at the surface down to 20% at the neck (`ENC_LIVE.slow`). In a test, 0.21 m gave 87%, 0.46 m 72%, 0.71 m 57% and 0.94 m 42%. Before, only water under 0.5 m could be waded.
+  - Deeper water still blocks the way. Anyone caught in it swims for a way out at 25% (`ENC_LIVE.swim`), and over 1.4 m they still take damage.
+  - Wading works with **Live water** off too: still water is waded by its depth the same way.
+  - The map checks still treat all water as impassable, so a map that's only crossable by wading doesn't pass them. Wading only ever adds ways through.
+  - Tests: one new automatic check (wading depths and speeds, live and still).
 - **Snags marked on the terrain (Build 227).** Every failed check now points at where it goes wrong, and the spot is marked in the 3D world with a red beam, a ring on the ground and a label that's always on top. Test runs, including ones started from the VR Terrain Builder, show them big; the builder shows slimmer ones while you work, and they move as you fix things. The spots:
   - **Waystone not reachable:** the waystone ("Waystone: no way here"), and the walkable tile nearest to it ("The way on foot ends here"), so you can see where the way is cut.
   - **Start boxed in** or **too little open ground:** the start.
