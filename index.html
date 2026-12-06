@@ -783,7 +783,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 246';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 247';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -2935,6 +2935,17 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
       C.start={x:50,y:88};C.goal={x:50,y:12};C.path.fill(0);elOpen();encEdOpen(C);const before=ENCED.E.ok;ENCED.tool='tunnel';ENCED.rad=3;ENCED.str=1;ENCED.hit={x:dwx(50),z:dwz(66)};encEdBegin();for(let y=66;y>=34;y--){ENCED.hit={x:dwx(50),z:dwz(y)};for(let f=0;f<3;f++)encEdApply(1/30);}encEdEnd();if(ENCED.pend>0)encEdRebuild();
       const k=50*N+50,Cc=ENCED.C,fl=Cc.H[k],rf=Cc.roof?Cc.roof[k]:NaN,after=ENCED.E.ok,U=encUnpack(encPack(Cc)),saved=!!U.roof&&Math.abs(U.roof[k]-rf)<0.03;encEdUndo();const gone=!ENCED.C.roof||isNaN(ENCED.C.roof[k]);encEdClose();$('enclab').hidden=true;$('title').hidden=true;
       return{ok:!before&&Math.abs(fl-4)<0.3&&rf>15&&after&&saved&&gone,got:`blocked before ${!before}; floor ${fl.toFixed(1)} m under a roof at ${rf.toFixed(1)} m; playable after ${after}; saved ${saved}; undone ${gone}`};});
+    T('Two levels: over a tunnel and under it. The general walks up onto the roof and back down into the tunnel; the roof fades only while he is under it; pointing at a solid roof picks its top; an archer on top shoots down, a sword below cannot reach up',()=>{const N=100,C=encCustomNew(N,4);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const r=Math.max(0,1-Math.abs(j-50)/14);C.H[j*N+i]=4+6*r*r*(3-2*r);}
+      C.start={x:50,y:88};C.goal={x:50,y:12};C.path.fill(0);C.camps=[{x:70,y:20,r:4}];elOpen();encEdOpen(C);ENCED.tool='tunnel';ENCED.rad=3;ENCED.str=1;ENCED.hit={x:dwx(30),z:dwz(66)};encEdBegin();for(let y=66;y>=34;y--){ENCED.hit={x:dwx(30),z:dwz(y)};for(let f=0;f<3;f++)encEdApply(1/30);}encEdEnd();if(ENCED.pend>0)encEdRebuild();
+      encEdPlay(false);const tick=n=>{for(let q=0;q<n;q++)dunTick(1/30,performance.now()/1000);};const foes=DUN.us.filter(u=>u.side===1),mine=DUN.us.filter(u=>u.side===0),g=dAct();for(const f of foes)f.st='gone';
+      DUN.goal={x:dwx(30),z:dwz(50),lv:1};for(let q=0;q<1500&&DUN.goal;q++)tick(1);const up=g.lv===1&&Math.hypot(g.x-dwx(30),g.z-dwz(50))<1.5;
+      DUN.goal={x:dwx(30),z:dwz(50),lv:0};for(let q=0;q<1500&&DUN.goal;q++)tick(1);const down=(g.lv|0)===0&&Math.hypot(g.x-dwx(30),g.z-dwz(50))<1.5;tick(30);const faded=DUN.roofM.material.opacity<0.6;
+      DUN.roofM.material.opacity=1;const hit=dGround({x:dwx(30),y:60,z:dwz(50)},{x:0,y:-1,z:0}),pick=!!hit&&hit.lv===1;
+      const e=foes[0];e.st='alive';e.hidden=false;e.under=false;e.enc.awake=true;const arch=mine.find(u=>dRanged(u)),mel=mine.find(u=>!dRanged(u));for(const u of mine)if(u!==arch)u.st='gone';for(const p of DUN.party){p.x=dwx(60);p.z=dwz(88);}
+      e.x=dwx(30);e.z=dwz(50);e.lv=0;e.home={x:e.x,z:e.z};let shot=false;if(arch){arch.x=dwx(31);arch.z=dwz(48.5);arch.lv=1;arch.g.order='hold';arch.g.hx=arch.x;arch.g.hz=arch.z;arch.g.hlv=1;const h0=e.hp;for(let q=0;q<90;q++){tick(1);e.x=dwx(30);e.z=dwz(50);e.lv=0;}shot=e.hp<h0;arch.st='gone';}
+      let safe=true;if(mel){mel.st='alive';e.lv=1;e.hp=e.hp0||e.hp;const h1=e.hp;mel.x=dwx(30);mel.z=dwz(50.4);mel.lv=0;for(let q=0;q<60;q++){tick(1);e.x=dwx(30);e.z=dwz(50);e.lv=1;if((mel.lv|0)===1)break;}safe=e.hp===h1||(mel.lv|0)===1;}
+      try{dunLeave('back');}catch(x){}$('enclab').hidden=true;$('title').hidden=true;
+      return{ok:up&&down&&faded&&pick&&shot&&safe,got:`up onto the roof ${up}; down into the tunnel ${down}; roof faded ${faded}; pointing picks the top ${pick}; archer shot down ${shot}; sword below couldn't reach ${safe}`};});
     T('Worlds: water runs off a block into the void and is gone; only the cells near water are worked on, so a big world flows as cheaply as a small one',()=>{const N0=80,C=encCustomNew(N0,4);for(let j=0;j<N0;j++)for(let i=0;i<N0;i++)C.H[j*N0+i]=8-i*0.06;
       let W=encWorldAdd(C,-1,0).C;W=encWorldLift(W,1,1).C;const N=W.N,R=encWorldRect(W.world,W.world.blocks[0]);W.springs=[{x:R.i0+40,y:R.j0+40,rate:6}];const F=encFlowNew(W);for(let q=0;q<1200;q++)encFlowStep(F,W.H,ENC_FLOW.dt,W.springs);
       let wv=0,wet=0;for(let k=0;k<N*N;k++){if(W.vd[k]&&F.d[k]>0)wv++;if(F.d[k]>0.02)wet++;}
@@ -6631,10 +6642,10 @@ function dunTick(dt,now){if(!DUN)return;if(DUN.alarm){if(scene.fog){scene.fog.ne
   if(DUN.courier)dunCourierTick(dt);const P=DUN.party,ag=dAct();if(!ag)return;
   /* the active general: stick / keys, or walk to a tapped spot */
   let mx=DUN.mv.x,mz=DUN.mv.z;if(!xrActive){let sx=0,fw=0;if(keys.has('a')||keys.has('arrowleft'))sx-=1;if(keys.has('d')||keys.has('arrowright'))sx+=1;if(keys.has('w')||keys.has('arrowup'))fw+=1;if(keys.has('s')||keys.has('arrowdown'))fw-=1;if(sx||fw){mx=sx;mz=-fw;DUN.goal=null;}}
-  if(Math.hypot(mx,mz)>0.1){DUN.goal=null;}else if(DUN.goal){const s=dSteer(ag,DUN.goal.x,DUN.goal.z,false);if(Math.hypot(DUN.goal.x-ag.x,DUN.goal.z-ag.z)<0.4)DUN.goal=null;else{mx=s[0];mz=s[1];}}
+  if(Math.hypot(mx,mz)>0.1){DUN.goal=null;}else if(DUN.goal){const s=dSteer(ag,DUN.goal.x,DUN.goal.z,false,DUN.goal.lv);if(Math.hypot(DUN.goal.x-ag.x,DUN.goal.z-ag.z)<0.4&&(ag.lv|0)===(DUN.goal.lv|0))DUN.goal=null;else{mx=s[0];mz=s[1];}}
   const ml=Math.hypot(mx,mz);if(ml>0.05&&!ag.down){const sp=(ag.web>0?0.9:4.6)*Math.min(1,ml)/Math.max(1,ml);dMove(ag,mx*sp*dt,mz*sp*dt,0.32,false);ag.walk+=dt*Math.min(1,ml);if(Math.abs(mx)>0.2)ag.face=mx<0?1:0;}
   /* the other generals follow in a loose column */
-  P.forEach((g,i)=>{if(g===ag||g.down)return;const d=Math.hypot(ag.x-g.x,ag.z-g.z),want=1.8+0.6*((i+P.length-DUN.ai)%P.length);if(d>want){const s=dSteer(g,ag.x,ag.z,false),sp=Math.min(4.8,2.6+d*0.4);if(dMove(g,s[0]*sp*dt,s[1]*sp*dt,0.32,false))g.walk+=dt;if(Math.abs(s[0])>0.2)g.face=s[0]<0?1:0;}});
+  P.forEach((g,i)=>{if(g===ag||g.down)return;const d=Math.hypot(ag.x-g.x,ag.z-g.z),want=1.8+0.6*((i+P.length-DUN.ai)%P.length);if(d>want){const s=dSteer(g,ag.x,ag.z,false,ag.lv|0),sp=Math.min(4.8,2.6+d*0.4);if(dMove(g,s[0]*sp*dt,s[1]*sp*dt,0.32,false))g.walk+=dt;if(Math.abs(s[0])>0.2)g.face=s[0]<0?1:0;}});
   try{dunRivAI(dt);}catch(e){DE4LOG.err(e,'dunRivAI');}
   dunUnits(dt);dunPlates();dunKeys();dunProj(dt);dunFxTick(dt);dunGoreTick(dt);dunBoomTick(dt);
   for(const g of DUN.allG){g.cd-=dt;g.scd=Math.max(0,g.scd-dt);if(g.down)continue;if(g.web>0)g.web-=dt;if(g.poison&&g.poison.t>0){g.poison.t-=dt;g.r.hp-=g.poison.dps*0.15*dt;g.hitBy=1;}dunGenFight(g,dt);}
@@ -6647,7 +6658,7 @@ function dunTick(dt,now){if(!DUN)return;if(DUN.alarm){if(scene.fog){scene.fog.ne
   DUN.ralT=(DUN.ralT||0)-dt;if(DUN.ralT<=0){DUN.ralT=0.5;if(!dLive(0,ag.x,ag.z,9))DUN.rally={x:ag.x,z:ag.z};}
   if(DUN.riv.length&&DUN.riv.every(g=>g.down)&&DUN.rbench&&DUN.rbench.length)dunRivNext();
   DUN.seenT=(DUN.seenT||0)-dt;if(DUN.seenT<=0){DUN.seenT=0.3;let nw=false;for(const g of [...P,...DUN.us.filter(u=>u.side===0&&u.st==='alive')]){if(g.down)continue;const n=dRoomOf(g.x,g.z);if(n&&!DUN.st.seen[n.id]){DUN.st.seen[n.id]=1;DUN.mapHash='';nw=true;}}if(nw)dunShroud();if(!$('dunMap').hidden||(DUN.mapB&&DUN.mapB.visible))dunMapDraw();}
-  for(const g of DUN.allG){const fr=GMF[g.r.d.key][g.face][g.down?3:Math.floor(g.walk*4)%2];g.sp.material=fr.m;g.sp.scale.set(fr.w*0.8,fr.h*0.8,1);g.sp.position.set(g.x,dY(g.x,g.z),g.z);g.sp.visible=!g.gone;}
+  for(const g of DUN.allG){const fr=GMF[g.r.d.key][g.face][g.down?3:Math.floor(g.walk*4)%2];g.sp.material=fr.m;g.sp.scale.set(fr.w*0.8,fr.h*0.8,1);g.sp.position.set(g.x,g.lv?dYL(g.x,g.z,1):dY(g.x,g.z),g.z);g.sp.visible=!g.gone;}
   if(!xrActive){const m=DUN.mouse;DUN.aimR.visible=!!m&&!PHONE;if(m){const dx=m.x-ag.x,dz=m.z-ag.z,L=Math.hypot(dx,dz),k=L>14?14/L:1;DUN.aimR.position.set(ag.x+dx*k,0.05+dY(ag.x+dx*k,ag.z+dz*k),ag.z+dz*k);DUN.aimR.material.color.setHex(ag.scd>0?0x7a6f98:0xf0c055);}}
   DUN.ring.position.set(ag.x,0.04+dY(ag.x,ag.z),ag.z);DUN.ring.material.opacity=0.6+Math.sin(now*5)*0.25;
   for(const G of DUN.gates){if(G.cr){G.cr.rotation.y=now*1.5;G.cr.position.y=2.6+Math.sin(now*2)*0.12;}if(G.pl)G.pl.material.opacity=(G.g.k==='seal'?0.4:0.25)+Math.sin(now*3+G.x)*0.08;
@@ -6692,7 +6703,7 @@ function dunUnits(dt){const U=DUN.us,P=DUN.party;
     if(u.task){const tk=u.task,gt=DUN.D.gates[tk.gate];if(DUN.st.solved[gt.id]){u.task=null;}else{gx=tk.x;gz=tk.z;stop=0.3;
         const d=Math.hypot(gx-u.x,gz-u.z);if(tk.how==='shoot'){const gd=Math.hypot(tk.gx-u.x,tk.gz-u.z);if(gd<8.5){gx=null;if(u.cd<=0){u.cd=S.cd;dunShot(u,{x:tk.gx,z:tk.gz,y:2.5},()=>dunWork(gt,1,'shoot'));}}}
         else if(d<0.9){gx=null;u.walk+=dt*1.5;dunWork(gt,dt,tk.how);if(Math.random()<dt*4)dunFx(tk.gx+R(-0.8,0.8),R(0.3,1.2),tk.gz+R(-0.8,0.8),{col:tk.how==='fly'?0xf0c055:0xd8c8a8,s:0.4,life:0.5,vy:1});}}}
-    if(!u.task&&tg){const d=Math.hypot(tg.x-u.x,tg.z-u.z),rng=S.rng+(tg.r?0.4:0.35),m=u.m,away=k=>{const l=d||1;gx=u.x+(u.x-tg.x)/l*k;gz=u.z+(u.z-tg.z)/l*k;stop=0.1;};
+    u.xl=false;if(!u.task&&tg){/* two levels (Build 247): swords only reach the same level; bows and spells reach down */const xl=(u.lv|0)!==(tg.lv|0),reach=!xl||dRanged(u)&&(u.lv|0)>(tg.lv|0);u.xl=xl&&!reach;u.tl=tg.lv|0;const d=reach?Math.hypot(tg.x-u.x,tg.z-u.z):1e3,rng=S.rng+(tg.r?0.4:0.35),m=u.m,away=k=>{const l=d||1;gx=u.x+(u.x-tg.x)/l*k;gz=u.z+(u.z-tg.z)/l*k;stop=0.1;};
       let flee=m&&m.flee&&u.hp<u.hp0*m.flee&&!(u.fleeT>4);if(flee&&m.role!=='caster')u.fleeT=(u.fleeT||0)+dt;/* runs for a few seconds, then turns and fights when cornered */
       if(m&&m.web&&!dRanged(u)&&d>2&&d<m.web&&!(u.wcd>0)){u.wcd=5;dunShot(u,tg,()=>{if(tg.r)tg.web=Math.max(tg.web||0,1.6);else if(tg.st==='alive')dWeb(tg,2.2);},'web');}if(u.wcd>0)u.wcd-=dt;
       if(m&&mHas(u,'charge')&&!(u.chT>0)&&d>2.5&&d<9){u.chg=0.9;u.chT=6;if(Math.random()<0.5)sfx('horn');}if(u.chT>0)u.chT-=dt;
@@ -6702,10 +6713,10 @@ function dunUnits(dt){const U=DUN.us,P=DUN.party;
       else if(d<=rng&&!(m&&m.keep&&d<m.keep*0.6)){if(Math.abs(tg.x-u.x)>0.1)u.face=tg.x<u.x?1:0;if(u.cd<=0){u.cd=S.cd*(0.9+Math.random()*0.2);if(dRanged(u))dunShot(u,tg,()=>dunHit(u,tg));else dunHit(u,tg);}}
       else if(m&&m.keep&&d<m.keep*0.6){away(m.keep);spd=S.spd*0.8;if(u.cd<=0){u.cd=S.cd*1.2;dunShot(u,tg,()=>dunHit(u,tg));}}
       else if(!(m&&mHas(u,'guard'))){gx=tg.x;gz=tg.z;stop=rng*0.8;}}
-    else if(!u.task&&u.m&&u.enc.awake&&Math.hypot(u.home.x-u.x,u.home.z-u.z)>(mHas(u,'guard')?0.6:6)){gx=u.home.x;gz=u.home.z;stop=0.5;spd=S.spd*0.6;}
+    else if(!u.task&&u.m&&u.enc.awake&&Math.hypot(u.home.x-u.x,u.home.z-u.z)>(mHas(u,'guard')?0.6:6)){gx=u.home.x;gz=u.home.z;u.tl=u.homeLv|0;stop=0.5;spd=S.spd*0.6;}
     else if(!u.task&&u.side!==1){/* follow the general, or hold the commanded spot */const hx=g.order==='hold'?g.hx:g.x,hz=g.order==='hold'?g.hz:g.z,ring=g.order==='hold'?0.45+0.4*(u.k%4):1.4+0.5*(u.k%3);
-      if(Math.hypot(hx-u.x,hz-u.z)>ring){gx=hx;gz=hz;stop=ring;spd=S.spd*(Math.hypot(hx-u.x,hz-u.z)>6?1.5:1.1);}}
-    let vx=0,vz=0;if(gx!=null&&Math.hypot(gx-u.x,gz-u.z)>stop){const s=dSteer(u,gx,gz,u.fly);vx=s[0]*spd;vz=s[1]*spd;}
+      if(Math.hypot(hx-u.x,hz-u.z)>ring){gx=hx;gz=hz;stop=ring;u.tl=g.order==='hold'?(g.hlv|0):(g.lv|0);spd=S.spd*(Math.hypot(hx-u.x,hz-u.z)>6?1.5:1.1);}}
+    let vx=0,vz=0;if(gx!=null&&(Math.hypot(gx-u.x,gz-u.z)>stop||u.xl)){const s=dSteer(u,gx,gz,u.fly);vx=s[0]*spd;vz=s[1]*spd;}
     /* spacing */for(const v of U){if(v===u||v.st!=='alive')continue;const dx=u.x-v.x,dz=u.z-v.z,d2=dx*dx+dz*dz;if(d2<0.36&&d2>1e-6){const d=Math.sqrt(d2),p=(0.6-d)*3;vx+=dx/d*p;vz+=dz/d*p;}}
     if(u.side!==1)for(const pg of AG){if(pg.side!==u.side)continue;const dx=u.x-pg.x,dz=u.z-pg.z,d2=dx*dx+dz*dz;if(d2<0.5&&d2>1e-6){const d=Math.sqrt(d2);vx+=dx/d*2;vz+=dz/d*2;}}
     if(u.web>0){vx*=0.15;vz*=0.15;}
@@ -6756,8 +6767,8 @@ function dunDmg(b,dm,src,kick){if(b.st!=='alive'||b.under)return;
   if(b.m){const dt=kick&&kick.dt||(src?(src.m?(src.m.role==='caster'?'magic':src.m.role==='ranged'?'pierce':'slash'):src.t?TDMG[dAs(src.t)]:src.r?TDMG[src.r.d.troop]:null):null);dm*=(dt&&b.m.res[dt])||1;if(b.hidden||b.dormant)monReveal(b,'quiet');}
   b.hp-=dm;if(Math.random()<0.5)dunFx(b.x+R(-0.2,0.2),0.8,b.z,{col:0xff7a5a,s:0.35,life:0.25});if(b.side===1&&!b.enc.awake){b.enc.awake=true;}
   if(b.hp<=0){b.hp=0;if(b.m&&monDie(b,src))return;b.st='dying';b.dieT=0;dunKill(b,kick||(src?{x:src.x,z:src.z,p:3,l:0}:{x:b.x,z:b.z,p:0,l:0}));if(b.side===0)sfx('clang');const E=b.enc;if(E&&E.us.every(v=>v.st!=='alive'&&v.st!=='bones')){DUN.st.dead[E.en.id]=1;const near=src&&src.side===0;if(E.en.boss){sfx('fanfare');showBanner('The sanctum is yours. Claim the altar.');}else if(near&&E.en.type!=='ambient'&&E.en.type!=='mimic'){sfx('fanfare');showBanner(E.en.type==='conflict'?'The fight is over':'The guardians are defeated');}}}}
-function dunGenFight(g,dt){if(g.cd>0)return;let best=null,bd=1.5;for(const v of DUN.us){if(v.side===g.side||v.st!=='alive'||v.hidden||v.under||(v.side===1&&!v.enc.awake))continue;const d=Math.hypot(v.x-g.x,v.z-g.z);if(d<bd){bd=d;best=v;}}
-  let bg=null;for(const o of DUN.allG){if(o.side===g.side||o.down)continue;const d=Math.hypot(o.x-g.x,o.z-g.z);if(d<bd){bd=d;bg=o;best=null;}}
+function dunGenFight(g,dt){if(g.cd>0)return;let best=null,bd=1.5;for(const v of DUN.us){if(v.side===g.side||v.st!=='alive'||v.hidden||v.under||(v.side===1&&!v.enc.awake)||(v.lv|0)!==(g.lv|0))continue;const d=Math.hypot(v.x-g.x,v.z-g.z);if(d<bd){bd=d;best=v;}}
+  let bg=null;for(const o of DUN.allG){if(o.side===g.side||o.down||(o.lv|0)!==(g.lv|0))continue;const d=Math.hypot(o.x-g.x,o.z-g.z);if(d<bd){bd=d;bg=o;best=null;}}
   if(bg){g.cd=1.0;g.face=bg.x<g.x?1:0;bg.r.hp-=g.r.d.atk*0.35*10/(10+bg.r.d.def);bg.hitBy=g.side;dunFx(bg.x,1,bg.z,{col:0xffe39a,s:0.6,life:0.3});sfx('clang');return;}
   if(best){g.cd=0.9;g.face=best.x<g.x?1:0;dunDmg(best,g.r.d.atk*0.9*dMult(g.r.d.troop,best.t),g);if(g.side===0||Math.random()<0.3)sfx('clang');}}
 /* a general beaten down. Beaten by monsters: his troops carry him out. Beaten by another kingdom's expedition: the war table's own rule for a
@@ -7989,14 +8000,14 @@ function encLiveStart(E,S,L,still){if(!DUN||!DUN.enc)return;const N=E.N,Hv=E.Hv,
 function encLiveGrid(force){const V=DUN.live,E=DUN.enc,N=V.N,d=V.F.d,K=ENC_LIVE;let ch=0;const one=k=>{const t=E.BR[k]?1:V.T0[k]===1&&d[k]>=K.wade?2:V.T0[k];if(DUN.T[k]!==t){DUN.T[k]=t;ch++;if(t===2&&V.T0[k]!==2)V.deep.add(k);}};
   /* Build 236: only near the water (the moving set), plus the tiles it made too deep last time */V.deep=V.deep||new Set();const A=V.F.dyn&&V.F.act&&!force?V.F.act:null;if(A){for(let a=0;a<A.length;a++)one(A[a]);for(const k of[...V.deep]){one(k);if(DUN.T[k]!==2)V.deep.delete(k);}}else for(let k=0;k<N*N;k++)one(k);
   if(ch||force){DUN.flow.clear();dunRegions();}return ch;}
-const encLiveDepth=(x,z)=>{const V=DUN&&DUN.live;if(!V)return 0;const i=dtx(x),j=dtz(z);if(i<0||j<0||i>=V.N||j>=V.N)return 0;const k=j*V.N+i;return DUN.enc.BR[k]?0:V.F.d[k];};/* on a bridge you're dry */
+const encLiveDepth=(x,z)=>{const V=DUN&&DUN.live;if(!V||DLV===1)return 0;/* on top of a roof you're dry */const i=dtx(x),j=dtz(z);if(i<0||j<0||i>=V.N||j>=V.N)return 0;const k=j*V.N+i;return DUN.enc.BR[k]?0:V.F.d[k];};/* on a bridge you're dry */
 function encLiveTick(dt){const V=DUN.live,K=ENC_LIVE,E=DUN.enc;if(!V.still){V.acc+=dt*K.rate;}let n=0;const t0=performance.now(),bud=xrActive?ENC_FLOW.budgetVR:ENC_FLOW.budget;while(!V.still&&V.acc>=ENC_FLOW.dt&&n<K.maxSteps){encFlowStep(V.F,V.Hv,ENC_FLOW.dt,V.src);V.acc-=ENC_FLOW.dt;n++;if(performance.now()-t0>bud)break;}if(n>=K.maxSteps||V.acc>ENC_FLOW.dt*K.maxSteps)V.acc=0;/* over budget: the water runs a little slower rather than the game stuttering */
   V.gridT+=dt;if(V.gridT>=K.gridEvery){V.gridT=0;encLiveGrid(false);}
   V.meshT+=dt;if(!V.still&&V.meshT>=K.meshEvery){V.meshT=0;if(encFlowBusy(V.F))encLiveMesh();}
   /* in over their heads */
-  for(const u of DUN.us){if(u.st!=='alive'||u.fly||u.under)continue;const dd=encLiveDepth(u.x,u.z);if(dd<K.head)continue;const full=(u.men0||1)*ST(u.t).hp;dunDmg(u,full*K.drown*dt,null,{x:u.x,z:u.z,p:0,l:0,dt:'water'});
+  for(const u of DUN.us){if(u.st!=='alive'||u.fly||u.under||u.lv===1)continue;const dd=encLiveDepth(u.x,u.z);if(dd<K.head)continue;const full=(u.men0||1)*ST(u.t).hp;dunDmg(u,full*K.drown*dt,null,{x:u.x,z:u.z,p:0,l:0,dt:'water'});
     if(u.side===0&&u.g&&!V.warned[u.g.r.d.key]){V.warned[u.g.r.d.key]=DUN.t;showBanner(u.g.r.d.short+"'s troops are in deep water!",true);}}
-  for(const g of DUN.allG){if(g.down||g.fly)continue;const dd=encLiveDepth(g.x,g.z);if(dd<K.head)continue;g.r.hp-=g.r.d.hp*K.drownGen*dt;g.hitBy='water';
+  for(const g of DUN.allG){if(g.down||g.fly||g.lv===1)continue;const dd=encLiveDepth(g.x,g.z);if(dd<K.head)continue;g.r.hp-=g.r.d.hp*K.drownGen*dt;g.hitBy='water';
     if(g.side===0&&!V.warned['g'+g.r.d.key]){V.warned['g'+g.r.d.key]=DUN.t;showBanner(g.r.d.short+' is in deep water!',true);}}
   for(const k in V.warned)if(DUN.t-V.warned[k]>12)delete V.warned[k];}
 /* the surface follows the water as it moves */
@@ -8213,7 +8224,8 @@ function encFromCustom(C,P0){const P=Object.assign({},ENCG,P0||{},C.inside?{biom
   const caves=[],caveBad=[],caveMask=new Uint8Array(N*N),seed0=(C.from?C.from.seed:7)>>>0;(C.caves||[]).forEach((c,i)=>{const pl=encCavePlan(N,Hv,c);if(!pl.ok){caveBad.push('cave '+(i+1)+': '+pl.why);return;}
     const cv=encCaveCarve(N,H,Hv,[],{x:c.x,y:c.y,dir:c.dir,id:caves.length,seed:c.seed>>>0||((seed0^0x3c6ef372^(i*0x9e3779b1))>>>0),ci:i,inside:c.inside||null},pl,P.smax);caves.push(cv);for(const k of cv.cells)caveMask[k]=1;});
   /* walking: gentle slopes, not open water (bridges excepted), not blocked; paint can force ground open */
-  const slope=k=>{const i=k%N,j=(k/N)|0;let m=0;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const kk=y*N+x;if(BR[k]!==BR[kk]&&(BR[k]||BR[kk]))continue;if(C.inside&&(C.blk[kk]===1||H[kk]-H[k]>ENC_IN.cliff))continue;/* inside a cave, a wall rising beside the floor doesn't make the floor a slope */m=Math.max(m,Math.abs(H[kk]-H[k]));}return m/DT;};
+  const RF=C.roof&&C.roof.some(v=>!isNaN(v))?C.roof:null,slope=k=>{const i=k%N,j=(k/N)|0;let m=0;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const kk=y*N+x;if(BR[k]!==BR[kk]&&(BR[k]||BR[kk]))continue;let hq=H[kk];if(RF&&!isNaN(RF[kk])&&Math.abs(RF[kk]-H[k])<Math.abs(hq-H[k]))hq=RF[kk];/* beside a tunnel, the ground meets the roof, not the tunnel floor (Build 247) */
+    if((C.inside||RF&&!isNaN(RF[k]))&&(C.blk[kk]===1||hq-H[k]>ENC_IN.cliff))continue;/* inside a cave or a tunnel, a wall rising beside the floor doesn't make the floor a slope */m=Math.max(m,Math.abs(hq-H[k]));}return m/DT;};
   for(let k=0;k<N*N;k++){const i=k%N,j=(k/N)|0;if(i<1||j<1||i>=N-1||j>=N-1)continue;if(vd&&(vd[k]||vd[k-1]||vd[k+1]||vd[k-N]||vd[k+N]))continue;/* a block's very edge is the brink: nobody stands on it */if(wet(k)&&!BR[k]){T[k]=2;continue;}if(C.blk[k]===2||BR[k]||slope(k)<=P.smax)T[k]=1;if(C.blk[k]===1)T[k]=0;}
   for(const cv of caves)for(const k of cv.floor)if(T[k]!==2)T[k]=1;
   const trees=C.trees.filter(t=>{const k=Math.round(t.y)*N+Math.round(t.x);return isNaN(W[k])&&!caveMask[k]&&!(vd&&vd[k]);}).map(t=>({x:t.x,y:t.y,s:t.s,h:Hv[Math.round(t.y)*N+Math.round(t.x)]}));for(const t of trees){const k=Math.round(t.y)*N+Math.round(t.x);if(T[k]===1&&!C.path[k]&&C.blk[k]!==2)T[k]=0;}
@@ -8750,9 +8762,57 @@ encBuildScene=(f=>()=>{f();DUN.roofM=null;const E=DUN.enc;if(E&&E.roof){const m=
 encRelight=(f=>force=>{f(force);try{if(force)encRoofLight();}catch(e){}})(encRelight);
 /* in play: is anyone of yours under the roof? then it fades */
 function encRoofTick(dt){const m=DUN.roofM,R=DUN.enc.roof;if(!m||!R)return;const N=DUN.enc.N,under=(x,z)=>{const i=dtx(x),j=dtz(z);return i>=0&&j>=0&&i<N&&j<N&&!isNaN(R[j*N+i]);};
-  let u=false;for(const g of DUN.party)if(!g.down&&under(g.x,g.z)){u=true;break;}if(!u)for(const s of DUN.us)if(s.side===0&&s.st==='alive'&&under(s.x,s.z)){u=true;break;}
+  let u=false;for(const g of DUN.party)if(!g.down&&!g.lv&&under(g.x,g.z)){u=true;break;}if(!u)for(const s of DUN.us)if(s.side===0&&s.st==='alive'&&!s.lv&&under(s.x,s.z)){u=true;break;}/* only troops in the tunnel, not on top of it */
   const want=u?ENC_TUN.fade:1,o=m.material.opacity;m.material.opacity=o+(want-o)*Math.min(1,dt*ENC_TUN.rate);m.material.depthWrite=m.material.opacity>0.95;}
 dunTick=(f=>(dt,now)=>{f(dt,now);if(DUN&&DUN.enc&&DUN.roofM&&state==='dungeon')try{encRoofTick(dt);}catch(e){}})(dunTick);
+/* ================= Two levels: walking over and under (Build 247) =================
+   On a map with a roof (tunnels, arches, overhangs) every roofed tile has two levels: the floor below and the top of the roof above. Each unit
+   knows which level it is on (u.lv: 0 floor, 1 roof). It changes level only where the surfaces meet: walking from the hill onto the roof, or out
+   of a tunnel mouth onto the ground in front; it keeps to the surface nearest its feet (ENC_LV.climb). Pathfinding runs over both levels, so
+   troops find their way up onto a roof or down through a tunnel. Swords only reach the same level; archers and mages on top can shoot down.
+   Maps without a roof run exactly as before. */
+const ENC_LV={climb:1.6,step:1.5};
+let DLV=0,DALT=null,DHITLV=0;
+const encLvOn=()=>!!(ENCR&&ENCR.roof&&DUN&&DUN.enc===ENCR);
+/* the height of a level at a point: on the roof level, roofed tiles give the roof and the rest the ground (the hill that holds it up) */
+function dYL(x,z,lv){const E=ENCR;if(!E)return 0;const N=E.N,R=lv===1?E.roof:null,H=E.H;let fx=x/DT+N/2-0.5,fz=z/DT+N/2-0.5;fx=Math.max(0,Math.min(N-1.001,fx));fz=Math.max(0,Math.min(N-1.001,fz));
+  const i=Math.floor(fx),j=Math.floor(fz),u=fx-i,v=fz-j,k=j*N+i,s=q=>R&&!isNaN(R[q])?R[q]:H[q];return(s(k)*(1-u)+s(k+1)*u)*(1-v)+(s(k+N)*(1-u)+s(k+N+1)*u)*v;}
+dY=(f=>(x,z)=>DLV===1&&ENCR&&ENCR.roof?dYL(x,z,1):f(x,z))(dY);
+/* which level a point belongs to for someone standing at altitude y */
+/* by whole tiles: the height of your level on your tile, and on the tile you step to the level nearest that */
+function encLvCell(x,z,lv){const E=ENCR,N=E.N,i=Math.max(0,Math.min(N-1,dtx(x))),j=Math.max(0,Math.min(N-1,dtz(z))),k=j*N+i;return lv===1&&!isNaN(E.roof[k])?E.roof[k]:E.H[k];}
+function encLvPick(x,z,y){const E=ENCR,N=E.N,i=dtx(x),j=dtz(z);if(i<0||j<0||i>=N||j>=N)return 0;const k=j*N+i;if(isNaN(E.roof[k]))return 0;return Math.abs(E.roof[k]-y)<Math.abs(E.H[k]-y)?1:0;}
+/* passing a point: on a roof map, only onto a surface within ENC_LV.climb of your feet */
+dPass=(f=>(x,z,fly)=>{if(DALT==null||fly||!encLvOn())return f(x,z,fly);const E=ENCR,i=dtx(x),j=dtz(z);if(i<0||j<0||i>=DGW||j>=DGH)return false;const k=j*DGW+i,R=E.roof[k];
+  if(isNaN(R))return f(x,z,fly)&&(DLV===0||Math.abs(E.H[k]-DALT)<=ENC_LV.climb);/* off a roof: only onto ground level with it */
+  if(f(x,z,fly)&&Math.abs(E.H[k]-DALT)<=ENC_LV.climb)return true;return !DUN.gb[k]&&Math.abs(R-DALT)<=ENC_LV.climb;})(dPass);
+dMove=(f=>(o,dx,dz,r,fly)=>{if(fly||!encLvOn())return f(o,dx,dz,r,fly);const lv=o.lv|0,y=encLvCell(o.x,o.z,lv);DLV=lv;DALT=y;let m;try{m=f(o,dx,dz,r,fly);}finally{DLV=0;DALT=null;}if(m)o.lv=encLvPick(o.x,o.z,y);return m;})(dMove);
+dunDrawU=(f=>u=>{if(!encLvOn())return f(u);DLV=u.lv|0;try{f(u);}finally{DLV=0;}})(dunDrawU);
+/* a level's node: k for the floor, k+N² for the roof */
+function encLvValid(n){const E=ENCR,NN=E.N*E.N,k=n%NN;if(DUN.gb[k])return false;return n<NN?DUN.T[k]===1:!isNaN(E.roof[k]);}
+const encLvH=n=>{const E=ENCR,NN=E.N*E.N;return n<NN?E.H[n]:E.roof[n-NN];};
+/* the neighbours of a node you can step to: floor to floor as before; anything involving the roof only where the heights meet */
+function encLvLinks(n,cb){const E=ENCR,N=E.N,NN=N*N,k=n%NN,x=k%N,y=(k/N)|0,h=encLvH(n);for(let a=0;a<4;a++){const nx=x+(a===0)-(a===1),ny=y+(a===2)-(a===3);if(nx<0||ny<0||nx>=N||ny>=N)continue;const q=ny*N+nx;
+  for(let l=0;l<2;l++){const m=q+l*NN;if(!encLvValid(m))continue;if(n<NN&&l===0&&isNaN(E.roof[k])&&isNaN(E.roof[q])){cb(m);continue;}/* plain ground to plain ground: as before */if(Math.abs(encLvH(m)-h)<=ENC_LV.step)cb(m);}}}
+function encFlow2(tx,ty,tl){const E=ENCR,N=E.N,NN=N*N,key='L'+tx+','+ty+','+tl,c=DUN.flow.get(key);if(c&&DUN.t-c.t<0.5)return c.d;const d=new Int16Array(NN*2).fill(-1);
+  if(tx<0||ty<0||tx>=N||ty>=N)return d;let s=ty*N+tx+(tl===1&&!isNaN(E.roof[ty*N+tx])?NN:0);const Q=new Int32Array(NN*2);let h=0,n=0;d[s]=0;Q[n++]=s;
+  while(h<n){const i=Q[h++];encLvLinks(i,j=>{if(d[j]<0){d[j]=d[i]+1;Q[n++]=j;}});}if(DUN.flow.size>60)DUN.flow.clear();DUN.flow.set(key,{d,t:DUN.t});return d;}
+/* steering on a roof map: downhill on the two-level flow field from the unit's own level */
+dSteer=(f=>(o,gx,gz,fly,tl)=>{if(fly||!encLvOn())return f(o,gx,gz,fly);const dx=gx-o.x,dz=gz-o.z,L=Math.hypot(dx,dz),lv=o.lv|0,t=tl??o.tl??0;if(L<1e-3&&lv===t)return[0,0];if(L<DT*1.6&&lv===t)return[dx/L,dz/L];
+  const E=ENCR,N=E.N,NN=N*N,d=encFlow2(dtx(gx),dtz(gz),t),i=dtx(o.x),j=dtz(o.z);if(i<0||j<0||i>=N||j>=N)return[dx/L,dz/L];const me=j*N+i+(lv===1&&!isNaN(E.roof[j*N+i])?NN:0),cur=d[me];
+  let bx=0,bz=0,bv=cur<0?1e9:cur;encLvLinks(me,m=>{const v=d[m];if(v<0||v>=bv)return;const q=m%NN;bv=v;bx=(q%N)-i;bz=((q/N)|0)-j;});
+  if(!bx&&!bz)return L<1e-3?[0,0]:[dx/L,dz/L];const tx=dwx(i+bx)-o.x,tz=dwz(j+bz)-o.z,l2=Math.hypot(tx,tz)||1;return[tx/l2,tz/l2];})(dSteer);
+/* regions over both levels (a roof joined to its hill is the same region as the floor around): who can reach whom */
+dunRegions=(f=>()=>{f();if(!encLvOn())return;const E=ENCR,N=E.N,NN=N*N,c=new Int32Array(NN*2).fill(-1);let id=0;
+  for(let s=0;s<NN*2;s++){if(c[s]>=0||!encLvValid(s))continue;const Q=[s];c[s]=id;while(Q.length){const i=Q.pop();encLvLinks(i,j=>{if(c[j]<0){c[j]=id;Q.push(j);}});}id++;}
+  const P=new Int32Array(id).map((_,q)=>q),F=a=>{while(P[a]!==a)a=P[a]=P[P[a]];return a;};for(let k=0;k<NN;k++)if(c[k]>=0&&c[k+NN]>=0)P[F(c[k])]=F(c[k+NN]);
+  const Rg=DUN.reg;for(let k=0;k<NN;k++){const v=c[k]>=0?c[k]:c[k+NN];Rg[k]=v>=0?F(v):-1;}})(dunRegions);
+/* pointing: while the roof is drawn solid you point at its top; the level you pointed at goes with the order */
+dGround=(f=>(o,d)=>{const r=f(o,d);if(!r||!ENCR||!ENCR.roof||state!=='dungeon'||!DUN||!DUN.roofM)return r;DHITLV=0;if(DUN.roofM.material.opacity<0.6)return r;
+  const E=ENCR,N=E.N;let best=null;for(let t=0;t<r.t;t+=0.4){const x=o.x+d.x*t,z=o.z+d.z*t,y=o.y+d.y*t,i=dtx(x),j=dtz(z);if(i<0||j<0||i>=N||j>=N)continue;const R=E.roof[j*N+i];if(isNaN(R))continue;if(y<=dYL(x,z,1)){best={x,z,t,lv:1};break;}}
+  if(best){DHITLV=1;return best;}return r;})(dGround);
+dunTick=(f=>(dt,now)=>{if(DUN&&DUN.goal&&DUN.goal.lv==null&&encLvOn())DUN.goal.lv=DHITLV;f(dt,now);})(dunTick);
+dunSendSquad=(f=>(x,z)=>{f(x,z);const ag=dAct();if(ag)ag.hlv=encLvOn()?DHITLV:0;})(dunSendSquad);
 /* ================= My maps (Build 219): one library for everything you keep =================
    Saved seeds: a generated map kept exactly as it was made: the seed and every setting, plus a fingerprint, so you can tell if a later build
    makes that seed differently. Loading one always puts away any hand-made terrain.
