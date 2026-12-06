@@ -703,7 +703,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 <div id="mapLib" hidden><div class="mlwrap"><div class="mlhead"><b>📁 My maps</b><span id="mlUse" class="dim"></span><button id="mlClose">Close</button></div><div id="mlBody"></div>
   <div class="mlio"><b>Import</b><span class="dim">Paste a map exported from My maps (or an older Lab export) and press Import. Export on a card copies it.</span><textarea id="mlIO" rows="3" aria-label="Map export"></textarea><button id="mlImp" class="start">Import</button></div></div></div>
 <div id="encEd" hidden><div class="edhead"><b>⛰ Terrain Builder</b><input id="edName" placeholder="Name this terrain" maxlength="40"><span id="edSaveState"></span></div>
-  <div class="dlctl"><button id="edUndo" title="Ctrl+Z">↶ Undo</button><button id="edRedo" title="Ctrl+Y">↷ Redo</button><button id="edSave" class="start" title="Save this terrain, with all the Lab settings, in My maps">Save</button><button id="edSaveNew" title="Keep this as a separate copy">Save as new</button><button id="edLib" title="Your saved seeds and terrains">📁 My maps</button><button id="edGo" class="start" title="Play it with the party chosen in the Lab">Play</button><button id="edBack">Back to the Lab</button><button id="edVr" class="start" hidden title="Sculpt in the headset: the terrain sits on a table in front of you">🥽 Enter VR</button></div>
+  <div class="dlctl"><button id="edUndo" title="Ctrl+Z">↶ Undo</button><button id="edRedo" title="Ctrl+Y">↷ Redo</button><button id="edSave" class="start" title="Save this terrain, with all the Lab settings, in My maps">Save</button><button id="edSaveNew" title="Keep this as a separate copy">Save as new</button><button id="edLib" title="Your saved seeds and terrains">📁 My maps</button><button id="edGo" class="start" title="Play it with the party chosen in the Lab">Play</button><button id="edGoVr" class="start" hidden title="Play it in the headset with the party chosen in the Lab">🥽 Play in VR</button><button id="edBack">Back to the Lab</button><button id="edVr" class="start" hidden title="Sculpt in the headset: the terrain sits on a table in front of you">🥽 Enter VR</button></div>
   <button id="edMode" class="edmode">✎ Painting (tap to move the view)</button>
   <div id="edTools"></div>
   <div class="dlctl edflow"><b>Water</b><button id="edFlow" class="start" title="Run the water: springs feed it, it runs downhill and pools. Stop keeps what settled">▶ Let it flow</button><button id="edRain" title="Rain on the whole map (starts the flow)">🌧 Rain</button><button id="edDry" title="Take away all the water">Dry out</button><label>Speed <select id="edFlowX"><option value="1">×1</option><option value="4" selected>×4</option><option value="12">×12</option></select></label><span id="edFlowSt" class="dim"></span></div>
@@ -782,7 +782,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 222';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 223';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -2801,7 +2801,7 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
       return{ok:E.ok&&!!E.town&&E.town.plots.length>=Math.max(3,E0.town.plots.length*0.5)&&E.trees.length>0,got:'playable '+E.ok+'; buildings '+(E.town?E.town.plots.length:0)+' (seed had '+E0.town.plots.length+'); trees '+E.trees.length+'; landmarks '+E.lm.length};});
     T('VR tool board: buttons pick tools, change size and strength within limits, and cycle landmarks',()=>{const B=ED_VRB(),f=id=>B.findIndex(b=>b.id===id);const s0={tool:ENCED.tool,rad:ENCED.rad,str:ENCED.str,lm:ENCED.lmKind};ENCED.vr=ENCED.vr||{};
       encEdBoardClick(f('t:water'));const t=ENCED.tool;ENCED.rad=16;encEdBoardClick(f('rad+'));const r=ENCED.rad;ENCED.str=0.1;encEdBoardClick(f('str-'));const st=ENCED.str;const l0=ENCED.lmKind;encEdBoardClick(f('lm'));const l1=ENCED.lmKind,tl=ENCED.tool;
-      Object.assign(ENCED,{tool:s0.tool,rad:s0.rad,str:s0.str,lmKind:s0.lm});return{ok:t==='water'&&r===16&&st===0.1&&l1!==l0&&tl==='landmark'&&B.length===ED_TOOLS.length+11,got:B.length+' buttons; tool '+t+'; size capped '+r+'; strength floored '+st+'; landmark '+l0+' → '+l1};});
+      Object.assign(ENCED,{tool:s0.tool,rad:s0.rad,str:s0.str,lmKind:s0.lm});return{ok:t==='water'&&r===16&&st===0.1&&l1!==l0&&tl==='landmark'&&B.length===ED_TOOLS.length+12,got:B.length+' buttons; tool '+t+'; size capped '+r+'; strength floored '+st+'; landmark '+l0+' → '+l1};});
     T('Water settles: painted from a hilltop it runs down the slope as a stream instead of hanging in the air',()=>{const C=encCustomNew(100),N=C.N;for(let j=0;j<N;j++)for(let i=0;i<N;i++)C.H[j*N+i]=20-18*j/(N-1);const top=C.H[10*N+50]+0.8;for(let j=10;j<90;j++)for(let i=48;i<=52;i++)C.water[j*N+i]=top;
       const E=encFromCustom(C);let mx=0;for(let j=10;j<90;j++)for(let i=48;i<=52;i++){const k=j*N+i;mx=Math.max(mx,E.Wg[k]-E.Hv[k]);}return{ok:mx<=1.0&&E.ok,got:'deepest water over its bed '+mx.toFixed(2)+' m (painted at one level it would hang '+(top-C.H[89*N+50]).toFixed(1)+' m over the low end)'};});
     T('Water settles: a lake fills to its banks and spills at its lowest notch; a waterfall falls from its water to the water below',()=>{const C=encCustomNew(100,6),N=C.N;for(let j=30;j<=70;j++)for(let i=30;i<=70;i++)if(Math.hypot(i-50,j-50)<=15){C.H[j*N+i]=2;C.water[j*N+i]=5;}
@@ -2876,6 +2876,8 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
     T('Water moves: its clock follows the game clock (in seconds) in play and in the builder',()=>{const E=encGen(3,{set:'none'}),gs=['kaelen'].map(k=>{const r=mkRec(gdef(k));r.troops=50;return r;});encEnter(E,gs,{mscale:0});dunTick(1/30,500);const a=ENC_WU.uTime.value;dunTick(1/30,501);const b=ENC_WU.uTime.value;encLeave('retreat');
       elOpen();elGen();$('elBuild').click();encEdTick(1/30,700);const c=ENC_WU.uTime.value;encEdTick(1/30,700.5);const d=ENC_WU.uTime.value;ENCED.saved=true;encEdClose();$('enclab').hidden=true;$('title').hidden=true;
       return{ok:Math.abs(b-a-1)<1e-6&&Math.abs(d-c-0.5)<1e-6,got:'one game second moves the water '+(b-a).toFixed(3)+' s in play; half a second in the builder moves it '+(d-c).toFixed(3)+' s'};});
+    T('Terrain Builder: Play takes the terrain straight into an encounter with the Lab\'s party (or the usual one if none is chosen); in the headset it carries straight on',()=>{elOpen();elGen();$('elBuild').click();const keep=ELAB.pick;ELAB.pick=new Set();encEdPlay(false);const ok1=state==='dungeon'&&!!(DUN&&DUN.enc&&DUN.enc.custom)&&DUN.party.length===3;const who=DUN?DUN.party.map(g=>g.r.d.short).join(', '):'';encLeave('retreat');ELAB.pick=keep;$('enclab').hidden=true;$('title').hidden=true;
+      return{ok:ok1&&!!$('edGoVr'),got:'in an encounter on the hand-made map '+ok1+' with '+who+'; Play in VR button present '+!!$('edGoVr')};});
     S('Ascension');
     const ascSet=(id)=>{initCampaign();const g=GENS.find(r=>r.alive&&r.nat===me);g.rel={a:null,p:null};g.relAp={};g.relAsc={lv:{},pr:{}};g.ascAp=undefined;relSync(g);ascSync(g);if(id)relWear(g,id);relSync(g);g.xp=0;if(g.lvl>=9){g.lvl=3;}return g;};
     T('A level counts only when the relic was worn for at least half of its XP',()=>{const g=ascSet('titans_blood'),L0=g.lvl,need=xpNeed(g.lvl),mul=isHum(g.nat)?DIFF.xp:1;
@@ -5797,9 +5799,9 @@ function vrInput(dt){
 renderer.xr.addEventListener('sessionstart',()=>{DE4LOG.info('XR session start');try{const ses=renderer.xr.getSession();ses.addEventListener('visibilitychange',()=>{DE4LOG.info('XR '+ses.visibilityState);if(ses.visibilityState==='hidden')DE4LOG.beatOff();});}catch(e){}xrActive=true;camera.near=0.02;camera.far=300;camera.updateProjectionMatrix();vrReset();applyWorldXform();vrHud.visible=true;floor.visible=false;document.querySelectorAll('.layer,#banner,#endp,#selp,#tut,#vbar').forEach(el=>el.style.visibility='hidden');drawVrHud();if(TUT.open)drawTutBoard();});
 renderer.xr.addEventListener('sessionend',()=>{closeStoryBoard();if(castBoard)castBoard.visible=false;if(shopBoard)shopBoard.visible=false;DE4LOG.info('XR session end');DE4LOG.beatOff();DE4LOG.flush();xrActive=false;applyWorldXform();vrHud.visible=false;floor.visible=false;document.querySelectorAll('.layer,#banner,#endp,#selp,#tut').forEach(el=>el.style.visibility='');if(tutBoard)tutBoard.visible=false;if(TUT.open)$('tut').hidden=false;onResize();});
 async function setupVR(){
-  const btns=[$('vrBtn'),$('vrBtn2'),$('edVr')];
+  const btns=[$('vrBtn'),$('vrBtn2'),$('edVr'),$('edGoVr')];
   let ok=false;try{ok=!!(navigator.xr&&await navigator.xr.isSessionSupported('immersive-vr'));}catch(e){ok=false;}
-  btns.forEach(b=>{b.disabled=!ok;if(b.id==='edVr'){b.hidden=!ok;return;}b.textContent=ok?'Enter VR':'VR needs Quest Browser';b.title=ok?'':'Open this page directly in the Meta Quest Browser to view it in the headset';});
+  btns.forEach(b=>{b.disabled=!ok;if(b.id==='edVr'||b.id==='edGoVr'){b.hidden=!ok;return;}b.textContent=ok?'Enter VR':'VR needs Quest Browser';b.title=ok?'':'Open this page directly in the Meta Quest Browser to view it in the headset';});
   const go=()=>{audioInit();navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor','bounded-floor']}).then(s=>{renderer.xr.setSession(s);if(state==='title')startGame();}).catch(()=>{btns.forEach(b=>b.textContent='VR unavailable here');});};
   btns.forEach(b=>b.addEventListener('click',go));
 }
@@ -7667,7 +7669,7 @@ const ENC_CLOCK={hph:180};/* game hours per real hour when the clock runs: 180 =
    Physics: in the Terrain Builder, water can flow for real (a shallow-water simulation on the map's grid, the "virtual pipes" kind): springs
    feed it, rain falls on everything, it runs downhill, pools in hollows, fills lakes until they spill and runs off the edge of the map.
    When it stops, what it settled into becomes the map's water and is checked like any map. Nothing simulates during play. */
-const ENC_WATER={shallow:[.42,.72,.74],deep:[.07,.24,.40],foam:[.92,.96,.97],ring:0.06,wave:0.03,speedK:1.2,speedMax:2.0,froude:[1.6,3.2],scale:0.18,flowVis:3.0,wind:0.9,bands:0.45};
+const ENC_WATER={shallow:[.30,.62,.66],deep:[.07,.24,.40],foam:[.92,.96,.97],ring:0.06,wave:0.03,speedK:1.2,speedMax:2.0,froude:[1.6,3.2],scale:0.18,flowVis:3.0,wind:0.9,bands:0.45};
 const ENC_FLOW={g:9.8,dt:0.05,sub:6,damp:0.999,manning:0.035,minD:0.05,qMin:0.35,thin:0.004,evap:0.0003,solveSteps:2400,spring:4,rain:0.12,maxSub:48,edge:true};
 const ENC_WU={uTime:{value:0}};
 /* the water level of every tile (NaN where dry), whatever kind of map it is */
@@ -7698,18 +7700,25 @@ varying float vDepth;varying vec3 vFlow;varying vec3 vW;varying vec2 vP;
 #include <fog_pars_fragment>
 float hh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float nz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hh(i),hh(i+vec2(1.0,0.0)),f.x),mix(hh(i+vec2(0.0,1.0)),hh(i+vec2(1.0,1.0)),f.x),f.y);}
-float ws(vec2 p,vec2 o1,vec2 o2){return nz(p*1.6-o1)*0.6+nz(p*3.3+vec2(7.0)-o2)*0.4;}
-void main(){float sp=vFlow.z,t=uTime;vec2 dir=length(vFlow.xy)>0.01?normalize(vFlow.xy):vec2(1.0,0.0),pr=vec2(-dir.y,dir.x);
-/* in the current's own frame: stretched along it and carried downstream, so moving water shows streaks, still water a slow shimmer */
-vec2 q=vec2(dot(vP,dir),dot(vP,pr));float st=1.0+min(sp,4.0)*0.6;float sc=${ENC_WATER.scale.toFixed(3)};float fl=${ENC_WATER.flowVis.toFixed(2)},wd=${ENC_WATER.wind.toFixed(2)};vec2 q1=vec2(q.x/st-sp*t*fl,q.y)*sc+vec2(t*wd,t*wd*0.45),q2=vec2(q.x/st-sp*t*fl*1.45,q.y)*sc*1.9+vec2(3.1-t*wd*0.8,-t*wd*1.3);/* two layers crossing at different speeds: still water churns in the wind, running water streams downhill *//* features a few metres across: still readable when the map is a table in front of you */
-float h0=nz(q1)*0.6+nz(q2)*0.4,hx=nz(q1+vec2(0.05,0.0))*0.6+nz(q2+vec2(0.095,0.0))*0.4,hz=nz(q1+vec2(0.0,0.05))*0.6+nz(q2+vec2(0.0,0.095))*0.4;float amp=2.0+min(sp,3.0)*0.6;
-vec2 gq=vec2(hx-h0,hz-h0)*amp;vec2 gw=dir*gq.x+pr*gq.y;vec3 n=normalize(vec3(-gw.x,1.0,-gw.y));vec3 V=normalize(cameraPosition-vW);float fres=pow(1.0-max(dot(n,V),0.0),3.0);
-float d=clamp(vDepth/1.8,0.0,1.0);vec3 col=mix(uShallow,uDeep,smoothstep(0.0,1.0,sqrt(d)));col=mix(col,uSky,fres*0.5);float spec=pow(max(dot(reflect(-uSunDir,n),V),0.0),60.0)*0.7;
-/* white water: where the current outruns its own waves (Froude number over 1): drops, chutes, the lip of a fall */
-float fr=sp/sqrt(9.8*max(vDepth,0.03)),wh=smoothstep(${ENC_WATER.froude[0].toFixed(2)},${ENC_WATER.froude[1].toFixed(2)},fr);float rush=wh*smoothstep(0.3,0.75,nz(vec2(q.x/(1.0+sp*0.5)-sp*t*1.2,q.y*1.4)*sc*1.6))+wh*wh*0.3;
-float shore=smoothstep(0.0,0.06,vDepth)*(1.0-smoothstep(0.06,0.28,vDepth));float foam=clamp(shore*(0.3+0.45*nz(q*sc*3.0+t*0.3))+rush,0.0,1.0);
-col*=1.0+(h0-0.5)*${ENC_WATER.bands.toFixed(2)};/* light and dark bands where the ripples catch the sky: what makes water read as moving from a distance */
-col=mix(col,uFoam,foam);col=col*uTint+uSun*spec*(1.0-foam);float a=clamp(mix(0.55,0.9,d)+foam*0.3+fres*0.1,0.0,0.96)*smoothstep(-0.01,0.22,vDepth);
+/* a train of waves travelling along d: its height, and its slope across x and z (exact, so the light on it is smooth) */
+vec3 wv(vec2 p,vec2 d,float L,float a,float c,float ph){float k=6.2832/L,f=k*(dot(p,d)-c*uTime)+ph;return vec3(a*sin(f),a*k*cos(f)*d);}
+/* the surface pattern: wave trains in fixed directions (so it is smooth everywhere), the wind moving them */
+vec3 pat(vec2 p,float wd){vec2 w1=vec2(0.8,0.6),w2=vec2(0.35,0.94),w3=vec2(0.97,-0.25),w4=vec2(-0.5,0.87);
+  return wv(p,w1,6.0,0.07,wd*3.0,0.0)+wv(p,w2,4.1,0.055,wd*2.4,2.0)+wv(p,w3,2.9,0.04,wd*2.0,4.4)+wv(p,w4,2.2,0.025,wd*1.7,1.1);}
+float fpat(vec2 p){return (0.5+0.5*sin(dot(p,vec2(0.83,0.55))*1.7+1.3*sin(dot(p,vec2(-0.4,0.9))*1.1)))*(0.5+0.5*sin(dot(p,vec2(-0.6,0.8))*2.3+0.7));}
+void main(){float sp=vFlow.z,t=uTime;vec2 dir=length(vFlow.xy)>0.01?normalize(vFlow.xy):vec2(1.0,0.0);
+float fl=${ENC_WATER.flowVis.toFixed(2)},wd=${ENC_WATER.wind.toFixed(2)},c=sp*fl,run=smoothstep(0.08,0.5,sp);
+/* running water: the pattern is carried downstream (a flow map: two copies, each slid along the current for 2 s and cross-faded, so it never jumps) */
+vec2 fv=dir*c;float p0=fract(t*0.5),p1=fract(t*0.5+0.5),wb=abs(p0-0.5)*2.0;vec2 o0=fv*p0*2.0,o1=fv*p1*2.0;
+vec3 Wv=mix(pat(vP-o0,wd*(1.0-run*0.7)),pat(vP-o1+vec2(2.7,1.3),wd*(1.0-run*0.7)),wb);vec3 n=normalize(vec3(-Wv.y*2.6,1.0,-Wv.z*2.6));vec3 V=normalize(cameraPosition-vW);float fres=pow(1.0-max(dot(n,V),0.0),3.0);
+float fp=mix(fpat(vP*0.45-o0*0.45),fpat(vP*0.45-o1*0.45+vec2(1.9,0.4)),wb);
+float d=clamp(vDepth/1.8,0.0,1.0);vec3 col=mix(uShallow,uDeep,smoothstep(0.0,1.0,sqrt(d)));col=mix(col,uSky,fres*0.35);float spec=pow(max(dot(reflect(-uSunDir,n),V),0.0),50.0)*0.8;
+/* white water: where the current outruns its own waves (Froude number over 1): drops, chutes, the lip of a fall; drawn as streaks running with it */
+float fr=sp/sqrt(9.8*max(vDepth,0.03)),wh=smoothstep(${ENC_WATER.froude[0].toFixed(2)},${ENC_WATER.froude[1].toFixed(2)},fr);
+float rush=wh*smoothstep(0.25,0.7,fp+0.15)+wh*wh*0.25;/* foam carried with the current */
+float shore=smoothstep(0.0,0.06,vDepth)*(1.0-smoothstep(0.06,0.28,vDepth));float foam=clamp(shore*(0.3+0.4*(0.5+0.5*sin(dot(vP,vec2(0.7,0.45))*1.3-t*1.4)))+rush,0.0,1.0);
+col*=1.0+Wv.x*${ENC_WATER.bands.toFixed(2)}*4.0;/* lighter and darker where the waves catch the sky: what makes water read as moving from a distance */
+col=mix(col,uFoam,foam);col=col*uTint+uSun*spec*(1.0-foam);float a=clamp(mix(0.6,0.92,d)+foam*0.3+fres*0.08,0.0,0.96)*smoothstep(-0.01,0.22,vDepth);
 gl_FragColor=vec4(col,a);
 #include <fog_fragment>
 }`;
@@ -8067,7 +8076,7 @@ const elExport=()=>JSON.stringify({custom:ELAB.custom?encPack(ELAB.custom):undef
 function elImport(t){try{const o=JSON.parse(t);if(o&&o.v===1&&o.N){ELAB.custom=encUnpack(o);elGen();elCustomList();return true;}if(!o||!o.seed)throw 0;ELAB.custom=o.custom?encUnpack(o.custom):null;ELAB.seed=o.seed>>>0;ELAB.P=Object.assign({},ENCG,o.P||{});ELAB.L=Object.assign({geo:0,route:0,scen:0,town:0,lm:0,mv:{}},o.L||{});elParams();elGen();return true;}catch(e){showBanner('That is not an Encounter Lab export',true);return false;}}
 function elStart(vr){const E=ELAB.E;if(!E||!E.ok){showBanner('This map failed validation',true);return;}if(!ELAB.pick.size){showBanner('Pick at least one general');return;}audioInit();
   const lv=+$('elLv').value||0,tr=+$('elTr').value,gs=[...ELAB.pick].map(k=>{const r=mkRec(gdef(k));r.dunSk=true;if(lv)lvlTo(r,r.lvl+lv);r.hp=r.d.hp;r.troops=tr;return r;});
-  $('enclab').hidden=true;$('title').hidden=true;if(!encEnter(E,gs,{mscale:+$('elMon').value,raid:$('elRaid').checked}))return;if(vr){const b=$('vrBtn2');if(b&&!b.disabled)b.click();else showBanner('VR is not available in this browser');}}
+  $('enclab').hidden=true;$('title').hidden=true;if(!encEnter(E,gs,{mscale:+$('elMon').value,raid:$('elRaid').checked}))return;if(vr&&!xrActive){const b=$('vrBtn2');if(b&&!b.disabled)b.click();else showBanner('VR is not available in this browser');}}/* already in the headset (from the Terrain Builder): carry straight on */
 $('elBtn').addEventListener('click',elOpen);$('elClose').addEventListener('click',()=>{$('enclab').hidden=true;});
 $('elSeed').addEventListener('change',e=>{ELAB.seed=(+e.target.value>>>0)||1;elGen();});
 $('elPrev').addEventListener('click',()=>{ELAB.seed=Math.max(1,ELAB.seed-1);elGen();});$('elNext').addEventListener('click',()=>{ELAB.seed++;elGen();});
@@ -8203,6 +8212,10 @@ $('edStep').addEventListener('input',e=>{ENCED.step=+e.target.value;});$('edSetR
 $('edUndo').addEventListener('click',encEdUndo);$('edRedo').addEventListener('click',encEdRedo);$('edBack').addEventListener('click',()=>{encEdClose();});
 $('edMode').addEventListener('click',()=>{ENCED.mode=ENCED.mode==='paint'?'view':'paint';$('edMode').textContent=ENCED.mode==='paint'?'✎ Painting (tap to move the view)':'✥ Moving the view (tap to paint)';});
 $('edName').addEventListener('input',e=>{ENCED.C.name=e.target.value.slice(0,40);});
+/* play what you built, in the headset: from the desktop it puts the headset on; from inside it, it carries straight on */
+function encEdPlay(vr){if(ENCED.flowOn)encEdFlowStop();if(!ENCED.E||!ENCED.E.ok){showBanner("This terrain isn't playable yet: see the checks",true);return;}const C=ENCED.C;encEdClose();ELAB.custom=C;elGen();
+  if(!ELAB.pick.size)ELAB.pick=new Set(['kaelen','seren','brannoch']);/* nobody chosen in the Lab: the usual party */elStart(!!vr);}
+$('edGoVr').addEventListener('click',()=>encEdPlay(true));
 $('edGo').addEventListener('click',()=>{if(ENCED.flowOn)encEdFlowStop();if(!ENCED.E.ok)return;const C=ENCED.C;encEdClose();ELAB.custom=C;elGen();elStart(false);});
 $('elBuild').addEventListener('click',()=>{const E=ELAB.E;if(!E)return;encEdOpen(ELAB.custom&&E.custom?encCustomClone(ELAB.custom):encCustomFromE(E));});
 $('elBlank').addEventListener('click',()=>{const N=Math.round((+$('elBlankN').value||180)/DT);encEdOpen(encCustomNew(N,4));});
@@ -8211,7 +8224,7 @@ function encEdVrPlace(){const N=ENCED.C.N;vrTw=null;vrSaved=null;vr.scale=1.3/(N
 function encEdBoard(){const V=ENCED.vr;if(!V.board){V.cv=cv(1024,640);V.tex=tex(V.cv,true);V.board=new THREE.Mesh(new THREE.PlaneGeometry(0.72,0.45),new THREE.MeshBasicMaterial({map:V.tex,transparent:true}));V.board.position.set(-0.72,1.1,-0.45);V.board.rotation.y=0.8;scene.add(V.board);}V.hash='';encEdBoardDraw();}
 const ED_VRB=()=>{const B=[];ED_TOOLS.forEach(([k,n,ic],i)=>B.push({x:20+(i%5)*198,y:64+Math.floor(i/5)*70,w:188,h:62,id:'t:'+k,txt:ic+' '+n,on:ENCED.tool===k}));const y=64+Math.ceil(ED_TOOLS.length/5)*70+8;/* rows grow with the tool list */
   [['rad-','Size −'],['rad+','Size +'],['str-','Strength −'],['str+','Strength +'],['lm','Landmark: '+((ENC_LM[ENCED.lmKind]||{}).n||'')]].forEach(([id,t],i)=>B.push({x:20+i*198,y,w:188,h:64,id,txt:t}));
-  [['undo','↶ Undo (A)'],['redo','↷ Redo'],['flow',ENCED.flowOn?'⏸ Stop water':'▶ Let it flow'],['rain','🌧 Rain'],['save','Save'],['done','Done']].forEach(([id,t],i)=>B.push({x:20+i*165,y:y+76,w:157,h:62,id,txt:t,on:id==='flow'&&ENCED.flowOn}));return B;};
+  [['undo','↶ Undo (A)'],['redo','↷ Redo'],['flow',ENCED.flowOn?'⏸ Stop':'▶ Flow'],['rain','🌧 Rain'],['save','Save'],['play','⚔ Play it'],['done','Done']].forEach(([id,t],i)=>B.push({x:20+i*141,y:y+76,w:134,h:62,id,txt:t,on:id==='flow'&&ENCED.flowOn}));return B;};
 function encEdBoardDraw(){const V=ENCED.vr;if(!V.cv)return;const E=ENCED.E,h=ENCED.tool+ENCED.rad+ENCED.str+V.hov+ENCED.lmKind+(E&&E.ok)+(ENCED.saved?1:0)+ENCED.undo.length;if(h===V.hash)return;V.hash=h;const x=V.cv.getContext('2d');
   x.fillStyle='rgba(16,12,26,0.94)';x.fillRect(0,0,1024,640);x.strokeStyle='#4a3d63';x.lineWidth=4;x.strokeRect(2,2,1020,636);x.textBaseline='top';x.font='900 30px Silkscreen, monospace';x.fillStyle='#5b8cff';x.fillText('TERRAIN BUILDER',22,18);
   x.font='700 18px Silkscreen, monospace';x.fillStyle=E&&E.ok?'#7fe8a0':'#ff9a7a';x.textAlign='right';x.fillText((E&&E.ok?'PLAYABLE':'NOT PLAYABLE YET')+' · SIZE '+ENCED.rad+' · '+Math.round(ENCED.str*100)+'%'+(ENCED.saved?'':' · UNSAVED'),1000,26);x.textAlign='left';
@@ -8220,7 +8233,7 @@ function encEdBoardDraw(){const V=ENCED.vr;if(!V.cv)return;const E=ENCED.E,h=ENC
   x.font='14px Silkscreen, monospace';x.fillStyle='#a99fb8';x.fillText('Trigger: sculpt / press a button · A: undo · X: next tool · left stick moves the table, right stick turns and sizes it, grips grab it',22,604);V.tex.needsUpdate=true;}
 function encEdBoardClick(i){const b=ED_VRB()[i];if(!b)return;const id=b.id;sfx('blip',500);buzz(0.4,40);
   if(id.startsWith('t:'))ENCED.tool=id.slice(2);else if(id==='rad-')ENCED.rad=Math.max(1,ENCED.rad-1);else if(id==='rad+')ENCED.rad=Math.min(16,ENCED.rad+1);else if(id==='str-')ENCED.str=Math.max(0.1,+(ENCED.str-0.1).toFixed(2));else if(id==='str+')ENCED.str=Math.min(1,+(ENCED.str+0.1).toFixed(2));
-  else if(id==='lm'){const K=Object.keys(ENC_LM);ENCED.lmKind=K[(K.indexOf(ENCED.lmKind)+1)%K.length];ENCED.tool='landmark';}else if(id==='undo')encEdUndo();else if(id==='redo')encEdRedo();else if(id==='save')$('edSave').click();else if(id==='flow')$('edFlow').click();else if(id==='rain')$('edRain').click();else if(id==='done'){try{const s=renderer.xr.getSession();if(s)s.end();}catch(e){}}
+  else if(id==='lm'){const K=Object.keys(ENC_LM);ENCED.lmKind=K[(K.indexOf(ENCED.lmKind)+1)%K.length];ENCED.tool='landmark';}else if(id==='undo')encEdUndo();else if(id==='redo')encEdRedo();else if(id==='save')$('edSave').click();else if(id==='flow')$('edFlow').click();else if(id==='play')encEdPlay(true);else if(id==='rain')$('edRain').click();else if(id==='done'){try{const s=renderer.xr.getSession();if(s)s.end();}catch(e){}}
   encEdPanel();encEdBoardDraw();}
 function encEdVrTick(dt){if(!ENCED.vrPlaced)encEdVrPlace();encEdBoardDraw();const paint=!ED_ONCE.has(ENCED.tool);
   if(vrHold&&ENCED.vr.hov<0&&ENCED.hit&&paint&&!ENCED.stroke&&!ENCED.vrBoardPress)encEdBegin();if(!vrHold){if(ENCED.stroke)encEdEnd();ENCED.vrBoardPress=false;}}
