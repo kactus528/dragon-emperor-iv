@@ -783,7 +783,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 231';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 232';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -2888,6 +2888,10 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
     T('Worlds: pointing reaches every block, even far across a big world (the brush and the VR laser find the ground at any distance)',()=>{const keep=ENCR;const C=encCustomNew(120,4);let W=encWorldAdd(C,0,-1).C;W=encWorldAdd(W,W.world.blocks[1].bx,W.world.blocks[1].by-1).C;const E=encFromCustom(W,ENCG);ENCR=E;
       const hw=E.N*DT/2,res=[];for(const tz of[-hw+20,-hw/2,0,hw/2,hw-20]){const ty=dY(0,tz),o={x:0,y:250,z:hw+350},d={x:-o.x,y:ty-o.y,z:tz-o.z},l=Math.hypot(d.x,d.y,d.z);d.x/=l;d.y/=l;d.z/=l;const g=dGround(o,d);res.push(g&&Math.abs(g.z-tz)<1?'hit':'miss');}ENCR=keep;
       return{ok:res.every(r=>r==='hit'),got:'from beyond the near edge of a 1×3 world, aiming along it: '+res.join(', ')};});
+    T('Terrain Builder: holding Raise on one spot keeps raising that spot, even pointing low across the land (the brush doesn\'t creep toward you as the hill rises into view)',()=>{const keep=[ENCR,DUN];elOpen();elGen();encEdOpen(encCustomNew(120,4));ENCED.tool='raise';ENCED.str=1;ENCED.rad=4;
+      const o={x:0,y:30,z:150},d0={x:0,y:dY(0,0)-30,z:-150},l=Math.hypot(d0.y,d0.z),d={x:0,y:d0.y/l,z:d0.z/l},aim=()=>{const g=dGround(o,d);ENCED.hit=g?{x:g.x,z:g.z}:null;};aim();encEdBegin();let mz=0;
+      for(let f=0;f<600;f++){aim();encEdApply(1/30);encEdLive();if(ENCED.hit)mz=Math.max(mz,Math.abs(ENCED.hit.z));}const N=ENCED.C.N,top=ENCED.C.H[(N/2)*N+N/2];encEdEnd();encEdClose();$('enclab').hidden=true;$('title').hidden=true;
+      return{ok:mz<0.5&&top>60,got:`brush stayed within ${mz.toFixed(2)} m of where it started; that spot rose to ${top.toFixed(0)} m in 20 s`};});
     T('Worlds: water runs off a block into the void and is gone; only the cells near water are worked on, so a big world flows as cheaply as a small one',()=>{const N0=80,C=encCustomNew(N0,4);for(let j=0;j<N0;j++)for(let i=0;i<N0;i++)C.H[j*N0+i]=8-i*0.06;
       let W=encWorldAdd(C,-1,0).C;W=encWorldLift(W,1,1).C;const N=W.N,R=encWorldRect(W.world,W.world.blocks[0]);W.springs=[{x:R.i0+40,y:R.j0+40,rate:6}];const F=encFlowNew(W);for(let q=0;q<1200;q++)encFlowStep(F,W.H,ENC_FLOW.dt,W.springs);
       let wv=0,wet=0;for(let k=0;k<N*N;k++){if(W.vd[k]&&F.d[k]>0)wv++;if(F.d[k]>0.02)wet++;}
@@ -7446,11 +7450,17 @@ function dY(x,z){const E=ENCR;if(!E)return 0;const N=E.N;let fx=x/DT+N/2-0.5,fz=
   return(H[k]*(1-u)+H[k+1]*u)*(1-v)+(H[k+N]*(1-u)+H[k+N+1]*u)*v;}
 /* where a ray (in the dungeon group's own space) first meets the ground: the flat floor in dungeons, the terrain in encounters */
 function dGround(o,d){if(!ENCR){if(d.y>-1e-4)return null;const t=-o.y/d.y;if(t<0)return null;return{x:o.x+d.x*t,z:o.z+d.z*t,t};}
+  /* during a brush stroke the pointer finds the ground as it was when the stroke began (dGround.H, Build 232): otherwise raised land rises
+     into the line of sight, the hit creeps toward you and the hill grows a flat top at eye level instead of growing taller */
+  const Hs=dGround.H&&state==='encedit'&&ENCED.stroke&&dGround.H.length===ENCR.N*ENCR.N?dGround.H:ENCR.H,hAt=(x,z)=>{const N=ENCR.N;let fx=x/DT+N/2-0.5,fz=z/DT+N/2-0.5;fx=Math.max(0,Math.min(N-1.001,fx));fz=Math.max(0,Math.min(N-1.001,fz));const i=Math.floor(fx),j=Math.floor(fz),u=fx-i,v=fz-j,k=j*N+i;return(Hs[k]*(1-u)+Hs[k+1]*u)*(1-v)+(Hs[k+N]*(1-u)+Hs[k+N+1]*u)*v;};
   /* march only through the box the land fills (Build 230: a big world reaches further than the old fixed 750 m march) */
   const E=ENCR,N=E.N,hw=N*DT/2;if(!E.hBox){let lo=1e9,hi=-1e9;for(const h of E.H){if(h<lo)lo=h;if(h>hi)hi=h;}E.hBox=[lo-1,hi+200];}
   let t0=0,t1=1e9;for(const [oo,dd,mn,mx] of[[o.x,d.x,-hw,hw],[o.y,d.y,E.hBox[0],E.hBox[1]],[o.z,d.z,-hw,hw]]){if(Math.abs(dd)<1e-9){if(oo<mn||oo>mx)return null;continue;}let a=(mn-oo)/dd,b=(mx-oo)/dd;if(a>b)[a,b]=[b,a];t0=Math.max(t0,a);t1=Math.min(t1,b);}
   if(t0>t1)return null;const st=0.5,n=Math.min(20000,Math.ceil((t1-t0)/st)+2);let t=t0,prev=t0;
-  for(let k=0;k<n;k++){const x=o.x+d.x*t,y=o.y+d.y*t,z=o.z+d.z*t;if(y<=dY(x,z)){let a=prev,b=t;for(let q=0;q<12;q++){const m=(a+b)/2;if(o.y+d.y*m<=dY(o.x+d.x*m,o.z+d.z*m))b=m;else a=m;}return{x:o.x+d.x*b,z:o.z+d.z*b,t:b};}
+  /* where the ray starts inside the land (in VR a tall peak can reach above your hand) it goes on through until it is out in the open air,
+     and the first ground it meets after that is the hit: a peak doesn't swallow the pointer (Build 232) */
+  let out=o.y+d.y*t0>hAt(o.x+d.x*t0,o.z+d.z*t0);
+  for(let k=0;k<n;k++){const x=o.x+d.x*t,y=o.y+d.y*t,z=o.z+d.z*t;if(!out){if(y>hAt(x,z))out=true;prev=t;t+=st;if(t>t1+st)break;continue;}if(y<=hAt(x,z)){let a=prev,b=t;for(let q=0;q<12;q++){const m=(a+b)/2;if(o.y+d.y*m<=hAt(o.x+d.x*m,o.z+d.z*m))b=m;else a=m;}return{x:o.x+d.x*b,z:o.z+d.z*b,t:b};}
     prev=t;t+=st;if(t>t1+st)break;}return null;}
 const ENCPAL={day:{sky:0x9fc3dc,lo:[0.46,0.66,0.32],hi:[0.66,0.72,0.42],rock:[0.66,0.61,0.54],rockD:[0.56,0.52,0.47],dirt:[0.84,0.71,0.50],snow:[0.95,0.97,0.99],bed:[0.38,0.46,0.46],water:0x4f8fc8,wood:0x8a5a2b,pine:[0.20,0.40,0.24],leaf:[0.36,0.56,0.24],skirt:[0.30,0.24,0.18]}};
 /* the map's own picture: hill shading, trail, water, forest. Used by the Lab and by the in-game map */
@@ -8357,9 +8367,9 @@ function encEdRebuild(first){DGW=DGH=ENCED.C.N;/* a world can change size */cons
   encSnagMarks(E,false);/* where it goes wrong, right on the terrain */
   if(!first)encEdPanel();else encEdChecks();}
 /* ---------- brushes ---------- */
-function encEdBegin(){ENCED.undo.push(encCustomClone(ENCED.C));encEdUndoTrim();ENCED.redo=[];ENCED.stroke=true;ENCED.saved=false;const h=ENCED.hit;ENCED.target=h?ENCED.C.H[encEdIdx(h)]:null;
+function encEdBegin(){ENCED.undo.push(encCustomClone(ENCED.C));dGround.H=ENCED.E?new Float32Array(ENCED.E.H):null;/* the pointer aims at the land as it was when the stroke began */encEdUndoTrim();ENCED.redo=[];ENCED.stroke=true;ENCED.saved=false;const h=ENCED.hit;ENCED.target=h?ENCED.C.H[encEdIdx(h)]:null;
   if(ENCED.tool==='water'&&h)ENCED.wlev=ENCED.C.H[encEdIdx(h)]+0.8;}
-function encEdEnd(){if(!ENCED.stroke)return;ENCED.stroke=false;encEdRebuild();}
+function encEdEnd(){dGround.H=null;if(!ENCED.stroke)return;ENCED.stroke=false;encEdRebuild();}
 const encEdIdx=h=>{const N=ENCED.C.N,i=Math.max(0,Math.min(N-1,Math.round(h.x/DT+N/2-0.5))),j=Math.max(0,Math.min(N-1,Math.round(h.z/DT+N/2-0.5)));return j*N+i;};
 function encEdApply(dt){const C=ENCED.C,N=C.N,h=ENCED.hit;if(!h)return;const ci=h.x/DT+N/2-0.5,cj=h.z/DT+N/2-0.5,r=ENCED.rad,s=ENCED.str,t=ENCED.tool,H=C.H;
   const i0=Math.max(1,Math.floor(ci-r)),i1=Math.min(N-2,Math.ceil(ci+r)),j0=Math.max(1,Math.floor(cj-r)),j1=Math.min(N-2,Math.ceil(cj+r));if(i0>i1||j0>j1)return;
@@ -8404,7 +8414,7 @@ function encEdUndo(){ENCED.vel=null;if(ENCED.flowOn){ENCED.flowOn=false;ENCED.fl
 function encEdRedo(){ENCED.vel=null;if(ENCED.flowOn){ENCED.flowOn=false;ENCED.flow=null;encEdFlowUI();}if(!ENCED.redo.length){showBanner('Nothing to redo');return;}ENCED.undo.push(encCustomClone(ENCED.C));ENCED.C=ENCED.redo.pop();encEdRebuild();}
 /* while a stroke is going: only the touched part of the terrain mesh is moved and recoloured; the whole map is rebuilt when you let go */
 function encEdLive(){const R=ENCED.dirty;if(!R||!DUN||!DUN.terr)return;ENCED.dirty=null;const C=ENCED.C,N=C.N,E=ENCED.E,pos=DUN.terr.geometry.attributes.position,col=DUN.terr.geometry.attributes.color,Lt=DUN.light,dir=new THREE.Vector3(...Lt.dir).normalize();
-  for(let j=Math.max(0,R[1]-1);j<=Math.min(N-1,R[3]+1);j++)for(let i=Math.max(0,R[0]-1);i<=Math.min(N-1,R[2]+1);i++){const k=j*N+i,h=C.H[k];pos.setY(k,h);if(DUN.crag&&!(E.caveMask&&E.caveMask[k])){let ox=DUN.crag.ax[k]+C.ox[k],oz=DUN.crag.az[k]+C.oz[k];const l=Math.hypot(ox,oz),m=ENC_CRAG.max*DT;if(l>m){ox*=m/l;oz*=m/l;}pos.setX(k,dwx(i)+ox);pos.setZ(k,dwz(j)+oz);}if(!E.BR[k])E.H[k]=h;
+  for(let j=Math.max(0,R[1]-1);j<=Math.min(N-1,R[3]+1);j++)for(let i=Math.max(0,R[0]-1);i<=Math.min(N-1,R[2]+1);i++){const k=j*N+i,h=C.H[k];pos.setY(k,h);if(DUN.crag&&!(E.caveMask&&E.caveMask[k])){let ox=DUN.crag.ax[k]+C.ox[k],oz=DUN.crag.az[k]+C.oz[k];const l=Math.hypot(ox,oz),m=ENC_CRAG.max*DT;if(l>m){ox*=m/l;oz*=m/l;}pos.setX(k,dwx(i)+ox);pos.setZ(k,dwz(j)+oz);}if(!E.BR[k])E.H[k]=h;if(E.hBox&&h>E.hBox[1]-50)E.hBox[1]=h+200;/* the pointer's search box grows with the land */
     const hl=C.H[j*N+Math.max(0,i-1)],hr=C.H[j*N+Math.min(N-1,i+1)],hu=C.H[Math.max(0,j-1)*N+i],hd=C.H[Math.min(N-1,j+1)*N+i],nx=-(hr-hl)/(2*DT),nzv=-(hd-hu)/(2*DT),nl=Math.hypot(nx,1,nzv),ndl=Math.max(0,(nx*dir.x+dir.y+nzv*dir.z)/nl),sl=Math.hypot(hr-hl,hd-hu)/(2*DT);
     const T=DUN.encTer,wet=!isNaN(C.water[k]),base=C.path[k]?T.Pl.dirt:wet?T.Pl.bed:sl>1.1?T.Pl.rock:[T.alb[k*3],T.alb[k*3+1],T.alb[k*3+2]];for(let c=0;c<3;c++)col.array[k*3+c]=base[c]*(Lt.amb[c]*0.78+Lt.sun[c]*ndl*0.62);}
   pos.needsUpdate=true;col.needsUpdate=true;DUN.terr.geometry.computeBoundingSphere&&DUN.terr.geometry.computeBoundingSphere();}
