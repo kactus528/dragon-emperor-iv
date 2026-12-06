@@ -145,6 +145,16 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Tunnels (Build 246).** Two new tools, on the surface and inside caves: **⌒ Tunnel** and **◙ Fill tunnel**.
+  - **Tunnel:** start the stroke on the floor in front of a hill and sweep into it. The floor is carved level with where you started. Where the ground above stood at least 3.5 m higher (`ENC_TUN.minRoof`), the old surface stays on top as a roof, so the passage runs under the hill and out the other side. Lower ground is simply cut open.
+    - Because the tunnel opening is left open, you get mouths at both ends.
+    - Short spans make arches; a roof along the side of a cliff makes an overhang.
+  - **Fill tunnel** puts the ground back up to its roof. Undo works as usual.
+  - Walking, water and the checks all go by the floor, so a tunnel through a ridge counts as a way through. The roof is only drawn.
+  - **In play** the roof fades to see-through while any of your troops are under it, and comes back when they're out. **In the builder** it's always half see-through, so you can see and work inside.
+  - The roof is saved with the map, moves with its block, and goes in exports.
+  - The VR board is a little taller to fit the two new tools.
+  - Tests: one new automatic check (a tunnel through a ridge makes the map playable, keeps the roof, saves, undoes).
 - **Caves walk like the surface (Build 245).** Height no longer decides what's rock inside a cave; slope does, exactly as outside.
   - You can walk anywhere that isn't too steep and is connected to the arrival point. That ground is drawn brown. Everything else is drawn grey as rock: steep walls, cliffs, painted Rock wall, and high ground you can't get up to (like the tops of the solid rock around a new cave).
   - A wall more than 2 m high beside the floor (`ENC_IN.cliff`) doesn't make the floor next to it count as a slope, so narrow passages stay walkable right up to their walls.
