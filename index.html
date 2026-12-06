@@ -783,7 +783,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 236';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 237';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -2802,7 +2802,7 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
       return{ok:E.ok&&!!E.town&&E.town.plots.length>=Math.max(3,E0.town.plots.length*0.5)&&E.trees.length>0,got:'playable '+E.ok+'; buildings '+(E.town?E.town.plots.length:0)+' (seed had '+E0.town.plots.length+'); trees '+E.trees.length+'; landmarks '+E.lm.length};});
     T('VR tool board: buttons pick tools, change size and strength within limits, and cycle landmarks',()=>{const B=ED_VRB(),f=id=>B.findIndex(b=>b.id===id);const s0={tool:ENCED.tool,rad:ENCED.rad,str:ENCED.str,lm:ENCED.lmKind};ENCED.vr=ENCED.vr||{};
       encEdBoardClick(f('t:water'));const t=ENCED.tool;ENCED.rad=16;encEdBoardClick(f('rad+'));const r=ENCED.rad;ENCED.str=0.1;encEdBoardClick(f('str-'));const st=ENCED.str;const l0=ENCED.lmKind;encEdBoardClick(f('lm'));const l1=ENCED.lmKind,tl=ENCED.tool;
-      Object.assign(ENCED,{tool:s0.tool,rad:s0.rad,str:s0.str,lmKind:s0.lm});return{ok:t==='water'&&r===16&&st===0.1&&l1!==l0&&tl==='landmark'&&B.length===ED_TOOLS.length+15+encEdVrPlan().cells.length,/* + the World section: its plan and three buttons (Build 229) */got:B.length+' buttons; tool '+t+'; size capped '+r+'; strength floored '+st+'; landmark '+l0+' → '+l1};});
+      Object.assign(ENCED,{tool:s0.tool,rad:s0.rad,str:s0.str,lmKind:s0.lm});return{ok:t==='water'&&r===16&&st===0.1&&l1!==l0&&tl==='landmark'&&B.length===ED_TOOLS.length+16+encEdVrPlan().cells.length,/* + the World section: its plan and three buttons (Build 229) */got:B.length+' buttons; tool '+t+'; size capped '+r+'; strength floored '+st+'; landmark '+l0+' → '+l1};});
     T('Water settles: painted from a hilltop it runs down the slope as a stream instead of hanging in the air',()=>{const C=encCustomNew(100),N=C.N;for(let j=0;j<N;j++)for(let i=0;i<N;i++)C.H[j*N+i]=20-18*j/(N-1);const top=C.H[10*N+50]+0.8;for(let j=10;j<90;j++)for(let i=48;i<=52;i++)C.water[j*N+i]=top;
       const E=encFromCustom(C);let mx=0;for(let j=10;j<90;j++)for(let i=48;i<=52;i++){const k=j*N+i;mx=Math.max(mx,E.Wg[k]-E.Hv[k]);}return{ok:mx<=1.0&&E.ok,got:'deepest water over its bed '+mx.toFixed(2)+' m (painted at one level it would hang '+(top-C.H[89*N+50]).toFixed(1)+' m over the low end)'};});
     T('Water settles: a lake fills to its banks and spills at its lowest notch; a waterfall falls from its water to the water below',()=>{const C=encCustomNew(100,6),N=C.N;for(let j=30;j<=70;j++)for(let i=30;i<=70;i++)if(Math.hypot(i-50,j-50)<=15){C.H[j*N+i]=2;C.water[j*N+i]=5;}
@@ -2908,6 +2908,14 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
       const run=sl=>{const keep=ENC_FLOW.sleep;ENC_FLOW.sleep=sl;const F=encFlowNew(C);let t=0;for(let q=0;q<4000;q++){const t0=performance.now();encFlowStep(F,C.H,ENC_FLOW.dt,C.springs);if(q>=3000)t+=performance.now()-t0;}ENC_FLOW.sleep=keep;let wet=0,vol=0;for(let k=0;k<B*B;k++){vol+=F.d[k];if(encFlowWet(F,k))wet++;}return{F,t,wet,vol};};
       const a=run(false),b=run(true);let md=0;for(let k=0;k<B*B;k++)md=Math.max(md,Math.abs(a.F.d[k]-b.F.d[k]));
       return{ok:Math.abs(b.wet-a.wet)<a.wet*0.06&&Math.abs(b.vol-a.vol)<a.vol*0.06&&md<0.15&&b.t<a.t*0.85,got:`awake: ${a.wet} tiles wet, ${a.vol.toFixed(0)} m of depth, ${(a.t/1000).toFixed(3)} ms a step; sleeping: ${b.wet} wet, ${b.vol.toFixed(0)}, ${(b.t/1000).toFixed(3)} ms; deepest difference ${md.toFixed(3)} m`};});
+    T('Cave interiors: build the inside of a cave mouth (dig passages, a chest, a way out to another mouth); in play the party goes in under dungeon rules, opens the chest and comes up at the other mouth',()=>{const keep=[ENCR,DUN,state];const N=100,C=encCustomNew(N,4);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const r=Math.max(0,1-Math.abs(j-35)/14);C.H[j*N+i]=4+16*r*r*(3-2*r);}
+      C.start={x:50,y:90};C.goal={x:50,y:75};C.path.fill(0);elOpen();encEdOpen(C);const pl=(i,j,t)=>{ENCED.tool=t;ENCED.hit={x:dwx(i),z:dwz(j)};encEdPlace();};pl(30,47,'cave');pl(70,47,'cave');encEdInside(0);
+      ENCED.tool='lower';ENCED.rad=3;ENCED.str=1;for(let x=50;x<=70;x+=2){ENCED.hit={x:dwx(x),z:dwz(40)};encEdBegin();for(let f=0;f<15;f++)encEdApply(1/30);encEdEnd();}if(ENCED.pend>0)encEdRebuild();pl(64,40,'chest');pl(68,40,'exit');
+      const inOk=ENCED.E.ok;encEdSurface();const surfOk=ENCED.E.ok,packed=encUnpack(encPack(ENCED.C)).caves[0].inside;encEdPlay(false);const cv=DUN.enc.caves.find(c=>c.inside),ag=dAct();for(let q=0;q<60&&!DUN.inside;q++){ag.x=dwx(cv.door.x);ag.z=dwz(cv.door.y);dunTick(1/30,performance.now()/1000);}
+      const went=!!DUN.inside,one=went&&DUN.party.length===1;let gold=0,up=false;if(went){for(const u of DUN.us)if(u.side===1)u.st='gone';const g=dAct(),Ei=DUN.enc;g.x=dwx(Ei.chests[0].x);g.z=dwz(Ei.chests[0].y);for(let q=0;q<3;q++)dunTick(1/30,performance.now()/1000);gold=DUN.gold;
+        const ex=Ei.exits[0];for(let q=0;q<20&&DUN.inside;q++){g.x=dwx(ex.x);g.z=dwz(ex.y);dunTick(1/30,performance.now()/1000);}const other=DUN.enc.caves.find(c=>!c.inside);up=!DUN.inside&&Math.hypot(dAct().x-dwx(other.front.x),dAct().z-dwz(other.front.y))<4;}
+      try{dunLeave('back');}catch(e){}$('enclab').hidden=true;$('title').hidden=true;
+      return{ok:inOk&&surfOk&&!!packed&&went&&one&&gold>=ENC_IN.chestGold&&up,got:`inside playable ${inOk}, surface ${surfOk}, saved ${!!packed}; went in ${went} (${one?'one general':'?'}), chest gave ${gold} gold, came up at the other mouth ${up}`};});
     T('Worlds: water runs off a block into the void and is gone; only the cells near water are worked on, so a big world flows as cheaply as a small one',()=>{const N0=80,C=encCustomNew(N0,4);for(let j=0;j<N0;j++)for(let i=0;i<N0;i++)C.H[j*N0+i]=8-i*0.06;
       let W=encWorldAdd(C,-1,0).C;W=encWorldLift(W,1,1).C;const N=W.N,R=encWorldRect(W.world,W.world.blocks[0]);W.springs=[{x:R.i0+40,y:R.j0+40,rate:6}];const F=encFlowNew(W);for(let q=0;q<1200;q++)encFlowStep(F,W.H,ENC_FLOW.dt,W.springs);
       let wv=0,wet=0;for(let k=0;k<N*N;k++){if(W.vd[k]&&F.d[k]>0)wv++;if(F.d[k]>0.02)wet++;}
@@ -7514,7 +7522,7 @@ function encD(E,o){const R=E.R,nodes=[],encs=[];const add=(c,role)=>{const r=Mat
   const rng=dRng((E.seed^0x5bd1e995)>>>0),pw=Math.max(40,o.power||200);
   /* nobody fights in the town unless the Lab sends a raid into it */
   if(o.raid&&(o.mscale??1)>0){const n=nodes.find(n=>n.role==='town');if(n){const e=dunEncounter(D,n,rng,{budget:pw*0.4,cap:10});if(e.U.length)encs.push({id:encs.length,room:n.id,boss:false,type:'conflict',fam:e.fam,units:e.U});}}
-  if((o.mscale??1)>0)for(const n of nodes){if(n.role==='entry'||n.role==='town')continue;const budget=pw*(n.role==='goal'?0.45:n.role==='discovery'?0.3:0.35);const e=dunEncounter(D,n,rng,{budget,cap:10});if(e.U.length)encs.push({id:encs.length,room:n.id,boss:false,type:n.role==='discovery'?'ambient':'ambush',fam:e.fam,units:e.U});}
+  if((o.mscale??1)>0)for(const n of nodes){if(n.role==='entry'||n.role==='town'||E.inside&&n.role==='goal')continue;const budget=pw*(n.role==='goal'?0.45:n.role==='discovery'?0.3:0.35);const e=dunEncounter(D,n,rng,{budget,cap:10});if(e.U.length)encs.push({id:encs.length,room:n.id,boss:false,type:n.role==='discovery'?'ambient':'ambush',fam:e.fam,units:e.U});}
   return D;}
 function encEnter(E,gs,o){o=o||{};if(!E||!E.ok&&!o.test){showBanner('This map failed validation and cannot be played',true);return false;}/* a test run may go in anyway, to see where the snags are; the map stays not playable */
   ENC.prev={DGW,DGH};DGW=DGH=E.N;ENCR=E;const power=gs.reduce((a,r)=>a+r.troops,0);
@@ -7711,14 +7719,14 @@ function encBuildScene(){const E=DUN.enc,N=E.N,Pl=encLook(E),Hv=E.Hv;while(dunG.
   DUN.encTrees=TR;
   /* everything built, and the landmarks: grouped by piece into instanced meshes */
   DUN.encProps=encProps(E,Pl,false);encBuildInst();
-  /* the goal waystone */
-  {const g=E.goal,x=dwx(g.x),z=dwz(g.y),y=E.H[Math.round(g.y)*N+Math.round(g.x)];const st=new THREE.Mesh(new THREE.BoxGeometry(0.7,2.4,0.5),new THREE.MeshBasicMaterial({color:0xb8b0a0}));st.position.set(x,y+1.2,z);dunG.add(st);
+  /* the goal waystone (none inside a cave) */
+  if(!E.inside){const g=E.goal,x=dwx(g.x),z=dwz(g.y),y=E.H[Math.round(g.y)*N+Math.round(g.x)];const st=new THREE.Mesh(new THREE.BoxGeometry(0.7,2.4,0.5),new THREE.MeshBasicMaterial({color:0xb8b0a0}));st.position.set(x,y+1.2,z);dunG.add(st);
     const fl=new THREE.Mesh(new THREE.PlaneGeometry(1.2,0.7),new THREE.MeshBasicMaterial({color:0xf0c055,side:THREE.DoubleSide}));fl.position.set(x+0.65,y+2.9,z);dunG.add(fl);const pole=new THREE.Mesh(new THREE.BoxGeometry(0.08,1.4,0.08),new THREE.MeshBasicMaterial({color:0x5a3e26}));pole.position.set(x,y+2.9,z);dunG.add(pole);DUN.goalM={x,z,fl};}
   /* rain or snow, falling around wherever you are */
   if(Pl.weather.fall){const n=Pl.weather.fall==='rain'?900:600,pp=new Float32Array(n*3);for(let q=0;q<n;q++){pp[q*3]=R(-35,35);pp[q*3+1]=R(0,30);pp[q*3+2]=R(-35,35);}const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
     const pm=new THREE.Points(pg,new THREE.PointsMaterial({color:Pl.weather.fall==='rain'?0xaac4e0:0xffffff,size:Pl.weather.fall==='rain'?0.12:0.22,transparent:true,opacity:0.75,depthWrite:false}));pm.frustumCulled=false;dunG.add(pm);DUN.encFall={m:pm,pp,n,rain:Pl.weather.fall==='rain'};}
   DUN.ents=[];DUN.gates=[];DUN.door=null;DUN.shroud=[];DUN.st.seen=DUN.st.seen||{};DUN.st.seen[0]=1;
-  dunFxScene();encRelight(true);}
+  dunFxScene();if(E.inside)encInsideAlb(E);encRelight(true);}
 /* instanced meshes for trees and props (rebuilt by relight only in colour) */
 function encBuildInst(){const K=encKit(),m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),sc=new THREE.Vector3(),p=new THREE.Vector3(),E=DUN.enc,TR=DUN.encTrees;DUN.encInst=[];
   const make=(geo,list,place)=>{if(!list.length)return null;const im=new THREE.InstancedMesh(geo,new THREE.MeshBasicMaterial({vertexColors:true}),list.length);list.forEach((o,k)=>{place(o);m.compose(p,q,sc);im.setMatrixAt(k,m);});im.setColorAt(0,new THREE.Color(1,1,1));dunG.add(im);DUN.encInst.push({im,list});return im;};
@@ -7733,7 +7741,7 @@ function encBuildInst(){const K=encKit(),m=new THREE.Matrix4(),q=new THREE.Quate
   for(const t in byT)make(t==='quad'?K.quad:K[t],byT[t],o=>{p.set(o.p[0],o.p[1],o.p[2]);sc.set(o.s[0],o.s[1],o.s[2]);q.setFromEuler(e.set(o.x||0,o.r||0,0,'YXZ'));});
   for(const I of DUN.encInst)if(I.list[0]&&I.list[0].t==='quad')I.im.material.side=THREE.DoubleSide;}
 /* light for the hour: terrain, water, trees and buildings recoloured; windows glow after dark; the sky follows */
-function encRelight(force){const P=DUN.enc.P,Pl=DUN.look,Lt=P.tod==='blood'?ENC_TOD.blood:encLightAt(DUN.hour),key=Math.round(DUN.hour*4);if(!force&&key===DUN.lightKey)return;DUN.lightKey=key;DUN.light=Lt;
+function encRelight(force){const P=DUN.enc.P,Pl=DUN.look,Lt=DUN.enc.inside?ENC_IN.light:P.tod==='blood'?ENC_TOD.blood:encLightAt(DUN.hour),key=Math.round(DUN.hour*4);if(!force&&key===DUN.lightKey)return;DUN.lightKey=key;DUN.light=Lt;
   const T=DUN.encTer,dir=new THREE.Vector3(...Lt.dir).normalize(),A=T.col;
   for(let k=0;k<T.nV;k++){const ndl=Math.max(0,T.nrm[k*3]*dir.x+T.nrm[k*3+1]*dir.y+T.nrm[k*3+2]*dir.z),a=T.ao[k];for(let c=0;c<3;c++)A[k*3+c]=T.alb[k*3+c]*(Lt.amb[c]*0.78+Lt.sun[c]*ndl*0.62)*a;}
   encTerFlushAll();if(T.skirtM){const S=T.skirtM.geometry.attributes.color;for(let q=0;q<S.count;q++)S.setXYZ(q,T.Pl.skirt[0]*Lt.amb[0]*0.7,T.Pl.skirt[1]*Lt.amb[1]*0.7,T.Pl.skirt[2]*Lt.amb[2]*0.7);S.needsUpdate=true;}
@@ -8158,7 +8166,7 @@ function encCustomFromE(E){const N=E.N,C=encCustomNew(N,0);C.H=new Float32Array(
     if(l.k==='stairs')o.steps=E.R.main.filter(p=>p.z).filter((p,q)=>q%3===0).map((p,q,A)=>{const n=A[Math.min(A.length-1,q+1)];return[p.x,p.y,p.h,Math.atan2(n.x-p.x,n.y-p.y)];});
     if(l.k==='arch'){o.span=l.span;o.h=l.h;}return o;});
   return C;}
-const encCustomClone=C=>({...C,H:new Float32Array(C.H),path:new Uint8Array(C.path),water:new Float32Array(C.water),blk:new Uint8Array(C.blk),trees:C.trees.map(t=>({...t})),start:{...C.start},goal:{...C.goal},camps:C.camps.map(c=>({...c})),settle:C.settle?{...C.settle}:null,lm:C.lm.map(l=>({...l})),ox:new Float32Array(C.ox||C.N*C.N),oz:new Float32Array(C.oz||C.N*C.N),world:C.world?{B:C.world.B,blocks:C.world.blocks.map(b=>({...b}))}:undefined,vd:C.vd?new Uint8Array(C.vd):null,caves:(C.caves||[]).map(c=>({...c})),springs:(C.springs||[]).map(c=>({...c}))});
+const encCustomClone=C=>({...C,H:new Float32Array(C.H),path:new Uint8Array(C.path),water:new Float32Array(C.water),blk:new Uint8Array(C.blk),trees:C.trees.map(t=>({...t})),start:{...C.start},goal:{...C.goal},camps:C.camps.map(c=>({...c})),settle:C.settle?{...C.settle}:null,lm:C.lm.map(l=>({...l})),ox:new Float32Array(C.ox||C.N*C.N),oz:new Float32Array(C.oz||C.N*C.N),world:C.world?{B:C.world.B,blocks:C.world.blocks.map(b=>({...b}))}:undefined,vd:C.vd?new Uint8Array(C.vd):null,caves:(C.caves||[]).map(c=>({...c})),springs:(C.springs||[]).map(c=>({...c})),ceil:C.ceil?new Float32Array(C.ceil):undefined,chests:C.chests?C.chests.map(c=>({...c})):undefined,exits:C.exits?C.exits.map(c=>({...c})):undefined});
 /* distance (in tiles) from every cell to the nearest trail cell */
 function encPathDist(N,path){const D=new Float32Array(N*N).fill(1e9),d2=1.414;for(let k=0;k<N*N;k++)if(path[k])D[k]=0;/* two sweeps of a chamfer distance (Build 229: the old search was slow on big worlds); the same 1 / 1.414 steps */
   for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i;let v=D[k];if(i>0)v=Math.min(v,D[k-1]+1);if(j>0){v=Math.min(v,D[k-N]+1);if(i>0)v=Math.min(v,D[k-N-1]+d2);if(i<N-1)v=Math.min(v,D[k-N+1]+d2);}D[k]=v;}
@@ -8177,17 +8185,17 @@ function encWaterSettle(N,H,Wr){const L=new Float32Array(N*N).fill(NaN),cap=new 
 function encFallFrom(N,W,l){let top=-Infinity,bot=Infinity,bx=l.x,by=l.y;for(let b=-9;b<=9;b++)for(let a=-9;a<=9;a++){const x=Math.round(l.x)+a,y=Math.round(l.y)+b;if(x<0||y<0||x>=N||y>=N)continue;const w=W[y*N+x];if(isNaN(w))continue;const d=Math.hypot(a,b);if(d<=2.5&&w>top)top=w;if(d<=9&&w<bot){bot=w;bx=x;by=y;}}
   if(!isFinite(top)||!isFinite(bot)||top-bot<0.8)return{top:0,bot:0,bx,by,w:0};return{top,bot,bx,by,w:2.2};}
 /* the playable map from the layers: same shape as a generated one, so the Lab, the renderer and the encounter all take it as it is */
-function encFromCustom(C,P0){const P=Object.assign({},ENCG,P0||{}),N=C.N,vd=C.world?C.vd&&C.vd.length===N*N?C.vd:encWorldVoid(C):null,/* a world's void (Build 229) */H=encWorldFillVoid(N,vd,new Float32Array(C.H)),Hv=new Float32Array(H),W=encWaterFill(N,Hv,encWaterSettle(N,Hv,C.water),C.springs,vd).L,/* settled, then fed water finds its level: basins along its way fill and spill */T=new Uint8Array(N*N),BR=new Uint8Array(N*N),PD=encPathDist(N,C.path),D=new Float32Array(N*N);
+function encFromCustom(C,P0){const P=Object.assign({},ENCG,P0||{},C.inside?{biome:'cave',weather:'clear',season:'summer',tod:'day',set:'none'}:{}),N=C.N,vd=C.world?C.vd&&C.vd.length===N*N?C.vd:encWorldVoid(C):null,/* a world's void (Build 229) */H=encInsideUp(C,encWorldFillVoid(N,vd,new Float32Array(C.H))),/* a cave's rock stands up to its ceiling (Build 237) */Hv=new Float32Array(H),W=encWaterFill(N,Hv,encWaterSettle(N,Hv,C.water),C.springs,vd).L,/* settled, then fed water finds its level: basins along its way fill and spill */T=new Uint8Array(N*N),BR=new Uint8Array(N*N),PD=encPathDist(N,C.path),D=new Float32Array(N*N);
   const wet=k=>!isNaN(W[k])&&W[k]>Hv[k]+0.05;for(let k=0;k<N*N;k++)D[k]=C.path[k]?-1:PD[k]-0.5;
   /* bridges: trail over water gets a deck at the height of the trail either side, kept above the water */
   for(let k=0;k<N*N;k++)if(C.path[k]&&wet(k))BR[k]=1;
   for(let k=0;k<N*N;k++)if(BR[k]){const i=k%N,j=(k/N)|0;let s=0,c=0;for(let b=-5;b<=5;b++)for(let a=-5;a<=5;a++){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const kk=y*N+x;if(C.path[kk]&&!wet(kk)){s+=Hv[kk];c++;}}H[k]=Math.max(W[k]+0.6,c?s/c:W[k]+0.6);}
   /* caves you placed, each cut into its hillside; one that doesn't fit is reported (and the map can't be played until it does) */
   const caves=[],caveBad=[],caveMask=new Uint8Array(N*N),seed0=(C.from?C.from.seed:7)>>>0;(C.caves||[]).forEach((c,i)=>{const pl=encCavePlan(N,Hv,c);if(!pl.ok){caveBad.push('cave '+(i+1)+': '+pl.why);return;}
-    const cv=encCaveCarve(N,H,Hv,[],{x:c.x,y:c.y,dir:c.dir,id:caves.length,seed:c.seed>>>0||((seed0^0x3c6ef372^(i*0x9e3779b1))>>>0)},pl,P.smax);caves.push(cv);for(const k of cv.cells)caveMask[k]=1;});
+    const cv=encCaveCarve(N,H,Hv,[],{x:c.x,y:c.y,dir:c.dir,id:caves.length,seed:c.seed>>>0||((seed0^0x3c6ef372^(i*0x9e3779b1))>>>0),ci:i,inside:c.inside||null},pl,P.smax);caves.push(cv);for(const k of cv.cells)caveMask[k]=1;});
   /* walking: gentle slopes, not open water (bridges excepted), not blocked; paint can force ground open */
-  const slope=k=>{const i=k%N,j=(k/N)|0;let m=0;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const kk=y*N+x;if(BR[k]!==BR[kk]&&(BR[k]||BR[kk]))continue;m=Math.max(m,Math.abs(H[kk]-H[k]));}return m/DT;};
-  for(let k=0;k<N*N;k++){const i=k%N,j=(k/N)|0;if(i<1||j<1||i>=N-1||j>=N-1)continue;if(vd&&(vd[k]||vd[k-1]||vd[k+1]||vd[k-N]||vd[k+N]))continue;/* a block's very edge is the brink: nobody stands on it */if(wet(k)&&!BR[k]){T[k]=2;continue;}if(C.blk[k]===2||BR[k]||slope(k)<=P.smax)T[k]=1;if(C.blk[k]===1)T[k]=0;}
+  const slope=k=>{const i=k%N,j=(k/N)|0;let m=0;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const kk=y*N+x;if(BR[k]!==BR[kk]&&(BR[k]||BR[kk]))continue;if(C.ceil&&encInsideRock(C,kk))continue;/* a cave wall doesn't make the floor beside it a slope */m=Math.max(m,Math.abs(H[kk]-H[k]));}return m/DT;};
+  for(let k=0;k<N*N;k++){const i=k%N,j=(k/N)|0;if(i<1||j<1||i>=N-1||j>=N-1)continue;if(vd&&(vd[k]||vd[k-1]||vd[k+1]||vd[k-N]||vd[k+N]))continue;/* a block's very edge is the brink: nobody stands on it */if(C.ceil&&encInsideRock(C,k))continue;/* cave rock */if(wet(k)&&!BR[k]){T[k]=2;continue;}if(C.blk[k]===2||BR[k]||slope(k)<=P.smax)T[k]=1;if(C.blk[k]===1)T[k]=0;}
   for(const cv of caves)for(const k of cv.floor)if(T[k]!==2)T[k]=1;
   const trees=C.trees.filter(t=>{const k=Math.round(t.y)*N+Math.round(t.x);return isNaN(W[k])&&!caveMask[k]&&!(vd&&vd[k]);}).map(t=>({x:t.x,y:t.y,s:t.s,h:Hv[Math.round(t.y)*N+Math.round(t.x)]}));for(const t of trees){const k=Math.round(t.y)*N+Math.round(t.x);if(T[k]===1&&!C.path[k]&&C.blk[k]!==2)T[k]=0;}
   const st={x:C.start.x,y:C.start.y,h:H[C.start.y*N+C.start.x],r:5,kind:'start',s:0},gl={x:C.goal.x,y:C.goal.y,h:H[C.goal.y*N+C.goal.x],r:5,kind:'goal',s:1};
@@ -8207,17 +8215,19 @@ function encFromCustom(C,P0){const P=Object.assign({},ENCG,P0||{}),N=C.N,vd=C.wo
   let pockets=0;for(let k=0;k<N*N;k++)if(T[k]===1&&dist[k]<0){T[k]=0;pockets++;}
   const reach=p=>dist[idx(p.x,p.y)]>=0;
   ok('Start area is open',(()=>{for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++)if(T[idx(st.x+a,st.y+b)]!==1)return false;return true;})(),'room to deploy around the green marker',[{x:st.x,y:st.y,t:'Boxed in: no room to deploy'}]);
-  ok('Waystone reachable from the start',reach(gl),dist[idx(gl.x,gl.y)]>=0?dist[idx(gl.x,gl.y)]+' tiles on foot':'no way through: lower a cliff, paint a path or bridge some water',(()=>{let b=null,bd=1e9;for(let k=0;k<N*N;k++)if(dist[k]>=0){const dd=Math.hypot(k%N-gl.x,((k/N)|0)-gl.y);if(dd<bd){bd=dd;b=k;}}const W=[{x:gl.x,y:gl.y,t:'Waystone: no way here'}];if(b!=null)W.push({x:b%N,y:(b/N)|0,t:'The way on foot ends here'});return W;})());
-  ok('Start and waystone apart',Math.hypot(st.x-gl.x,st.y-gl.y)>=12,Math.round(Math.hypot(st.x-gl.x,st.y-gl.y))+' tiles',[{x:st.x,y:st.y,t:'Start'},{x:gl.x,y:gl.y,t:'Waystone too close'}]);
+  if(!C.inside)ok('Waystone reachable from the start',reach(gl),dist[idx(gl.x,gl.y)]>=0?dist[idx(gl.x,gl.y)]+' tiles on foot':'no way through: lower a cliff, paint a path or bridge some water',(()=>{let b=null,bd=1e9;for(let k=0;k<N*N;k++)if(dist[k]>=0){const dd=Math.hypot(k%N-gl.x,((k/N)|0)-gl.y);if(dd<bd){bd=dd;b=k;}}const W=[{x:gl.x,y:gl.y,t:'Waystone: no way here'}];if(b!=null)W.push({x:b%N,y:(b/N)|0,t:'The way on foot ends here'});return W;})());
+  if(!C.inside)ok('Start and waystone apart',Math.hypot(st.x-gl.x,st.y-gl.y)>=12,Math.round(Math.hypot(st.x-gl.x,st.y-gl.y))+' tiles',[{x:st.x,y:st.y,t:'Start'},{x:gl.x,y:gl.y,t:'Waystone too close'}]);
+  if(C.inside){const ch=C.chests||[],ex=C.exits||[];if(ch.length)ok('Every chest reachable',ch.every(reach),ch.filter(reach).length+'/'+ch.length,ch.filter(c=>!reach(c)).map(c=>({x:c.x,y:c.y,t:'Chest out of reach'})));
+    if(ex.length){ok('Every way out reachable',ex.every(reach),ex.filter(reach).length+'/'+ex.length,ex.filter(c=>!reach(c)).map(c=>({x:c.x,y:c.y,t:'Way out of reach'})));ok('Every way out leads to a cave mouth',ex.every(x=>x.to!=null&&(!C.upSeeds||C.upSeeds.includes(x.to>>>0))),ex.filter(x=>x.to!=null).length+'/'+ex.length+' (a way out comes up at another cave mouth on the surface)',ex.filter(x=>x.to==null||C.upSeeds&&!C.upSeeds.includes(x.to>>>0)).map(c=>({x:c.x,y:c.y,t:'Leads nowhere'})));}}
   ok('Every monster camp reachable',C.camps.every(reach),C.camps.filter(reach).length+'/'+C.camps.length,C.camps.filter(c=>!reach(c)).map(c=>({x:c.x,y:c.y,t:'Camp out of reach'})));
   if(site)ok('Settlement fits its site',!!TW&&TW.plots.length>0,TW?TW.plots.length+' building plots (level the ground and keep it off the trail for more)':'no settlement',C.settle?[{x:C.settle.x,y:C.settle.y,t:'Settlement: no room to build'}]:[]);
   {let walk=0,land=0;for(let k=0;k<N*N;k++){if(T[k]===1)walk++;if(!(vd&&vd[k]))land++;}ok('Enough room to fight',walk>land*0.04,walk+' walkable tiles',[{x:st.x,y:st.y,t:'Too little open ground'}]);}
   ok('No trapped pockets',true,pockets+' cut off and closed');
   if((C.caves||[]).length){ok('Every cave fits its hillside',!caveBad.length,caveBad.join('; ')||caves.length+' cave'+(caves.length>1?'s':''),(C.caves||[]).filter((c,i)=>caveBad.some(b=>b.startsWith('cave '+(i+1)+':'))).map(c=>({x:c.x,y:c.y,t:'Cave does not fit'})));
     ok('Every cave mouth reachable',caves.every(c=>dist[idx(c.door.x,c.door.y)]>=0),caves.filter(c=>dist[idx(c.door.x,c.door.y)]>=0).length+'/'+caves.length+' (keep the ground in front open and gentle)',caves.filter(c=>dist[idx(c.door.x,c.door.y)]<0).map(c=>({x:c.x,y:c.y,t:'Cave mouth out of reach'})));
-    ok('Every cave leads to a sound cavern',caves.every(c=>!!encCaveDungeon(c.seed)),caves.map(c=>{const d=encCaveDungeon(c.seed);return d?d.name:'none';}).join(', '),caves.filter(c=>!encCaveDungeon(c.seed)).map(c=>({x:c.x,y:c.y,t:'No cavern behind this cave'})));}
+    const sound=c=>c.inside?encInsideOk(c,C).ok:!!encCaveDungeon(c.seed);ok('Every cave leads to a sound cavern',caves.every(sound),caves.map(c=>{if(c.inside)return (c.inside.name||'hand-built')+(encInsideOk(c,C).ok?'':' ('+encInsideOk(c,C).why+')');const d=encCaveDungeon(c.seed);return d?d.name:'none';}).join(', '),caves.filter(c=>!sound(c)).map(c=>({x:c.x,y:c.y,t:'No cavern behind this cave'})));}
   const A=TW?encTownAt(TW,P):null;let Ts=T;if(TW){Ts=new Uint8Array(Tb);for(let k=0;k<N*N;k++)if(T[k]!==1&&Tb[k]===1&&dist[k]<0&&!TW.plots.some(p=>p.cells.includes(k))&&!Amax.walls.some(w=>w.k===k))Ts[k]=0;build(Ts,A);const d2=flood(Ts);for(let k=0;k<N*N;k++)if(Ts[k]===1&&d2[k]<0)Ts[k]=0;}
-  const pass=C2.filter(c=>c.ok).length,E={seed,P,L:{},N,H,Hv,T:Ts,Tmax:T,BR,G:H,D,PD,ZN:E0.ZN,R,RV:null,Wg:W,springs:(C.springs||[]).map(c=>({...c})),caves,caveMask,cavesBad:(C.caves||[]).filter((c,i)=>caveBad.some(b=>b.startsWith('cave '+(i+1)+':'))),trees,rocks:[],lm,town:TW,townAt:A,stats:encTownStats(TW,P,A),wl:null,sea:0,swUsed:null,checks:C2,ok:pass===C2.length,vd,world:C.world||null,score:pass,start:st,goal:gl,custom:C,att:0};
+  const pass=C2.filter(c=>c.ok).length,E={seed,P,L:{},N,H,Hv,T:Ts,Tmax:T,BR,G:H,D,PD,ZN:E0.ZN,R,RV:null,Wg:W,springs:(C.springs||[]).map(c=>({...c})),caves,caveMask,cavesBad:(C.caves||[]).filter((c,i)=>caveBad.some(b=>b.startsWith('cave '+(i+1)+':'))),trees,rocks:[],lm,town:TW,townAt:A,stats:encTownStats(TW,P,A),wl:null,sea:0,swUsed:null,checks:C2,ok:pass===C2.length,vd,world:C.world||null,inside:C.inside?1:0,rock:C.ceil?(()=>{const r=new Uint8Array(N*N);for(let k=0;k<N*N;k++)r[k]=encInsideRock(C,k)?1:0;return r;})():null,ceil:C.ceil||null,chests:(C.chests||[]).map(c=>({...c})),exits:(C.exits||[]).map(c=>({...c})),score:pass,start:st,goal:gl,custom:C,att:0};
   let h=2166136261;for(let k=0;k<N*N;k+=3){h^=Ts[k]+((H[k]*4)|0);h=Math.imul(h,16777619)>>>0;}E.hash=h.toString(16);return E;}
 /* saved custom maps: heights packed at 1/20 of a unit, layers run-length packed, small enough for local storage and for pasting.
    A world (Build 229) keeps its blocks and packs only the cells inside them, in canvas order */
@@ -8228,14 +8238,14 @@ function encPack(C){const N=C.N,vd=C.world?(C.vd&&C.vd.length===N*N?C.vd:encWorl
   const wq=new Int16Array(M);let wet=0;for(let q=0;q<M;q++){const w=C.water[ix[q]];wq[q]=isNaN(w)?-32768:Math.round(w*20);if(!isNaN(w))wet++;}
   return JSON.stringify({v:1,name:C.name,N,world:C.world?{B:C.world.B,blocks:C.world.blocks.map(b=>({bx:b.bx,by:b.by,lift:b.lift||0}))}:undefined,h:b64(h),path:rle(pick(C.path,Uint8Array)),blk:rle(pick(C.blk,Uint8Array)),
     /* mostly dry: the water as runs (big worlds stay small) */w:vd&&wet<M*0.3?undefined:b64(wq),wr:vd&&wet<M*0.3?rle(wq):undefined,
-    trees:C.trees.map(t=>[+t.x.toFixed(1),+t.y.toFixed(1),+t.s.toFixed(2)]),start:C.start,goal:C.goal,camps:C.camps,settle:C.settle,lm:C.lm,from:C.from?{seed:C.from.seed}:null,o:o8(C.ox,C.oz),caves:(C.caves||[]).map(c=>({x:c.x,y:c.y,dir:+c.dir.toFixed(4),seed:c.seed>>>0})),springs:(C.springs||[]).map(c=>({x:c.x,y:c.y,rate:c.rate}))});}
+    trees:C.trees.map(t=>[+t.x.toFixed(1),+t.y.toFixed(1),+t.s.toFixed(2)]),start:C.start,goal:C.goal,camps:C.camps,settle:C.settle,lm:C.lm,from:C.from?{seed:C.from.seed}:null,o:o8(C.ox,C.oz),caves:(C.caves||[]).map(c=>Object.assign({x:c.x,y:c.y,dir:+c.dir.toFixed(4),seed:c.seed>>>0},c.inside?{inside:encPack(c.inside)}:{})),in:C.inside?1:undefined,ceil:C.ceil?(()=>{const q=new Int16Array(M);for(let c=0;c<M;c++)q[c]=Math.max(-32000,Math.min(32000,Math.round(C.ceil[ix[c]]*20)));return b64(q);})():undefined,chests:C.chests,exits:C.exits,springs:(C.springs||[]).map(c=>({x:c.x,y:c.y,rate:c.rate}))});}
 function encUnpack(s){const o=typeof s==='string'?JSON.parse(s):s;if(!o||o.v!==1||!o.N)throw new Error('not a terrain');const N=o.N,C=encCustomNew(N,0,!!o.world),ub=(t,T)=>{const bin=atob(t),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new T(u.buffer);};
   if(C.N!==N)throw new Error('terrain too big');C.path.fill(0);if(o.world){C.world={B:o.world.B,blocks:o.world.blocks.map(b=>({bx:b.bx,by:b.by,lift:b.lift||0}))};encWorldVoid(C);}
   const ix=[];for(let k=0;k<N*N;k++)if(!C.vd||!C.vd[k])ix.push(k);const M=ix.length,put=(A,src)=>{for(let q=0;q<M;q++)A[ix[q]]=src[q];};
   const h=ub(o.h,Int16Array);for(let q=0;q<M;q++)C.H[ix[q]]=h[q]/20;const unr=(r,a)=>{let k=0;for(let i=0;i<r.length;i+=2)for(let n=0;n<r[i+1];n++)a[k++]=r[i];};
   {const a=new Uint8Array(M);unr(o.path,a);put(C.path,a);const b=new Uint8Array(M);unr(o.blk,b);put(C.blk,b);}
   {const w=o.w?ub(o.w,Int16Array):(()=>{const a=new Int16Array(M);unr(o.wr,a);return a;})();for(let q=0;q<M;q++)C.water[ix[q]]=w[q]===-32768?NaN:w[q]/20;}
-  C.trees=o.trees.map(([x,y,s])=>({x,y,s}));Object.assign(C,{name:o.name||'',start:o.start,goal:o.goal,camps:o.camps||[],settle:o.settle||null,lm:o.lm||[],from:o.from||null,caves:o.caves||[],springs:o.springs||[]});if(o.o){const q=ub(o.o,Int8Array);for(let c=0;c<M;c++){C.ox[ix[c]]=q[c*2]/40;C.oz[ix[c]]=q[c*2+1]/40;}}
+  C.trees=o.trees.map(([x,y,s])=>({x,y,s}));Object.assign(C,{name:o.name||'',start:o.start,goal:o.goal,camps:o.camps||[],settle:o.settle||null,lm:o.lm||[],from:o.from||null,caves:(o.caves||[]).map(c=>c.inside?Object.assign({},c,{inside:encUnpack(c.inside)}):c),springs:o.springs||[]});if(o.in){C.inside=1;C.chests=o.chests||[];C.exits=o.exits||[];C.ceil=new Float32Array(N*N).fill(ENC_IN.ceil0);if(o.ceil){const q=ub(o.ceil,Int16Array);for(let c=0;c<M;c++)C.ceil[ix[c]]=q[c]/20;}}if(o.o){const q=ub(o.o,Int8Array);for(let c=0;c<M;c++){C.ox[ix[c]]=q[c*2]/40;C.oz[ix[c]]=q[c*2+1]/40;}}
   if(C.vd){/* the void keeps the height of the nearest ground, so a block's edge doesn't see a cliff into nothing */encWorldFillVoid(N,C.vd,C.H);}return C;}
 /* ================= Worlds (Build 229): a terrain made of blocks. Every block is the same size (the first map's size); they join edge to edge in any
    arrangement, up to ENC_WORLD.max, and each can sit higher or lower than its neighbours. Underneath it is still one square canvas: the blocks are
@@ -8391,13 +8401,13 @@ $('elTr').addEventListener('input',()=>{$('elTrV').textContent=$('elTr').value;}
 $('elGo').addEventListener('click',()=>elStart(false));$('elVR').addEventListener('click',()=>elStart(true));
 /* ---------- Terrain Builder: sculpt on the 3D land (mouse, touch or Quest controllers) or paint on the map ---------- */
 const ENCED={C:null,E:null,tool:'raise',rad:4,str:0.5,step:2.5,undo:[],redo:[],stroke:false,hit:null,target:null,lmKind:'shrine',mode:'paint',dirty:null,ptr:null,orb:null,setR:12,saved:true,vr:{board:null,hov:-1,tex:null,cv:null,hash:''}};
-const ED_TOOLS=[['raise','Raise','▲'],['lower','Lower','▼'],['flatten','Flatten','▬'],['smooth','Smooth','≈'],['terrace','Terrace','☰'],['rough','Roughen','✶'],['path','Paint trail','⋯'],['unpath','Erase trail','⌫'],
+let ED_TOOLS=[['raise','Raise','▲'],['lower','Lower','▼'],['flatten','Flatten','▬'],['smooth','Smooth','≈'],['terrace','Terrace','☰'],['rough','Roughen','✶'],['path','Paint trail','⋯'],['unpath','Erase trail','⌫'],
   ['water','Water','≋'],['drain','Drain','◌'],['forest','Plant trees','♣'],['fell','Clear trees','✂'],['block','Block','■'],['open','Force open','□'],['start','Start','S'],['goal','Waystone','W'],['camp','Monster camp','☠'],['settle','Settlement','⌂'],['landmark','Landmark','◆'],['erase','Remove marker','✗'],['push','Push in','⇥'],['pull','Pull out','⇤'],['cave','Cave mouth','◠'],['spring','Spring','⛲'],['unspring','Remove spring','⊘']];
 /* how low and high the ground may go (Build 233: was -20 to 120 m, which cut a raised block's land down to 120 m wherever you touched it). Saved maps hold ±1600 m */
 const ENC_HLIM=[-300,1500];
 const ED_ONCE=new Set(['start','goal','camp','settle','landmark','erase','cave','spring','unspring']);
 /* open the builder on a custom map (from the Lab's current map, a blank one, or a saved one) */
-function encEdOpen(C){if(!C)return;if(C.world&&!(C.vd&&C.vd.length===C.N*C.N))encWorldVoid(C);ENCED.C=C;ENCED.wsel=0;ENCED.autoDirty=false;ENCED.autoT=0;ENCED.autoAt=0;ENCED.vrPlaced=false;ENCED.undo=[];ENCED.redo=[];ENCED.saved=!!C.name;audioInit();$('enclab').hidden=true;$('title').hidden=true;$('encEd').hidden=false;
+function encEdOpen(C){if(!C)return;ENCED.up=null;if(typeof ED_TOOLS_SURF!=='undefined')ED_TOOLS=ED_TOOLS_SURF;if(C.world&&!(C.vd&&C.vd.length===C.N*C.N))encWorldVoid(C);ENCED.C=C;ENCED.wsel=0;ENCED.autoDirty=false;ENCED.autoT=0;ENCED.autoAt=0;ENCED.vrPlaced=false;ENCED.undo=[];ENCED.redo=[];ENCED.saved=!!C.name;audioInit();$('enclab').hidden=true;$('title').hidden=true;$('encEd').hidden=false;
   ENC.prev=ENC.prev||{DGW,DGH};DGW=DGH=C.N;state='encedit';kingdom.visible=false;battle.visible=false;dunG.visible=true;updateModeUI();
   ENC.bg=scene.background;ENC.fog=scene.fog;if(!xrActive){scene.background=new THREE.Color(0x9fc3dc);scene.fog=new THREE.Fog(0x9fc3dc,200,900);}
   encEdRebuild(true);orbit.g=null;orbit.theta=0;orbit.phi=0.9;orbit.r=C.N*DT*0.9;orbit.tx=0;orbit.tz=0;orbit.ty=0;if(xrActive)encEdVrPlace();encEdPanel();showBanner('Terrain Builder');}
@@ -8416,7 +8426,8 @@ function encEdRebuild(first){ENCED.pend=0;if(!first)ENCED.autoDirty=true;/* some
   if(!first)encEdPanel();else encEdChecks();}
 /* ---------- brushes ---------- */
 function encEdBegin(){if(ENCED.flow&&ENCED.flow.calm)ENCED.flow.calm.fill(0);/* the ground is changing under the water: wake it */ENCED.undo.push(encCustomClone(ENCED.C));dGround.H=ENCED.E?new Float32Array(ENCED.E.H):null;/* the pointer aims at the land as it was when the stroke began */encEdUndoTrim();ENCED.redo=[];ENCED.stroke=true;ENCED.saved=false;const h=ENCED.hit;ENCED.target=h?ENCED.C.H[encEdIdx(h)]:null;
-  if(ENCED.tool==='water'&&h)ENCED.wlev=ENCED.C.H[encEdIdx(h)]+0.8;}
+  if(ENCED.tool==='water'&&h)ENCED.wlev=ENCED.C.H[encEdIdx(h)]+0.8;
+  ENCED.digTo=ENCED.tool==='lower'&&h&&ENCED.C.ceil?encInsideDigTo(ENCED.C,encEdIdx(h)):null;}
 /* performance (Build 234): in the headset the full rebuild after a stroke waits until you've let go for a moment, so strokes in a row don't stall */
 const ENC_PERF={rebuildDelay:0.7,fov:1};
 function encEdEnd(){dGround.H=null;if(!ENCED.stroke)return;ENCED.stroke=false;if(xrActive&&ENC_PERF.rebuildDelay>0){ENCED.pend=ENC_PERF.rebuildDelay;return;}encEdRebuild();}
@@ -8425,7 +8436,7 @@ function encEdApply(dt){const C=ENCED.C,N=C.N,h=ENCED.hit;if(!h)return;const ci=
   const i0=Math.max(1,Math.floor(ci-r)),i1=Math.min(N-2,Math.ceil(ci+r)),j0=Math.max(1,Math.floor(cj-r)),j1=Math.min(N-2,Math.ceil(cj+r));if(i0>i1||j0>j1)return;
   const src=t==='smooth'||t==='path'?new Float32Array(H):null,sox=t==='smooth'?new Float32Array(C.ox):null,soz=t==='smooth'?new Float32Array(C.oz):null,hk=encEdIdx(h),hy=H[hk],hd=ENCED.hdir||encEdUphill(C,hk),mo=ENC_CRAG.max*DT,nz=t==='rough'?encNoise(((Date.now()/400)|0)^0x5bd1e995):null;
   const VD=C.world?C.vd:null;for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const d=Math.hypot(i-ci,j-cj);if(d>r)continue;const w=(1-(d/r)**2)**2,k=j*N+i;if(VD&&VD[k])continue;/* nothing to shape in the void */
-    switch(t){case 'raise':H[k]+=s*7*dt*w;break;case 'lower':H[k]-=s*7*dt*w;break;
+    switch(t){case 'raise':H[k]+=s*7*dt*w;break;case 'lowerf':case 'lower':H[k]-=s*7*dt*w;if(ENCED.digTo!=null&&H[k]<ENCED.digTo)H[k]=Math.min(ENCED.digTo,H[k]+s*7*dt*w);break;
       case 'flatten':if(ENCED.target!=null)H[k]+=(ENCED.target-H[k])*Math.min(1,s*9*dt*w);break;
       case 'smooth':{const a=(src[k-1]+src[k+1]+src[k-N]+src[k+N]+src[k-N-1]+src[k-N+1]+src[k+N-1]+src[k+N+1])/8,f=Math.min(1,s*12*dt*w);H[k]+=(a-H[k])*f;C.ox[k]+=((sox[k-1]+sox[k+1]+sox[k-N]+sox[k+N])/4-C.ox[k])*f;C.oz[k]+=((soz[k-1]+soz[k+1]+soz[k-N]+soz[k+N])/4-C.oz[k])*f;break;}
       case 'push':case 'pull':{const d3=Math.hypot(d,(H[k]-hy)/DT);if(d3>r)break;const w3=(1-(d3/r)**2)**2,sg=t==='push'?1:-1,m=ENC_CRAG.rate*s*dt*w3*sg;C.ox[k]+=hd.x*m;C.oz[k]+=hd.z*m;const l=Math.hypot(C.ox[k],C.oz[k]);if(l>mo){C.ox[k]*=mo/l;C.oz[k]*=mo/l;}break;}
@@ -8435,7 +8446,9 @@ function encEdApply(dt){const C=ENCED.C,N=C.N,h=ENCED.hit;if(!h)return;const ci=
       case 'unpath':if(d<=r*0.75)C.path[k]=0;break;
       case 'water':if(ENCED.flowOn&&ENCED.flow){ENCED.flow.d[k]+=s*2.4*dt*w;break;}if(d<=r*0.85){const lv=ENCED.wlev;C.water[k]=lv;if(H[k]>lv-1.0&&H[k]<lv+1.5)H[k]-=Math.min(H[k]-(lv-1.0),s*5*dt*w+0.02);}break;
       case 'drain':if(ENCED.flowOn&&ENCED.flow){ENCED.flow.d[k]=Math.max(0,ENCED.flow.d[k]-s*2.4*dt*w);break;}if(d<=r*0.85)C.water[k]=NaN;break;
-      case 'block':if(d<=r*0.8)C.blk[k]=1;break;case 'open':if(d<=r*0.8)C.blk[k]=2;break;}
+      case 'block':if(d<=r*0.8)C.blk[k]=1;break;case 'open':if(d<=r*0.8)C.blk[k]=2;break;
+      case 'ceilup':if(C.ceil)C.ceil[k]+=s*7*dt*w;break;case 'ceildn':if(C.ceil)C.ceil[k]-=s*7*dt*w;break;}
+    if(C.ceil){/* a cave: the ceiling never dips under the floor, the floor never rises through the ceiling */if(t==='ceilup'||t==='ceildn'){if(C.ceil[k]<H[k])C.ceil[k]=H[k];}else if(H[k]>C.ceil[k])H[k]=C.ceil[k];}
     if(H[k]<ENC_HLIM[0])H[k]=ENC_HLIM[0];if(H[k]>ENC_HLIM[1])H[k]=ENC_HLIM[1];}
   if(t==='forest'){const want=Math.max(1,Math.round(r*r*s*dt*1.5)),rr=Math.random;for(let q=0;q<want;q++){const a=rr()*6.28,dd=Math.sqrt(rr())*r,x=ci+Math.cos(a)*dd,y=cj+Math.sin(a)*dd,k=Math.round(y)*N+Math.round(x);
       if(x<1||y<1||x>N-2||y>N-2||C.path[k]||!isNaN(C.water[k])||C.trees.some(o=>Math.abs(o.x-x)<1.3&&Math.abs(o.y-y)<1.3))continue;C.trees.push({x,y,s:0.8+rr()*0.7});}}
@@ -8447,7 +8460,10 @@ function encEdUphill(C,k){const N=C.N,i=k%N,j=(k/N)|0,H=C.H,a=Math.max(1,i-2),b=
 /* one-click tools: markers, the settlement's square (levelled for you), landmarks, removal */
 function encEdPlace(){const C=ENCED.C,N=C.N,h=ENCED.hit;if(!h)return;const i=Math.round(h.x/DT+N/2-0.5),j=Math.round(h.z/DT+N/2-0.5);if(i<2||j<2||i>N-3||j>N-3)return;if(C.world&&C.vd&&C.vd[j*N+i]){showBanner('That is off the edge of the world: add a block there under World',true);return;}encEdBegin();ENCED.stroke=false;
   const t=ENCED.tool,near=(o,r)=>Math.hypot(o.x-i,o.y-j)<=r;
-  if(t==='start'||t==='goal'){C[t]={x:i,y:j};}
+  if(t==='start'||t==='goal'){C[t]={x:i,y:j};if(C.inside)C.goal={x:i,y:j};}
+  else if(t==='chest'){C.chests=C.chests||[];C.chests.push({x:i,y:j});}
+  else if(t==='exit'){C.exits=C.exits||[];const ups=C.upSeeds||[],ex=C.exits.find(x=>near(x,3));if(ex){const q=ups.indexOf(ex.to>>>0);ex.to=ups.length?ups[(q+1)%ups.length]:null;}else C.exits.push({x:i,y:j,to:ups.length?ups[0]:null});
+    const x=ex||C.exits[C.exits.length-1],U=ENCED.up;showBanner(x.to==null?'This way out leads nowhere yet: place a second cave mouth on the surface':'This way out comes up at '+(U?encCaveName(U.C,U.C.caves.findIndex(c=>(c.seed>>>0)===x.to)):'another cave')+(ups.length>1?' (click it again for another)':''),x.to==null);}
   else if(t==='camp'){C.camps.push({x:i,y:j,r:Math.max(3,Math.round(ENCED.rad))});}
   else if(t==='settle'){const R=ENCED.setR,h0=C.H[j*N+i];C.settle={x:i,y:j,r:R};for(let y=j-R-4;y<=j+R+4;y++)for(let x=i-R-4;x<=i+R+4;x++){if(x<1||y<1||x>N-2||y>N-2)continue;const d=Math.hypot(x-i,y-j),k=y*N+x,w=1-encSS(R,R+4,d);C.H[k]+=(h0-C.H[k])*w;if(d<=R&&!isNaN(C.water[k]))C.water[k]=NaN;}
     for(let y=j-R;y<=j+R;y++)for(let x=i-R;x<=i+R;x++)if(Math.abs(x-i)<=1||Math.abs(y-j)<=1)if(Math.hypot(x-i,y-j)<=R+1)C.path[y*N+x]=1;/* a crossroads through the square */
@@ -8458,13 +8474,13 @@ function encEdPlace(){const C=ENCED.C,N=C.N,h=ENCED.hit;if(!h)return;const i=Mat
     C.caves.push({x:at.x,y:at.y,dir,seed:(Math.random()*4294967296)>>>0});if(!pl.ok)showBanner('This cave doesn\'t fit: '+pl.why,true);}
   else if(t==='unspring'){const R=Math.max(3,ENCED.rad);C.springs=C.springs||[];const n0=C.springs.length;C.springs=C.springs.filter(c=>!near(c,R));showBanner(n0>C.springs.length?'Spring removed':'No spring there: click on the ring of stones');}
   else if(t==='spring'){C.springs=C.springs||[];C.springs.push({x:i,y:j,rate:+(ENC_FLOW.spring*(0.25+ENCED.str*1.5)).toFixed(2)});showBanner('A spring: press ▶ Let it flow to see where its water goes');}
-  else if(t==='erase'){const R=Math.max(3,ENCED.rad);C.caves=C.caves||[];C.springs=C.springs||[];const n0=C.camps.length+C.lm.length+(C.settle?1:0)+C.caves.length+C.springs.length;C.springs=C.springs.filter(c=>!near(c,R));C.caves=C.caves.filter(c=>!near(c,R));C.camps=C.camps.filter(c=>!near(c,R));C.lm=C.lm.filter(l=>!near(l,R));if(C.settle&&near(C.settle,Math.max(R,C.settle.r*0.5)))C.settle=null;if(n0===C.camps.length+C.lm.length+(C.settle?1:0)+C.caves.length+C.springs.length)showBanner('Nothing to remove there');}
+  else if(t==='erase'){const R=Math.max(3,ENCED.rad);C.caves=C.caves||[];C.springs=C.springs||[];C.chests=(C.chests||[]).filter(c=>!near(c,R));C.exits=(C.exits||[]).filter(c=>!near(c,R));const n0=C.camps.length+C.lm.length+(C.settle?1:0)+C.caves.length+C.springs.length;C.springs=C.springs.filter(c=>!near(c,R));C.caves=C.caves.filter(c=>!near(c,R));C.camps=C.camps.filter(c=>!near(c,R));C.lm=C.lm.filter(l=>!near(l,R));if(C.settle&&near(C.settle,Math.max(R,C.settle.r*0.5)))C.settle=null;if(n0===C.camps.length+C.lm.length+(C.settle?1:0)+C.caves.length+C.springs.length)showBanner('Nothing to remove there');}
   ENCED.saved=false;encEdRebuild();sfx('blip',420);}
 function encEdUndo(){ENCED.vel=null;if(ENCED.flowOn){ENCED.flowOn=false;ENCED.flow=null;encEdFlowUI();}if(!ENCED.undo.length){showBanner('Nothing to undo');return;}ENCED.redo.push(encCustomClone(ENCED.C));ENCED.C=ENCED.undo.pop();encEdRebuild();}
 function encEdRedo(){ENCED.vel=null;if(ENCED.flowOn){ENCED.flowOn=false;ENCED.flow=null;encEdFlowUI();}if(!ENCED.redo.length){showBanner('Nothing to redo');return;}ENCED.undo.push(encCustomClone(ENCED.C));ENCED.C=ENCED.redo.pop();encEdRebuild();}
 /* while a stroke is going: only the touched part of the terrain mesh is moved and recoloured; the whole map is rebuilt when you let go */
 function encEdLive(){const R=ENCED.dirty;if(!R||!DUN||!DUN.terr||!DUN.encTer||!DUN.encTer.chunks)return;ENCED.dirty=null;const C=ENCED.C,N=C.N,E=ENCED.E,Lt=DUN.light,dir=new THREE.Vector3(...Lt.dir).normalize(),T=DUN.encTer,dirty=new Set();
-  for(let j=Math.max(0,R[1]-1);j<=Math.min(N-1,R[3]+1);j++)for(let i=Math.max(0,R[0]-1);i<=Math.min(N-1,R[2]+1);i++){const k=j*N+i,h=C.H[k];let px=dwx(i),pz=dwz(j);if(DUN.crag&&!(E.caveMask&&E.caveMask[k])){let ox=DUN.crag.ax[k]+C.ox[k],oz=DUN.crag.az[k]+C.oz[k];const l=Math.hypot(ox,oz),m=ENC_CRAG.max*DT;if(l>m){ox*=m/l;oz*=m/l;}px+=ox;pz+=oz;}if(!E.BR[k])E.H[k]=h;if(E.hBox&&h>E.hBox[1]-50)E.hBox[1]=h+200;/* the pointer's search box grows with the land */
+  for(let j=Math.max(0,R[1]-1);j<=Math.min(N-1,R[3]+1);j++)for(let i=Math.max(0,R[0]-1);i<=Math.min(N-1,R[2]+1);i++){const k=j*N+i,h=C.ceil&&encInsideRock(C,k)?C.ceil[k]:C.H[k];/* inside a cave, rock is drawn up at the ceiling */let px=dwx(i),pz=dwz(j);if(DUN.crag&&!(E.caveMask&&E.caveMask[k])){let ox=DUN.crag.ax[k]+C.ox[k],oz=DUN.crag.az[k]+C.oz[k];const l=Math.hypot(ox,oz),m=ENC_CRAG.max*DT;if(l>m){ox*=m/l;oz*=m/l;}px+=ox;pz+=oz;}if(!E.BR[k])E.H[k]=h;if(E.hBox&&h>E.hBox[1]-50)E.hBox[1]=h+200;/* the pointer's search box grows with the land */
     const hl=C.H[j*N+Math.max(0,i-1)],hr=C.H[j*N+Math.min(N-1,i+1)],hu=C.H[Math.max(0,j-1)*N+i],hd=C.H[Math.min(N-1,j+1)*N+i],nx=-(hr-hl)/(2*DT),nzv=-(hd-hu)/(2*DT),nl=Math.hypot(nx,1,nzv),ndl=Math.max(0,(nx*dir.x+dir.y+nzv*dir.z)/nl),sl=Math.hypot(hr-hl,hd-hu)/(2*DT);
     const wet=!isNaN(C.water[k]),base=C.path[k]?T.Pl.dirt:wet?T.Pl.bed:sl>1.1?T.Pl.rock:[T.alb[k*3],T.alb[k*3+1],T.alb[k*3+2]],cr=base[0]*(Lt.amb[0]*0.78+Lt.sun[0]*ndl*0.62),cg=base[1]*(Lt.amb[1]*0.78+Lt.sun[1]*ndl*0.62),cb=base[2]*(Lt.amb[2]*0.78+Lt.sun[2]*ndl*0.62);
     T.col[k*3]=cr;T.col[k*3+1]=cg;T.col[k*3+2]=cb;encTerEach(i,j,(c,q)=>{const P=c.m.geometry.attributes.position.array,Q=c.m.geometry.attributes.color.array;P[q*3]=px;P[q*3+1]=h;P[q*3+2]=pz;Q[q*3]=cr;Q[q*3+1]=cg;Q[q*3+2]=cb;dirty.add(c);});}
@@ -8532,6 +8548,8 @@ const ED_VRB=()=>{const B=[];ED_TOOLS.forEach(([k,n,ic],i)=>B.push({x:20+(i%5)*1
   [['rad-','Size −'],['rad+','Size +'],['str-','Strength −'],['str+','Strength +'],['lm','Landmark: '+((ENC_LM[ENCED.lmKind]||{}).n||'')]].forEach(([id,t],i)=>B.push({x:20+i*198,y,w:188,h:64,id,txt:t}));
   [['undo','↶ Undo (A)'],['redo','↷ Redo'],['flow',ENCED.flowOn?'⏸ Stop':'▶ Flow'],['rain','🌧 Rain'],['save','Save'],['play',ENCED.E&&!ENCED.E.ok?'⚔ Test it':'⚔ Play it'],['done','Done']].forEach(([id,t],i)=>B.push({x:20+i*141,y:y+76,w:134,h:62,id,txt:t,on:id==='flow'&&ENCED.flowOn}));
   /* the world (Build 229, laid out properly in 229b): a plan of the blocks you can point at (+ adds a block there, a block picks it), and its buttons */
+  if(ENCED.C.inside){B.push({x:560,y:y+170,w:442,h:60,id:'wsurf',txt:'▲ Back to the surface'});return B;}
+  B.push({x:786,y:y+240,w:216,h:60,id:'win',txt:'⛏ Inside a cave'});
   {const W=encWorldOf(ENCED.C),q=Math.min(ENCED.wsel|0,W.blocks.length-1),y0=y+170,G=encEdVrPlan();
     for(const c of G.cells)B.push({x:c.x,y:c.y,w:c.s-4,h:c.s-4,id:c.q>=0?'wq:'+c.q:'wa:'+c.bx+','+c.by,txt:c.q>=0?((W.blocks[c.q].lift||0)*ENC_WORLD.step>0?'+':'')+(W.blocks[c.q].lift||0)*ENC_WORLD.step:'+',on:c.q===q,plan:1,ghost:c.q<0});
     [['wup','▲ Raise block'],['wdn','▼ Lower block'],['wrm',ENCED.wrmArm&&performance.now()-ENCED.wrmArm<3000?'Tap again: remove':'✕ Remove block']].forEach(([id,t],i)=>B.push({x:560+(i%2)*226,y:y0+Math.floor(i/2)*70,w:216,h:60,id,txt:t}));}
@@ -8540,7 +8558,7 @@ function encEdBoardDraw(){const V=ENCED.vr;if(!V.cv)return;const E=ENCED.E,h=ENC
   x.fillStyle='rgba(16,12,26,0.94)';x.fillRect(0,0,1024,ED_VRH);x.strokeStyle='#4a3d63';x.lineWidth=4;x.strokeRect(2,2,1020,ED_VRH-4);x.textBaseline='top';x.font='900 30px Silkscreen, monospace';x.fillStyle='#5b8cff';x.fillText('TERRAIN BUILDER',22,18);
   x.font='700 18px Silkscreen, monospace';x.fillStyle=E&&E.ok?'#7fe8a0':'#ff9a7a';x.textAlign='right';x.fillText((E&&E.ok?'PLAYABLE':'NOT PLAYABLE YET')+' · SIZE '+ENCED.rad+' · '+Math.round(ENCED.str*100)+'%'+(ENCED.saved?'':ENCED.autoAt?' · AUTOSAVED':' · UNSAVED'),1000,26);x.font='700 13px Silkscreen, monospace';x.fillStyle='#a99fb8';x.fillText(V.perf||'',1000,48);x.textAlign='left';
   {const W=encWorldOf(ENCED.C),wy=64+Math.ceil(ED_TOOLS.length/5)*70+8+146;x.strokeStyle='#4a3d63';x.lineWidth=2;x.beginPath();x.moveTo(20,wy);x.lineTo(1004,wy);x.stroke();x.font='900 22px Silkscreen, monospace';x.fillStyle='#5b8cff';x.fillText('WORLD',22,wy+8);
-    x.font='700 15px Silkscreen, monospace';x.fillStyle='#a99fb8';x.fillText(W.blocks.length+'/'+ENC_WORLD.max+' BLOCKS OF '+W.B+'×'+W.B+' · POINT AT + TO ADD A BLOCK, AT A BLOCK TO PICK IT',130,wy+12);}
+    x.font='700 15px Silkscreen, monospace';x.fillStyle='#a99fb8';x.fillText(ENCED.C.inside?'INSIDE A CAVE · DIG TO OPEN PASSAGES · ORANGE FLOOR: LOW CEILING':W.blocks.length+'/'+ENC_WORLD.max+' BLOCKS OF '+W.B+'×'+W.B+' · POINT AT + TO ADD A BLOCK, AT A BLOCK TO PICK IT',130,wy+12);}
   ED_VRB().forEach((b,i)=>{const hv=V.hov===i;x.fillStyle=b.on?'rgba(240,192,85,0.35)':hv?'rgba(240,192,85,0.18)':b.ghost?'rgba(28,23,48,0.5)':'#1c1730';x.fillRect(b.x,b.y,b.w,b.h);x.strokeStyle=b.on||hv?'#f0c055':b.ghost?'#6a5d83':'#4a3d63';x.lineWidth=3;if(b.ghost)x.setLineDash([6,5]);x.strokeRect(b.x,b.y,b.w,b.h);x.setLineDash([]);
     if(b.plan){x.textAlign='center';x.font='700 '+Math.max(12,Math.min(22,b.w*0.36|0))+'px Silkscreen, monospace';x.fillStyle=b.ghost?'#a99fb8':'#f1e8d4';x.fillText(b.txt,b.x+b.w/2,b.y+b.h/2-9);x.textAlign='left';return;}
     x.font='700 17px Silkscreen, monospace';x.fillStyle='#f1e8d4';x.fillText(b.txt.slice(0,20),b.x+10,b.y+b.h/2-9);});
@@ -8548,6 +8566,7 @@ function encEdBoardDraw(){const V=ENCED.vr;if(!V.cv)return;const E=ENCED.E,h=ENC
 function encEdBoardClick(i){const b=ED_VRB()[i];if(!b)return;const id=b.id;sfx('blip',500);buzz(0.4,40);
   if(id.startsWith('t:'))ENCED.tool=id.slice(2);else if(id==='rad-')ENCED.rad=Math.max(1,ENCED.rad-1);else if(id==='rad+')ENCED.rad=Math.min(16,ENCED.rad+1);else if(id==='str-')ENCED.str=Math.max(0.1,+(ENCED.str-0.1).toFixed(2));else if(id==='str+')ENCED.str=Math.min(1,+(ENCED.str+0.1).toFixed(2));
   else if(id==='lm'){const K=Object.keys(ENC_LM);ENCED.lmKind=K[(K.indexOf(ENCED.lmKind)+1)%K.length];ENCED.tool='landmark';}else if(id==='undo')encEdUndo();else if(id==='redo')encEdRedo();else if(id==='save')$('edSave').click();else if(id==='flow')$('edFlow').click();else if(id==='play')encEdPlay(true);else if(id==='rain')$('edRain').click();else if(id==='done'){try{const s=renderer.xr.getSession();if(s)s.end();}catch(e){}}
+  else if(id==='win'){const q=encEdNearCave();if(q<0)showBanner('Place a cave mouth first, then point near it and press this',true);else encEdInside(q);}else if(id==='wsurf')encEdSurface();
   else if(id.startsWith('wq:'))ENCED.wsel=+id.slice(3);else if(id==='wup'||id==='wdn')encEdWorld(id==='wup'?'up':'dn');
   else if(id==='wrm'){if(ENCED.wrmArm&&performance.now()-ENCED.wrmArm<3000){ENCED.wrmArm=0;encEdWorld('rm',0,0,true);}else{ENCED.wrmArm=performance.now();showBanner('Tap ✕ again to remove block '+((ENCED.wsel|0)+1)+' and everything on it');}}
   else if(id.startsWith('wa:')){const [bx,by]=id.slice(3).split(',').map(Number);encEdWorld('add',bx,by);}
@@ -8584,6 +8603,100 @@ $('edFlow').addEventListener('click',()=>ENCED.flowOn?encEdFlowStop():encEdFlowS
 $('edRain').addEventListener('click',()=>{if(!ENCED.flowOn)encEdFlowStart();encFlowRain(ENCED.flow,ENC_FLOW.rain);showBanner('Rain falls on the whole map');});
 $('edDry').addEventListener('click',()=>{const C=ENCED.C;ENCED.vel=null;ENCED.undo.push(encCustomClone(C));ENCED.redo=[];if(ENCED.flowOn){ENCED.flowOn=false;}ENCED.flow=null;C.water.fill(NaN);ENCED.saved=false;encEdFlowUI();encEdRebuild();showBanner('All water gone');});
 $('edNoSprings').addEventListener('click',()=>{const C=ENCED.C;if(!(C.springs||[]).length){showBanner('There are no springs');return;}ENCED.undo.push(encCustomClone(C));ENCED.redo=[];const n=C.springs.length;C.springs=[];ENCED.saved=false;encEdFlowUI();encEdRebuild();showBanner(n+' spring'+(n>1?'s':'')+' removed');});
+/* ================= Cave interiors (Build 237): the inside of a cave mouth, built by hand in the Terrain Builder ================= */
+/* An interior is a small hand-made map of its own, kept inside its cave (cave.inside) and saved with the map. It's sculpted with the same tools:
+   the floor (H) and a rock ceiling (ceil) overhead. Where the floor comes within ENC_IN.head of the ceiling (or a Rock wall is painted) the cave
+   is solid rock, drawn up at the ceiling's height, so digging with Lower opens passages and Raise floor / Lower ceiling closes them.
+   Inside: the arrival point (where you come down), monster groups, treasure chests, water, springs, landmarks, and ways out that come up at
+   another cave mouth on the same map. Going in is under dungeon rules: one general at a time with up to ENC_IN.troopCap troops. */
+const ENC_IN={N:80,ceil0:4,head:1.9,troopCap:120,chestGold:40,arm:6,reach:2,
+  light:{sun:[.42,.36,.28],amb:[.50,.47,.46],dir:[0.35,1,0.25],sky:[.03,.03,.04],night:false},bg:0x07060a};
+ENC_PAL.cave={lo:[.40,.36,.31],hi:[.46,.42,.37],rock:[.36,.34,.33],dirt:[.52,.44,.33],bed:[.22,.26,.26],water:[.20,.40,.46],leaf:[.30,.40,.24],pine:[.20,.30,.22],skirt:[.16,.14,.13],wall:[.5,.46,.4],roof:[.4,.3,.2],roof2:[.5,.42,.3],trim:[.3,.22,.15]};
+/* a new interior: solid rock with one chamber dug out around the arrival point */
+function encInsideNew(name){const N=ENC_IN.N,C=encCustomNew(N,ENC_IN.ceil0);C.inside=1;C.name=name||'';C.path.fill(0);C.ceil=new Float32Array(N*N).fill(ENC_IN.ceil0);
+  const cx=N/2,cy=N/2;for(let j=0;j<N;j++)for(let i=0;i<N;i++){const d=Math.hypot(i-cx,j-cy);if(d<13)C.H[j*N+i]=Math.min(ENC_IN.ceil0,Math.max(0,(d-10)*1.4));}
+  C.start={x:Math.round(cx),y:Math.round(cy)};C.goal={...C.start};C.chests=[];C.exits=[];return C;}
+/* the ground the game sees: rock raised up to the ceiling */
+function encInsideUp(C,H){if(!C.ceil)return H;for(let k=0;k<H.length;k++)if(encInsideRock(C,k))H[k]=C.ceil[k];return H;}
+/* Dig (Build 237): cuts rock away down to the floor of the open cave nearest to where you started (or the floor you started on), and no deeper, so passages run level. Lower floor goes deeper */
+function encInsideDigTo(C,k0){if(!(C.blk[k0]===1||C.ceil[k0]-C.H[k0]<ENC_IN.head+1))return C.H[k0];/* on open floor: widen the passage at this level */const N=C.N,i0=k0%N,j0=(k0/N)|0;for(let r=1;r<40;r++){let b=null,bd=1e9;for(let j=j0-r;j<=j0+r;j++)for(let i=i0-r;i<=i0+r;i++){if(Math.max(Math.abs(i-i0),Math.abs(j-j0))!==r||i<1||j<1||i>=N-1||j>=N-1)continue;const k=j*N+i;if(C.blk[k]===1||C.ceil[k]-C.H[k]<ENC_IN.head+1)continue;/* properly open, not a half-dug edge */const d=Math.hypot(i-i0,j-j0);if(d<bd){bd=d;b=k;}}if(b!=null)return C.H[b];}return 0;}
+/* is this cell solid rock? */
+const encInsideRock=(C,k)=>C.blk[k]===1||C.ceil[k]-C.H[k]<ENC_IN.head;
+/* the playable interior, worked out once per version (the builder makes a new object on every change) */
+const ENC_IN_E=new WeakMap();
+function encInsideE(I,P){let E=ENC_IN_E.get(I);if(!E){E=encFromCustom(I,P||ENCG);ENC_IN_E.set(I,E);}return E;}
+/* a surface cave with an interior is sound when the interior passes its checks and every way out comes up at another cave mouth of this map */
+function encInsideOk(cv,C){try{const E=encInsideE(cv.inside,ENCG),seeds=(C.caves||[]).map(c=>c.seed>>>0),own=cv.seed>>>0,bad=(cv.inside.exits||[]).filter(x=>x.to==null||x.to===own||!seeds.includes(x.to>>>0));
+    return{ok:E.ok&&!bad.length,why:!E.ok?'its inside fails: '+E.checks.filter(c=>!c.ok).map(c=>c.n).join(', '):bad.length?bad.length+' way'+(bad.length>1?'s':'')+' out lead nowhere':'hand-built'};}catch(e){return{ok:false,why:'its inside is broken'};}}
+/* inside, the colours are stone: floor, rock walls, and in the builder a warm tint where the ceiling is low */
+function encInsideAlb(E){const T=DUN.encTer,A=T.alb,N=E.N,Pl=ENC_PAL.cave,nz=encNoise(0x51ed27+E.N),edit=state==='encedit';
+  for(let k=0;k<N*N;k++){const i=k%N,j=(k/N)|0,v=0.86+nz(i/4,j/4,2)*0.14;let c;
+    if(E.rock[k])c=Pl.rock.map(x=>x*v*0.9);else if(E.custom.path[k])c=Pl.dirt.map(x=>x*v);else if(!isNaN(E.Wg[k]))c=Pl.bed;else{c=Pl.lo.map((x,q)=>x*v+(Pl.hi[q]-x)*0.5*(nz(i/9+7,j/9,1)+0.5));
+      if(edit){const hr=E.ceil[k]-E.H[k],t=Math.max(0,Math.min(1,(3.2-hr)/1.3));c=[c[0]+t*0.22,c[1]+t*0.06,c[2]-t*0.05];}}/* the builder warns where heads will scrape */
+    A[k*3]=c[0];A[k*3+1]=c[1];A[k*3+2]=c[2];}T.Pl=Object.assign({},T.Pl,{skirt:Pl.skirt});}
+/* ---------- the builder: going in and coming back up ---------- */
+const ED_TOOLS_SURF=ED_TOOLS.slice(),ED_TOOLS_IN=[['raise','Raise floor','▲'],['lower','Dig','▼'],['lowerf','Lower floor','▽'],['flatten','Flatten','▬'],['smooth','Smooth','≈'],['terrace','Terrace','☰'],['rough','Roughen','✶'],
+  ['ceilup','Raise ceiling','⏶'],['ceildn','Lower ceiling','⏷'],['path','Paint trail','⋯'],['unpath','Erase trail','⌫'],['water','Water','≋'],['drain','Drain','◌'],['block','Rock wall','■'],['open','Force open','□'],
+  ['start','Arrival','S'],['camp','Monster group','☠'],['chest','Treasure chest','✦'],['exit','Way out','⇧'],['landmark','Landmark','◆'],['erase','Remove marker','✗'],['spring','Spring','⛲'],['unspring','Remove spring','⊘'],['push','Push in','⇥'],['pull','Pull out','⇤']];
+ED_ONCE.add('chest');ED_ONCE.add('exit');
+const encCaveName=(C,i)=>'cave '+(i+1);
+/* the surface map with the interior being edited put back into its cave (for saving and playing) */
+function encEdRootC(){if(!ENCED.up)return ENCED.C;const U=ENCED.up,S=encCustomClone(U.C);S.libId=U.C.libId;S.caves=S.caves.map(c=>(c.seed>>>0)===U.seed?Object.assign({},c,{inside:ENCED.C}):c);return S;}
+function encEdInside(i){if(ENCED.up){showBanner('You are inside already');return;}const C=ENCED.C,cv=(C.caves||[])[i];if(!cv){showBanner('Place a cave mouth first (Cave mouth tool), then build its inside',true);return;}
+  if(ENCED.flowOn)encEdFlowStop(true);cv.seed=cv.seed>>>0||((Math.random()*4294967296)>>>0);const I=cv.inside?encCustomClone(cv.inside):encInsideNew('Inside '+encCaveName(C,i));
+  ENCED.up={C,seed:cv.seed>>>0,i,undo:ENCED.undo,redo:ENCED.redo,saved:ENCED.saved,tool:ENCED.tool};ENCED.undo=[];ENCED.redo=[];ED_TOOLS=ED_TOOLS_IN;if(!ED_TOOLS.some(t=>t[0]===ENCED.tool))ENCED.tool='lower';
+  ENCED.C=I;I.upSeeds=(C.caves||[]).map(c=>c.seed>>>0).filter(s=>s!==(cv.seed>>>0));encEdRebuild();encEdBg();orbit.r=Math.max(18,I.N*DT*0.75);if(xrActive)encEdVrPlace();encEdPanel();
+  showBanner('Inside '+encCaveName(C,i)+': Dig with ▼ to open passages, Raise ceiling for tall halls. ▲ Back to the surface when done');sfx('blip',300);}
+function encEdSurface(){const U=ENCED.up;if(!U)return;if(ENCED.flowOn)encEdFlowStop(true);const I=ENCED.C;delete I.upSeeds;const S=U.C;
+  ENCED.undo=U.undo;ENCED.redo=[];ENCED.undo.push(encCustomClone(S));encEdUndoTrim();const S2=encCustomClone(S);S2.libId=S.libId;S2.caves=S2.caves.map(c=>(c.seed>>>0)===U.seed?Object.assign({},c,{inside:I}):c);
+  ENCED.C=S2;ENCED.up=null;ED_TOOLS=ED_TOOLS_SURF;if(!ED_TOOLS.some(t=>t[0]===ENCED.tool))ENCED.tool=U.tool||'raise';ENCED.saved=false;encEdRebuild();encEdBg();orbit.r=Math.max(orbit.r,S2.N*DT*0.7);if(xrActive)encEdVrPlace();encEdPanel();
+  showBanner('Back on the surface. The cave keeps what you built inside');sfx('blip',520);}
+function encEdBg(){scene.background=ENCED.C.inside?new THREE.Color(ENC_IN.bg):xrActive?ENC.bg:new THREE.Color(0x9fc3dc);}
+/* the cave nearest the pointer (or the first) */
+function encEdNearCave(){const C=ENCED.C,cs=C.caves||[];if(!cs.length)return -1;const h=ENCED.hit;if(!h)return 0;const N=C.N,i=h.x/DT+N/2-0.5,j=h.z/DT+N/2-0.5;let b=0,bd=1e9;cs.forEach((c,q)=>{const d=Math.hypot(c.x-i,c.y-j);if(d<bd){bd=d;b=q;}});return b;}
+/* the World panel: inside, it's the way back; on the surface, one button per cave to build its inside */
+encEdWorldUI=(f=>()=>{const el=$('edWorld');if(!el)return;if(ENCED.C.inside){const U=ENCED.up,I=ENCED.C;el.innerHTML=`<b>Inside ${U?encCaveName(U.C,U.i):'a cave'}</b> <span class="dim">${I.N}×${I.N} · ${(I.chests||[]).length} chests · ${(I.exits||[]).length} ways out</span>
+    <p class="dim" style="margin:2px 0">Dig with ▼ to open passages (rock is wherever the floor comes within ${ENC_IN.head} m of the ceiling). Raise ceiling for tall halls; orange floor means a low ceiling. Way out: comes up at another cave mouth.</p>
+    <div class="dlctl"><button data-w="surf">▲ Back to the surface</button></div>`;el.querySelector('[data-w="surf"]').addEventListener('click',encEdSurface);if(ENCED.wline){dunG.remove(ENCED.wline);ENCED.wline=null;}return;}
+  f();const cs=ENCED.C.caves||[];if(cs.length){const d=document.createElement('div');d.className='dlctl';d.innerHTML='<span class="dim">Caves:</span> '+cs.map((c,i)=>`<button data-in="${i}" title="Build the inside of ${encCaveName(ENCED.C,i)}">⛏ Inside ${encCaveName(ENCED.C,i)}${c.inside?' ✓':''}</button>`).join('');
+    d.querySelectorAll('[data-in]').forEach(b=>b.addEventListener('click',()=>encEdInside(+b.dataset.in)));el.appendChild(d);}})(encEdWorldUI);
+encEdWorld=(f=>(a,x,y,s)=>{if(ENCED.C.inside){showBanner('Blocks belong to the surface: go ▲ Back to the surface first',true);return;}return f(a,x,y,s);})(encEdWorld);
+encEdClose=(f=>(...a)=>{if(ENCED.up)encEdSurface();return f(...a);})(encEdClose);
+encEdPlay=(f=>(...a)=>{if(ENCED.up)encEdSurface();return f(...a);})(encEdPlay);
+/* chests and ways out, and no waystone, in the builder's view of an interior */
+encEdRebuild=(f=>first=>{f(first);const C=ENCED.C;if(!C.inside)return;
+  for(const c of C.chests||[]){const m=new THREE.Mesh(new THREE.BoxGeometry(1.1,0.8,0.8),new THREE.MeshBasicMaterial({color:0xf0c055}));m.position.set(dwx(c.x),dY(dwx(c.x),dwz(c.y))+0.4,dwz(c.y));dunG.add(m);}
+  for(const x of C.exits||[]){const ok=x.to!=null&&(!C.upSeeds||C.upSeeds.includes(x.to>>>0)),m=new THREE.Mesh(new THREE.CylinderGeometry(0.7,0.7,6,12),new THREE.MeshBasicMaterial({color:ok?0x6fd6ff:0xff6a5a,transparent:true,opacity:0.6}));m.position.set(dwx(x.x),dY(dwx(x.x),dwz(x.y))+3,dwz(x.y));dunG.add(m);}})(encEdRebuild);
+/* ---------- going in, in play ---------- */
+encCaveEnter=(f=>cv=>{if(cv.inside)return encInsideEnter(cv);return f(cv);})(encCaveEnter);
+function encInsideEnter(cv){const O=DUN,E=O.enc;let Ei=null;try{Ei=encInsideE(cv.inside,E.P);}catch(e){DE4LOG.err(e,'cave inside');}O.caveArm[cv.id]=false;if(!Ei||!Ei.ok){showBanner('Rubble chokes the way in',true);return;}
+  const go=O.party.filter(g=>!g.down);if(!go.length)return;const lead=dAct(),ord=[lead,...go.filter(g=>g!==lead)].filter(g=>g&&!g.down),gone=new Set(ord);
+  const gs=ord.map(g=>{const men=dunSurvivors(g);g.r.troops=men;return g.r;});
+  for(const u of O.us)if(gone.has(u.g))dunG.remove(u.sp);for(const g of ord)dunG.remove(g.sp);
+  O.us=O.us.filter(u=>!gone.has(u.g));O.party=O.party.filter(g=>!gone.has(g));O.allG=(O.allG||[]).filter(g=>!gone.has(g));for(const p of O.proj)if(p.m)p.m.visible=false;O.proj=[];O.goal=null;O.sendMode=false;
+  ENC.cave={O,E,cv,kids:dunG.children.slice(),bg:scene.background,fog:scene.fog,ai:O.ai};while(dunG.children.length)dunG.remove(dunG.children[0]);
+  DGW=DGH=Ei.N;ENCR=Ei;O.caveRec=O.caveRec||{};const rec=O.caveRec[cv.id]||(O.caveRec[cv.id]={st:{open:{},solved:{},dead:{},keys:0,cleared:0,visits:0,seen:{}}});rec.st.visits++;
+  const power=gs.reduce((a,r)=>a+Math.min(r.troops,ENC_IN.troopCap),0),D=encD(Ei,{power,mscale:O.mscale});D.name=cv.inside.name||'The cave';D.troopCap=ENC_IN.troopCap;
+  DUN={D,D0:D,fl:0,R:{seed:Ei.seed,arch:'wild',st:rec.st,riv:null,fl:[rec.st]},st:rec.st,c:null,T:Ei.T.slice(),gb:new Int16Array(DGW*DGH),party:[],riv:[],allG:[],us:[],proj:[],ai:0,t:0,mv:{x:0,z:0},goal:null,aim:{valid:false},leaveArm:0,flow:new Map(),gold:0,lost:0,sendMode:false,sk:true,mscale:O.mscale??1,done0:false,enc:Ei,encO:{},encT0:0,encDone:true,inside:{cv,arm:false}};
+  encBuildScene();dunRegions();const sx=dwx(Ei.start.x),sz=dwz(Ei.start.y);DUN.rally={x:sx,z:sz};
+  DUN.bench=gs.map(r=>{const bring=Math.min(r.troops,ENC_IN.troopCap);r.troops-=bring;return{r,bring,home:r.troops};});dunDeploy(DUN.bench.shift(),true,{x:sx,z:sz});
+  dunRivSpawn();dunSpawnEncs();encInsidePlay(Ei);
+  state='dungeon';kingdom.visible=false;battle.visible=false;dunG.visible=true;updateModeUI();$('dunHud').hidden=false;
+  scene.background=new THREE.Color(ENC_IN.bg);scene.fog=xrActive?null:new THREE.Fog(ENC_IN.bg,30,110);
+  const ag=DUN.party[0];orbit.g=null;orbit.tx=ag.x;orbit.tz=ag.z;orbit.ty=dY(ag.x,ag.z);if(xrActive){vrTw=null;vrSaved=null;vr.scale=ENC.vrScale;vr.yaw=0;vr.pos.set(-ag.x*ENC.vrScale,0.82-orbit.ty*ENC.vrScale,-0.55-ag.z*ENC.vrScale);}
+  try{encLiveStart(Ei,DUN.waterS,DUN.waterL,false);}catch(e){DUN.live=null;}
+  DUN.caveRet={cv,name:D.name};DUN.caveFrom=O;DE4LOG.info('cave inside enter '+D.name);dunHud(true);sfx('horn');
+  setTimeout(()=>{if(DUN&&DUN.inside)showBanner(D.name+': dungeon rules. One general at a time, up to '+ENC_IN.troopCap+' troops each; the rest wait at the mouth');},1500);}
+/* the chests (as the dungeons' chests: walk up to one to open it) and the glowing ways out */
+function encInsidePlay(Ei){DUN.ents=[];(Ei.chests||[]).forEach((c,q)=>{const e={id:'ic'+q,k:'chest',gold:c.gold||ENC_IN.chestGold,x:c.x,y:c.y},o={e,x:dwx(c.x),z:dwz(c.y),sp:null},M=dunEMat(DUN.st.open[e.id]?'chestO':'chest');
+    o.sp=card(M.m,0.5,0,0.45);o.sp.scale.set(M.w,M.h,1);o.sp.position.set(o.x,dY(o.x,o.z),o.z);dunG.add(o.sp);DUN.ents.push(o);});
+  const beam=(p,col)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(0.8,0.8,7,14,1,true),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0.32,depthWrite:false,side:THREE.DoubleSide}));m.position.set(dwx(p.x),dY(dwx(p.x),dwz(p.y))+3.5,dwz(p.y));dunG.add(m);};
+  beam(Ei.start,0x9fe8a0);for(const x of Ei.exits||[])beam(x,0x6fd6ff);}
+/* walking back to where you came in takes you up that mouth; a way out takes you up at its own mouth */
+function encInsideTick(){const I=DUN.inside,Ei=DUN.enc,ag=dAct();if(!ag||ag.down||DUN.sel)return;const d=(p)=>Math.hypot(ag.x-dwx(p.x),ag.z-dwz(p.y));
+  if(d(Ei.start)>ENC_IN.arm*DT)I.arm=true;else if(I.arm&&d(Ei.start)<ENC_IN.reach*DT){dunLeave('back');return;}
+  for(const x of Ei.exits||[]){if(d(x)>ENC_IN.reach*DT)continue;const S=ENC.cave,to=S&&S.E.caves.find(c=>(c.seed>>>0)===(x.to>>>0));if(!to){if(!I.warned){I.warned=1;showBanner('This way out is blocked',true);}continue;}DUN.caveRet.cv=to;dunLeave('through');return;}}
+dunTick=(f=>(dt,now)=>{f(dt,now);if(DUN&&DUN.inside&&state==='dungeon')try{encInsideTick();}catch(e){DE4LOG.err(e,'cave inside tick');}})(dunTick);
 /* ================= My maps (Build 219): one library for everything you keep =================
    Saved seeds: a generated map kept exactly as it was made: the seed and every setting, plus a fingerprint, so you can tell if a later build
    makes that seed differently. Loading one always puts away any hand-made terrain.
@@ -8618,7 +8731,7 @@ function mlMigrate(){try{if(localStorage.getItem('de4-maps-mig'))return;const ol
 function mlSaveSeed(note){const E=ELAB.E;if(!E||ELAB.custom)return false;const F=mlGet(ML_SEEDS);
   F.unshift({v:2,seed:ELAB.seed,P:mlAll(ELAB.P),L:mlCopy(ELAB.L),note:(note||'').slice(0,60),hash:E.hash,ok:E.ok,date:Date.now(),thumb:mlThumb(E),build:BUILD});
   const ok=mlPut(ML_SEEDS,F.slice(0,80));if(ok)showBanner('Seed '+ELAB.seed+' saved in 📁 My maps');return ok;}
-function mlSaveTerrain(C,asNew){if(!C)return false;const T=mlGet(ML_TERR);if(asNew||!C.libId||!T.some(t=>t.id===C.libId))C.libId=mlId();if(!C.name)C.name='Terrain '+new Date().toLocaleDateString();
+function mlSaveTerrain(C,asNew){if(!C)return false;if(state==='encedit'&&ENCED.up&&C===ENCED.C){/* inside a cave: save the whole map, with this interior in its cave */const R=encEdRootC(),ok=mlSaveTerrain(R,asNew);ENCED.up.C.libId=R.libId;ENCED.up.C.name=R.name;if(ok)ENCED.saved=true;return ok;}const T=mlGet(ML_TERR);if(asNew||!C.libId||!T.some(t=>t.id===C.libId))C.libId=mlId();if(!C.name)C.name='Terrain '+new Date().toLocaleDateString();
   let E=null;try{E=encFromCustom(C,ELAB.P);}catch(e){}
   const t={v:2,id:C.libId,name:C.name,date:Date.now(),N:C.N,blocks:C.world?C.world.blocks.length:0,P:mlAll(ELAB.P),L:mlCopy(ELAB.L),thumb:E?mlThumb(E):null,from:C.from?C.from.seed:null,ok:E?E.ok:false,build:BUILD};
   mlSetMap(t,encPack(C));const i=T.findIndex(x=>x.id===t.id);if(i>=0)T.splice(i,1);T.unshift(t);for(let q=T.length-1;q>=0;q--)if(T[q].auto&&T[q].id!==t.id){mlDropMap(T[q]);T.splice(q,1);}/* a proper save replaces the autosave */const ok=mlPut(ML_TERR,T);if(ok)showBanner('Saved in 📁 My maps: '+C.name+(asNew?' (a new copy)':''));if(!$('mapLib').hidden)mlDraw();return ok;}
@@ -8628,7 +8741,7 @@ function mlSaveTerrain(C,asNew){if(!C)return false;const T=mlGet(ML_TERR);if(asN
    My terrains, which your first proper Save replaces. */
 const ML_AUTO={on:true,every:20};
 function mlAutoSave(force){if(!ML_AUTO.on||state!=='encedit'||!ENCED.C||!ENCED.autoDirty||ENCED.stroke)return false;const now=performance.now();if(!force&&now-(ENCED.autoT||0)<ML_AUTO.every*1000)return false;
-  ENCED.autoT=now;ENCED.autoDirty=false;const C=ENCED.C,E=ENCED.E,T=mlGet(ML_TERR),own=C.libId?T.find(t=>t.id===C.libId):null,old=own||T.find(t=>t.auto);
+  ENCED.autoT=now;ENCED.autoDirty=false;const C=ENCED.up?encEdRootC():ENCED.C,E=ENCED.up?null:ENCED.E,T=mlGet(ML_TERR),own=C.libId?T.find(t=>t.id===C.libId):null,old=own||T.find(t=>t.auto);
   const t={v:2,id:old?old.id:mlId(),name:own?(C.name||own.name):'Autosave: '+(C.name||'unsaved terrain'),date:Date.now(),N:C.N,blocks:C.world?C.world.blocks.length:0,P:mlAll(ELAB.P),L:mlCopy(ELAB.L),thumb:E&&E.N===C.N?mlThumb(E):old?old.thumb:null,from:C.from?C.from.seed:null,ok:E?E.ok:false,build:BUILD};
   if(!own)t.auto=1;let ok=false;try{mlSetMap(t,encPack(C));const i=T.findIndex(x=>x.id===t.id);if(i>=0)T.splice(i,1);T.unshift(t);ok=mlPut(ML_TERR,T);}catch(e){DE4LOG.err(e,'autosave');}
   if(ok&&own)ENCED.saved=true;ENCED.autoAt=ok?Date.now():ENCED.autoAt;if(!$('mapLib').hidden)mlDraw();return ok;}
