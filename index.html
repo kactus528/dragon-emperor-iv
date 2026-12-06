@@ -778,7 +778,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 216';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 217';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -2798,6 +2798,12 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
     T('VR tool board: buttons pick tools, change size and strength within limits, and cycle landmarks',()=>{const B=ED_VRB(),f=id=>B.findIndex(b=>b.id===id);const s0={tool:ENCED.tool,rad:ENCED.rad,str:ENCED.str,lm:ENCED.lmKind};ENCED.vr=ENCED.vr||{};
       encEdBoardClick(f('t:water'));const t=ENCED.tool;ENCED.rad=16;encEdBoardClick(f('rad+'));const r=ENCED.rad;ENCED.str=0.1;encEdBoardClick(f('str-'));const st=ENCED.str;const l0=ENCED.lmKind;encEdBoardClick(f('lm'));const l1=ENCED.lmKind,tl=ENCED.tool;
       Object.assign(ENCED,{tool:s0.tool,rad:s0.rad,str:s0.str,lmKind:s0.lm});return{ok:t==='water'&&r===16&&st===0.1&&l1!==l0&&tl==='landmark'&&B.length===ED_TOOLS.length+9,got:B.length+' buttons; tool '+t+'; size capped '+r+'; strength floored '+st+'; landmark '+l0+' → '+l1};});
+    T('Water settles: painted from a hilltop it runs down the slope as a stream instead of hanging in the air',()=>{const C=encCustomNew(100),N=C.N;for(let j=0;j<N;j++)for(let i=0;i<N;i++)C.H[j*N+i]=20-18*j/(N-1);const top=C.H[10*N+50]+0.8;for(let j=10;j<90;j++)for(let i=48;i<=52;i++)C.water[j*N+i]=top;
+      const E=encFromCustom(C);let mx=0;for(let j=10;j<90;j++)for(let i=48;i<=52;i++){const k=j*N+i;mx=Math.max(mx,E.Wg[k]-E.Hv[k]);}return{ok:mx<=1.0&&E.ok,got:'deepest water over its bed '+mx.toFixed(2)+' m (painted at one level it would hang '+(top-C.H[89*N+50]).toFixed(1)+' m over the low end)'};});
+    T('Water settles: a lake fills to its banks and spills at its lowest notch; a waterfall falls from its water to the water below',()=>{const C=encCustomNew(100,6),N=C.N;for(let j=30;j<=70;j++)for(let i=30;i<=70;i++)if(Math.hypot(i-50,j-50)<=15){C.H[j*N+i]=2;C.water[j*N+i]=5;}
+      const a=encFromCustom(C).Wg[50*N+50];for(let i=50;i<=70;i++)C.H[50*N+i]=Math.min(C.H[50*N+i],3);const b=encFromCustom(C).Wg[50*N+50];
+      const F=encCustomNew(100,6);for(let j=0;j<N;j++)for(let i=0;i<N;i++)F.H[j*N+i]=j<50?12:3;for(let j=30;j<70;j++)for(let i=48;i<=52;i++)F.water[j*N+i]=j<50?12.5:3.5;F.lm.push({k:'waterfall',x:50,y:49,rot:0},{k:'waterfall',x:20,y:20,rot:0});const G=encFromCustom(F),w=G.lm[0],dry=G.lm[1];
+      return{ok:Math.abs(a-5)<0.01&&b<3.5&&w.top>12&&w.bot<4&&dry.top===dry.bot,got:'lake '+a.toFixed(2)+'; notch cut to 3 → '+b.toFixed(2)+'; waterfall '+w.top.toFixed(1)+' → '+w.bot.toFixed(1)+'; one placed away from water has no fall'};});
     S('Ascension');
     const ascSet=(id)=>{initCampaign();const g=GENS.find(r=>r.alive&&r.nat===me);g.rel={a:null,p:null};g.relAp={};g.relAsc={lv:{},pr:{}};g.ascAp=undefined;relSync(g);ascSync(g);if(id)relWear(g,id);relSync(g);g.xp=0;if(g.lvl>=9){g.lvl=3;}return g;};
     T('A level counts only when the relic was worn for at least half of its XP',()=>{const g=ascSet('titans_blood'),L0=g.lvl,need=xpNeed(g.lvl),mul=isHum(g.nat)?DIFF.xp:1;
@@ -7470,7 +7476,7 @@ function encProps(E,Pl,lit){const L=[],TW=E.town,A=E.townAt,rr=dRng(E.seed^0x7f4
 function encLandmarkProps(L,E,m,Pl,rr){const N=E.N,x=dwx(m.x),z=dwz(m.y),y=dY0(E,m.x,m.y),c=Math.cos(m.rot||0),s=Math.sin(m.rot||0),at=(a,b)=>[x+(a*c+b*s)*DT,z+(-a*s+b*c)*DT],hy=(p)=>dY0(E,(p[0]/DT)+N/2-0.5,(p[1]/DT)+N/2-0.5);
   const stone=[.66,.64,.60],bone=[.90,.88,.80];
   switch(m.k){
-    case 'waterfall':{let top,bot,b,rw;if(m.top!=null){top=m.top;bot=m.bot;b={x:m.bx,y:m.by};rw=m.w;}else{const P=E.RV.pts,a=P[Math.max(0,m.q-8)];b=P[Math.min(P.length-1,m.q+8)];top=a.h+E.RV.depth*0.6;bot=b.h+E.RV.depth*0.6;rw=E.RV.rw;}encP(L,'quad',x,bot,z,rw*DT*2,Math.max(1,top-bot),1,m.rot+Math.PI/2,[.90,.95,1],{fall:1});
+    case 'waterfall':{let top,bot,b,rw;if(m.top!=null||!E.RV){top=m.top||0;bot=m.bot||0;b={x:m.bx!=null?m.bx:m.x,y:m.by!=null?m.by:m.y};rw=m.w;}else{const P=E.RV.pts,a=P[Math.max(0,m.q-8)];b=P[Math.min(P.length-1,m.q+8)];top=a.h+E.RV.depth*0.6;bot=b.h+E.RV.depth*0.6;rw=E.RV.rw;}if(!(top-bot>=0.5))break;encP(L,'quad',x,bot,z,rw*DT*2,top-bot,1,m.rot+Math.PI/2,[.90,.95,1],{fall:1});
       for(let q=0;q<6;q++)encP(L,'ico',dwx(b.x)+(rr()-0.5)*3,bot+0.3,dwz(b.y)+(rr()-0.5)*3,1.2,0.6,1.2,0,[.92,.96,1],{mist:1});break;}
     case 'stairs':{if(m.steps){m.steps.forEach((s,q)=>encP(L,'box',dwx(s[0]),dY0(E,s[0],s[1])-0.15,dwz(s[1]),E.P.width*DT*0.95,0.3,0.55,s[3],encJit(stone,0.85+(q%6)*0.03)));break;}const Z=E.R.main.filter(p=>p.z);for(let q=0;q<Z.length;q+=3){const p=Z[q],n=Z[Math.min(Z.length-1,q+1)];encP(L,'box',dwx(p.x),p.h-0.15,dwz(p.y),E.P.width*DT*0.95,0.3,0.55,Math.atan2(n.x-p.x,n.y-p.y),encJit(stone,0.85+(q%6)*0.03));}break;}
     case 'shrine':{for(let q=0;q<6;q++){const a=q/6*6.28,p=[x+Math.cos(a)*3.2,z+Math.sin(a)*3.2];encP(L,'cyl',p[0],hy(p),p[1],0.7,q%2?2.2:4,0.7,0,encJit(stone,0.9),q%2?{x:0.15}:null);}encP(L,'box',x,y,z,2.0,1.0,1.4,m.rot,stone);encP(L,'ico',x,y+1.5,z,0.6,0.6,0.6,0,[1,.86,.5],{e:1});break;}
@@ -7517,8 +7523,11 @@ function encBuildScene(){const E=DUN.enc,N=E.N,Pl=encLook(E),Hv=E.Hv;while(dunG.
     const wg=new THREE.BufferGeometry();wg.setAttribute('position',new THREE.Float32BufferAttribute(wp,3));wg.setAttribute('color',new THREE.Float32BufferAttribute(wc,3));wg.setIndex(wi);
     const wm=new THREE.Mesh(wg,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:0.82,side:THREE.DoubleSide,depthWrite:false}));wm.renderOrder=1;dunG.add(wm);DUN.encWater.push({m:wm,base:wc.slice()});}
   /* painted water (Terrain Builder): a sheet over every wet tile at its own level */
-  if(E.Wg){const wp=[],wc=[],wi=[];let n=0;for(let k=0;k<N*N;k++){const w=E.Wg[k];if(isNaN(w)||w<=E.Hv[k]+0.05)continue;const i=k%N,j=(k/N)|0,x=dwx(i),z=dwz(j),h=DT*0.52;
-      wp.push(x-h,w,z-h,x+h,w,z-h,x+h,w,z+h,x-h,w,z+h);for(let q=0;q<4;q++)wc.push(wcol[0],wcol[1],wcol[2]);wi.push(n,n+2,n+1,n,n+3,n+2);n+=4;}
+  /* painted water: one connected surface over the wet tiles; each corner sits at the average level of the wet tiles that share it, so water running down a slope is a smooth ribbon, not steps */
+  if(E.Wg){const M=N+1,cs=new Float32Array(M*M),cn=new Uint8Array(M*M),vi=new Int32Array(M*M).fill(-1),wp=[],wc=[],wi=[],wetT=k=>{const w=E.Wg[k];return !isNaN(w)&&w>E.Hv[k]+0.05;};let n=0;
+    for(let k=0;k<N*N;k++){if(!wetT(k))continue;const i=k%N,j=(k/N)|0;for(const c of[j*M+i,j*M+i+1,(j+1)*M+i,(j+1)*M+i+1]){cs[c]+=E.Wg[k];cn[c]++;}}
+    const V=c=>{if(vi[c]<0){const i=c%M,j=(c/M)|0;wp.push(dwx(i)-DT/2,cs[c]/cn[c],dwz(j)-DT/2);wc.push(wcol[0],wcol[1],wcol[2]);vi[c]=n++;}return vi[c];};
+    for(let k=0;k<N*N;k++){if(!wetT(k))continue;const i=k%N,j=(k/N)|0,a=V(j*M+i),b=V(j*M+i+1),c=V((j+1)*M+i+1),d=V((j+1)*M+i);wi.push(a,c,b,a,d,c);}
     if(n){const wg=new THREE.BufferGeometry();wg.setAttribute('position',new THREE.Float32BufferAttribute(wp,3));wg.setAttribute('color',new THREE.Float32BufferAttribute(wc,3));wg.setIndex(wi);const wm=new THREE.Mesh(wg,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:0.82,side:THREE.DoubleSide,depthWrite:false}));wm.renderOrder=1;dunG.add(wm);DUN.encWater.push({m:wm,base:wc.slice()});}}
   if(E.wl!=null){const S=N*DT,wm=new THREE.Mesh(new THREE.PlaneGeometry(S,S),new THREE.MeshBasicMaterial({color:new THREE.Color(wcol[0],wcol[1],wcol[2]),transparent:true,opacity:E.sea?0.86:0.78,depthWrite:false}));wm.rotation.x=-Math.PI/2;wm.position.y=E.wl+0.02;wm.renderOrder=1;dunG.add(wm);DUN.encWater.push({m:wm,sheet:wcol});}
   /* bridges */
@@ -7637,7 +7646,7 @@ function encCustomFromE(E){const N=E.N,C=encCustomNew(N,0);C.H=new Float32Array(
   /* the trail is the road itself (its centre line and width), not the clearings and squares it swells into */
   const W=E.P.width/2;for(const L of[E.R.main,...E.R.br.map(b=>b.pts)])for(let q=0;q<L.length;q+=2){const p=L[q];for(let j=Math.floor(p.y-W);j<=Math.ceil(p.y+W);j++)for(let i=Math.floor(p.x-W);i<=Math.ceil(p.x+W);i++){if(i<0||j<0||i>=N||j>=N)continue;if(Math.hypot(i-p.x,j-p.y)<=W)C.path[j*N+i]=1;}}
   for(let k=0;k<N*N;k++){if(E.BR[k])C.path[k]=1;
-    if(E.RV&&E.RV.near[k]<=E.RV.rw)C.water[k]=E.RV.bedAt[k]+E.RV.depth*0.55;else if(E.wl!=null&&E.Hv[k]<E.wl)C.water[k]=E.wl;}
+    if(E.RV&&E.RV.bedAt[k]<1e8&&(E.RV.near[k]<=E.RV.rw||E.RV.near[k]<=E.RV.rw+2&&E.Hv[k]<E.RV.bedAt[k]+E.RV.depth*0.55))C.water[k]=E.RV.bedAt[k]+E.RV.depth*0.55;/* the river, and the strip beside it that lies under its surface */else if(E.wl!=null&&E.Hv[k]<E.wl)C.water[k]=E.wl;}
   for(const o of E.rocks)if(o.blk)C.blk[Math.round(o.y)*N+Math.round(o.x)]=1;
   C.trees=E.trees.filter(t=>!(E.townAt&&E.townAt.stumps.includes(t))).map(t=>({x:t.x,y:t.y,s:t.s}));
   C.start={x:Math.round(E.start.x),y:Math.round(E.start.y)};C.goal={x:Math.round(E.goal.x),y:Math.round(E.goal.y)};
@@ -7652,8 +7661,21 @@ const encCustomClone=C=>({...C,H:new Float32Array(C.H),path:new Uint8Array(C.pat
 /* distance (in tiles) from every cell to the nearest trail cell */
 function encPathDist(N,path){const D=new Float32Array(N*N).fill(1e9),Q=[];for(let k=0;k<N*N;k++)if(path[k]){D[k]=0;Q.push(k);}
   for(let h=0;h<Q.length;h++){const k=Q[h],i=k%N,j=(k/N)|0;for(const [a,b,w] of[[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.414],[-1,1,1.414],[1,-1,1.414],[-1,-1,1.414]]){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const kk=y*N+x;if(D[k]+w<D[kk]-1e-6){D[kk]=D[k]+w;Q.push(kk);}}}return D;}
+/* water settles like water (Build 217): water may stand only a little over the dry banks beside it. That limit carries across the water:
+   over flat water the lowest shore wins (a lake spills at its lowest notch), and uphill it rises with the ground (a stream keeps running down a slope).
+   Never shallower than a thin stream over its bed. */
+const ENC_WMIN=0.35,ENC_WTOL=0.3,ENC_WBANK=3;
+function encWaterSettle(N,H,Wr){const L=new Float32Array(N*N).fill(NaN),cap=new Float64Array(N*N).fill(Infinity),wet=k=>!isNaN(Wr[k]),hp=[],push=(k,v)=>{hp.push([v,k]);let i=hp.length-1;while(i){const p=(i-1)>>1;if(hp[p][0]<=hp[i][0])break;[hp[p],hp[i]]=[hp[i],hp[p]];i=p;}},
+    pop=()=>{const t=hp[0],e=hp.pop();if(hp.length){hp[0]=e;let i=0;for(;;){const l=2*i+1,r=l+1;let m=i;if(l<hp.length&&hp[l][0]<hp[m][0])m=l;if(r<hp.length&&hp[r][0]<hp[m][0])m=r;if(m===i)break;[hp[m],hp[i]]=[hp[i],hp[m]];i=m;}}return t;};
+  let any=0;for(let k=0;k<N*N;k++)if(wet(k)){any=1;const i=k%N,j=(k/N)|0;let c=Infinity;for(let b=-ENC_WBANK;b<=ENC_WBANK;b++)for(let a=-ENC_WBANK;a<=ENC_WBANK;a++){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const n=y*N+x;if(!wet(n)&&H[n]<c)c=H[n];}if(c<Infinity){cap[k]=c;push(k,c);}}
+  if(!any)return L;
+  while(hp.length){const [v,k]=pop();if(v>cap[k])continue;const i=k%N,j=(k/N)|0;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const n=y*N+x;if(!wet(n))continue;const nv=v+Math.max(0,H[n]-H[k]);if(nv<cap[n]){cap[n]=nv;push(n,nv);}}}
+  for(let k=0;k<N*N;k++)if(wet(k))L[k]=Math.max(H[k]+ENC_WMIN,Math.min(Wr[k],cap[k]+ENC_WTOL));return L;}
+/* a waterfall on a hand-made map falls from the water at its spot to the lowest water close by */
+function encFallFrom(N,W,l){let top=-Infinity,bot=Infinity,bx=l.x,by=l.y;for(let b=-9;b<=9;b++)for(let a=-9;a<=9;a++){const x=Math.round(l.x)+a,y=Math.round(l.y)+b;if(x<0||y<0||x>=N||y>=N)continue;const w=W[y*N+x];if(isNaN(w))continue;const d=Math.hypot(a,b);if(d<=2.5&&w>top)top=w;if(d<=9&&w<bot){bot=w;bx=x;by=y;}}
+  if(!isFinite(top)||!isFinite(bot)||top-bot<0.8)return{top:0,bot:0,bx,by,w:0};return{top,bot,bx,by,w:2.2};}
 /* the playable map from the layers: same shape as a generated one, so the Lab, the renderer and the encounter all take it as it is */
-function encFromCustom(C,P0){const P=Object.assign({},ENCG,P0||{}),N=C.N,H=new Float32Array(C.H),Hv=C.H,W=C.water,T=new Uint8Array(N*N),BR=new Uint8Array(N*N),PD=encPathDist(N,C.path),D=new Float32Array(N*N);
+function encFromCustom(C,P0){const P=Object.assign({},ENCG,P0||{}),N=C.N,H=new Float32Array(C.H),Hv=C.H,W=encWaterSettle(N,C.H,C.water),T=new Uint8Array(N*N),BR=new Uint8Array(N*N),PD=encPathDist(N,C.path),D=new Float32Array(N*N);
   const wet=k=>!isNaN(W[k])&&W[k]>Hv[k]+0.05;for(let k=0;k<N*N;k++)D[k]=C.path[k]?-1:PD[k]-0.5;
   /* bridges: trail over water gets a deck at the height of the trail either side, kept above the water */
   for(let k=0;k<N*N;k++)if(C.path[k]&&wet(k))BR[k]=1;
@@ -7661,7 +7683,7 @@ function encFromCustom(C,P0){const P=Object.assign({},ENCG,P0||{}),N=C.N,H=new F
   /* walking: gentle slopes, not open water (bridges excepted), not blocked; paint can force ground open */
   const slope=k=>{const i=k%N,j=(k/N)|0;let m=0;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const kk=y*N+x;if(BR[k]!==BR[kk]&&(BR[k]||BR[kk]))continue;m=Math.max(m,Math.abs(H[kk]-H[k]));}return m/DT;};
   for(let k=0;k<N*N;k++){const i=k%N,j=(k/N)|0;if(i<1||j<1||i>=N-1||j>=N-1)continue;if(wet(k)&&!BR[k]){T[k]=2;continue;}if(C.blk[k]===2||BR[k]||slope(k)<=P.smax)T[k]=1;if(C.blk[k]===1)T[k]=0;}
-  const trees=C.trees.map(t=>({x:t.x,y:t.y,s:t.s,h:Hv[Math.round(t.y)*N+Math.round(t.x)]}));for(const t of trees){const k=Math.round(t.y)*N+Math.round(t.x);if(T[k]===1&&!C.path[k]&&C.blk[k]!==2)T[k]=0;}
+  const trees=C.trees.filter(t=>{const k=Math.round(t.y)*N+Math.round(t.x);return isNaN(W[k]);}).map(t=>({x:t.x,y:t.y,s:t.s,h:Hv[Math.round(t.y)*N+Math.round(t.x)]}));for(const t of trees){const k=Math.round(t.y)*N+Math.round(t.x);if(T[k]===1&&!C.path[k]&&C.blk[k]!==2)T[k]=0;}
   const st={x:C.start.x,y:C.start.y,h:H[C.start.y*N+C.start.x],r:5,kind:'start',s:0},gl={x:C.goal.x,y:C.goal.y,h:H[C.goal.y*N+C.goal.x],r:5,kind:'goal',s:1};
   const clear=[st,gl,...C.camps.map(c=>({x:c.x,y:c.y,r:c.r||6,h:H[c.y*N+c.x],kind:'clearing',s:-1}))];
   const site=C.settle&&P.set!=='none'?{x:C.settle.x,y:C.settle.y,r:C.settle.r,h:H[C.settle.y*N+C.settle.x]}:null;if(site)clear.push({x:site.x,y:site.y,r:site.r,h:site.h,kind:'town',s:-1});
@@ -7669,7 +7691,7 @@ function encFromCustom(C,P0){const P=Object.assign({},ENCG,P0||{}),N=C.N,H=new F
   /* the settlement, laid out on the ground you shaped, then landmarks where you put them */
   const E0={T,H,D,ZN:new Uint8Array(N*N),R,trees,RV:null,PD,start:st,goal:gl},seed=(C.from?C.from.seed:7)>>>0;
   const TW=site?encTown(P,N,E0,(seed^0x4cf5ad43)>>>0):null;
-  const lm=C.lm.map(l=>{const o={...l,n:(ENC_LM[l.k]||{n:l.k}).n,fixed:false,h:H[Math.round(l.y)*N+Math.round(l.x)]};o.cells=l.k==='arch'||l.k==='waterfall'||l.k==='stairs'||l.k==='crystal'?[]:encLmCells(N,o).filter(c=>c>=0&&c<N*N);for(const c of o.cells)T[c]=0;return o;});
+  const lm=C.lm.map(l=>{const o={...l,...(l.k==='waterfall'?encFallFrom(N,W,l):{}),n:(ENC_LM[l.k]||{n:l.k}).n,fixed:false,h:H[Math.round(l.y)*N+Math.round(l.x)]};o.cells=l.k==='arch'||l.k==='waterfall'||l.k==='stairs'||l.k==='crystal'?[]:encLmCells(N,o).filter(c=>c>=0&&c<N*N);for(const c of o.cells)T[c]=0;return o;});
   const Tb=new Uint8Array(T),build=(T,A)=>{if(!TW)return;for(const o of A.look)if(o.state!=='ruin')for(const c of o.p.cells)T[c]=0;for(const w of A.walls)T[w.k]=0;for(const dk of A.docks)for(let q=1;q<=dk.len;q++){const k=(dk.y+dk.b*q)*N+dk.x+dk.a*q;T[k]=1;H[k]=Math.max(H[k],(isNaN(W[k])?Hv[k]:W[k])+0.45);}};
   const Amax=TW?encTownAt(TW,Object.assign({},P,{stage:4,dens:1})):null;build(T,Amax);
   /* validation: the same rule as generated maps, one failure and it cannot be played */
@@ -7793,12 +7815,12 @@ function encEdApply(dt){const C=ENCED.C,N=C.N,h=ENCED.hit;if(!h)return;const ci=
       case 'rough':H[k]+=nz(i/3,j/3,2)*s*5*dt*w;break;
       case 'path':if(d<=r*0.75){C.path[k]=1;const a=(src[k-1]+src[k+1]+src[k-N]+src[k+N])/4;H[k]+=(a-H[k])*Math.min(1,s*5*dt);}break;
       case 'unpath':if(d<=r*0.75)C.path[k]=0;break;
-      case 'water':if(d<=r*0.85){const lv=ENCED.wlev;C.water[k]=lv;if(H[k]>lv-1.0)H[k]-=Math.min(H[k]-(lv-1.0),s*5*dt*w+0.02);}break;
+      case 'water':if(d<=r*0.85){const lv=ENCED.wlev;C.water[k]=lv;if(H[k]>lv-1.0&&H[k]<lv+1.5)H[k]-=Math.min(H[k]-(lv-1.0),s*5*dt*w+0.02);}break;
       case 'drain':if(d<=r*0.85)C.water[k]=NaN;break;
       case 'block':if(d<=r*0.8)C.blk[k]=1;break;case 'open':if(d<=r*0.8)C.blk[k]=2;break;}
     if(H[k]<-20)H[k]=-20;if(H[k]>120)H[k]=120;}
   if(t==='forest'){const want=Math.max(1,Math.round(r*r*s*dt*1.5)),rr=Math.random;for(let q=0;q<want;q++){const a=rr()*6.28,dd=Math.sqrt(rr())*r,x=ci+Math.cos(a)*dd,y=cj+Math.sin(a)*dd,k=Math.round(y)*N+Math.round(x);
-      if(x<1||y<1||x>N-2||y>N-2||C.path[k]||(!isNaN(C.water[k])&&C.water[k]>H[k])||C.trees.some(o=>Math.abs(o.x-x)<1.3&&Math.abs(o.y-y)<1.3))continue;C.trees.push({x,y,s:0.8+rr()*0.7});}}
+      if(x<1||y<1||x>N-2||y>N-2||C.path[k]||!isNaN(C.water[k])||C.trees.some(o=>Math.abs(o.x-x)<1.3&&Math.abs(o.y-y)<1.3))continue;C.trees.push({x,y,s:0.8+rr()*0.7});}}
   if(t==='fell')C.trees=C.trees.filter(o=>Math.hypot(o.x-ci,o.y-cj)>r);
   ENCED.dirty=ENCED.dirty?[Math.min(ENCED.dirty[0],i0),Math.min(ENCED.dirty[1],j0),Math.max(ENCED.dirty[2],i1),Math.max(ENCED.dirty[3],j1)]:[i0,j0,i1,j1];}
 /* one-click tools: markers, the settlement's square (levelled for you), landmarks, removal */
@@ -7818,7 +7840,7 @@ function encEdRedo(){if(!ENCED.redo.length){showBanner('Nothing to redo');return
 function encEdLive(){const R=ENCED.dirty;if(!R||!DUN||!DUN.terr)return;ENCED.dirty=null;const C=ENCED.C,N=C.N,E=ENCED.E,pos=DUN.terr.geometry.attributes.position,col=DUN.terr.geometry.attributes.color,Lt=DUN.light,dir=new THREE.Vector3(...Lt.dir).normalize();
   for(let j=Math.max(0,R[1]-1);j<=Math.min(N-1,R[3]+1);j++)for(let i=Math.max(0,R[0]-1);i<=Math.min(N-1,R[2]+1);i++){const k=j*N+i,h=C.H[k];pos.setY(k,h);if(!E.BR[k])E.H[k]=h;
     const hl=C.H[j*N+Math.max(0,i-1)],hr=C.H[j*N+Math.min(N-1,i+1)],hu=C.H[Math.max(0,j-1)*N+i],hd=C.H[Math.min(N-1,j+1)*N+i],nx=-(hr-hl)/(2*DT),nzv=-(hd-hu)/(2*DT),nl=Math.hypot(nx,1,nzv),ndl=Math.max(0,(nx*dir.x+dir.y+nzv*dir.z)/nl),sl=Math.hypot(hr-hl,hd-hu)/(2*DT);
-    const T=DUN.encTer,wet=!isNaN(C.water[k])&&C.water[k]>h,base=C.path[k]?T.Pl.dirt:wet?T.Pl.bed:sl>1.1?T.Pl.rock:[T.alb[k*3],T.alb[k*3+1],T.alb[k*3+2]];for(let c=0;c<3;c++)col.array[k*3+c]=base[c]*(Lt.amb[c]*0.78+Lt.sun[c]*ndl*0.62);}
+    const T=DUN.encTer,wet=!isNaN(C.water[k]),base=C.path[k]?T.Pl.dirt:wet?T.Pl.bed:sl>1.1?T.Pl.rock:[T.alb[k*3],T.alb[k*3+1],T.alb[k*3+2]];for(let c=0;c<3;c++)col.array[k*3+c]=base[c]*(Lt.amb[c]*0.78+Lt.sun[c]*ndl*0.62);}
   pos.needsUpdate=true;col.needsUpdate=true;DUN.terr.geometry.computeBoundingSphere&&DUN.terr.geometry.computeBoundingSphere();}
 /* ---------- each frame ---------- */
 function encEdTick(dt,now){if(!DUN)return;DUN.t+=dt;try{encAnim(dt);}catch(e){}
@@ -7848,7 +7870,7 @@ function encEdPanel(){const P=$('edTools');P.innerHTML=ED_TOOLS.map(([k,n,ic],i)
   P.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ENCED.tool=b.dataset.k;encEdPanel();}));
   $('edRad').value=ENCED.rad;$('edRadV').textContent=ENCED.rad;$('edStr').value=ENCED.str;$('edStrV').textContent=Math.round(ENCED.str*100)+'%';$('edStep').value=ENCED.step;$('edSetR').value=ENCED.setR;$('edSetRV').textContent=ENCED.setR;
   $('edLm').innerHTML=Object.entries(ENC_LM).map(([k,v])=>`<option value="${k}"${ENCED.lmKind===k?' selected':''}>${v.n}</option>`).join('');
-  const t=ENCED.tool;$('edHint').textContent={flatten:'Levels toward the height where you start the stroke (Alt-click to pick a height).',terrace:'Steps the ground into ledges of the step height.',path:'The trail: dirt, smoothed underfoot; over water it becomes a bridge.',water:'Fills to just above the ground where you start, and digs a bed.',start:'Click where the party arrives.',goal:'Click where the waystone stands.',camp:'Click to place monsters, as wide as the brush.',settle:'Click the centre: the square is levelled and crossed by a road. Kind, stage and the rest come from the Lab’s Settlement settings.',landmark:'Click to place the chosen landmark (one of each kind).',erase:'Click near a camp, landmark or the settlement to remove it.',block:'Paint ground nobody can cross.',open:'Paint ground that stays walkable however steep.'}[t]||'Drag on the land or the map. [ and ] change the size; Ctrl+Z undoes.';
+  const t=ENCED.tool;$('edHint').textContent={flatten:'Levels toward the height where you start the stroke (Alt-click to pick a height).',terrace:'Steps the ground into ledges of the step height.',path:'The trail: dirt, smoothed underfoot; over water it becomes a bridge.',water:'Water settles like water: it fills up to the lowest bank around it, and runs as a shallow stream down slopes. It digs a bed on ground near the level where you start.',start:'Click where the party arrives.',goal:'Click where the waystone stands.',camp:'Click to place monsters, as wide as the brush.',settle:'Click the centre: the square is levelled and crossed by a road. Kind, stage and the rest come from the Lab’s Settlement settings.',landmark:'Click to place the chosen landmark (one of each kind).',erase:'Click near a camp, landmark or the settlement to remove it.',block:'Paint ground nobody can cross.',open:'Paint ground that stays walkable however steep.'}[t]||'Drag on the land or the map. [ and ] change the size; Ctrl+Z undoes.';
   $('edName').value=ENCED.C.name||'';encEdChecks();}
 function encEdChecks(){const E=ENCED.E;if(!E)return;$('edChk').innerHTML=`<p class="${E.ok?'ok':'no'}"><b>${E.ok?'✓ Playable':'✗ Not playable yet'}</b>${E.stats?' · '+E.stats.name+' ('+ENC_STAGE[E.townAt.st]+', population '+E.stats.pop+')':''}</p><ul>${E.checks.map(c=>`<li class="${c.ok?'ok':'no'}">${c.ok?'✓':'✗'} ${c.n} <span>${c.d}</span></li>`).join('')}</ul>`;
   const img=encMapImage(E,2,{nav:false}),c=$('edMap');c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0);$('edGo').disabled=!E.ok;$('edSaveState').textContent=ENCED.saved?'saved':'unsaved changes';}
@@ -7900,6 +7922,41 @@ vrAim=(f=>now=>{if(state!=='encedit')return f(now);let rc=null;for(const c of ct
 xrSelect=(f=>hand=>{if(state!=='encedit')return f(hand);if(hand==='left')return;const V=ENCED.vr;if(V.hov>=0){ENCED.vrBoardPress=true;encEdBoardClick(V.hov);return;}if(ED_ONCE.has(ENCED.tool)&&ENCED.hit)encEdPlace();})(xrSelect);
 xrFace=(f=>hand=>{if(state!=='encedit')return f(hand);if(hand==='left'){const i=ED_TOOLS.findIndex(t=>t[0]===ENCED.tool);ENCED.tool=ED_TOOLS[(i+1)%ED_TOOLS.length][0];showBanner(ED_TOOLS[(i+1)%ED_TOOLS.length][1]);encEdPanel();}else encEdUndo();})(xrFace);
 /* ---------- end of the Encounter Lab modules ---------- */
+/* leaving the headset while building: the tool board goes, and the table is placed afresh next time */
+function encEdXrEnd(){ENCED.vrPlaced=false;if(ENCED.vr&&ENCED.vr.board){scene.remove(ENCED.vr.board);ENCED.vr.board=null;}if(state==='encedit'){orbit.g=null;encEdPanel();}}
+renderer.xr.addEventListener('sessionend',encEdXrEnd);
+/* Quest Browser (flat page): both thumbsticks scroll; left/right turns the view, up/down zooms */
+canvas.addEventListener('wheel',e=>{if(state!=='encedit'||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();e.stopImmediatePropagation();orbit.g=null;orbit.theta+=e.deltaX*0.004;},{capture:true,passive:false});
+/* leaving the headset while building: the tool board goes, and the table is placed afresh next time */
+function encEdXrEnd(){ENCED.vrPlaced=false;if(ENCED.vr&&ENCED.vr.board){scene.remove(ENCED.vr.board);ENCED.vr.board=null;}if(state==='encedit'){orbit.g=null;encEdPanel();}}
+renderer.xr.addEventListener('sessionend',encEdXrEnd);
+/* Quest Browser (flat page): both thumbsticks scroll; left/right turns the view, up/down zooms */
+canvas.addEventListener('wheel',e=>{if(state!=='encedit'||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();e.stopImmediatePropagation();orbit.g=null;orbit.theta+=e.deltaX*0.004;},{capture:true,passive:false});
+/* leaving the headset while building: the tool board goes, and the table is placed afresh next time */
+function encEdXrEnd(){ENCED.vrPlaced=false;if(ENCED.vr&&ENCED.vr.board){scene.remove(ENCED.vr.board);ENCED.vr.board=null;}if(state==='encedit'){orbit.g=null;encEdPanel();}}
+renderer.xr.addEventListener('sessionend',encEdXrEnd);
+/* Quest Browser (flat page): both thumbsticks scroll; left/right turns the view, up/down zooms */
+canvas.addEventListener('wheel',e=>{if(state!=='encedit'||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();e.stopImmediatePropagation();orbit.g=null;orbit.theta+=e.deltaX*0.004;},{capture:true,passive:false});
+/* leaving the headset while building: the tool board goes, and the table is placed afresh next time */
+function encEdXrEnd(){ENCED.vrPlaced=false;if(ENCED.vr&&ENCED.vr.board){scene.remove(ENCED.vr.board);ENCED.vr.board=null;}if(state==='encedit'){orbit.g=null;encEdPanel();}}
+renderer.xr.addEventListener('sessionend',encEdXrEnd);
+/* Quest Browser (flat page): both thumbsticks scroll; left/right turns the view, up/down zooms */
+canvas.addEventListener('wheel',e=>{if(state!=='encedit'||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();e.stopImmediatePropagation();orbit.g=null;orbit.theta+=e.deltaX*0.004;},{capture:true,passive:false});
+/* leaving the headset while building: the tool board goes, and the table is placed afresh next time */
+function encEdXrEnd(){ENCED.vrPlaced=false;if(ENCED.vr&&ENCED.vr.board){scene.remove(ENCED.vr.board);ENCED.vr.board=null;}if(state==='encedit'){orbit.g=null;encEdPanel();}}
+renderer.xr.addEventListener('sessionend',encEdXrEnd);
+/* Quest Browser (flat page): both thumbsticks scroll; left/right turns the view, up/down zooms */
+canvas.addEventListener('wheel',e=>{if(state!=='encedit'||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();e.stopImmediatePropagation();orbit.g=null;orbit.theta+=e.deltaX*0.004;},{capture:true,passive:false});
+/* leaving the headset while building: the tool board goes, and the table is placed afresh next time */
+function encEdXrEnd(){ENCED.vrPlaced=false;if(ENCED.vr&&ENCED.vr.board){scene.remove(ENCED.vr.board);ENCED.vr.board=null;}if(state==='encedit'){orbit.g=null;encEdPanel();}}
+renderer.xr.addEventListener('sessionend',encEdXrEnd);
+/* Quest Browser (flat page): both thumbsticks scroll; left/right turns the view, up/down zooms */
+canvas.addEventListener('wheel',e=>{if(state!=='encedit'||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();e.stopImmediatePropagation();orbit.g=null;orbit.theta+=e.deltaX*0.004;},{capture:true,passive:false});
+/* leaving the headset while building: the tool board goes, and the table is placed afresh next time */
+function encEdXrEnd(){ENCED.vrPlaced=false;if(ENCED.vr&&ENCED.vr.board){scene.remove(ENCED.vr.board);ENCED.vr.board=null;}if(state==='encedit'){orbit.g=null;encEdPanel();}}
+renderer.xr.addEventListener('sessionend',encEdXrEnd);
+/* Quest Browser (flat page): both thumbsticks scroll; left/right turns the view, up/down zooms */
+canvas.addEventListener('wheel',e=>{if(state!=='encedit'||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();e.stopImmediatePropagation();orbit.g=null;orbit.theta+=e.deltaX*0.004;},{capture:true,passive:false});
 /* leaving the headset while building: the tool board goes, and the table is placed afresh next time */
 function encEdXrEnd(){ENCED.vrPlaced=false;if(ENCED.vr&&ENCED.vr.board){scene.remove(ENCED.vr.board);ENCED.vr.board=null;}if(state==='encedit'){orbit.g=null;encEdPanel();}}
 renderer.xr.addEventListener('sessionend',encEdXrEnd);

@@ -145,6 +145,14 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Water settles like water (Build 217).** Fixes painted water hanging in the air.
+  - Before: a water stroke kept one surface level, taken from where it started. Dragged downhill, that level hung over the lower ground as a flat sheet, sometimes 15 m up. Each stroke sat at its own height, which made stepped edges, with trees showing underneath.
+  - Now each painted tile holds water only a little above the dry banks beside it, and that limit carries across the water. Over flat water the lowest shore wins, so a lake fills to its banks and spills at its lowest notch. Going uphill the limit rises with the ground, so water painted from a hilltop runs down as a stream. Water is never shallower than 0.35 m over its bed. The tolerance, bank reach and minimum depth are settings (`ENC_WTOL`, `ENC_WBANK`, `ENC_WMIN`).
+  - Painted water is drawn as one smooth connected surface instead of one flat square per tile, so a stream on a slope is a ribbon, not stairs.
+  - Waterfalls on hand-made maps fall from the water at their spot to the lowest water close by, worked out each time the map is built. They follow your sculpting, and one placed away from water simply has no fall. Before, a waterfall copied from a seed kept its old heights, and one you placed yourself looked for a river the map didn't have.
+  - Trees on water tiles are left out, and painting water no longer grinds hills down when you drag it uphill.
+  - Converting a seed no longer copies a junk water level onto river tiles at the map edge. Where a seed's river runs along a hillside above the ground beside it, it now sits a little lower in its channel.
+  - Tests: two new automatic checks (a stream down a slope; a lake spilling at a notch, and waterfalls).
 - **Terrain Builder in VR (Build 216).**
   - The builder panel now has its own **🥽 Enter VR** button (shown only where VR is supported). Before, the builder hid the only VR buttons, so you couldn't get into the headset from it.
   - Leaving VR removes the tool board, and the next time you enter, the table is placed in front of you again.
