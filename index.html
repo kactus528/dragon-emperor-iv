@@ -783,7 +783,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 234';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 235';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -2895,6 +2895,15 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
     T('Terrain Builder: land can be raised far above 120 m, and brushing a high block never cuts it down',()=>{elOpen();elGen();let W=encWorldAdd(encCustomNew(80,4),1,0).C;for(let q=0;q<70;q++)W=encWorldLift(W,1,1).C;encEdOpen(W);const N=W.N,R=encWorldRect(W.world,W.world.blocks[1]),ci=(R.i0+R.i1)>>1,cj=(R.j0+R.j1)>>1,k=cj*N+ci,h0=ENCED.C.H[k];
       ENCED.tool='raise';ENCED.str=1;ENCED.rad=4;ENCED.hit={x:dwx(ci),z:dwz(cj)};encEdBegin();for(let f=0;f<300;f++)encEdApply(1/30);const h1=ENCED.C.H[k];encEdEnd();ENCED.tool='smooth';ENCED.hit={x:dwx(ci+20),z:dwz(cj)};encEdBegin();for(let f=0;f<30;f++)encEdApply(1/30);const h2=ENCED.C.H[cj*N+ci+20];encEdEnd();encEdClose();$('enclab').hidden=true;$('title').hidden=true;
       return{ok:h0>140&&h1>h0+30&&h2>130,got:`a block raised to ${h0.toFixed(0)} m; 10 s of Raise took its middle to ${h1.toFixed(0)} m; smoothing elsewhere on it left ${h2.toFixed(0)} m`};});
+    T('Terrain Builder autosave: unsaved work lands in one Autosave entry, a proper Save replaces it, and a saved map keeps its own entry up to date',()=>{const bk=localStorage.getItem(ML_TERR),own0=ML_IDB.cache.size;try{
+      elOpen();elGen();encEdOpen(encCustomNew(80,4));ENCED.C.name='Autosave test';ENCED.tool='raise';ENCED.hit={x:0,z:0};encEdBegin();encEdApply(0.5);encEdEnd();if(ENCED.pend>0)encEdRebuild();
+      const a1=mlAutoSave(true),T1=mlGet(ML_TERR),au=T1.filter(t=>t.auto);mlAutoSave(true);ENCED.autoDirty=true;mlAutoSave(true);const au2=mlGet(ML_TERR).filter(t=>t.auto).length;
+      const back=mlTerr(mlGet(ML_TERR).findIndex(t=>t.auto)),same=back&&Math.abs(back.H[40*80+40]-ENCED.C.H[40*80+40])<0.03;
+      mlSaveTerrain(ENCED.C);const T2=mlGet(ML_TERR),gone=!T2.some(t=>t.auto),id=ENCED.C.libId;encEdBegin();ENCED.hit={x:5,z:5};encEdApply(0.5);encEdEnd();if(ENCED.pend>0)encEdRebuild();ENCED.saved=false;mlAutoSave(true);
+      const T3=mlGet(ML_TERR),mine=T3.find(t=>t.id===id),upd=mine&&Math.abs(encUnpack(mlMapOf(mine)).H[(40+3)*80+43]-ENCED.C.H[(40+3)*80+43])<0.03;
+      encEdClose();$('enclab').hidden=true;$('title').hidden=true;
+      return{ok:a1&&au.length===1&&au2===1&&same&&gone&&upd&&!T3.some(t=>t.auto)&&ENCED.saved,got:`first autosave ${a1}, ${au.length} autosave entry (${au2} after more); it reads back ${same?'the same':'different'}; a proper Save ${gone?'replaced':'left'} it; later work ${upd?'updated':'did not update'} the saved entry`};}
+      finally{for(const t of mlGet(ML_TERR))if(t.auto||t.name==='Autosave test'||t.name==='Autosave: Autosave test')mlDropMap(t);if(bk==null)localStorage.removeItem(ML_TERR);else localStorage.setItem(ML_TERR,bk);}});
     T('Worlds: water runs off a block into the void and is gone; only the cells near water are worked on, so a big world flows as cheaply as a small one',()=>{const N0=80,C=encCustomNew(N0,4);for(let j=0;j<N0;j++)for(let i=0;i<N0;i++)C.H[j*N0+i]=8-i*0.06;
       let W=encWorldAdd(C,-1,0).C;W=encWorldLift(W,1,1).C;const N=W.N,R=encWorldRect(W.world,W.world.blocks[0]);W.springs=[{x:R.i0+40,y:R.j0+40,rate:6}];const F=encFlowNew(W);for(let q=0;q<1200;q++)encFlowStep(F,W.H,ENC_FLOW.dt,W.springs);
       let wv=0,wet=0;for(let k=0;k<N*N;k++){if(W.vd[k]&&F.d[k]>0)wv++;if(F.d[k]>0.02)wet++;}
@@ -7649,7 +7658,7 @@ function encLandmarkProps(L,E,m,Pl,rr){const N=E.N,x=dwx(m.x),z=dwz(m.y),y=dY0(E
       for(let q=0;q<8;q++){const a=q/8*6.28,p=[x+Math.cos(a)*7,z+Math.sin(a)*7];if(q%3)encP(L,'box',p[0],hy(p),p[1],0.25,2.4,0.25,0,[.42,.30,.18],{x:0.2});}break;}
     case 'stones':{for(let q=0;q<8;q++){const a=q/8*6.28,p=at(Math.cos(a)*3,Math.sin(a)*3);encP(L,'box',p[0],hy(p)-0.3,p[1],1.0,2.6+rr()*1.4,0.7,a,encJit(stone,0.75+rr()*0.2));}break;}}}
 /* ---------- the scene ---------- */
-function encBuildScene(){const E=DUN.enc,N=E.N,Pl=encLook(E),Hv=E.Hv;while(dunG.children.length)dunG.remove(dunG.children[0]);DUN.look=Pl;DUN.hour=DUN.hour??Pl.hour;
+function encBuildScene(){const E=DUN.enc,N=E.N,Pl=encLook(E),Hv=E.Hv;while(dunG.children.length){const c=dunG.children[0];dunG.remove(c);encDispose(c);}/* free the old scene's memory on the graphics chip (Build 235: every rebuild used to leave it behind, until the headset ran out) */DUN.look=Pl;DUN.hour=DUN.hour??Pl.hour;
   let mx=-1e9,mn=1e9;for(const h of Hv){if(h>mx)mx=h;if(h<mn)mn=h;}const nz=encNoise(E.seed^0x3c6ef372),BI=ENC_BIO[E.P.biome]||ENC_BIO.temperate,snowH=mx*BI.snow,mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
   /* each vertex keeps its own colour (albedo), its facing and how tucked-in it is; light is applied on top, so the clock can relight cheaply */
   const CR=encCrag(E),fn=[0,1,0],under=new Uint8Array(N*N);DUN.crag=CR;const open=new Uint8Array(N*N);for(const cv of E.caves||[]){for(const k of cv.floor||[])open[k]=1;for(const k of cv.under||[]){under[k]=1;open[k]=0;}}
@@ -7745,6 +7754,8 @@ function encTerEach(i,j,f){const T=DUN.encTer,CH=T.CH,nC=T.nC,xs=[Math.floor(i/C
   for(const cy of ys){if(cy<0||cy>=nC)continue;for(const cx of xs){if(cx<0||cx>=nC)continue;const c=T.chunks[cy*nC+cx];if(!c)continue;const ii=i-c.i0,jj=j-c.j0;if(ii<0||jj<0||ii>=c.w||jj>=c.h)continue;f(c,jj*c.w+ii);}}}
 /* every chunk's colours from the whole map's (after a relight) */
 function encTerFlushAll(){const T=DUN.encTer,N=T.N,A=T.col;for(const c of T.chunks){if(!c)continue;const C=c.m.geometry.attributes.color.array;for(let jj=0;jj<c.h;jj++){const r=((c.j0+jj)*N+c.i0)*3;C.set(A.subarray(r,r+c.w*3),jj*c.w*3);}c.m.geometry.attributes.color.needsUpdate=true;}}
+/* give back what a removed object holds on the graphics chip: its shapes, materials and their pictures (the shared tree and prop shapes stay) */
+function encDispose(root){const kit=ENCKIT?new Set(Object.values(ENCKIT)):null;try{root.traverse(o=>{if(o.geometry&&!(kit&&kit.has(o.geometry)))o.geometry.dispose();const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];for(const m of ms){if(m.map)m.map.dispose();m.dispose();}});}catch(e){}}
 /* ================= Water (Build 220): a surface that looks like water, and water that moves like water =================
    Look: one surface for every kind of water (river, sea, swamp, painted, simulated), laid on the same grid as the ground and carried a step
    past the water's edge, so the ground cuts it along its own contours: shorelines follow the land, not the tiles. A shader colours it by depth
@@ -8212,7 +8223,7 @@ function encUnpack(s){const o=typeof s==='string'?JSON.parse(s):s;if(!o||o.v!==1
 /* ================= Worlds (Build 229): a terrain made of blocks. Every block is the same size (the first map's size); they join edge to edge in any
    arrangement, up to ENC_WORLD.max, and each can sit higher or lower than its neighbours. Underneath it is still one square canvas: the blocks are
    laid out on it and the canvas cells outside every block are void (C.vd = 1): nothing is drawn there, nobody walks there and water falls off into it. ================= */
-const ENC_WORLD={max:8,maxSide:640,step:2,blend:12,undoCells:4e6};/* step: metres per ▲/▼; blend: tiles over which a raised block eases into its neighbours */
+const ENC_WORLD={max:8,maxSide:640,step:2,blend:12,undoCells:2e6};/* step: metres per ▲/▼; blend: tiles over which a raised block eases into its neighbours */
 /* the world of a map: a map made before Build 229 (or a single block) is a world of one block, the size of the map */
 const encWorldOf=C=>C.world||{B:C.N,blocks:[{bx:0,by:0,lift:0}]};
 const encWorldRect=(W,b)=>({i0:b.bx*W.B,j0:b.by*W.B,i1:b.bx*W.B+W.B-1,j1:b.by*W.B+W.B-1});
@@ -8369,7 +8380,7 @@ const ED_TOOLS=[['raise','Raise','▲'],['lower','Lower','▼'],['flatten','Flat
 const ENC_HLIM=[-300,1500];
 const ED_ONCE=new Set(['start','goal','camp','settle','landmark','erase','cave','spring','unspring']);
 /* open the builder on a custom map (from the Lab's current map, a blank one, or a saved one) */
-function encEdOpen(C){if(!C)return;if(C.world&&!(C.vd&&C.vd.length===C.N*C.N))encWorldVoid(C);ENCED.C=C;ENCED.wsel=0;ENCED.vrPlaced=false;ENCED.undo=[];ENCED.redo=[];ENCED.saved=!!C.name;audioInit();$('enclab').hidden=true;$('title').hidden=true;$('encEd').hidden=false;
+function encEdOpen(C){if(!C)return;if(C.world&&!(C.vd&&C.vd.length===C.N*C.N))encWorldVoid(C);ENCED.C=C;ENCED.wsel=0;ENCED.autoDirty=false;ENCED.autoT=0;ENCED.autoAt=0;ENCED.vrPlaced=false;ENCED.undo=[];ENCED.redo=[];ENCED.saved=!!C.name;audioInit();$('enclab').hidden=true;$('title').hidden=true;$('encEd').hidden=false;
   ENC.prev=ENC.prev||{DGW,DGH};DGW=DGH=C.N;state='encedit';kingdom.visible=false;battle.visible=false;dunG.visible=true;updateModeUI();
   ENC.bg=scene.background;ENC.fog=scene.fog;if(!xrActive){scene.background=new THREE.Color(0x9fc3dc);scene.fog=new THREE.Fog(0x9fc3dc,200,900);}
   encEdRebuild(true);orbit.g=null;orbit.theta=0;orbit.phi=0.9;orbit.r=C.N*DT*0.9;orbit.tx=0;orbit.tz=0;orbit.ty=0;if(xrActive)encEdVrPlace();encEdPanel();showBanner('Terrain Builder');}
@@ -8378,7 +8389,7 @@ function encEdClose(){if(state!=='encedit')return;if(ENCED.flowOn)encEdFlowStop(
   state='title';phase='intro';kingdom.visible=true;kingdom.scale.setScalar(KS);kingdom.position.set(0,0,0);updateModeUI();setOrbitGoal({theta:0,phi:0.78,r:84,ty:0,tx:0,tz:0});
   $('title').hidden=false;ELAB.custom=C;$('enclab').hidden=false;elGen();elParams();elCustomList();}
 /* the playable map from the layers, and the scene from that; the camera stays where it is */
-function encEdRebuild(first){ENCED.pend=0;DGW=DGH=ENCED.C.N;/* a world can change size */const E=encFromCustom(ENCED.C,ELAB.P);ENCED.E=E;ENCR=E;
+function encEdRebuild(first){ENCED.pend=0;if(!first)ENCED.autoDirty=true;/* something changed: autosave will pick it up */DGW=DGH=ENCED.C.N;/* a world can change size */const E=encFromCustom(ENCED.C,ELAB.P);ENCED.E=E;ENCR=E;
   DUN={enc:E,edit:true,mv:{x:0,z:0},aim:{valid:false},goal:null,D:{nodes:[],encs:[],gates:[],ents:[]},st:{seen:{},open:{},solved:{},dead:{}},us:[],proj:[],party:[],allG:[],riv:[],ai:0,t:0,flow:new Map(),T:E.T,gb:new Int16Array(E.N*E.N),hour:DUN&&DUN.hour};
   encBuildScene();const ring=new THREE.Mesh(new THREE.RingGeometry(0.92,1,40),new THREE.MeshBasicMaterial({color:0xffe08a,transparent:true,opacity:0.9,depthTest:false,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.renderOrder=20;ring.visible=false;dunG.add(ring);ENCED.ring=ring;
   for(const [k,c] of[['start',0x7fe8a0],['goal',0xff9a7a]]){const m=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.5,6,10),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:0.7}));const p=ENCED.C[k];m.position.set(dwx(p.x),dY(dwx(p.x),dwz(p.y))+3,dwz(p.y));dunG.add(m);}
@@ -8508,9 +8519,9 @@ const ED_VRB=()=>{const B=[];ED_TOOLS.forEach(([k,n,ic],i)=>B.push({x:20+(i%5)*1
     for(const c of G.cells)B.push({x:c.x,y:c.y,w:c.s-4,h:c.s-4,id:c.q>=0?'wq:'+c.q:'wa:'+c.bx+','+c.by,txt:c.q>=0?((W.blocks[c.q].lift||0)*ENC_WORLD.step>0?'+':'')+(W.blocks[c.q].lift||0)*ENC_WORLD.step:'+',on:c.q===q,plan:1,ghost:c.q<0});
     [['wup','▲ Raise block'],['wdn','▼ Lower block'],['wrm',ENCED.wrmArm&&performance.now()-ENCED.wrmArm<3000?'Tap again: remove':'✕ Remove block']].forEach(([id,t],i)=>B.push({x:560+(i%2)*226,y:y0+Math.floor(i/2)*70,w:216,h:60,id,txt:t}));}
   return B;};
-function encEdBoardDraw(){const V=ENCED.vr;if(!V.cv)return;const E=ENCED.E,h=ENCED.tool+ENCED.rad+ENCED.str+V.hov+ENCED.lmKind+(E&&E.ok)+(ENCED.saved?1:0)+ENCED.undo.length+'|'+(ENCED.wsel|0)+JSON.stringify(encWorldOf(ENCED.C).blocks)+(ENCED.wrmArm&&performance.now()-ENCED.wrmArm<3000?'arm':'')+(V.perf||'');{const t=performance.now();if(!V.perfT||t-V.perfT>2000){V.perfT=t;let tr=0;try{tr=renderer.info.render.triangles;}catch(e){}V.perf=Math.round(ENCED.fps||0)+' FPS · '+Math.round(tr/1000)+'K TRIANGLES';}}if(h===V.hash)return;V.hash=h;const x=V.cv.getContext('2d');
+function encEdBoardDraw(){const V=ENCED.vr;if(!V.cv)return;const E=ENCED.E,h=ENCED.tool+ENCED.rad+ENCED.str+V.hov+ENCED.lmKind+(E&&E.ok)+(ENCED.saved?1:0)+(ENCED.autoAt||0)+ENCED.undo.length+'|'+(ENCED.wsel|0)+JSON.stringify(encWorldOf(ENCED.C).blocks)+(ENCED.wrmArm&&performance.now()-ENCED.wrmArm<3000?'arm':'')+(V.perf||'');{const t=performance.now();if(!V.perfT||t-V.perfT>2000){V.perfT=t;let tr=0;try{tr=renderer.info.render.triangles;}catch(e){}V.perf=Math.round(ENCED.fps||0)+' FPS · '+Math.round(tr/1000)+'K TRIANGLES';}}if(h===V.hash)return;V.hash=h;const x=V.cv.getContext('2d');
   x.fillStyle='rgba(16,12,26,0.94)';x.fillRect(0,0,1024,ED_VRH);x.strokeStyle='#4a3d63';x.lineWidth=4;x.strokeRect(2,2,1020,ED_VRH-4);x.textBaseline='top';x.font='900 30px Silkscreen, monospace';x.fillStyle='#5b8cff';x.fillText('TERRAIN BUILDER',22,18);
-  x.font='700 18px Silkscreen, monospace';x.fillStyle=E&&E.ok?'#7fe8a0':'#ff9a7a';x.textAlign='right';x.fillText((E&&E.ok?'PLAYABLE':'NOT PLAYABLE YET')+' · SIZE '+ENCED.rad+' · '+Math.round(ENCED.str*100)+'%'+(ENCED.saved?'':' · UNSAVED'),1000,26);x.font='700 13px Silkscreen, monospace';x.fillStyle='#a99fb8';x.fillText(V.perf||'',1000,48);x.textAlign='left';
+  x.font='700 18px Silkscreen, monospace';x.fillStyle=E&&E.ok?'#7fe8a0':'#ff9a7a';x.textAlign='right';x.fillText((E&&E.ok?'PLAYABLE':'NOT PLAYABLE YET')+' · SIZE '+ENCED.rad+' · '+Math.round(ENCED.str*100)+'%'+(ENCED.saved?'':ENCED.autoAt?' · AUTOSAVED':' · UNSAVED'),1000,26);x.font='700 13px Silkscreen, monospace';x.fillStyle='#a99fb8';x.fillText(V.perf||'',1000,48);x.textAlign='left';
   {const W=encWorldOf(ENCED.C),wy=64+Math.ceil(ED_TOOLS.length/5)*70+8+146;x.strokeStyle='#4a3d63';x.lineWidth=2;x.beginPath();x.moveTo(20,wy);x.lineTo(1004,wy);x.stroke();x.font='900 22px Silkscreen, monospace';x.fillStyle='#5b8cff';x.fillText('WORLD',22,wy+8);
     x.font='700 15px Silkscreen, monospace';x.fillStyle='#a99fb8';x.fillText(W.blocks.length+'/'+ENC_WORLD.max+' BLOCKS OF '+W.B+'×'+W.B+' · POINT AT + TO ADD A BLOCK, AT A BLOCK TO PICK IT',130,wy+12);}
   ED_VRB().forEach((b,i)=>{const hv=V.hov===i;x.fillStyle=b.on?'rgba(240,192,85,0.35)':hv?'rgba(240,192,85,0.18)':b.ghost?'rgba(28,23,48,0.5)':'#1c1730';x.fillRect(b.x,b.y,b.w,b.h);x.strokeStyle=b.on||hv?'#f0c055':b.ghost?'#6a5d83':'#4a3d63';x.lineWidth=3;if(b.ghost)x.setLineDash([6,5]);x.strokeRect(b.x,b.y,b.w,b.h);x.setLineDash([]);
@@ -8593,7 +8604,20 @@ function mlSaveSeed(note){const E=ELAB.E;if(!E||ELAB.custom)return false;const F
 function mlSaveTerrain(C,asNew){if(!C)return false;const T=mlGet(ML_TERR);if(asNew||!C.libId||!T.some(t=>t.id===C.libId))C.libId=mlId();if(!C.name)C.name='Terrain '+new Date().toLocaleDateString();
   let E=null;try{E=encFromCustom(C,ELAB.P);}catch(e){}
   const t={v:2,id:C.libId,name:C.name,date:Date.now(),N:C.N,blocks:C.world?C.world.blocks.length:0,P:mlAll(ELAB.P),L:mlCopy(ELAB.L),thumb:E?mlThumb(E):null,from:C.from?C.from.seed:null,ok:E?E.ok:false,build:BUILD};
-  mlSetMap(t,encPack(C));const i=T.findIndex(x=>x.id===t.id);if(i>=0)T.splice(i,1);T.unshift(t);const ok=mlPut(ML_TERR,T);if(ok)showBanner('Saved in 📁 My maps: '+C.name+(asNew?' (a new copy)':''));if(!$('mapLib').hidden)mlDraw();return ok;}
+  mlSetMap(t,encPack(C));const i=T.findIndex(x=>x.id===t.id);if(i>=0)T.splice(i,1);T.unshift(t);for(let q=T.length-1;q>=0;q--)if(T[q].auto&&T[q].id!==t.id){mlDropMap(T[q]);T.splice(q,1);}/* a proper save replaces the autosave */const ok=mlPut(ML_TERR,T);if(ok)showBanner('Saved in 📁 My maps: '+C.name+(asNew?' (a new copy)':''));if(!$('mapLib').hidden)mlDraw();return ok;}
+/* ---------- autosave (Build 235) ----------
+   While you work in the Terrain Builder, your map is saved by itself every ML_AUTO.every seconds after a change, and the moment the page is hidden
+   or closed. A map that's already in My maps keeps its own entry up to date. A map you haven't saved yet goes into one "Autosave" entry under
+   My terrains, which your first proper Save replaces. */
+const ML_AUTO={on:true,every:20};
+function mlAutoSave(force){if(!ML_AUTO.on||state!=='encedit'||!ENCED.C||!ENCED.autoDirty||ENCED.stroke)return false;const now=performance.now();if(!force&&now-(ENCED.autoT||0)<ML_AUTO.every*1000)return false;
+  ENCED.autoT=now;ENCED.autoDirty=false;const C=ENCED.C,E=ENCED.E,T=mlGet(ML_TERR),own=C.libId?T.find(t=>t.id===C.libId):null,old=own||T.find(t=>t.auto);
+  const t={v:2,id:old?old.id:mlId(),name:own?(C.name||own.name):'Autosave: '+(C.name||'unsaved terrain'),date:Date.now(),N:C.N,blocks:C.world?C.world.blocks.length:0,P:mlAll(ELAB.P),L:mlCopy(ELAB.L),thumb:E&&E.N===C.N?mlThumb(E):old?old.thumb:null,from:C.from?C.from.seed:null,ok:E?E.ok:false,build:BUILD};
+  if(!own)t.auto=1;let ok=false;try{mlSetMap(t,encPack(C));const i=T.findIndex(x=>x.id===t.id);if(i>=0)T.splice(i,1);T.unshift(t);ok=mlPut(ML_TERR,T);}catch(e){DE4LOG.err(e,'autosave');}
+  if(ok&&own)ENCED.saved=true;ENCED.autoAt=ok?Date.now():ENCED.autoAt;if(!$('mapLib').hidden)mlDraw();return ok;}
+setInterval(()=>{try{mlAutoSave(false);}catch(e){}},3000);
+for(const ev of['pagehide','beforeunload'])window.addEventListener(ev,()=>{try{mlAutoSave(true);}catch(e){}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)try{mlAutoSave(true);}catch(e){}});
 /* ---------- loading ---------- */
 function mlLoadSeed(i,edit){const f=mlGet(ML_SEEDS)[i];if(!f)return;if(!mlLeaveEd())return;ELAB.custom=null;ELAB.seed=f.seed>>>0;ELAB.P=mlSeedP(f);ELAB.L=Object.assign(mlCopy(ML_LV),f.L||{});
   if(state==='encedit')encEdClose();$('enclab').hidden=false;elParams();elGen();mlClose();elStatus();const same=!f.hash||ELAB.E.hash===f.hash;
@@ -8606,7 +8630,7 @@ const mlLeaveEd=()=>state!=='encedit'||ENCED.saved||confirm('Leave the terrain y
 /* ---------- the library panel ---------- */
 function mlOpen(){mlMigrate();$('mapLib').hidden=false;mlDraw();}
 function mlClose(){$('mapLib').hidden=true;}
-function mlCard(kind,i,o){const th=o.thumb?`<img src="${o.thumb}" alt="">`:'<span class="mlnoimg">⛰</span>',d=o.date?new Date(o.date).toLocaleDateString():'',isS=kind==='s';
+function mlCard(kind,i,o){const th=o.thumb?`<img src="${o.thumb}" alt="">`:'<span class="mlnoimg">⛰</span>',d=o.date?(o.auto?'↺ autosaved '+new Date(o.date).toLocaleString():new Date(o.date).toLocaleDateString()):'',isS=kind==='s';
   let N=o.N||0;if(!isS&&!N){try{N=JSON.parse(mlMapOf(o)).N;}catch(e){}}const name=isS?('Seed '+o.seed+(o.note?' · '+mlEsc(o.note):'')):mlEsc(o.name),sum=mlEsc(isS?mlSum(mlSeedP(o)):mlSum(o.P,N)+(o.blocks>1?' · a world of '+o.blocks+' blocks':''));
   return `<div class="mlcard">${th}<div class="mlmeta"><b>${name}</b><span>${sum}</span><span class="dim">${d}${o.build?' · '+mlEsc(o.build):''}${o.ok===false?' · <i class="no">not playable as saved</i>':''}</span>
     <div class="mlbtn"><button class="start" data-a="load" data-k="${kind}" data-i="${i}">Load</button><button data-a="edit" data-k="${kind}" data-i="${i}" title="${isS?'Shape it yourself: it becomes a new terrain; this seed stays as it is':'Open it in the Terrain Builder'}">✎ ${isS?'Shape it':'Edit'}</button><button data-a="ren" data-k="${kind}" data-i="${i}">${isS?'Note':'Rename'}</button><button data-a="exp" data-k="${kind}" data-i="${i}">Export</button><button data-a="del" data-k="${kind}" data-i="${i}" title="Delete">×</button></div></div></div>`;}

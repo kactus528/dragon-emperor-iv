@@ -145,6 +145,15 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Autosave in the Terrain Builder, and the likely cause of the crashes fixed (Build 235).**
+  - **Autosave.** Your map saves itself 20 s after a change (`ML_AUTO.every`), and straight away when the page is hidden or closed: taking the headset off, leaving the browser, or a tab switch.
+    - A map that's already in 📁 My maps keeps its own entry up to date.
+    - A map you haven't saved yet goes into a single **Autosave: <name>** entry under My terrains. Its card shows the time ("↺ autosaved …"). After a crash, open it from there.
+    - Your first proper Save replaces the Autosave entry.
+    - The VR board says AUTOSAVED instead of UNSAVED once an autosave has happened.
+  - **The crashes:** every rebuild of the builder's scene (after each brush stroke, block change or undo) left the old terrain, trees and water in the graphics chip's memory. On a big world that's many megabytes a stroke, so the Quest's browser eventually ran out of memory and had to be restarted. Removed objects now release that memory; the shared tree and prop shapes are kept.
+  - Undo keeps about half as many copies on big worlds (`ENC_WORLD.undoCells` 2,000,000 cells: about 8 steps at 480 tiles across, 30 on small maps).
+  - Tests: one new automatic check (autosave into one entry, reads back the same, replaced by a proper Save, keeps a saved map's entry up to date).
 - **Faster on the Quest with big worlds (Build 234).**
   - **The land is drawn in chunks** of 48×48 tiles (`ENC_CHUNK`) instead of one huge mesh. Chunks out of view aren't drawn, which helps most when you're zoomed in or playing.
   - **Brush strokes re-send only what they touch.** Before, every frame of a stroke re-sent the whole map's vertices to the graphics chip (over a million numbers on a 5-block world) and re-measured the whole mesh. Now only the chunks under the brush are updated.
