@@ -145,6 +145,11 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **No automatic rock inside caves (Build 248).** Inside a cave all the ground is brown cave floor, and walking works exactly as on the surface: you can go anywhere that isn't too steep.
+  - Grey now appears only where you paint it with **▦ Paint rock**; **▢ Erase rock** removes it. Painted rock is only a look, so you can still walk on it.
+  - The old Rock wall tool is gone from caves. Rock walls painted with it in earlier builds become painted rock and can be walked on.
+  - The cave-only rule that let floor run right up to a tall wall is gone too, so walking matches the surface. Tunnels keep it.
+  - Tests: the cave-tools check now covers painted rock.
 - **Two levels: walk over a tunnel and through it (Build 247).** Every roofed tile now has two levels: the tunnel floor below and the top of the roof above. Each unit knows which one it's on.
   - **Getting on top:** anywhere the roof meets the surrounding ground at about the same height (within 1.5 m, `ENC_LV.step`), you can walk straight across, as onto a bridge. Your units stay on the surface nearest their feet (within 1.6 m, `ENC_LV.climb`): walking over the hill takes you onto the roof, and walking in through a mouth takes you under it.
   - **Pathfinding** covers both levels, so troops find their own way up onto a roof or round and down into the tunnel. Orders keep the level you pointed at: while the roof is drawn solid, pointing at it means its top; while it's faded, the floor beneath.
