@@ -783,7 +783,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 243';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 244';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -2921,13 +2921,16 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
       return{ok:A.N===160&&solid===80*80&&moved&&Math.abs(B2.ceil[k]-c0-ENC_WORLD.step)<1e-3&&E.ok,got:`${W.blocks.length} blocks on ${A.N}; new block ${solid}/6400 rock; chest moved with its block ${moved}; ceiling rose ${(B2.ceil[k]-c0).toFixed(1)} m; playable ${E.ok}`};});
     T('Cave tools work like the surface tools: Lower sinks the floor, Raise builds the floor up into rock and makes a wall taller, Lower brings a wall down, Dig carves a wall away level with the floor, Flatten levels to where you start',()=>{const I=encInsideNew('t'),N=I.N,k=(i,j)=>j*N+i;elOpen();encEdOpen(encCustomNew(100,4));ENCED.C=I;encEdRebuild();const show=q=>ENCED.E.Hv[q];
       const stroke=(t,i,j,n)=>{ENCED.tool=t;ENCED.rad=3;ENCED.str=1;ENCED.hit={x:dwx(i),z:dwz(j)};encEdBegin();for(let f=0;f<n;f++)encEdApply(1/30);encEdEnd();if(ENCED.pend>0)encEdRebuild();};
-      const a=show(k(40,40));stroke('lower',40,40,10);const sink=show(k(40,40))<a-1,b=show(k(20,40));stroke('raise',20,40,10);const tall=show(k(20,40))>b+1;stroke('raise',40,30,20);const built=ENCED.E.rock[k(40,30)]===1;
-      stroke('lower',40,30,20);const back=ENCED.E.T[k(40,30)]===1;stroke('dig',53,40,20);const dug=ENCED.E.T[k(54,40)]===1&&Math.abs(ENCED.C.H[k(54,40)])<0.05;ENCED.tool='flatten';ENCED.rad=4;ENCED.str=1;ENCED.hit={x:dwx(40),z:dwz(46)};encEdBegin();const tg=ENCED.target;ENCED.hit={x:dwx(40),z:dwz(52)};for(let f=0;f<40;f++)encEdApply(1/30);encEdEnd();if(ENCED.pend>0)encEdRebuild();const flat=Math.abs(ENCED.C.H[k(40,53)]-tg)<0.3&&ENCED.E.T[k(40,53)]===1;encEdClose();$('enclab').hidden=true;$('title').hidden=true;
+      const a=show(k(40,40));stroke('lower',40,40,10);const sink=show(k(40,40))<a-1,b=show(k(20,40));stroke('raise',20,40,10);const tall=show(k(20,40))>b+1;stroke('raise',40,30,40);const built=ENCED.E.rock[k(40,30)]===1;
+      stroke('lower',40,30,40);const back=ENCED.E.T[k(40,30)]===1;stroke('dig',53,40,20);const dug=ENCED.E.T[k(54,40)]===1&&Math.abs(ENCED.C.H[k(54,40)])<0.05;ENCED.tool='flatten';ENCED.rad=4;ENCED.str=1;ENCED.hit={x:dwx(40),z:dwz(46)};encEdBegin();const tg=ENCED.target;ENCED.hit={x:dwx(40),z:dwz(52)};for(let f=0;f<40;f++)encEdApply(1/30);encEdEnd();if(ENCED.pend>0)encEdRebuild();const flat=Math.abs(ENCED.C.H[k(40,53)]-tg)<0.3&&ENCED.E.T[k(40,53)]===1;encEdClose();$('enclab').hidden=true;$('title').hidden=true;
       return{ok:sink&&tall&&built&&back&&dug&&flat,got:`floor sinks ${sink}; wall grows ${tall}; floor built into rock ${built}; dug back ${back}; Dig carves level ${dug}; Flatten brings rock down to the floor ${flat}`};});
     T('Play from inside a cave starts the run in that cave at its arrival point, and coming back up leads out of its mouth',()=>{const N=100,C=encCustomNew(N,4);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const r=Math.max(0,1-Math.abs(j-35)/14);C.H[j*N+i]=4+16*r*r*(3-2*r);}
       C.start={x:50,y:90};C.goal={x:50,y:75};C.path.fill(0);elOpen();encEdOpen(C);ENCED.tool='cave';ENCED.hit={x:dwx(30),z:dwz(47)};encEdPlace();encEdInside(0);encEdPlay(false);const g=dAct(),Ei=DUN.enc,inn=!!(DUN.inside&&Ei.inside),at=Math.hypot(g.x-dwx(Ei.start.x),g.z-dwz(Ei.start.y));
       for(let q=0;q<5;q++){g.x=dwx(Ei.start.x+9);g.z=dwz(Ei.start.y);dunTick(1/30,performance.now()/1000);}for(let q=0;q<10&&DUN.inside;q++){g.x=dwx(Ei.start.x);g.z=dwz(Ei.start.y);dunTick(1/30,performance.now()/1000);}const up=!DUN.inside&&DUN.enc&&!DUN.enc.inside;try{dunLeave('back');}catch(e){}$('enclab').hidden=true;$('title').hidden=true;
       return{ok:inn&&at<1&&up,got:`started inside ${inn}, ${at.toFixed(1)} m from the arrival point; came up the mouth ${up}`};});
+    T('Cave ceiling everywhere: +2 m turns too-high ground into floor, and Undo takes it back',()=>{const I=encInsideNew('t'),N=I.N;for(let i=30;i<50;i++)I.H[40*N+i]=Math.max(I.H[40*N+i],0);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i;if(I.H[k]<1)I.H[k]=Math.min(5,Math.hypot(i-40,j-40)*0.4);}
+      elOpen();encEdOpen(encCustomNew(100,4));ENCED.C=I;encEdRebuild();const cnt=()=>{let n=0;for(const r of ENCED.E.rock)n+=r;return n;},a=cnt();encEdCeilAll(1);const b=cnt();encEdUndo();const c=cnt();encEdClose();$('enclab').hidden=true;$('title').hidden=true;
+      return{ok:b<a&&c===a,got:`rock tiles ${a} → ${b} after +${ENC_IN.ceilStep} m → ${c} after Undo`};});
     T('Worlds: water runs off a block into the void and is gone; only the cells near water are worked on, so a big world flows as cheaply as a small one',()=>{const N0=80,C=encCustomNew(N0,4);for(let j=0;j<N0;j++)for(let i=0;i<N0;i++)C.H[j*N0+i]=8-i*0.06;
       let W=encWorldAdd(C,-1,0).C;W=encWorldLift(W,1,1).C;const N=W.N,R=encWorldRect(W.world,W.world.blocks[0]);W.springs=[{x:R.i0+40,y:R.j0+40,rate:6}];const F=encFlowNew(W);for(let q=0;q<1200;q++)encFlowStep(F,W.H,ENC_FLOW.dt,W.springs);
       let wv=0,wet=0;for(let k=0;k<N*N;k++){if(W.vd[k]&&F.d[k]>0)wv++;if(F.d[k]>0.02)wet++;}
@@ -8451,7 +8454,7 @@ function encEdApply(dt){const C=ENCED.C,N=C.N,h=ENCED.hit;if(!h)return;const ci=
   const src=t==='smooth'||t==='path'?new Float32Array(H):null,sox=t==='smooth'?new Float32Array(C.ox):null,soz=t==='smooth'?new Float32Array(C.oz):null,hk=encEdIdx(h),hy=H[hk],hd=ENCED.hdir||encEdUphill(C,hk),mo=ENC_CRAG.max*DT,nz=t==='rough'?encNoise(((Date.now()/400)|0)^0x5bd1e995):null;
   const VD=C.world?C.vd:null;for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const d=Math.hypot(i-ci,j-cj);if(d>r)continue;const w=(1-(d/r)**2)**2,k=j*N+i;if(VD&&VD[k])continue;/* nothing to shape in the void */
     switch(t){case 'raise':H[k]+=s*7*dt*w;break;case 'lower':H[k]-=s*7*dt*w;break;
-      case 'dig':/* inside a cave: rock goes, with a firm edge, down to the floor you started from (or the nearest floor), and no deeper */if(ENCED.rock0&&ENCED.rock0[k]&&H[k]>ENCED.digTo)H[k]=Math.max(ENCED.digTo,H[k]-s*12*dt*(d<=r*0.85?1:w));break;
+      case 'dig':/* inside a cave: rock goes, with a firm edge, down to the floor you started from (or the nearest floor), and no deeper */if(ENCED.rock0&&ENCED.rock0[k]&&H[k]>ENCED.digTo)H[k]=Math.max(ENCED.digTo,H[k]-s*40*dt*(d<=r*0.85?1:w));/* quick: it's a carving tool */break;
       case 'flatten':if(ENCED.target!=null)H[k]+=(ENCED.target-H[k])*Math.min(1,s*9*dt*w);break;
       case 'smooth':{const a=(src[k-1]+src[k+1]+src[k-N]+src[k+N]+src[k-N-1]+src[k-N+1]+src[k+N-1]+src[k+N+1])/8,f=Math.min(1,s*12*dt*w);H[k]+=(a-H[k])*f;C.ox[k]+=((sox[k-1]+sox[k+1]+sox[k-N]+sox[k+N])/4-C.ox[k])*f;C.oz[k]+=((soz[k-1]+soz[k+1]+soz[k-N]+soz[k+N])/4-C.oz[k])*f;break;}
       case 'push':case 'pull':{const d3=Math.hypot(d,(H[k]-hy)/DT);if(d3>r)break;const w3=(1-(d3/r)**2)**2,sg=t==='push'?1:-1,m=ENC_CRAG.rate*s*dt*w3*sg;C.ox[k]+=hd.x*m;C.oz[k]+=hd.z*m;const l=Math.hypot(C.ox[k],C.oz[k]);if(l>mo){C.ox[k]*=mo/l;C.oz[k]*=mo/l;}break;}
@@ -8564,6 +8567,7 @@ const ED_VRB=()=>{const B=[];ED_TOOLS.forEach(([k,n,ic],i)=>B.push({x:20+(i%5)*1
   [['undo','↶ Undo (A)'],['redo','↷ Redo'],['flow',ENCED.flowOn?'⏸ Stop':'▶ Flow'],['rain','🌧 Rain'],['save','Save'],['play',ENCED.E&&!ENCED.E.ok?'⚔ Test it':'⚔ Play it'],['done','Done']].forEach(([id,t],i)=>B.push({x:20+i*141,y:y+76,w:134,h:62,id,txt:t,on:id==='flow'&&ENCED.flowOn}));
   /* the world (Build 229, laid out properly in 229b): a plan of the blocks you can point at (+ adds a block there, a block picks it), and its buttons */
   B.push(ENCED.C.inside?{x:786,y:y+240,w:216,h:60,id:'wsurf',txt:'▲ To the surface'}:{x:786,y:y+240,w:216,h:60,id:'win',txt:'⛏ Inside a cave'});
+  if(ENCED.C.inside){B.push({x:560,y:y+310,w:216,h:60,id:'cup',txt:'⏶ Ceiling +'+ENC_IN.ceilStep+' m'});B.push({x:786,y:y+310,w:216,h:60,id:'cdn',txt:'⏷ Ceiling −'+ENC_IN.ceilStep+' m'});}
   {const W=encWorldOf(ENCED.C),q=Math.min(ENCED.wsel|0,W.blocks.length-1),y0=y+170,G=encEdVrPlan();
     for(const c of G.cells)B.push({x:c.x,y:c.y,w:c.s-4,h:c.s-4,id:c.q>=0?'wq:'+c.q:'wa:'+c.bx+','+c.by,txt:c.q>=0?((W.blocks[c.q].lift||0)*ENC_WORLD.step>0?'+':'')+(W.blocks[c.q].lift||0)*ENC_WORLD.step:'+',on:c.q===q,plan:1,ghost:c.q<0});
     [['wup','▲ Raise block'],['wdn','▼ Lower block'],['wrm',ENCED.wrmArm&&performance.now()-ENCED.wrmArm<3000?'Tap again: remove':'✕ Remove block']].forEach(([id,t],i)=>B.push({x:560+(i%2)*226,y:y0+Math.floor(i/2)*70,w:216,h:60,id,txt:t}));}
@@ -8580,7 +8584,7 @@ function encEdBoardDraw(){const V=ENCED.vr;if(!V.cv)return;const E=ENCED.E,h=ENC
 function encEdBoardClick(i){const b=ED_VRB()[i];if(!b)return;const id=b.id;sfx('blip',500);buzz(0.4,40);
   if(id.startsWith('t:'))ENCED.tool=id.slice(2);else if(id==='rad-')ENCED.rad=Math.max(1,ENCED.rad-1);else if(id==='rad+')ENCED.rad=Math.min(16,ENCED.rad+1);else if(id==='str-')ENCED.str=Math.max(0.1,+(ENCED.str-0.1).toFixed(2));else if(id==='str+')ENCED.str=Math.min(1,+(ENCED.str+0.1).toFixed(2));
   else if(id==='lm'){const K=Object.keys(ENC_LM);ENCED.lmKind=K[(K.indexOf(ENCED.lmKind)+1)%K.length];ENCED.tool='landmark';}else if(id==='undo')encEdUndo();else if(id==='redo')encEdRedo();else if(id==='save')$('edSave').click();else if(id==='flow')$('edFlow').click();else if(id==='play')encEdPlay(true);else if(id==='rain')$('edRain').click();else if(id==='done'){try{const s=renderer.xr.getSession();if(s)s.end();}catch(e){}}
-  else if(id==='win'){const q=encEdNearCave();if(q<0)showBanner('Place a cave mouth first, then point near it and press this',true);else encEdInside(q);}else if(id==='wsurf')encEdSurface();
+  else if(id==='win'){const q=encEdNearCave();if(q<0)showBanner('Place a cave mouth first, then point near it and press this',true);else encEdInside(q);}else if(id==='wsurf')encEdSurface();else if(id==='cup'||id==='cdn')encEdCeilAll(id==='cup'?1:-1);
   else if(id.startsWith('wq:'))ENCED.wsel=+id.slice(3);else if(id==='wup'||id==='wdn')encEdWorld(id==='wup'?'up':'dn');
   else if(id==='wrm'){if(ENCED.wrmArm&&performance.now()-ENCED.wrmArm<3000){ENCED.wrmArm=0;encEdWorld('rm',0,0,true);}else{ENCED.wrmArm=performance.now();showBanner('Tap ✕ again to remove block '+((ENCED.wsel|0)+1)+' and everything on it');}}
   else if(id.startsWith('wa:')){const [bx,by]=id.slice(3).split(',').map(Number);encEdWorld('add',bx,by);}
@@ -8623,7 +8627,7 @@ $('edNoSprings').addEventListener('click',()=>{const C=ENCED.C;if(!(C.springs||[
    is solid rock, drawn up at the ceiling's height, so digging with Lower opens passages and Raise floor / Lower ceiling closes them.
    Inside: the arrival point (where you come down), monster groups, treasure chests, water, springs, landmarks, and ways out that come up at
    another cave mouth on the same map. Going in is under dungeon rules: one general at a time with up to ENC_IN.troopCap troops. */
-const ENC_IN={N:80,ceil0:4,head:1.9,room:150,troopCap:120,chestGold:40,arm:6,reach:2,
+const ENC_IN={N:80,ceil0:8,ceilStep:2,head:1.9,room:150,troopCap:120,chestGold:40,arm:6,reach:2,
   light:{sun:[.42,.36,.28],amb:[.50,.47,.46],dir:[0.35,1,0.25],sky:[.03,.03,.04],night:false},bg:0x07060a};
 ENC_PAL.cave={rockW:[.62,.64,.70],lo:[.50,.38,.25],hi:[.58,.45,.30],rock:[.36,.34,.33],dirt:[.52,.44,.33],bed:[.22,.26,.26],water:[.20,.40,.46],leaf:[.30,.40,.24],pine:[.20,.30,.22],skirt:[.16,.14,.13],wall:[.5,.46,.4],roof:[.4,.3,.2],roof2:[.5,.42,.3],trim:[.3,.22,.15]};
 /* a new interior: solid rock with one chamber dug out around the arrival point */
@@ -8666,13 +8670,16 @@ function encEdSurface(){const U=ENCED.up;if(!U)return;if(ENCED.flowOn)encEdFlowS
   ENCED.undo=U.undo;ENCED.redo=[];ENCED.undo.push(encCustomClone(S));encEdUndoTrim();const S2=encCustomClone(S);S2.libId=S.libId;S2.caves=S2.caves.map(c=>(c.seed>>>0)===U.seed?Object.assign({},c,{inside:I}):c);
   ENCED.C=S2;ENCED.up=null;ED_TOOLS=ED_TOOLS_SURF;if(!ED_TOOLS.some(t=>t[0]===ENCED.tool))ENCED.tool=U.tool||'raise';ENCED.saved=false;encEdRebuild();encEdBg();orbit.r=Math.max(orbit.r,S2.N*DT*0.7);if(xrActive)encEdVrPlace();encEdPanel();
   showBanner('Back on the surface. The cave keeps what you built inside');sfx('blip',520);}
+/* the whole ceiling up or down a step (Build 244): the quick way to turn too-high ground into floor, or close a cave in. Undo takes it back */
+function encEdCeilAll(dir){const C=ENCED.C;if(!C.ceil)return;encEdBegin();ENCED.stroke=false;dGround.H=null;for(let k=0;k<C.ceil.length;k++)C.ceil[k]+=dir*ENC_IN.ceilStep;ENCED.saved=false;encEdRebuild();encEdPanel();
+  let n=0;for(const r of ENCED.E.rock)n+=r;showBanner('Ceiling '+(dir>0?'raised':'lowered')+' '+ENC_IN.ceilStep+' m: '+Math.round(100-100*n/ENCED.E.rock.length)+'% of the cave is open floor now');sfx('blip',dir>0?520:330);}
 function encEdBg(){scene.background=ENCED.C.inside?new THREE.Color(ENC_IN.bg):xrActive?ENC.bg:new THREE.Color(0x9fc3dc);}
 /* the cave nearest the pointer (or the first) */
 function encEdNearCave(){const C=ENCED.C,cs=C.caves||[];if(!cs.length)return -1;const h=ENCED.hit;if(!h)return 0;const N=C.N,i=h.x/DT+N/2-0.5,j=h.z/DT+N/2-0.5;let b=0,bd=1e9;cs.forEach((c,q)=>{const d=Math.hypot(c.x-i,c.y-j);if(d<bd){bd=d;b=q;}});return b;}
 /* the World panel: inside, it's the way back; on the surface, one button per cave to build its inside */
 encEdWorldUI=(f=>()=>{const el=$('edWorld');if(!el)return;if(ENCED.C.inside){f();const U=ENCED.up,I=ENCED.C,d=document.createElement('div');d.innerHTML=`<b>Inside ${U?encCaveName(U.C,U.i):'a cave'}</b> <span class="dim">${I.N}×${I.N} · ${(I.chests||[]).length} chests · ${(I.exits||[]).length} ways out</span>
     <p class="dim" style="margin:2px 0">The tools work as on the surface: ground that stands within ${ENC_IN.head} m of the ceiling is rock (grey), lower ground is cave floor. ⛏ Dig carves rock down level with the floor you start from. Raise / Lower ceiling move where rock begins (orange floor = low ceiling). Way out: comes up at another cave mouth.</p>
-    <div class="dlctl"><button data-w="surf">▲ Back to the surface</button></div>`;d.querySelector('[data-w="surf"]').addEventListener('click',encEdSurface);el.prepend(d);return;}
+    <div class="dlctl"><button data-w="surf">▲ Back to the surface</button><button data-w="cup" title="Lift the whole ceiling ${ENC_IN.ceilStep} m: ground that was too close to it becomes floor">⏶ Ceiling +${ENC_IN.ceilStep} m everywhere</button><button data-w="cdn">⏷ Ceiling −${ENC_IN.ceilStep} m</button></div>`;d.querySelector('[data-w="surf"]').addEventListener('click',encEdSurface);d.querySelector('[data-w="cup"]').addEventListener('click',()=>encEdCeilAll(1));d.querySelector('[data-w="cdn"]').addEventListener('click',()=>encEdCeilAll(-1));el.prepend(d);return;}
   f();const cs=ENCED.C.caves||[];if(cs.length){const d=document.createElement('div');d.className='dlctl';d.innerHTML='<span class="dim">Caves:</span> '+cs.map((c,i)=>`<button data-in="${i}" title="Build the inside of ${encCaveName(ENCED.C,i)}">⛏ Inside ${encCaveName(ENCED.C,i)}${c.inside?' ✓':''}</button>`).join('');
     d.querySelectorAll('[data-in]').forEach(b=>b.addEventListener('click',()=>encEdInside(+b.dataset.in)));el.appendChild(d);}})(encEdWorldUI);
 encEdClose=(f=>(...a)=>{if(ENCED.up)encEdSurface();return f(...a);})(encEdClose);

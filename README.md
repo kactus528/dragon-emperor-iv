@@ -145,6 +145,11 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **More room under cave ceilings (Build 244).**
+  - **New caves** start with the ceiling 8 m up (`ENC_IN.ceil0`, was 4 m). The chamber floor is at 0 and the solid rock around it stands 8 m tall, so you can raise floors, ramps and terraces up to about 6 m before they turn to rock.
+  - **Ceiling ±2 m everywhere** (`ENC_IN.ceilStep`): two new buttons in the cave's World panel and on the VR board. They lift or drop the whole ceiling in one go, which is the quick way to turn too-high (grey) ground into floor in a cave you've already built. Undo takes it back.
+  - **⛏ Dig** is much faster (it cuts the full height of the rock in a moment), since there's twice as much rock to cut.
+  - Tests: one new automatic check.
 - **Clearer cave messages (Build 243).**
   - A hand-built cave whose inside fails its checks now says why on its marker, for example "Inside: start area is open, enough room to fight", instead of "No cavern behind this cave".
   - Playing into such a cave goes in as a test run, with the snag markers shown inside.
