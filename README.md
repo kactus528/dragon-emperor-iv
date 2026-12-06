@@ -145,6 +145,9 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **The real height ceiling is gone (Build 233).** The brushes kept the ground between −20 m and 120 m, a limit from before worlds existed. A block raised above 120 m was cut down to 120 m wherever a brush touched it, which dug the pits and flat-topped walls into high blocks. Raise could never take land above 120 m either.
+  - The limits are now −300 m to 1500 m (`ENC_HLIM`; saved maps hold ±1600 m). Raising and lowering whole blocks keeps to the same limits.
+  - Tests: one new automatic check (a block raised to about 144 m, raised further by the brush, and smoothed without being cut down).
 - **No more height ceiling when sculpting (Build 232).** Holding Raise on a spot used to stop rising at about eye level and grow a flat-topped cliff toward you instead. As the hill rose into your line of sight, the pointer met its near side rather than its top, so the brush crept toward you.
   - During a stroke the pointer now aims at the land as it was when the stroke began. Holding the trigger on one spot keeps raising that spot, however tall it gets. Lower and the other brushes work the same way. The ring still sits on the live surface.
   - Pointing from inside the land (in VR, a peak can reach above your hand) now passes through to the first ground beyond, instead of hitting right where your hand is.

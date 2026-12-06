@@ -783,7 +783,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 232';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 233';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -2892,6 +2892,9 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
       const o={x:0,y:30,z:150},d0={x:0,y:dY(0,0)-30,z:-150},l=Math.hypot(d0.y,d0.z),d={x:0,y:d0.y/l,z:d0.z/l},aim=()=>{const g=dGround(o,d);ENCED.hit=g?{x:g.x,z:g.z}:null;};aim();encEdBegin();let mz=0;
       for(let f=0;f<600;f++){aim();encEdApply(1/30);encEdLive();if(ENCED.hit)mz=Math.max(mz,Math.abs(ENCED.hit.z));}const N=ENCED.C.N,top=ENCED.C.H[(N/2)*N+N/2];encEdEnd();encEdClose();$('enclab').hidden=true;$('title').hidden=true;
       return{ok:mz<0.5&&top>60,got:`brush stayed within ${mz.toFixed(2)} m of where it started; that spot rose to ${top.toFixed(0)} m in 20 s`};});
+    T('Terrain Builder: land can be raised far above 120 m, and brushing a high block never cuts it down',()=>{elOpen();elGen();let W=encWorldAdd(encCustomNew(80,4),1,0).C;for(let q=0;q<70;q++)W=encWorldLift(W,1,1).C;encEdOpen(W);const N=W.N,R=encWorldRect(W.world,W.world.blocks[1]),ci=(R.i0+R.i1)>>1,cj=(R.j0+R.j1)>>1,k=cj*N+ci,h0=ENCED.C.H[k];
+      ENCED.tool='raise';ENCED.str=1;ENCED.rad=4;ENCED.hit={x:dwx(ci),z:dwz(cj)};encEdBegin();for(let f=0;f<300;f++)encEdApply(1/30);const h1=ENCED.C.H[k];encEdEnd();ENCED.tool='smooth';ENCED.hit={x:dwx(ci+20),z:dwz(cj)};encEdBegin();for(let f=0;f<30;f++)encEdApply(1/30);const h2=ENCED.C.H[cj*N+ci+20];encEdEnd();encEdClose();$('enclab').hidden=true;$('title').hidden=true;
+      return{ok:h0>140&&h1>h0+30&&h2>130,got:`a block raised to ${h0.toFixed(0)} m; 10 s of Raise took its middle to ${h1.toFixed(0)} m; smoothing elsewhere on it left ${h2.toFixed(0)} m`};});
     T('Worlds: water runs off a block into the void and is gone; only the cells near water are worked on, so a big world flows as cheaply as a small one',()=>{const N0=80,C=encCustomNew(N0,4);for(let j=0;j<N0;j++)for(let i=0;i<N0;i++)C.H[j*N0+i]=8-i*0.06;
       let W=encWorldAdd(C,-1,0).C;W=encWorldLift(W,1,1).C;const N=W.N,R=encWorldRect(W.world,W.world.blocks[0]);W.springs=[{x:R.i0+40,y:R.j0+40,rate:6}];const F=encFlowNew(W);for(let q=0;q<1200;q++)encFlowStep(F,W.H,ENC_FLOW.dt,W.springs);
       let wv=0,wet=0;for(let k=0;k<N*N;k++){if(W.vd[k]&&F.d[k]>0)wv++;if(F.d[k]>0.02)wet++;}
@@ -8248,7 +8251,7 @@ function encWorldRemove(C,q){const W=encWorldOf(C);if(W.blocks.length<=1)return{
 function encWorldLift(C,q,dir){const W=encWorldOf(C),b=W.blocks[q];if(!b)return{err:'No block there'};const C2=encCustomClone(C);if(!C2.world)C2.world={B:W.B,blocks:W.blocks.map(x=>({...x}))};
   const N=C2.N,B=W.B,dh=dir*ENC_WORLD.step,w=Math.max(1,Math.min(ENC_WORLD.blend,B/2)),R=encWorldRect(W,b),others=W.blocks.filter((x,i)=>i!==q).map(x=>encWorldRect(W,x));
   const dist=(i,j,S)=>Math.hypot(Math.max(S.i0-i,0,i-S.i1),Math.max(S.j0-j,0,j-S.j1));
-  const add=(k,f)=>{C2.H[k]+=dh*f;if(!isNaN(C2.water[k]))C2.water[k]+=dh*f;};
+  const add=(k,f)=>{C2.H[k]=Math.max(ENC_HLIM[0],Math.min(ENC_HLIM[1],C2.H[k]+dh*f));if(!isNaN(C2.water[k]))C2.water[k]+=dh*f;};
   for(let j=R.j0;j<=R.j1;j++)for(let i=R.i0;i<=R.i1;i++){let dn=1e9;for(const S of others)dn=Math.min(dn,dist(i,j,S));add(j*N+i,dn>=1e9?1:0.5+0.5*encSS(0,1,(dn-0.5)/w));}
   for(const S of others){/* the neighbours' side of each seam */const i0=Math.max(S.i0,R.i0-Math.ceil(w)),i1=Math.min(S.i1,R.i1+Math.ceil(w)),j0=Math.max(S.j0,R.j0-Math.ceil(w)),j1=Math.min(S.j1,R.j1+Math.ceil(w));
     for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const d=dist(i,j,R);if(d>=w+0.5)continue;add(j*N+i,0.5-0.5*encSS(0,1,(d-0.5)/w));}}
@@ -8347,6 +8350,8 @@ $('elGo').addEventListener('click',()=>elStart(false));$('elVR').addEventListene
 const ENCED={C:null,E:null,tool:'raise',rad:4,str:0.5,step:2.5,undo:[],redo:[],stroke:false,hit:null,target:null,lmKind:'shrine',mode:'paint',dirty:null,ptr:null,orb:null,setR:12,saved:true,vr:{board:null,hov:-1,tex:null,cv:null,hash:''}};
 const ED_TOOLS=[['raise','Raise','▲'],['lower','Lower','▼'],['flatten','Flatten','▬'],['smooth','Smooth','≈'],['terrace','Terrace','☰'],['rough','Roughen','✶'],['path','Paint trail','⋯'],['unpath','Erase trail','⌫'],
   ['water','Water','≋'],['drain','Drain','◌'],['forest','Plant trees','♣'],['fell','Clear trees','✂'],['block','Block','■'],['open','Force open','□'],['start','Start','S'],['goal','Waystone','W'],['camp','Monster camp','☠'],['settle','Settlement','⌂'],['landmark','Landmark','◆'],['erase','Remove marker','✗'],['push','Push in','⇥'],['pull','Pull out','⇤'],['cave','Cave mouth','◠'],['spring','Spring','⛲'],['unspring','Remove spring','⊘']];
+/* how low and high the ground may go (Build 233: was -20 to 120 m, which cut a raised block's land down to 120 m wherever you touched it). Saved maps hold ±1600 m */
+const ENC_HLIM=[-300,1500];
 const ED_ONCE=new Set(['start','goal','camp','settle','landmark','erase','cave','spring','unspring']);
 /* open the builder on a custom map (from the Lab's current map, a blank one, or a saved one) */
 function encEdOpen(C){if(!C)return;if(C.world&&!(C.vd&&C.vd.length===C.N*C.N))encWorldVoid(C);ENCED.C=C;ENCED.wsel=0;ENCED.vrPlaced=false;ENCED.undo=[];ENCED.redo=[];ENCED.saved=!!C.name;audioInit();$('enclab').hidden=true;$('title').hidden=true;$('encEd').hidden=false;
@@ -8386,7 +8391,7 @@ function encEdApply(dt){const C=ENCED.C,N=C.N,h=ENCED.hit;if(!h)return;const ci=
       case 'water':if(ENCED.flowOn&&ENCED.flow){ENCED.flow.d[k]+=s*2.4*dt*w;break;}if(d<=r*0.85){const lv=ENCED.wlev;C.water[k]=lv;if(H[k]>lv-1.0&&H[k]<lv+1.5)H[k]-=Math.min(H[k]-(lv-1.0),s*5*dt*w+0.02);}break;
       case 'drain':if(ENCED.flowOn&&ENCED.flow){ENCED.flow.d[k]=Math.max(0,ENCED.flow.d[k]-s*2.4*dt*w);break;}if(d<=r*0.85)C.water[k]=NaN;break;
       case 'block':if(d<=r*0.8)C.blk[k]=1;break;case 'open':if(d<=r*0.8)C.blk[k]=2;break;}
-    if(H[k]<-20)H[k]=-20;if(H[k]>120)H[k]=120;}
+    if(H[k]<ENC_HLIM[0])H[k]=ENC_HLIM[0];if(H[k]>ENC_HLIM[1])H[k]=ENC_HLIM[1];}
   if(t==='forest'){const want=Math.max(1,Math.round(r*r*s*dt*1.5)),rr=Math.random;for(let q=0;q<want;q++){const a=rr()*6.28,dd=Math.sqrt(rr())*r,x=ci+Math.cos(a)*dd,y=cj+Math.sin(a)*dd,k=Math.round(y)*N+Math.round(x);
       if(x<1||y<1||x>N-2||y>N-2||C.path[k]||!isNaN(C.water[k])||C.trees.some(o=>Math.abs(o.x-x)<1.3&&Math.abs(o.y-y)<1.3))continue;C.trees.push({x,y,s:0.8+rr()*0.7});}}
   if(t==='fell')C.trees=C.trees.filter(o=>Math.hypot(o.x-ci,o.y-cj)>r);
