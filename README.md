@@ -145,6 +145,10 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **World section on the VR board; no sky backdrop in encounters (Build 230).**
+  - The VR Terrain Builder board is taller and has a proper **WORLD** section under the buttons. It shows a plan of your blocks: point at a dashed **+** to add a block there, or at a block to pick it (each block shows its height in metres). **▲ Raise block**, **▼ Lower block** and **✕ Remove block** sit beside the plan. Remove asks for a second tap within 3 seconds.
+  - Build 229's single World row was easy to miss among the sculpting buttons, so this section replaces it.
+  - The gradient sky backdrop is switched off in encounters and the Terrain Builder, on desktop and in VR. Battles and the rest of the game keep it.
 - **Worlds made of blocks (Build 229).** The Terrain Builder's new **World** panel joins more blocks onto a map, so you can build bigger maps in any shape.
   - A map you open becomes the first block, and its size is the block size for that world. Every block matches it, so to make a world of 160×160 blocks, start from a 160-tile map.
   - The panel shows the blocks as a small plan. Click a **+** beside any block to add one there, in any direction: 1×3, 2×3, an L, a U and so on. A world can have up to 8 blocks (`ENC_WORLD.max`) and be up to 640 tiles across (`ENC_WORLD.maxSide`). That's 4 blocks in a row at 160, 5 at 120 and 8 at 80.
