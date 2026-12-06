@@ -696,7 +696,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
   <div id="elPlay"><b>Play this road</b><p>Your generals start at the green circle with their troops. Reach the waystone at the far end. Monsters wait in the clearings; villagers go about their day in any settlement, and can be hurt if fighting reaches them.</p><div id="elGens"></div>
     <div class="dlctl"><label>Troops each <input id="elTr" type="range" min="10" max="300" step="10" value="120"> <b id="elTrV"></b></label>
       <label>Level <select id="elLv"><option value="0">As listed</option><option value="3">+3</option><option value="6">+6</option><option value="10">Max</option></select></label>
-      <label>Monsters <select id="elMon"><option value="0">None</option><option value="0.5">Weak</option><option value="1" selected>Normal</option><option value="1.5">Strong</option><option value="2.5">Brutal</option></select></label><label title="Monsters are already in the settlement when you arrive"><input type="checkbox" id="elRaid"> Raid the settlement</label></div>
+      <label>Monsters <select id="elMon"><option value="0">None</option><option value="0.5">Weak</option><option value="1" selected>Normal</option><option value="1.5">Strong</option><option value="2.5">Brutal</option></select></label><label title="Monsters are already in the settlement when you arrive"><input type="checkbox" id="elRaid"> Raid the settlement</label><label title="The water keeps moving while you play: shallow water slows you, deep water blocks the way and hurts anyone in over their heads"><input type="checkbox" id="elLive" checked> Live water</label></div>
     <div class="dlctl"><button id="elGo" class="start">Play</button><button id="elVR">Play in VR</button></div><p id="elRes"></p></div>
   <textarea id="elOut" aria-label="Settings export"></textarea>
   <div class="dlctl"><button id="elCopy">Copy settings</button><button id="elLoad">Load pasted settings</button></div></div></div>
@@ -782,7 +782,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 224';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 225';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -2887,6 +2887,12 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
       const inB=encProps(ENCED.E,DUN.look,false).length;$('edNoSprings').click();const none=ENCED.C.springs.length;encEdUndo();const back=ENCED.C.springs.length;const E=ENCED.E;ENCED.saved=true;encEdClose();$('enclab').hidden=true;$('title').hidden=true;ELAB.custom=null;
       const sv=state;state='dungeon';const inPlay=encProps(E,DUN?DUN.look:ENC_PAL.temperate||{},false).length;state=sv;
       return{ok:one===1&&none===0&&back===1&&inPlay<inB,got:'clicked one away: '+one+' left; Remove all: '+none+'; undo brings it back: '+back+'; scenery pieces while building '+inB+', in play '+inPlay};});
+    T('Live water: during play a spring fills a hollow; shallow water slows, deep water blocks; a squad in over its head loses strength; a drowned general is carried out, not captured',()=>{const N=80,C=encCustomNew(N,4);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i;let h=12-j*0.08;const r=Math.hypot(i-40,j-45);if(r<9)h-=2.6*(1-r/9);C.H[k]=h;}C.springs=[{x:40,y:8,rate:10}];C.start={x:10,y:75};C.goal={x:70,y:75};C.path.fill(0);
+      const keep=ELAB.custom;ELAB.custom=C;elGen();const gs=['kaelen','seren'].map(k=>{const r=mkRec(gdef(k));r.troops=60;return r;});encEnter(ELAB.E,gs,{mscale:0,live:true});const V=DUN.live;for(let q=0;q<1800;q++)dunTick(1/30,q/30);
+      const deep=45*N+40,dh=V.F.d[deep],blocked=DUN.T[deep]===2;let sh=-1;for(let k=0;k<N*N;k++){const d=V.F.d[k];if(d>0.15&&d<0.4&&DUN.T[k]===1){sh=k;break;}}const o={x:dwx(sh%N),z:dwz((sh/N)|0)},x0=o.x;dMove(o,0.1,0,0.1,false);const wade=(o.x-x0)/0.1;
+      const u=DUN.us.find(u=>u.side===0&&u.st==='alive'),hp0=u.hp;u.x=dwx(40);u.z=dwz(45);for(let q=0;q<30;q++)dunTick(1/30,100+q/30);const lost=(hp0-u.hp)/(u.men0*ST(u.t).hp);
+      const g=DUN.party[1];g.x=dwx(40);g.z=dwz(45);g.r.hp=3;for(let q=0;q<90&&!g.down;q++)dunTick(1/30,200+q/30);const gd=g.down,cap=!!g.captured;encLeave('retreat');ELAB.custom=keep;$('enclab').hidden=true;
+      return{ok:dh>1&&blocked&&sh>=0&&wade<0.95&&wade>0.4&&Math.abs(lost-0.08)<0.02&&gd&&!cap,got:'after 60 s the hollow is '+dh.toFixed(2)+' m deep and blocks the way '+blocked+'; wading moves at '+(wade*100).toFixed(0)+'%; a squad in over its head lost '+(lost*100).toFixed(1)+'% in 1 s; drowned general down '+gd+', captured '+cap};});
     S('Ascension');
     const ascSet=(id)=>{initCampaign();const g=GENS.find(r=>r.alive&&r.nat===me);g.rel={a:null,p:null};g.relAp={};g.relAsc={lv:{},pr:{}};g.ascAp=undefined;relSync(g);ascSync(g);if(id)relWear(g,id);relSync(g);g.xp=0;if(g.lvl>=9){g.lvl=3;}return g;};
     T('A level counts only when the relic was worn for at least half of its XP',()=>{const g=ascSet('titans_blood'),L0=g.lvl,need=xpNeed(g.lvl),mul=isHum(g.nat)?DIFF.xp:1;
@@ -7464,6 +7470,7 @@ function encEnter(E,gs,o){o=o||{};if(!E||!E.ok){showBanner('This map failed vali
   ENC.bg=scene.background;ENC.fog=scene.fog;if(!xrActive){scene.background=new THREE.Color(0x9fc3dc);scene.fog=new THREE.Fog(0x9fc3dc,60,260);encRelight(true);}
   const ag=DUN.party[0];orbit.g=null;orbit.theta=0;orbit.phi=0.85;orbit.r=PHONE?30:36;orbit.tx=ag.x;orbit.tz=ag.z;orbit.ty=dY(ag.x,ag.z);
   if(xrActive){vrTw=null;vrSaved=null;vr.scale=ENC.vrScale;vr.yaw=0;vr.pos.set(-ag.x*ENC.vrScale,0.82-orbit.ty*ENC.vrScale,-0.55-ag.z*ENC.vrScale);}
+  if(o.live!==false)try{encLiveStart(E,DUN.waterS,DUN.waterL);}catch(e){DE4LOG.err(e,'live water start');DUN.live=null;}/* the water keeps moving (Build 225) */
   sfx('horn');showBanner(D.name+': reach the waystone');DE4LOG.info('encounter enter seed '+E.seed+' '+E.hash);dunHud(true);return true;}
 function encLeave(why){const E=DUN.enc,P=DUN.party,tot=P.reduce((a,g)=>a+g.bring,0)+(DUN.caveLost||0),sv=P.reduce((a,g)=>a+(g.out!=null?g.out:g.down?0:dunSurvivors(g)),0),foes=DUN.us.filter(u=>u.side===1),dead=foes.filter(u=>u.st!=='alive').length,t=Math.round(DUN.t);
   const res=`${DUN.D.name}${E.custom?'':' (seed '+E.seed+')'}: ${why==='through'?'reached the waystone':why==='defeat'?'driven back':'turned back'} in ${Math.floor(t/60)}:${String(t%60).padStart(2,'0')} · ${sv}/${tot} troops survived · ${dead}/${foes.length} foes beaten${DUN.civ&&DUN.civ.length?` · ${DUN.civ.filter(c=>c.st==='dead').length}/${DUN.civ.length} villagers lost`:''}${DUN.caveLog&&DUN.caveLog.length?' · caves: '+DUN.caveLog.join(', '):''} · ${P.map(g=>g.r.d.short+(g.down?' fell':'')).join(', ')}`;
@@ -7617,7 +7624,7 @@ function encBuildScene(){const E=DUN.enc,N=E.N,Pl=encLook(E),Hv=E.Hv;while(dunG.
     /* in play the flowing water is solved (once per map); in the builder that would stall every stroke, so it shows the last flow you ran, or the surface's own slope */
     if(state!=='encedit'){try{S=encWaterSolve(E,WL);}catch(e){DE4LOG.err(e,'water solve');S=null;}if(S){WL=encWaterApply(E,WL,S);DE4LOG.info('water solved: '+S.cells+' cells in '+Math.round(S.ms)+' ms');}}
     else if(ENCED.vel&&ENCED.vel.N===N)S=ENCED.vel;
-    const wm=encWaterMesh(N,E.Hv,WL,CR,Pl,S);if(wm){dunG.add(wm);DUN.encWater.push({m:wm,sh:1});}}
+    DUN.waterL=WL;DUN.waterS=S;const wm=encWaterMesh(N,E.Hv,WL,CR,Pl,S);if(wm){dunG.add(wm);DUN.encWater.push({m:wm,sh:1});}}
   /* bridges */
   {const B=[];for(let k=0;k<N*N;k++)if(E.BR[k])B.push(k);if(B.length){const deck=new THREE.InstancedMesh(new THREE.BoxGeometry(DT*1.02,0.28,DT*1.02),new THREE.MeshBasicMaterial({color:0xffffff}),B.length),m=new THREE.Matrix4(),cc=new THREE.Color();
       B.forEach((k,q)=>{const i=k%N,j=(k/N)|0;m.makeTranslation(dwx(i),E.H[k]-0.14,dwz(j));deck.setMatrixAt(q,m);cc.setRGB(.54,.35,.17).multiplyScalar(0.85+((i*7+j*3)%5)*0.06);deck.setColorAt(q,cc);});dunG.add(deck);
@@ -7828,6 +7835,45 @@ function encWaterApply(E,L,S){if(!S)return L;const N=E.N,Hv=E.Hv,O=new Float32Ar
   /* the simulated surface is a little lumpy from cell to cell; two gentle passes even it out (never below the bed) */
   for(let pass=0;pass<2;pass++){const P=new Float32Array(O);for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const k=j*N+i;if(!S.mask[k]||isNaN(P[k]))continue;let s=P[k]*2,c=2;for(const q of[k-1,k+1,k-N,k+N])if(!isNaN(P[q])&&S.mask[q]){s+=P[q];c++;}O[k]=Math.max(Hv[k]+0.03,s/c);}}
   return O;}
+/* ================= Live water (Build 225): water keeps moving while you play =================
+   The water simulation runs through the encounter: springs keep feeding, streams keep running, hollows fill and spill, water finds new
+   ways down. What it does changes the ground under you:
+   - shallow water (under ENC_LIVE.wade, about knee deep) can be waded, but slows you, more the deeper it is;
+   - deeper water blocks the way like any water, even where it has just risen over the trail (it can cut the route: that's allowed);
+   - anyone caught in deep water swims for the nearest way out, slowly; where it's over their heads (ENC_LIVE.head) they take damage:
+     a squad loses ENC_LIVE.drown of its full strength a second, a general ENC_LIVE.drownGen of his. A general who goes down this way
+     is carried out by his troops (water takes no prisoners).
+   Flying units don't care. Bridges stay bridges. A hand-made map's water moves freely; a generated river stays in its own course. */
+const ENC_LIVE={on:true,wade:0.5,slow:0.45,swim:0.35,head:1.4,drown:0.08,drownGen:0.04,rate:1,meshEvery:0.4,gridEvery:0.5,maxSteps:4};
+function encLiveStart(E,S,L){if(!ENC_LIVE.on||!DUN||!DUN.enc)return;const N=E.N,Hv=E.Hv,live={N,acc:0,meshT:0,gridT:0,warned:{}};
+  let src=[],mask=null;if(E.custom)src=encWaterSources(N,Hv,L,E.springs);else if(E.RV){const s=encRiverSource(E);if(s)src=[s];mask=S?S.mask:null;}
+  const act=mask?Int32Array.from([...mask.keys()].filter(k=>mask[k])):null;
+  const F={N,mask,act,sea:E.wl!=null?E.wl:null,d:new Float32Array(N*N),fL:new Float32Array(N*N),fR:new Float32Array(N*N),fT:new Float32Array(N*N),fB:new Float32Array(N*N),t:0,out:0};
+  for(let k=0;k<N*N;k++){const l=L[k];if(!isNaN(l)&&l>Hv[k])F.d[k]=l-Hv[k];}
+  /* the ground as it is without any water: walkable where it's gentle (bridges always) */
+  const T0=new Uint8Array(E.T),H=E.H;for(let k=0;k<N*N;k++){if(E.T[k]!==2)continue;const i=k%N,j=(k/N)|0;if(i<1||j<1||i>=N-1||j>=N-1){T0[k]=0;continue;}let m=0;for(const q of[k-1,k+1,k-N,k+N])m=Math.max(m,Math.abs(H[q]-H[k]));T0[k]=m/DT<=E.P.smax?1:0;}
+  Object.assign(live,{F,src,T0,Hv});DUN.live=live;encLiveGrid(true);}
+/* where you can walk now: deep water blocks, shallow water doesn't */
+function encLiveGrid(force){const V=DUN.live,E=DUN.enc,N=V.N,d=V.F.d,K=ENC_LIVE;let ch=0;for(let k=0;k<N*N;k++){const t=E.BR[k]?1:V.T0[k]===1&&d[k]>=K.wade?2:V.T0[k];if(DUN.T[k]!==t){DUN.T[k]=t;ch++;}}
+  if(ch||force){DUN.flow.clear();dunRegions();}return ch;}
+const encLiveDepth=(x,z)=>{const V=DUN&&DUN.live;if(!V)return 0;const i=dtx(x),j=dtz(z);if(i<0||j<0||i>=V.N||j>=V.N)return 0;return V.F.d[j*V.N+i];};
+function encLiveTick(dt){const V=DUN.live,K=ENC_LIVE,E=DUN.enc;V.acc+=dt*K.rate;let n=0;while(V.acc>=ENC_FLOW.dt&&n<K.maxSteps){encFlowStep(V.F,V.Hv,ENC_FLOW.dt,V.src);V.acc-=ENC_FLOW.dt;n++;}if(n>=K.maxSteps)V.acc=0;
+  V.gridT+=dt;if(V.gridT>=K.gridEvery){V.gridT=0;encLiveGrid(false);}
+  V.meshT+=dt;if(V.meshT>=K.meshEvery){V.meshT=0;encLiveMesh();}
+  /* in over their heads */
+  for(const u of DUN.us){if(u.st!=='alive'||u.fly||u.under)continue;const dd=encLiveDepth(u.x,u.z);if(dd<K.head)continue;const full=(u.men0||1)*ST(u.t).hp;dunDmg(u,full*K.drown*dt,null,{x:u.x,z:u.z,p:0,l:0,dt:'water'});
+    if(u.side===0&&u.g&&!V.warned[u.g.r.d.key]){V.warned[u.g.r.d.key]=DUN.t;showBanner(u.g.r.d.short+"'s troops are in deep water!",true);}}
+  for(const g of DUN.allG){if(g.down||g.fly)continue;const dd=encLiveDepth(g.x,g.z);if(dd<K.head)continue;g.r.hp-=g.r.d.hp*K.drownGen*dt;g.hitBy='water';
+    if(g.side===0&&!V.warned['g'+g.r.d.key]){V.warned['g'+g.r.d.key]=DUN.t;showBanner(g.r.d.short+' is in deep water!',true);}}
+  for(const k in V.warned)if(DUN.t-V.warned[k]>12)delete V.warned[k];}
+/* the surface follows the water as it moves */
+function encLiveMesh(){const V=DUN.live,E=DUN.enc,N=V.N,F=V.F,Hv=V.Hv,L=new Float32Array(N*N).fill(NaN);for(let k=0;k<N*N;k++)if(encFlowWet(F,k))L[k]=Hv[k]+Math.max(F.d[k],ENC_FLOW.minD);
+  for(const W of DUN.encWater||[]){dunG.remove(W.m);try{W.m.geometry.dispose();W.m.material.dispose();}catch(e){}}DUN.encWater=[];const Vv=encFlowVel(F);
+  const wm=encWaterMesh(N,Hv,L,DUN.crag,DUN.look,{mask:F.mask||new Uint8Array(N*N).fill(1),vx:Vv.vx,vz:Vv.vz});if(wm){dunG.add(wm);DUN.encWater.push({m:wm,sh:1});if(DUN.light)encWaterTint(wm,DUN.light,[0,1,2].map(c=>DUN.light.amb[c]*0.75+DUN.light.sun[c]*0.5));}}
+/* wading slows you; caught in deep water you swim (slowly) for a way out */
+dMove=(f=>(o,dx,dz,r,fly)=>{if(DUN&&DUN.live&&!fly){const d=encLiveDepth(o.x,o.z),K=ENC_LIVE;if(d>=K.wade)return f(o,dx*K.swim,dz*K.swim,r,true);if(d>0.05){const s=1-(1-K.slow)*Math.min(1,d/K.wade);dx*=s;dz*=s;}}return f(o,dx,dz,r,fly);})(dMove);
+dSteer=(f=>(o,gx,gz,fly)=>f(o,gx,gz,fly||!!(DUN&&DUN.live&&encLiveDepth(o.x,o.z)>=ENC_LIVE.wade)))(dSteer);
+dunTick=(f=>(dt,now)=>{f(dt,now);if(DUN&&DUN.enc&&DUN.live&&!DUN.encDone&&!ENC.cave)try{encLiveTick(dt);}catch(e){DE4LOG.err(e,'live water');DUN.live=null;}})(dunTick);
 /* ---------- villagers: lightweight schedules (home, work, the inn), work poses, flight from danger, and harm when caught in a fight ---------- */
 const ENC_CIV={max:36,spd:1.45,flee:12,hp:6,hitDps:4,rethink:0.25};
 const ENC_ROLE={smith:{n:'smith',tunic:'#3a3236',hat:null,apron:'#6a4a2a'},farmer:{n:'farmer',tunic:'#7a8a3a',hat:'#d8b860'},miner:{n:'miner',tunic:'#5a5048',hat:'#8a7a50',lamp:1},fisher:{n:'fisher',tunic:'#3a6a9a',hat:'#c8b070'},
@@ -8110,7 +8156,7 @@ const elExport=()=>JSON.stringify({custom:ELAB.custom?encPack(ELAB.custom):undef
 function elImport(t){try{const o=JSON.parse(t);if(o&&o.v===1&&o.N){ELAB.custom=encUnpack(o);elGen();elCustomList();return true;}if(!o||!o.seed)throw 0;ELAB.custom=o.custom?encUnpack(o.custom):null;ELAB.seed=o.seed>>>0;ELAB.P=Object.assign({},ENCG,o.P||{});ELAB.L=Object.assign({geo:0,route:0,scen:0,town:0,lm:0,mv:{}},o.L||{});elParams();elGen();return true;}catch(e){showBanner('That is not an Encounter Lab export',true);return false;}}
 function elStart(vr){const E=ELAB.E;if(!E||!E.ok){showBanner('This map failed validation',true);return;}if(!ELAB.pick.size){showBanner('Pick at least one general');return;}audioInit();
   const lv=+$('elLv').value||0,tr=+$('elTr').value,gs=[...ELAB.pick].map(k=>{const r=mkRec(gdef(k));r.dunSk=true;if(lv)lvlTo(r,r.lvl+lv);r.hp=r.d.hp;r.troops=tr;return r;});
-  $('enclab').hidden=true;$('title').hidden=true;if(!encEnter(E,gs,{mscale:+$('elMon').value,raid:$('elRaid').checked}))return;if(vr&&!xrActive){const b=$('vrBtn2');if(b&&!b.disabled)b.click();else showBanner('VR is not available in this browser');}}/* already in the headset (from the Terrain Builder): carry straight on */
+  $('enclab').hidden=true;$('title').hidden=true;if(!encEnter(E,gs,{mscale:+$('elMon').value,raid:$('elRaid').checked,live:$('elLive')?$('elLive').checked:true}))return;if(vr&&!xrActive){const b=$('vrBtn2');if(b&&!b.disabled)b.click();else showBanner('VR is not available in this browser');}}/* already in the headset (from the Terrain Builder): carry straight on */
 $('elBtn').addEventListener('click',elOpen);$('elClose').addEventListener('click',()=>{$('enclab').hidden=true;});
 $('elSeed').addEventListener('change',e=>{ELAB.seed=(+e.target.value>>>0)||1;elGen();});
 $('elPrev').addEventListener('click',()=>{ELAB.seed=Math.max(1,ELAB.seed-1);elGen();});$('elNext').addEventListener('click',()=>{ELAB.seed++;elGen();});
