@@ -145,6 +145,11 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Water that moves (Build 222).**
+  - **The bug:** the water's clock was frozen. The game's main loop counts time in seconds, and the water divided it by 1000 again, so in play and in the builder it ran at a thousandth of real speed and looked frozen. It now follows the game clock exactly; a new automatic check holds it to one second per second in both places.
+  - **Visible motion on a tabletop:** in VR the map is shrunk about 140 times, so true-to-life speeds (1 to 2 m/s) cross about a centimetre of table per second, which reads as frozen. Running water now scrolls at three times its real speed. Still water has two layers of wind ripples crossing at different speeds and directions, so it visibly churns.
+  - **Ripple bands:** the ripples now tint the water lighter and darker where they catch the sky, as real water does from a distance, with a stronger tilt now that the pattern is large enough not to sparkle.
+  - Settings: `ENC_WATER.flowVis` (how much faster than real running water scrolls), `ENC_WATER.wind` (still water's ripple drift), `ENC_WATER.bands` (strength of the light and dark bands).
 - **Rivers by real physics (Build 221).**
   - **Friction:** the water simulation now has bed friction (Manning's n = 0.035, a natural stream). Water on a slope settles to a real depth and speed instead of an ever-faster thin sheet. In a test channel at 5% slope carrying 4 m³/s, it ran 0.25 m deep at 2.4 m/s against Manning's 0.26 m and 2.6 m/s. This applies to the builder's Let it flow too.
   - **Rivers are solved:** when a map is built for play, its flowing water is simulated along its own course until it settles, and the surface is drawn from that.

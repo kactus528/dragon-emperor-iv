@@ -782,7 +782,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 221';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 222';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -2873,6 +2873,9 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
       return{ok:sp&&!!S1&&!!S2&&S2.src.length>=1&&S3===null&&!!S4&&over===0,got:'spring at the head '+sp+'; solved with it '+!!S1+'; without it, a spring is implied at the top '+!!(S2&&S2.src.length)+'; still lake left still '+(S3===null)+'; a fed lake over its saved level on '+over+' tiles'};}finally{DGW=pw;DGH=ph;}});
     T('Turning a seed into a terrain keeps it playable and walkable as generated (caves included)',()=>{const out=[];let ok=true;for(const s of [3,21,44,77]){const E0=encGen(s,{set:'none'}),C=encCustomFromE(E0),E=encFromCustom(C,ENCG);let a=0,b=0,lost=0;for(let k=0;k<E.N*E.N;k++){if(E0.T[k]===1)a++;if(E.T[k]===1)b++;if(E0.T[k]===1&&E.T[k]!==1)lost++;}
       const good=E.ok&&lost<=a*0.03;if(!good)ok=false;out.push(s+': '+(E.ok?'playable':'not playable')+', walkable '+a+' → '+b+' ('+lost+' lost)');}return{ok,got:out.join('; ')};});
+    T('Water moves: its clock follows the game clock (in seconds) in play and in the builder',()=>{const E=encGen(3,{set:'none'}),gs=['kaelen'].map(k=>{const r=mkRec(gdef(k));r.troops=50;return r;});encEnter(E,gs,{mscale:0});dunTick(1/30,500);const a=ENC_WU.uTime.value;dunTick(1/30,501);const b=ENC_WU.uTime.value;encLeave('retreat');
+      elOpen();elGen();$('elBuild').click();encEdTick(1/30,700);const c=ENC_WU.uTime.value;encEdTick(1/30,700.5);const d=ENC_WU.uTime.value;ENCED.saved=true;encEdClose();$('enclab').hidden=true;$('title').hidden=true;
+      return{ok:Math.abs(b-a-1)<1e-6&&Math.abs(d-c-0.5)<1e-6,got:'one game second moves the water '+(b-a).toFixed(3)+' s in play; half a second in the builder moves it '+(d-c).toFixed(3)+' s'};});
     S('Ascension');
     const ascSet=(id)=>{initCampaign();const g=GENS.find(r=>r.alive&&r.nat===me);g.rel={a:null,p:null};g.relAp={};g.relAsc={lv:{},pr:{}};g.ascAp=undefined;relSync(g);ascSync(g);if(id)relWear(g,id);relSync(g);g.xp=0;if(g.lvl>=9){g.lvl=3;}return g;};
     T('A level counts only when the relic was worn for at least half of its XP',()=>{const g=ascSet('titans_blood'),L0=g.lvl,need=xpNeed(g.lvl),mul=isHum(g.nat)?DIFF.xp:1;
@@ -7664,7 +7667,7 @@ const ENC_CLOCK={hph:180};/* game hours per real hour when the clock runs: 180 =
    Physics: in the Terrain Builder, water can flow for real (a shallow-water simulation on the map's grid, the "virtual pipes" kind): springs
    feed it, rain falls on everything, it runs downhill, pools in hollows, fills lakes until they spill and runs off the edge of the map.
    When it stops, what it settled into becomes the map's water and is checked like any map. Nothing simulates during play. */
-const ENC_WATER={shallow:[.42,.72,.74],deep:[.07,.24,.40],foam:[.92,.96,.97],ring:0.06,wave:0.03,speedK:1.2,speedMax:2.0,froude:[1.6,3.2],scale:0.18};
+const ENC_WATER={shallow:[.42,.72,.74],deep:[.07,.24,.40],foam:[.92,.96,.97],ring:0.06,wave:0.03,speedK:1.2,speedMax:2.0,froude:[1.6,3.2],scale:0.18,flowVis:3.0,wind:0.9,bands:0.45};
 const ENC_FLOW={g:9.8,dt:0.05,sub:6,damp:0.999,manning:0.035,minD:0.05,qMin:0.35,thin:0.004,evap:0.0003,solveSteps:2400,spring:4,rain:0.12,maxSub:48,edge:true};
 const ENC_WU={uTime:{value:0}};
 /* the water level of every tile (NaN where dry), whatever kind of map it is */
@@ -7698,13 +7701,14 @@ float nz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hh(
 float ws(vec2 p,vec2 o1,vec2 o2){return nz(p*1.6-o1)*0.6+nz(p*3.3+vec2(7.0)-o2)*0.4;}
 void main(){float sp=vFlow.z,t=uTime;vec2 dir=length(vFlow.xy)>0.01?normalize(vFlow.xy):vec2(1.0,0.0),pr=vec2(-dir.y,dir.x);
 /* in the current's own frame: stretched along it and carried downstream, so moving water shows streaks, still water a slow shimmer */
-vec2 q=vec2(dot(vP,dir),dot(vP,pr));float st=1.0+min(sp,4.0)*0.6;float sc=${ENC_WATER.scale.toFixed(3)};vec2 q1=vec2(q.x/st-sp*t*0.9,q.y)*sc+vec2(t*0.02,0.0),q2=vec2(q.x/st-sp*t*1.3,q.y)*sc*1.9+vec2(3.1,-t*0.025);/* features a few metres across: still readable when the map is a table in front of you */
-float h0=nz(q1)*0.6+nz(q2)*0.4,hx=nz(q1+vec2(0.05,0.0))*0.6+nz(q2+vec2(0.095,0.0))*0.4,hz=nz(q1+vec2(0.0,0.05))*0.6+nz(q2+vec2(0.0,0.095))*0.4;float amp=1.1+min(sp,3.0)*0.5;
+vec2 q=vec2(dot(vP,dir),dot(vP,pr));float st=1.0+min(sp,4.0)*0.6;float sc=${ENC_WATER.scale.toFixed(3)};float fl=${ENC_WATER.flowVis.toFixed(2)},wd=${ENC_WATER.wind.toFixed(2)};vec2 q1=vec2(q.x/st-sp*t*fl,q.y)*sc+vec2(t*wd,t*wd*0.45),q2=vec2(q.x/st-sp*t*fl*1.45,q.y)*sc*1.9+vec2(3.1-t*wd*0.8,-t*wd*1.3);/* two layers crossing at different speeds: still water churns in the wind, running water streams downhill *//* features a few metres across: still readable when the map is a table in front of you */
+float h0=nz(q1)*0.6+nz(q2)*0.4,hx=nz(q1+vec2(0.05,0.0))*0.6+nz(q2+vec2(0.095,0.0))*0.4,hz=nz(q1+vec2(0.0,0.05))*0.6+nz(q2+vec2(0.0,0.095))*0.4;float amp=2.0+min(sp,3.0)*0.6;
 vec2 gq=vec2(hx-h0,hz-h0)*amp;vec2 gw=dir*gq.x+pr*gq.y;vec3 n=normalize(vec3(-gw.x,1.0,-gw.y));vec3 V=normalize(cameraPosition-vW);float fres=pow(1.0-max(dot(n,V),0.0),3.0);
 float d=clamp(vDepth/1.8,0.0,1.0);vec3 col=mix(uShallow,uDeep,smoothstep(0.0,1.0,sqrt(d)));col=mix(col,uSky,fres*0.5);float spec=pow(max(dot(reflect(-uSunDir,n),V),0.0),60.0)*0.7;
 /* white water: where the current outruns its own waves (Froude number over 1): drops, chutes, the lip of a fall */
 float fr=sp/sqrt(9.8*max(vDepth,0.03)),wh=smoothstep(${ENC_WATER.froude[0].toFixed(2)},${ENC_WATER.froude[1].toFixed(2)},fr);float rush=wh*smoothstep(0.3,0.75,nz(vec2(q.x/(1.0+sp*0.5)-sp*t*1.2,q.y*1.4)*sc*1.6))+wh*wh*0.3;
 float shore=smoothstep(0.0,0.06,vDepth)*(1.0-smoothstep(0.06,0.28,vDepth));float foam=clamp(shore*(0.3+0.45*nz(q*sc*3.0+t*0.3))+rush,0.0,1.0);
+col*=1.0+(h0-0.5)*${ENC_WATER.bands.toFixed(2)};/* light and dark bands where the ripples catch the sky: what makes water read as moving from a distance */
 col=mix(col,uFoam,foam);col=col*uTint+uSun*spec*(1.0-foam);float a=clamp(mix(0.55,0.9,d)+foam*0.3+fres*0.1,0.0,0.96)*smoothstep(-0.01,0.22,vDepth);
 gl_FragColor=vec4(col,a);
 #include <fog_fragment>
@@ -7747,7 +7751,7 @@ function encFlowWrite(F,C){const N=F.N;let n=0,vol=0;for(let k=0;k<N*N;k++){cons
 /* rain: an even fall over the whole map */
 function encFlowRain(F,m){const d=F.d;for(let k=0;k<d.length;k++)d[k]+=m;}
 /* the water's clock runs through an encounter too */
-dunTick=(f=>(dt,now)=>{if(DUN&&DUN.enc)ENC_WU.uTime.value=(now||performance.now())/1000%3600;f(dt,now);})(dunTick);
+dunTick=(f=>(dt,now)=>{if(DUN&&DUN.enc)ENC_WU.uTime.value=(now!=null?now:performance.now()/1000)%3600;/* the main loop's clock is in seconds */f(dt,now);})(dunTick);
 /* ---------- rivers by real physics (Build 221) ----------
    When a map is built for play, its flowing water is solved: the river gets its source at its head (a generated river) or its springs feed it
    (a hand-made one; a sloping stream with no spring gets one at its top), the simulation runs along the water's own course until it has
@@ -8157,7 +8161,7 @@ function encEdLive(){const R=ENCED.dirty;if(!R||!DUN||!DUN.terr)return;ENCED.dir
     const T=DUN.encTer,wet=!isNaN(C.water[k]),base=C.path[k]?T.Pl.dirt:wet?T.Pl.bed:sl>1.1?T.Pl.rock:[T.alb[k*3],T.alb[k*3+1],T.alb[k*3+2]];for(let c=0;c<3;c++)col.array[k*3+c]=base[c]*(Lt.amb[c]*0.78+Lt.sun[c]*ndl*0.62);}
   pos.needsUpdate=true;col.needsUpdate=true;DUN.terr.geometry.computeBoundingSphere&&DUN.terr.geometry.computeBoundingSphere();}
 /* ---------- each frame ---------- */
-function encEdTick(dt,now){if(!DUN)return;DUN.t+=dt;ENC_WU.uTime.value=(now||performance.now())/1000%3600;try{encAnim(dt);}catch(e){}
+function encEdTick(dt,now){if(!DUN)return;DUN.t+=dt;ENC_WU.uTime.value=(now!=null?now:performance.now()/1000)%3600;try{encAnim(dt);}catch(e){}
   if(ENCED.flowOn)try{encEdFlowTick(dt);}catch(e){DE4LOG.err(e,'water flow');encEdFlowStop();}
   if(xrActive){encEdVrTick(dt);}
   else if(ENCED.ptr){encEdRay(ENCED.ptr.x,ENCED.ptr.y);}
