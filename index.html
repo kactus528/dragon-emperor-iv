@@ -783,7 +783,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 230';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 231';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -2885,6 +2885,9 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
       const E=encFromCustom(W,ENCG);let tv=0,land=0;for(let k=0;k<N*N;k++){if(E.vd[k]&&E.T[k])tv++;if(!W.vd[k])land++;}const U=encUnpack(encPack(W));let dh=0;for(let k=0;k<N*N;k++)if(!U.vd[k])dh=Math.max(dh,Math.abs(U.H[k]-W.H[k]));
       const tooMany=(()=>{let X=W;for(const [x,y] of[[1,1],[3,0],[3,1],[4,0]]){const b=X.world.blocks[0],r=encWorldAdd(X,b.bx+x,b.by+y);if(r.err)return r.err;X=r.C;}return '';})();
       return{ok:N===240&&W.world.blocks.length===5&&land===5*N0*N0&&mx<1.5&&tv===0&&E.ok&&U.world.blocks.length===5&&dh<0.03&&/at most/.test(tooMany),got:`${W.world.blocks.length} blocks on ${N}×${N}, ${land} land tiles; raised 8 m, steepest step ${mx.toFixed(2)} m; ${tv} walkable void tiles; playable ${E.ok}; saved and read back within ${dh.toFixed(3)} m; ninth block: ${tooMany}`};});
+    T('Worlds: pointing reaches every block, even far across a big world (the brush and the VR laser find the ground at any distance)',()=>{const keep=ENCR;const C=encCustomNew(120,4);let W=encWorldAdd(C,0,-1).C;W=encWorldAdd(W,W.world.blocks[1].bx,W.world.blocks[1].by-1).C;const E=encFromCustom(W,ENCG);ENCR=E;
+      const hw=E.N*DT/2,res=[];for(const tz of[-hw+20,-hw/2,0,hw/2,hw-20]){const ty=dY(0,tz),o={x:0,y:250,z:hw+350},d={x:-o.x,y:ty-o.y,z:tz-o.z},l=Math.hypot(d.x,d.y,d.z);d.x/=l;d.y/=l;d.z/=l;const g=dGround(o,d);res.push(g&&Math.abs(g.z-tz)<1?'hit':'miss');}ENCR=keep;
+      return{ok:res.every(r=>r==='hit'),got:'from beyond the near edge of a 1×3 world, aiming along it: '+res.join(', ')};});
     T('Worlds: water runs off a block into the void and is gone; only the cells near water are worked on, so a big world flows as cheaply as a small one',()=>{const N0=80,C=encCustomNew(N0,4);for(let j=0;j<N0;j++)for(let i=0;i<N0;i++)C.H[j*N0+i]=8-i*0.06;
       let W=encWorldAdd(C,-1,0).C;W=encWorldLift(W,1,1).C;const N=W.N,R=encWorldRect(W.world,W.world.blocks[0]);W.springs=[{x:R.i0+40,y:R.j0+40,rate:6}];const F=encFlowNew(W);for(let q=0;q<1200;q++)encFlowStep(F,W.H,ENC_FLOW.dt,W.springs);
       let wv=0,wet=0;for(let k=0;k<N*N;k++){if(W.vd[k]&&F.d[k]>0)wv++;if(F.d[k]>0.02)wet++;}
@@ -7443,8 +7446,12 @@ function dY(x,z){const E=ENCR;if(!E)return 0;const N=E.N;let fx=x/DT+N/2-0.5,fz=
   return(H[k]*(1-u)+H[k+1]*u)*(1-v)+(H[k+N]*(1-u)+H[k+N+1]*u)*v;}
 /* where a ray (in the dungeon group's own space) first meets the ground: the flat floor in dungeons, the terrain in encounters */
 function dGround(o,d){if(!ENCR){if(d.y>-1e-4)return null;const t=-o.y/d.y;if(t<0)return null;return{x:o.x+d.x*t,z:o.z+d.z*t,t};}
-  let t=0,prev=0;for(let k=0;k<1500;k++){const x=o.x+d.x*t,y=o.y+d.y*t,z=o.z+d.z*t;if(y<=dY(x,z)){let a=prev,b=t;for(let q=0;q<12;q++){const m=(a+b)/2;if(o.y+d.y*m<=dY(o.x+d.x*m,o.z+d.z*m))b=m;else a=m;}return{x:o.x+d.x*b,z:o.z+d.z*b,t:b};}
-    prev=t;t+=0.5;if(d.y<0&&y<-60)break;if(d.y>=0&&y>200)break;}return null;}
+  /* march only through the box the land fills (Build 230: a big world reaches further than the old fixed 750 m march) */
+  const E=ENCR,N=E.N,hw=N*DT/2;if(!E.hBox){let lo=1e9,hi=-1e9;for(const h of E.H){if(h<lo)lo=h;if(h>hi)hi=h;}E.hBox=[lo-1,hi+200];}
+  let t0=0,t1=1e9;for(const [oo,dd,mn,mx] of[[o.x,d.x,-hw,hw],[o.y,d.y,E.hBox[0],E.hBox[1]],[o.z,d.z,-hw,hw]]){if(Math.abs(dd)<1e-9){if(oo<mn||oo>mx)return null;continue;}let a=(mn-oo)/dd,b=(mx-oo)/dd;if(a>b)[a,b]=[b,a];t0=Math.max(t0,a);t1=Math.min(t1,b);}
+  if(t0>t1)return null;const st=0.5,n=Math.min(20000,Math.ceil((t1-t0)/st)+2);let t=t0,prev=t0;
+  for(let k=0;k<n;k++){const x=o.x+d.x*t,y=o.y+d.y*t,z=o.z+d.z*t;if(y<=dY(x,z)){let a=prev,b=t;for(let q=0;q<12;q++){const m=(a+b)/2;if(o.y+d.y*m<=dY(o.x+d.x*m,o.z+d.z*m))b=m;else a=m;}return{x:o.x+d.x*b,z:o.z+d.z*b,t:b};}
+    prev=t;t+=st;if(t>t1+st)break;}return null;}
 const ENCPAL={day:{sky:0x9fc3dc,lo:[0.46,0.66,0.32],hi:[0.66,0.72,0.42],rock:[0.66,0.61,0.54],rockD:[0.56,0.52,0.47],dirt:[0.84,0.71,0.50],snow:[0.95,0.97,0.99],bed:[0.38,0.46,0.46],water:0x4f8fc8,wood:0x8a5a2b,pine:[0.20,0.40,0.24],leaf:[0.36,0.56,0.24],skirt:[0.30,0.24,0.18]}};
 /* the map's own picture: hill shading, trail, water, forest. Used by the Lab and by the in-game map */
 function encMapImage(E,px,o){o=o||{};const N=E.N,c=cv(N*px,N*px),x=c.getContext('2d'),im=x.createImageData(N*px,N*px),A=im.data;let mx=-1e9,mn=1e9;for(const h of E.Hv){if(h>mx)mx=h;if(h<mn)mn=h;}

@@ -145,6 +145,8 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **The whole world can be worked on (Build 231).** Pointing at the land (the mouse brush, the VR laser, and aiming in encounters) used to give up 750 m along the ray. On a world several blocks long, the far blocks were out of reach, so you couldn't sculpt beyond about one block from where you stood. The search now covers the whole map, however big, so every block can be worked on from anywhere.
+  - Tests: one new automatic check (pointing along a 1×3 world reaches all of it).
 - **World section on the VR board; no sky backdrop in encounters (Build 230).**
   - The VR Terrain Builder board is taller and has a proper **WORLD** section under the buttons. It shows a plan of your blocks: point at a dashed **+** to add a block there, or at a block to pick it (each block shows its height in metres). **▲ Raise block**, **▼ Lower block** and **✕ Remove block** sit beside the plan. Remove asks for a second tap within 3 seconds.
   - Build 229's single World row was easy to miss among the sculpting buttons, so this section replaces it.
