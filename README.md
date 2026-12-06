@@ -145,6 +145,12 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Cave tools work on what you point at (Build 239).** The tools inside a cave now behave like the surface tools.
+  - **▲ Raise:** on the floor it lifts the floor (lift it far enough and it becomes rock); on a rock wall it makes the wall taller.
+  - **▼ Lower:** on the floor it sinks the floor and leaves the walls alone. Started on a rock wall, it digs the wall away down to the floor beside it.
+  - **⛏ Dig:** only ever removes rock, with a firm edge, down to the floor you started from (or the nearest open floor), so passages run level and the floor never gets deeper.
+  - A new interior's chamber now has a clean wall instead of a ramp.
+  - Tests: one new automatic check (each tool on floor and on rock).
 - **Blocks inside caves (Build 238).** A cave interior can grow block by block, the same way the surface does.
   - Inside a cave, the World panel shows the plan of its blocks: click a **+** to add one, pick a block, then **▲ Raise**, **▼ Lower** or **✕ Remove block**. The VR board has the same plan, with **▲ To the surface** in place of **⛏ Inside a cave**.
   - All blocks match the interior's size (80 to start with), with up to 8 blocks and 640 tiles across.
