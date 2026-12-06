@@ -145,6 +145,15 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Flowing water, and Play in VR from the builder (Build 223).**
+  - **Why the water still looked frozen:** up close it looked like frosted ice. Each ripple's phase was position × the current's direction, and the direction varies across every triangle. Positions run to about 100 m from the map's centre, so the phase swung wildly inside a triangle and drew zig-zag, crystal-like facets. The blocky noise pattern behind the ripples added its own crystal shapes.
+  - **Now:** the surface is smooth wave trains in fixed directions, with exact slopes for the lighting.
+    - On running water the pattern is carried downstream with a **flow map**: two copies, each slid along the current for 2 seconds and cross-faded so it never jumps. That's the usual way games make rivers flow.
+    - Still water has four wind-wave trains crossing.
+    - Foam is carried with the current the same way. The shallows are a little less pale, and the sky's reflection and the sun's glints are gentler.
+    - In the test view, about 41,000 pixels change in half a second, against about 5,000 before.
+  - **🥽 Play in VR** in the Terrain Builder (shown where VR is supported) takes the terrain straight into an encounter in the headset, with the party chosen in the Lab (Kaelen, Seren and Brannoch if none is chosen). The headset board has **⚔ Play it** too, which carries straight on in the session you're in. The Lab's Play in VR no longer asks for a second VR session when you're already in one.
+  - Tests: one new automatic check (Play from the builder); the VR board check counts the new button.
 - **Water that moves (Build 222).**
   - **The bug:** the water's clock was frozen. The game's main loop counts time in seconds, and the water divided it by 1000 again, so in play and in the builder it ran at a thousandth of real speed and looked frozen. It now follows the game clock exactly; a new automatic check holds it to one second per second in both places.
   - **Visible motion on a tabletop:** in VR the map is shrunk about 140 times, so true-to-life speeds (1 to 2 m/s) cross about a centimetre of table per second, which reads as frozen. Running water now scrolls at three times its real speed. Still water has two layers of wind ripples crossing at different speeds and directions, so it visibly churns.
