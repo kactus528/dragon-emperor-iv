@@ -782,7 +782,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 226';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 227';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -2899,6 +2899,9 @@ function labRun(){if(state!=='title')return null;const R=[],AGE0=AGE,F0=relForce
     T('Live water: troops on a bridge over deep water stay dry',()=>{const C=encCustomNew(100,4),N=C.N;for(let j=85;j<95;j++)for(let i=45;i<56;i++){C.H[j*N+i]=1;C.water[j*N+i]=3;}C.start={x:50,y:90};const keep=ELAB.custom;ELAB.custom=C;elGen();const gs=['kaelen','seren'].map(k=>{const r=mkRec(gdef(k));r.troops=180;return r;});encEnter(ELAB.E,gs,{mscale:0,live:true});
       for(let q=0;q<90;q++)dunTick(1/30,q/30);const sv=DUN.party.reduce((a,g)=>a+dunSurvivors(g),0),onB=DUN.us.filter(u=>u.side===0&&ELAB.E.BR[dtz(u.z)*N+dtx(u.x)]).length;encLeave('retreat');ELAB.custom=keep;$('enclab').hidden=true;
       return{ok:sv===360&&onB>0,got:onB+' squads stood on the bridge over 2 m of water for 3 s; '+sv+'/360 troops left'};});
+    T('Snags are marked on the terrain: each failed check puts a red beam and a label where it goes wrong, in the builder and in a test run',()=>{const C=encCustomNew(100,4),N=C.N;for(let i=0;i<N;i++)for(let d=0;d<3;d++)C.blk[(50+d)*N+i]=1;C.camps.push({x:20,y:20,r:4});encEdOpen(C);
+      const F=ENCED.E.checks.filter(c=>!c.ok),W=F.flatMap(c=>c.w||[]),ends=W.find(w=>/ends here/.test(w.t)),inB=DUN.snags.length;encEdPlay(false);const inP=DUN.snags.length;encLeave('retreat');ELAB.custom=null;$('enclab').hidden=true;$('title').hidden=true;
+      return{ok:F.every(c=>c.w&&c.w.length)&&!!ends&&ends.y>52&&ends.y<58&&inB===W.length*3&&inP===W.length*3,got:F.length+' failed checks, '+W.length+' spots ('+W.map(w=>w.t).join('; ')+'); the way ends at row '+(ends?ends.y:'?')+' (wall at rows 50–52); markers in the builder '+inB/3+', in the test run '+inP/3};});
     S('Ascension');
     const ascSet=(id)=>{initCampaign();const g=GENS.find(r=>r.alive&&r.nat===me);g.rel={a:null,p:null};g.relAp={};g.relAsc={lv:{},pr:{}};g.ascAp=undefined;relSync(g);ascSync(g);if(id)relWear(g,id);relSync(g);g.xp=0;if(g.lvl>=9){g.lvl=3;}return g;};
     T('A level counts only when the relic was worn for at least half of its XP',()=>{const g=ascSet('titans_blood'),L0=g.lvl,need=xpNeed(g.lvl),mul=isHum(g.nat)?DIFF.xp:1;
@@ -7477,7 +7480,7 @@ function encEnter(E,gs,o){o=o||{};if(!E||!E.ok&&!o.test){showBanner('This map fa
   const ag=DUN.party[0];orbit.g=null;orbit.theta=0;orbit.phi=0.85;orbit.r=PHONE?30:36;orbit.tx=ag.x;orbit.tz=ag.z;orbit.ty=dY(ag.x,ag.z);
   if(xrActive){vrTw=null;vrSaved=null;vr.scale=ENC.vrScale;vr.yaw=0;vr.pos.set(-ag.x*ENC.vrScale,0.82-orbit.ty*ENC.vrScale,-0.55-ag.z*ENC.vrScale);}
   if(o.live!==false)try{encLiveStart(E,DUN.waterS,DUN.waterL);}catch(e){DE4LOG.err(e,'live water start');DUN.live=null;}/* the water keeps moving (Build 225) */
-  DUN.encTest=!E.ok;if(DUN.encTest){DUN.encTestWhy=E.checks.filter(c=>!c.ok).map(c=>c.n).join('; ');setTimeout(()=>{if(DUN&&DUN.encTest)showBanner('Test run: this map failed '+DUN.encTestWhy+'. The map shows where you can walk.',true);},1500);}
+  DUN.encTest=!E.ok;if(DUN.encTest){encSnagMarks(E,true);DUN.encTestWhy=E.checks.filter(c=>!c.ok).map(c=>c.n).join('; ');setTimeout(()=>{if(DUN&&DUN.encTest)showBanner('Test run: this map failed '+DUN.encTestWhy+'. The map shows where you can walk.',true);},1500);}
   sfx('horn');showBanner(D.name+(DUN.encTest?' (test run)':'')+': reach the waystone');DE4LOG.info('encounter enter seed '+E.seed+' '+E.hash);dunHud(true);return true;}
 function encLeave(why){const E=DUN.enc,P=DUN.party,tot=P.reduce((a,g)=>a+g.bring,0)+(DUN.caveLost||0),sv=P.reduce((a,g)=>a+(g.out!=null?g.out:g.down?0:dunSurvivors(g)),0),foes=DUN.us.filter(u=>u.side===1),dead=foes.filter(u=>u.st!=='alive').length,t=Math.round(DUN.t);
   const res=`${DUN.encTest?'TEST RUN (map not playable: '+DUN.encTestWhy+') · ':''}${DUN.D.name}${E.custom?'':' (seed '+E.seed+')'}: ${why==='through'?'reached the waystone':why==='defeat'?'driven back':'turned back'} in ${Math.floor(t/60)}:${String(t%60).padStart(2,'0')} · ${sv}/${tot} troops survived · ${dead}/${foes.length} foes beaten${DUN.civ&&DUN.civ.length?` · ${DUN.civ.filter(c=>c.st==='dead').length}/${DUN.civ.length} villagers lost`:''}${DUN.caveLog&&DUN.caveLog.length?' · caves: '+DUN.caveLog.join(', '):''} · ${P.map(g=>g.r.d.short+(g.down?' fell':'')).join(', ')}`;
@@ -7503,7 +7506,15 @@ function encMapDraw(){const vr=DUN.mapB&&DUN.mapB.visible,c=vr?DUN.mapC:$('dmCv'
   if(!vr&&c.width!==DUN.mapImg.width){c.width=DUN.mapImg.width;c.height=DUN.mapImg.height;}const x=c.getContext('2d'),px=c.width/E.N;x.drawImage(DUN.mapImg,0,0,c.width,c.height);const dot=(wx,wz,col,r)=>{x.fillStyle=col;x.beginPath();x.arc((wx/DT+E.N/2)*px,(wz/DT+E.N/2)*px,r,0,6.3);x.fill();};
   for(const u of DUN.us)if(u.st==='alive'&&!u.hidden&&!u.under)dot(u.x,u.z,u.side===0?'#7fb8ff':'#ff6a5a',1.6);for(const g of DUN.party)if(!g.down)dot(g.x,g.z,g===dAct()?'#f0c055':'#ffffff',3.2);
   if(vr&&DUN.mapT){DUN.mapT.needsUpdate=true;const ag=dAct();DUN.mapB.scale.setScalar(0.32);DUN.mapB.position.set(ag.x,dY(ag.x,ag.z)+12,ag.z-10);}}
-
+/* ---------- the snags, shown where they are (Build 227): a red beam and a label at every spot a failed check points to ---------- */
+function encSnagMarks(E,big){if(!E||!E.checks)return;for(const o of DUN.snags||[])dunG.remove(o);DUN.snags=[];const W=[];for(const c of E.checks)if(!c.ok&&c.w)for(const w of c.w)W.push(w);if(!W.length)return;
+  const hgt=big?28:16,rad=big?0.9:0.55;
+  for(const w of W){const x=dwx(w.x),z=dwz(w.y),y=dY(x,z);
+    const beam=new THREE.Mesh(new THREE.CylinderGeometry(rad,rad,hgt,10,1,true),new THREE.MeshBasicMaterial({color:0xff3b2f,transparent:true,opacity:0.45,depthWrite:false,side:THREE.DoubleSide}));beam.position.set(x,y+hgt/2,z);beam.renderOrder=25;
+    const ring=new THREE.Mesh(new THREE.RingGeometry(rad*2.2,rad*3,32),new THREE.MeshBasicMaterial({color:0xff3b2f,transparent:true,opacity:0.85,side:THREE.DoubleSide,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.set(x,y+0.2,z);ring.renderOrder=25;
+    const c=cv(512,96),g=c.getContext('2d');g.fillStyle='rgba(30,6,6,0.88)';g.fillRect(0,0,512,96);g.strokeStyle='#ff5a4a';g.lineWidth=6;g.strokeRect(3,3,506,90);g.font='700 34px Silkscreen, monospace';g.fillStyle='#ffd9d0';g.textAlign='center';g.textBaseline='middle';g.fillText('⚠ '+w.t,256,50,490);
+    const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex(c,true),transparent:true,depthTest:false}));const sw=big?20:12;sp.scale.set(sw,sw*96/512,1);sp.position.set(x,y+hgt+sw*0.12,z);sp.renderOrder=26;
+    for(const o of[beam,ring,sp]){dunG.add(o);DUN.snags.push(o);}}}
 /* ---------- Encounter look: biome colours, the season, the time of day and the weather, baked into vertex colours (no lights to pay for on Quest) ---------- */
 const ENC_PAL={temperate:{lo:[.46,.66,.32],hi:[.66,.72,.42],rock:[.66,.61,.54],dirt:[.84,.71,.50],bed:[.38,.46,.46],water:[.31,.56,.78],leaf:[.36,.56,.24],pine:[.20,.40,.24],skirt:[.30,.24,.18],wall:[.90,.84,.70],roof:[.58,.27,.18],roof2:[.74,.62,.36],trim:[.40,.27,.17]},
   alpine:{lo:[.50,.60,.46],hi:[.84,.87,.90],rock:[.58,.60,.64],dirt:[.70,.66,.60],bed:[.55,.66,.72],water:[.72,.86,.95],leaf:[.30,.44,.30],pine:[.15,.31,.25],skirt:[.34,.34,.38],wall:[.46,.33,.22],roof:[.30,.32,.38],roof2:[.40,.40,.44],trim:[.25,.18,.12]},
@@ -8101,21 +8112,21 @@ function encFromCustom(C,P0){const P=Object.assign({},ENCG,P0||{}),N=C.N,H=new F
   const Tb=new Uint8Array(T),build=(T,A)=>{if(!TW)return;for(const o of A.look)if(o.state!=='ruin')for(const c of o.p.cells)T[c]=0;for(const w of A.walls)T[w.k]=0;for(const dk of A.docks)for(let q=1;q<=dk.len;q++){const k=(dk.y+dk.b*q)*N+dk.x+dk.a*q;T[k]=1;H[k]=Math.max(H[k],(isNaN(W[k])?Hv[k]:W[k])+0.45);}};
   const Amax=TW?encTownAt(TW,Object.assign({},P,{stage:4,dens:1})):null;build(T,Amax);
   /* validation: the same rule as generated maps, one failure and it cannot be played */
-  const C2=[],ok=(n,v,d)=>C2.push({n,ok:!!v,d:d||''}),idx=(x,y)=>Math.round(y)*N+Math.round(x),s0=idx(st.x,st.y);
+  const C2=[],ok=(n,v,d,w)=>C2.push({n,ok:!!v,d:d||'',w:v?null:w||null}),/* w: where on the map it goes wrong, for the markers */idx=(x,y)=>Math.round(y)*N+Math.round(x),s0=idx(st.x,st.y);
   const flood=TT=>{const d=new Int32Array(N*N).fill(-1);if(TT[s0]!==1)return d;const Q=[s0];d[s0]=0;for(let h=0;h<Q.length;h++){const k=Q[h],i=k%N,j=(k/N)|0;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const kk=y*N+x;if(d[kk]>=0||TT[kk]!==1)continue;d[kk]=d[k]+1;Q.push(kk);}}return d;};
   let dist=flood(T);if(TW){const bad=TW.plots.filter(p=>dist[p.door]<0);if(bad.length){TW.plots=TW.plots.filter(p=>dist[p.door]>=0);TW.plots.forEach((p,i)=>p.ord=i);for(const p of bad)for(const c of p.cells)T[c]=Tb[c];dist=flood(T);}}
   let pockets=0;for(let k=0;k<N*N;k++)if(T[k]===1&&dist[k]<0){T[k]=0;pockets++;}
   const reach=p=>dist[idx(p.x,p.y)]>=0;
-  ok('Start area is open',(()=>{for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++)if(T[idx(st.x+a,st.y+b)]!==1)return false;return true;})(),'room to deploy around the green marker');
-  ok('Waystone reachable from the start',reach(gl),dist[idx(gl.x,gl.y)]>=0?dist[idx(gl.x,gl.y)]+' tiles on foot':'no way through: lower a cliff, paint a path or bridge some water');
-  ok('Start and waystone apart',Math.hypot(st.x-gl.x,st.y-gl.y)>=12,Math.round(Math.hypot(st.x-gl.x,st.y-gl.y))+' tiles');
-  ok('Every monster camp reachable',C.camps.every(reach),C.camps.filter(reach).length+'/'+C.camps.length);
-  if(site)ok('Settlement fits its site',!!TW&&TW.plots.length>0,TW?TW.plots.length+' building plots (level the ground and keep it off the trail for more)':'no settlement');
-  {let walk=0;for(let k=0;k<N*N;k++)if(T[k]===1)walk++;ok('Enough room to fight',walk>N*N*0.04,walk+' walkable tiles');}
+  ok('Start area is open',(()=>{for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++)if(T[idx(st.x+a,st.y+b)]!==1)return false;return true;})(),'room to deploy around the green marker',[{x:st.x,y:st.y,t:'Boxed in: no room to deploy'}]);
+  ok('Waystone reachable from the start',reach(gl),dist[idx(gl.x,gl.y)]>=0?dist[idx(gl.x,gl.y)]+' tiles on foot':'no way through: lower a cliff, paint a path or bridge some water',(()=>{let b=null,bd=1e9;for(let k=0;k<N*N;k++)if(dist[k]>=0){const dd=Math.hypot(k%N-gl.x,((k/N)|0)-gl.y);if(dd<bd){bd=dd;b=k;}}const W=[{x:gl.x,y:gl.y,t:'Waystone: no way here'}];if(b!=null)W.push({x:b%N,y:(b/N)|0,t:'The way on foot ends here'});return W;})());
+  ok('Start and waystone apart',Math.hypot(st.x-gl.x,st.y-gl.y)>=12,Math.round(Math.hypot(st.x-gl.x,st.y-gl.y))+' tiles',[{x:st.x,y:st.y,t:'Start'},{x:gl.x,y:gl.y,t:'Waystone too close'}]);
+  ok('Every monster camp reachable',C.camps.every(reach),C.camps.filter(reach).length+'/'+C.camps.length,C.camps.filter(c=>!reach(c)).map(c=>({x:c.x,y:c.y,t:'Camp out of reach'})));
+  if(site)ok('Settlement fits its site',!!TW&&TW.plots.length>0,TW?TW.plots.length+' building plots (level the ground and keep it off the trail for more)':'no settlement',C.settle?[{x:C.settle.x,y:C.settle.y,t:'Settlement: no room to build'}]:[]);
+  {let walk=0;for(let k=0;k<N*N;k++)if(T[k]===1)walk++;ok('Enough room to fight',walk>N*N*0.04,walk+' walkable tiles',[{x:st.x,y:st.y,t:'Too little open ground'}]);}
   ok('No trapped pockets',true,pockets+' cut off and closed');
-  if((C.caves||[]).length){ok('Every cave fits its hillside',!caveBad.length,caveBad.join('; ')||caves.length+' cave'+(caves.length>1?'s':''));
-    ok('Every cave mouth reachable',caves.every(c=>dist[idx(c.door.x,c.door.y)]>=0),caves.filter(c=>dist[idx(c.door.x,c.door.y)]>=0).length+'/'+caves.length+' (keep the ground in front open and gentle)');
-    ok('Every cave leads to a sound cavern',caves.every(c=>!!encCaveDungeon(c.seed)),caves.map(c=>{const d=encCaveDungeon(c.seed);return d?d.name:'none';}).join(', '));}
+  if((C.caves||[]).length){ok('Every cave fits its hillside',!caveBad.length,caveBad.join('; ')||caves.length+' cave'+(caves.length>1?'s':''),(C.caves||[]).filter((c,i)=>caveBad.some(b=>b.startsWith('cave '+(i+1)+':'))).map(c=>({x:c.x,y:c.y,t:'Cave does not fit'})));
+    ok('Every cave mouth reachable',caves.every(c=>dist[idx(c.door.x,c.door.y)]>=0),caves.filter(c=>dist[idx(c.door.x,c.door.y)]>=0).length+'/'+caves.length+' (keep the ground in front open and gentle)',caves.filter(c=>dist[idx(c.door.x,c.door.y)]<0).map(c=>({x:c.x,y:c.y,t:'Cave mouth out of reach'})));
+    ok('Every cave leads to a sound cavern',caves.every(c=>!!encCaveDungeon(c.seed)),caves.map(c=>{const d=encCaveDungeon(c.seed);return d?d.name:'none';}).join(', '),caves.filter(c=>!encCaveDungeon(c.seed)).map(c=>({x:c.x,y:c.y,t:'No cavern behind this cave'})));}
   const A=TW?encTownAt(TW,P):null;let Ts=T;if(TW){Ts=new Uint8Array(Tb);for(let k=0;k<N*N;k++)if(T[k]!==1&&Tb[k]===1&&dist[k]<0&&!TW.plots.some(p=>p.cells.includes(k))&&!Amax.walls.some(w=>w.k===k))Ts[k]=0;build(Ts,A);const d2=flood(Ts);for(let k=0;k<N*N;k++)if(Ts[k]===1&&d2[k]<0)Ts[k]=0;}
   const pass=C2.filter(c=>c.ok).length,E={seed,P,L:{},N,H,Hv,T:Ts,Tmax:T,BR,G:H,D,PD,ZN:E0.ZN,R,RV:null,Wg:W,springs:(C.springs||[]).map(c=>({...c})),caves,caveMask,cavesBad:(C.caves||[]).filter((c,i)=>caveBad.some(b=>b.startsWith('cave '+(i+1)+':'))),trees,rocks:[],lm,town:TW,townAt:A,stats:encTownStats(TW,P,A),wl:null,sea:0,swUsed:null,checks:C2,ok:pass===C2.length,score:pass,start:st,goal:gl,custom:C,att:0};
   let h=2166136261;for(let k=0;k<N*N;k+=3){h^=Ts[k]+((H[k]*4)|0);h=Math.imul(h,16777619)>>>0;}E.hash=h.toString(16);return E;}
@@ -8204,6 +8215,7 @@ function encEdRebuild(first){const E=encFromCustom(ENCED.C,ELAB.P);ENCED.E=E;ENC
   for(const [k,c] of[['start',0x7fe8a0],['goal',0xff9a7a]]){const m=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.5,6,10),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:0.7}));const p=ENCED.C[k];m.position.set(dwx(p.x),dY(dwx(p.x),dwz(p.y))+3,dwz(p.y));dunG.add(m);}
   for(const c of ENCED.C.camps){const m=new THREE.Mesh(new THREE.RingGeometry(Math.max(1,c.r*DT-0.4),c.r*DT,32),new THREE.MeshBasicMaterial({color:0xff5a4a,transparent:true,opacity:0.6,side:THREE.DoubleSide,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(dwx(c.x),dY(dwx(c.x),dwz(c.y))+0.15,dwz(c.y));dunG.add(m);}
   if(ENCED.C.settle){const s=ENCED.C.settle,m=new THREE.Mesh(new THREE.RingGeometry(s.r*DT-0.4,s.r*DT,40),new THREE.MeshBasicMaterial({color:0xf0c055,transparent:true,opacity:0.6,side:THREE.DoubleSide,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(dwx(s.x),dY(dwx(s.x),dwz(s.y))+0.15,dwz(s.y));dunG.add(m);}
+  encSnagMarks(E,false);/* where it goes wrong, right on the terrain */
   if(!first)encEdPanel();else encEdChecks();}
 /* ---------- brushes ---------- */
 function encEdBegin(){ENCED.undo.push(encCustomClone(ENCED.C));if(ENCED.undo.length>30)ENCED.undo.shift();ENCED.redo=[];ENCED.stroke=true;ENCED.saved=false;const h=ENCED.hit;ENCED.target=h?ENCED.C.H[encEdIdx(h)]:null;

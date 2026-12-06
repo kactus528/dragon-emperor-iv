@@ -145,6 +145,13 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Snags marked on the terrain (Build 227).** Every failed check now points at where it goes wrong, and the spot is marked in the 3D world with a red beam, a ring on the ground and a label that's always on top. Test runs, including ones started from the VR Terrain Builder, show them big; the builder shows slimmer ones while you work, and they move as you fix things. The spots:
+  - **Waystone not reachable:** the waystone ("Waystone: no way here"), and the walkable tile nearest to it ("The way on foot ends here"), so you can see where the way is cut.
+  - **Start boxed in** or **too little open ground:** the start.
+  - **Start and waystone too close:** both.
+  - **Each unreachable monster camp**, **each cave that doesn't fit its hillside**, **each unreachable cave mouth** and **each cave with no cavern behind it**.
+  - **A settlement with no room to build:** its site.
+  - Tests: one new automatic check.
 - **Test runs for maps that fail their checks (Build 226).**
   - A map that fails its checks can now be walked as a **test run**, to find where the snags are. In the Lab, Play and Play in VR become **Test it anyway** and **Test it in VR**. In the Terrain Builder they become **Test it** and **🥽 Test it in VR**, and on the VR board **⚔ Test it**.
   - A test run is labelled as one. A banner names the failed checks, the in-game map shows the walkable ground and the route on foot, and the result starts with "TEST RUN (map not playable: …)".
