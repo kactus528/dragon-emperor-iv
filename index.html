@@ -783,7 +783,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 255';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 256';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -8589,7 +8589,7 @@ const ED_VRB=()=>{const B=[];ED_TOOLS.forEach(([k,n,ic],i)=>B.push({x:20+(i%5)*1
   [['undo','↶ Undo (A)'],['redo','↷ Redo'],['flow',ENCED.flowOn?'⏸ Stop':'▶ Flow'],['rain','🌧 Rain'],['save','Save'],['play',ENCED.E&&!ENCED.E.ok?'⚔ Test it':'⚔ Play it'],['done','Done']].forEach(([id,t],i)=>B.push({x:20+i*141,y:y+76,w:134,h:62,id,txt:t,on:id==='flow'&&ENCED.flowOn}));
   /* the world (Build 229, laid out properly in 229b): a plan of the blocks you can point at (+ adds a block there, a block picks it), and its buttons */
   B.push(ENCED.C.inside?{x:786,y:y+240,w:216,h:60,id:'wsurf',txt:'▲ To the surface'}:{x:786,y:y+240,w:216,h:60,id:'win',txt:'⛏ Inside a cave'});
-  B.push({x:560,y:y+310,w:442,h:56,id:'tsty',txt:'Tunnel style: '+((ENCED.tunStyle||1)===2?'Natural rock':'Stone arch')});
+  B.push({x:560,y:y+310,w:442,h:56,id:'tsty',txt:'Tunnel style: '+((ENCED.tunStyle||1)===2?'Natural rock':'Framed arch')});
   {const W=encWorldOf(ENCED.C),q=Math.min(ENCED.wsel|0,W.blocks.length-1),y0=y+170,G=encEdVrPlan();
     for(const c of G.cells)B.push({x:c.x,y:c.y,w:c.s-4,h:c.s-4,id:c.q>=0?'wq:'+c.q:'wa:'+c.bx+','+c.by,txt:c.q>=0?((W.blocks[c.q].lift||0)*ENC_WORLD.step>0?'+':'')+(W.blocks[c.q].lift||0)*ENC_WORLD.step:'+',on:c.q===q,plan:1,ghost:c.q<0});
     [['wup','▲ Raise block'],['wdn','▼ Lower block'],['wrm',ENCED.wrmArm&&performance.now()-ENCED.wrmArm<3000?'Tap again: remove':'✕ Remove block']].forEach(([id,t],i)=>B.push({x:560+(i%2)*226,y:y0+Math.floor(i/2)*70,w:216,h:60,id,txt:t}));}
@@ -8754,7 +8754,7 @@ const ENC_TUN={minRoof:1.2,mouth:1.0,wall:1.2,tall:1.0,span:3,fade:0.25,edit:0.4
 /* the roof as a mesh: every corner with a roof, and next to it the hill that holds it up (high ground, not the low ground in front of a mouth).
    Build 249: it is coloured, shaded and placed exactly as the land would be at its height, and its hillside corners are the very same points as
    the land's, so the top of a tunnel or arch is just more of the hill. */
-function encRoofMesh(E,Pl){const R=E.roof;if(!R||!DUN.encTer)return null;const N=E.N,Hv=E.Hv,T=DUN.encTer,CR=DUN.crag,pos=[],idx=[],al=[],nr=[],ao=[],vi=new Int32Array(N*N).fill(-1);let any=false;
+function encRoofMesh(E,Pl){const R=E.roof;if(!R||!DUN.encTer)return null;DUN.roofAl=new Float32Array(E.N*E.N*3);const N=E.N,Hv=E.Hv,T=DUN.encTer,CR=DUN.crag,pos=[],idx=[],al=[],nr=[],ao=[],vi=new Int32Array(N*N).fill(-1);let any=false;
   const top=k=>isNaN(R[k])?Hv[k]:R[k],nz=encNoise(E.seed^0x3c6ef372),BI=ENC_BIO[E.P.biome]||ENC_BIO.temperate;let mx=-1e9,mn=1e9;for(const h of Hv){if(h>mx)mx=h;if(h<mn)mn=h;}const snowH=mx*BI.snow,snowC=[.95,.97,.99],mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
   const vert=c=>{if(vi[c]>=0)return vi[c];const ci=c%N,cj=(c/N)|0;vi[c]=pos.length/3;
     if(isNaN(R[c])){/* the hillside: the land's own point, colour and shading */pos.push(dwx(ci)+(CR?CR.ox[c]:0),Hv[c],dwz(cj)+(CR?CR.oz[c]:0));al.push(T.alb[c*3],T.alb[c*3+1],T.alb[c*3+2]);nr.push(T.nrm[c*3],T.nrm[c*3+1],T.nrm[c*3+2]);ao.push(T.ao[c]);return vi[c];}
@@ -8762,7 +8762,7 @@ function encRoofMesh(E,Pl){const R=E.roof;if(!R||!DUN.encTer)return null;const N
     const n1=nz(ci/5,cj/5,2),n2=nz(ci/17+40,cj/17,2);let col=mix(Pl.lo,Pl.hi,Math.max(0,Math.min(1,v*1.3+n2*0.25)));col=col.map((x,q)=>x*(1+n1*0.1)+(q===0?n2*0.03:q===2?-n2*0.03:0));
     col=mix(col,Pl.rock,encSS(0.9,1.6,sl));if(h>snowH)col=mix(col,snowC,encSS(snowH,snowH+4,h)*(1-encSS(1,1.6,sl)));if(Pl.snowCover)col=mix(col,snowC,Pl.snowCover*(1-encSS(0.5,1.2,sl))*(0.75+n1*0.4));if(Pl.weather&&Pl.weather.wet)col=col.map(x=>x*Pl.weather.wet);
     if(E.inside)col=E.rock&&E.rock[c]?ENC_PAL.cave.rockW:ENC_PAL.cave.lo;/* a cave's own stone */
-    pos.push(dwx(ci),h,dwz(cj));al.push(col[0],col[1],col[2]);nr.push(nx/nl,1/nl,nzv/nl);ao.push(Math.max(0.72,Math.min(1.08,1-((hl+hr+hu+hd)/4-h)*0.12)));return vi[c];};
+    pos.push(dwx(ci),h,dwz(cj));al.push(col[0],col[1],col[2]);if(DUN.roofAl){DUN.roofAl[c*3]=col[0];DUN.roofAl[c*3+1]=col[1];DUN.roofAl[c*3+2]=col[2];}/* the rock over each tunnel cell, for its lining and frame (Build 256) */nr.push(nx/nl,1/nl,nzv/nl);ao.push(Math.max(0.72,Math.min(1.08,1-((hl+hr+hu+hd)/4-h)*0.12)));return vi[c];};
   for(let j=0;j<N-1;j++)for(let i=0;i<N-1;i++){const a=j*N+i,c4=[a,a+1,a+N,a+N+1];let rmin=1e9,n=0;for(const c of c4)if(!isNaN(R[c])){n++;rmin=Math.min(rmin,R[c]);}if(!n)continue;
     let fl=1e9;for(const c of c4)if(!isNaN(R[c]))fl=Math.min(fl,E.H[c]);if(c4.some(c=>isNaN(R[c])&&Hv[c]<=fl+ENC_TUN.mouth))continue;/* a corner down at the tunnel's own floor level: that's a mouth, leave it open. Anything higher is hillside, and the roof runs down to it (Build 250: no cracks along the sides) */
     const v=c4.map(vert);idx.push(v[0],v[2],v[1],v[1],v[2],v[3]);any=true;}
@@ -8780,11 +8780,12 @@ function encVaultMesh(E,mat){const R=E.roof,N=E.N,H=E.H,Hv=E.Hv,K=ENC_TUN,e=new 
   const V=new Float32Array(N*N).fill(NaN);for(let k=0;k<N*N;k++){if(isNaN(R[k]))continue;const i=k%N,j=(k/N)|0;let w=1;for(let b=-K.span;b<=K.span;b++)for(let a=-K.span;a<=K.span;a++){const x=i+a,y=j+b;if(x>=0&&y>=0&&x<N&&y<N)w=Math.max(w,e[y*N+x]);}
     const s=Math.max(0,Math.min(1,(e[k]-0.5)/Math.max(0.5,w-0.5))),rad=Math.max(1.5,w*DT*K.tall),h=H[k]+K.wall+rad*Math.sqrt(Math.max(0,1-(1-s)*(1-s)));V[k]=Math.min(R[k]-0.05,Math.max(H[k]+2.2,Math.min(R[k]-0.3,h)));/* never through the roof */}
   const pos=[],col=[],idx=[],vi=new Int32Array(N*N).fill(-1),rk=(E.inside?ENC_PAL.cave.rockW:(DUN.look&&DUN.look.rock)||[.6,.58,.54]).map(x=>x*0.55),CR=DUN.crag;
-  const vv=c=>{if(vi[c]>=0)return vi[c];const ci=c%N,cj=(c/N)|0,hill=isNaN(V[c]);vi[c]=pos.length/3;pos.push(dwx(ci)+(hill&&CR?CR.ox[c]:0),hill?Hv[c]:V[c],dwz(cj)+(hill&&CR?CR.oz[c]:0));const g=hill?1:0.8+0.2*Math.min(1,e[c]/3);col.push(rk[0]*g,rk[1]*g,rk[2]*g);return vi[c];};
+  const TT=DUN.encTer,Li=DUN.light?[0,1,2].map(t=>DUN.light.amb[t]*0.78+DUN.light.sun[t]*0.22):[0.75,0.75,0.75],nat=c=>E.tsty&&E.tsty[c]===2,RA=DUN.roofAl,dirt=(E.inside?ENC_PAL.cave.lo:(TT&&TT.Pl&&TT.Pl.rock))||[.5,.45,.4],base=c=>{if(nat(c)||!TT)return rk;/* lined with the stone the hill's own cliffs are drawn in, so ceiling and walls match */const src=RA&&!isNaN(R[c])&&RA[c*3]+RA[c*3+1]>0?RA:TT.alb;return[0,1,2].map(t=>(dirt[t]*ENC_ARCH.earth+src[c*3+t]*(1-ENC_ARCH.earth))*Li[t]);},baseH=c=>{const ci=c%N,cj=(c/N)|0;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]){const x=ci+a,y=cj+b;if(x>=0&&y>=0&&x<N&&y<N&&!isNaN(R[y*N+x]))return base(y*N+x);}return base(c);};/* where the vault meets the hill: the rock's colour, not the grass outside *//* Build 256: a framed tunnel is lined with the land's own colour; a natural one with grey rock */
+  const vv=c=>{if(vi[c]>=0)return vi[c];const ci=c%N,cj=(c/N)|0,hill=isNaN(V[c]);vi[c]=pos.length/3;pos.push(dwx(ci)+(hill&&CR?CR.ox[c]:0),hill?Hv[c]:V[c],dwz(cj)+(hill&&CR?CR.oz[c]:0));const g=hill?1:0.8+0.2*Math.min(1,e[c]/3),b=hill?baseH(c):base(c);col.push(b[0]*g,b[1]*g,b[2]*g);return vi[c];};
   for(let j=0;j<N-1;j++)for(let i=0;i<N-1;i++){const a=j*N+i,c4=[a,a+1,a+N,a+N+1];if(!c4.some(c=>!isNaN(V[c])))continue;let fl=1e9;for(const c of c4)if(!isNaN(V[c]))fl=Math.min(fl,H[c]);if(c4.some(c=>isNaN(V[c])&&Hv[c]<=fl+K.mouth))continue;/* the mouth stays open */
     const v=c4.map(vv);idx.push(v[0],v[2],v[1],v[1],v[2],v[3]);}
   /* the face over each mouth: from the vault up to the roof along the last row of roof */
-  const face=(k1,k2)=>{const t=pos.length/3,p=(c,y)=>{const ci=c%N,cj=(c/N)|0;pos.push(dwx(ci),y,dwz(cj));col.push(rk[0]*0.9,rk[1]*0.9,rk[2]*0.9);};p(k1,V[k1]);p(k2,V[k2]);p(k1,R[k1]);p(k2,R[k2]);idx.push(t,t+1,t+2,t+1,t+3,t+2);};
+  const face=(k1,k2)=>{const t=pos.length/3,p=(c,y)=>{const ci=c%N,cj=(c/N)|0;pos.push(dwx(ci),y,dwz(cj));const b=base(c);col.push(b[0]*0.9,b[1]*0.9,b[2]*0.9);};p(k1,V[k1]);p(k2,V[k2]);p(k1,R[k1]);p(k2,R[k2]);idx.push(t,t+1,t+2,t+1,t+3,t+2);};
   const mouthAt=k=>{const i=k%N,j=(k/N)|0;for(const q of[i>0?k-1:-1,i<N-1?k+1:-1,j>0?k-N:-1,j<N-1?k+N:-1])if(q>=0&&isNaN(R[q])&&Hv[q]<=H[k]+K.mouth)return true;return false;};
   for(let k=0;k<N*N;k++){if(isNaN(V[k])||!mouthAt(k))continue;const i=k%N,j=(k/N)|0;if(i<N-1&&!isNaN(V[k+1])&&mouthAt(k+1))face(k,k+1);if(j<N-1&&!isNaN(V[k+N])&&mouthAt(k+N))face(k,k+N);}
   if(!idx.length)return null;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setIndex(idx);g.computeBoundingSphere();E.vault=V;return new THREE.Mesh(g,mat);}
@@ -8805,32 +8806,42 @@ encCrag=(f=>E=>{const CR=f(E);try{if(E.roof){const N=E.N,R=E.roof;for(let k=0;k<
 function encRoofEase(N,R0){const R=new Float32Array(R0);for(let k=0;k<N*N;k++){if(isNaN(R0[k]))continue;const i=k%N,j=(k/N)|0;let s=R0[k]*2,c=2;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const v=R0[y*N+x];if(!isNaN(v)){s+=v;c++;}}R[k]=s/c;}return R;}
 /* the way in (Build 254): the tunnel darkens from each mouth inward, floor and vault alike, so you look into a real tunnel; and every mouth gets
    an arch of rounded stones following the vault's curve, with a little rubble at its feet */
-const ENC_ARCH={stone:0.55,gap:0.62,dark:0.72,depth:7,rubble:5};
+const ENC_ARCH={dark:0.72,depth:7,seg:8,rimW:0.75,rimD:0.45,bevel:0.18,back:0.6,inset:0.2,sink:0.5,out:0.5,lite:1.12,skirt:1.2,earth:0.7};/* frame width, how far it stands out, its bevel, how far it goes into the hill, how far it overlaps the opening, below the floor, nudge out to the hill face (cells), the front face's lift */
 function encTunnelDress(E){const R=E.roof,V=E.vault,N=E.N,H=E.H,Hv=E.Hv,K=ENC_TUN,A=ENC_ARCH;if(!R||!V)return;const NN=N*N,mouth=new Uint8Array(NN),dist=new Int16Array(NN).fill(-1),Q=[];
   for(let k=0;k<NN;k++){if(isNaN(V[k]))continue;const i=k%N,j=(k/N)|0;for(const q of[i>0?k-1:-1,i<N-1?k+1:-1,j>0?k-N:-1,j<N-1?k+N:-1])if(q>=0&&isNaN(R[q])&&Hv[q]<=H[k]+K.mouth){mouth[k]=1;dist[k]=0;Q.push(k);break;}}
   for(let h=0;h<Q.length;h++){const k=Q[h],i=k%N,j=(k/N)|0;for(const q of[i>0?k-1:-1,i<N-1?k+1:-1,j>0?k-N:-1,j<N-1?k+N:-1])if(q>=0&&!isNaN(V[q])&&dist[q]<0){dist[q]=dist[k]+1;Q.push(q);}}
   /* darker the further in: the floor's shading, and the vault's colours */
   const T=DUN.encTer,dk=k=>1-A.dark*Math.min(1,(dist[k]<0?A.depth:dist[k])/A.depth);for(let k=0;k<NN;k++)if(!isNaN(V[k]))T.ao[k]*=dk(k);
   const vm=DUN.vaultM;if(vm){const P=vm.geometry.attributes.position,C=vm.geometry.attributes.color;for(let q=0;q<P.count;q++){const i=dtx(P.getX(q)),j=dtz(P.getZ(q));if(i<0||j<0||i>=N||j>=N)continue;const k=j*N+i;if(!isNaN(V[k])){const f=dk(k);C.setXYZ(q,C.getX(q)*f,C.getY(q)*f,C.getZ(q)*f);}}C.needsUpdate=true;}
-  /* the stone arches: each mouth's cells in a row across the opening, a stone every A.gap metres up one side, over the vault and down the other */
-  const seen=new Uint8Array(NN),pts=[];
+  /* the framed arch (Build 256): a smooth, thick bevelled frame round each mouth, in the land's own colour, standing a little proud of the hill.
+     The opening is traced as straight sides and a rounded top (A.seg facets), and the frame runs from the ground up one side, over and down the other. */
+  const seen=new Uint8Array(NN),pts=[],P=[],AL=[],NR=[];
+  const quad=(a,b,c,d,al)=>{const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=d[0]-a[0],vy=d[1]-a[1],vz=d[2]-a[2];let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;const l=Math.hypot(nx,ny,nz)||1;nx/=l;ny/=l;nz/=l;
+    for(const v of[a,b,c,a,c,d]){P.push(v[0],v[1],v[2]);AL.push(al[0],al[1],al[2]);NR.push(nx,ny,nz);}};
   for(let s0=0;s0<NN;s0++){if(!mouth[s0]||seen[s0])continue;const grp=[],st=[s0];seen[s0]=1;while(st.length){const k=st.pop();grp.push(k);const i=k%N,j=(k/N)|0;for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const q=y*N+x;if(mouth[q]&&!seen[q]){seen[q]=1;st.push(q);}}}
-    if(grp.length<2)continue;{let nat=0;for(const k of grp)if(E.tsty&&E.tsty[k]===2)nat++;if(nat*2>grp.length)continue;}/* a Natural rock tunnel: no arch (Build 255) */let cx=0,cz=0,ox=0,oz=0;for(const k of grp){cx+=k%N;cz+=(k/N)|0;const i=k%N,j=(k/N)|0;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const q=y*N+x;if(isNaN(R[q])&&Hv[q]<=H[k]+K.mouth){ox+=a;oz+=b;}}}
+    if(grp.length<2)continue;{let nat=0;for(const k of grp)if(E.tsty&&E.tsty[k]===2)nat++;if(nat*2>grp.length)continue;}/* a Natural rock tunnel: no frame (Build 255) */let cx=0,cz=0,ox=0,oz=0;for(const k of grp){cx+=k%N;cz+=(k/N)|0;const i=k%N,j=(k/N)|0;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const q=y*N+x;if(isNaN(R[q])&&Hv[q]<=H[k]+K.mouth){ox+=a;oz+=b;}}}
     cx/=grp.length;cz/=grp.length;const ol=Math.hypot(ox,oz)||1;ox/=ol;oz/=ol;const px=-oz,pz=ox;/* outward and across */
-    grp.sort((a,b)=>((a%N-cx)*px+(((a/N)|0)-cz)*pz)-((b%N-cx)*px+(((b/N)|0)-cz)*pz));
-    const prof=[];const first=grp[0],last=grp[grp.length-1],side=(k,t)=>{const i=k%N,j=(k/N)|0;return{x:dwx(i+px*t*0.5+ox*0.45),z:dwz(j+pz*t*0.5+oz*0.45)};};
-    {const p=side(first,-1);for(let y=H[first];y<V[first];y+=A.gap)prof.push({x:p.x,y,z:p.z});}
-    for(const k of grp){const i=k%N,j=(k/N)|0;prof.push({x:dwx(i+ox*0.45),y:V[k],z:dwz(j+oz*0.45)});}
-    {const p=side(last,1);for(let y=V[last];y>H[last];y-=A.gap)prof.push({x:p.x,y,z:p.z});}
-    /* even spacing along the curve */let acc=0;pts.push({...prof[0],s:1});for(let q=1;q<prof.length;q++){const a=prof[q-1],b=prof[q],d=Math.hypot(b.x-a.x,b.y-a.y,b.z-a.z);acc+=d;if(acc>=A.gap){acc=0;pts.push({...b,s:1});}}
-    const rng=dRng((grp[0]*2654435761)>>>0);for(let q=0;q<A.rubble;q++){const k=rng()<0.5?first:last,p=side(k,rng()<0.5?-1:1);pts.push({x:p.x+ox*(0.6+rng()*1.2)*DT+(rng()-0.5),y:H[k]+0.15,z:p.z+oz*(0.6+rng()*1.2)*DT+(rng()-0.5),s:0.5+rng()*0.4});}}
-  DUN.archPts=pts;if(!pts.length)return;const geo=new THREE.DodecahedronGeometry(1,0),mat=new THREE.MeshBasicMaterial({vertexColors:false,color:0xffffff}),im=new THREE.InstancedMesh(geo,mat,pts.length),M4=new THREE.Matrix4(),q4=new THREE.Quaternion(),e4=new THREE.Euler(),v3=new THREE.Vector3(),s3=new THREE.Vector3(),c=new THREE.Color(),rng=dRng(0x2545f491),base=E.inside?ENC_PAL.cave.rockW:(DUN.look&&DUN.look.rock)||[.6,.58,.54],Lt=DUN.light||{amb:[1,1,1],sun:[1,1,1]};
-  pts.forEach((p,q)=>{const sc=A.stone*p.s*(0.8+rng()*0.4);v3.set(p.x,p.y,p.z);q4.setFromEuler(e4.set(rng()*6,rng()*6,rng()*6));s3.set(sc*(0.9+rng()*0.3),sc*(0.8+rng()*0.25),sc*(0.9+rng()*0.3));M4.compose(v3,q4,s3);im.setMatrixAt(q,M4);const g=0.75+rng()*0.3;c.setRGB(base[0]*g*(Lt.amb[0]*0.78+Lt.sun[0]*0.4),base[1]*g*(Lt.amb[1]*0.78+Lt.sun[1]*0.4),base[2]*g*(Lt.amb[2]*0.78+Lt.sun[2]*0.4));im.setColorAt(q,c);});
-  dunG.add(im);DUN.archM=im;encRelight(true);}
-/* the style for tunnels you dig from now on, and for the tunnel you sweep the Tunnel tool over (Build 255): 1 stone arch, 2 natural rock */
-function encEdTunStyle(v){ENCED.tunStyle=v||((ENCED.tunStyle||1)===1?2:1);showBanner('Tunnel style: '+(ENCED.tunStyle===2?'Natural rock':'Stone arch')+'. Sweep the Tunnel tool over a tunnel to give it this style');encEdPanel();}
+    let u0=1e9,u1=-1e9,fl=1e9,top=-1e9;for(const k of grp){const u=(k%N-cx)*px+(((k/N)|0)-cz)*pz;u0=Math.min(u0,u);u1=Math.max(u1,u);fl=Math.min(fl,H[k]);top=Math.max(top,V[k]);}
+    const um=(u0+u1)/2,W=(u1-u0+1)*DT,rx=Math.max(0.6,W/2-A.inset),ht=Math.max(1.6,top-fl-A.inset*0.5),ry=Math.min(rx,ht),sh=ht-ry,O={x:dwx(cx+px*um),z:dwz(cz+pz*um)};
+    /* the opening's outline, from the left foot round to the right foot, each point with its outward direction in the plane */
+    const prof=[];prof.push({a:-rx,y:-A.sink,na:-1,ny:0});prof.push({a:-rx,y:sh,na:-1,ny:0});for(let q=1;q<A.seg;q++){const t=Math.PI*(1-q/A.seg),ca=Math.cos(t),sa=Math.sin(t);const nl=Math.hypot(ca/rx,sa/ry);prof.push({a:rx*ca,y:sh+ry*sa,na:ca/rx/nl,ny:sa/ry/nl});}prof.push({a:rx,y:sh,na:1,ny:0});prof.push({a:rx,y:-A.sink,na:1,ny:0});
+    /* the land's colour just outside the mouth */const ok=(()=>{const i=Math.max(0,Math.min(N-1,Math.round(cx+px*um+ox*2))),j=Math.max(0,Math.min(N-1,Math.round(cz+pz*um+oz*2)));return j*N+i;})(),T=DUN.encTer,RA=DUN.roofAl,al=(()=>{let r=0,g=0,b=0,n=0;for(const k of grp){if(!RA||!(RA[k*3]+RA[k*3+1]>0))continue;r+=RA[k*3];g+=RA[k*3+1];b+=RA[k*3+2];n++;}return n?[r/n,g/n,b/n]:[T.alb[ok*3],T.alb[ok*3+1],T.alb[ok*3+2]];})()/* the rock it's cut into */,alF=al.map(x=>Math.min(1,x*A.lite));
+    /* the cross-section: (s out from the opening, t out of the hill) */const w=A.rimW,d=A.rimD,bv=A.bevel,back=-A.back,sec=[[0,back],[0,d-bv],[bv,d],[w-bv,d],[w,d-bv],[w+A.skirt,d-bv-A.skirt]];/* the outer side flares back into the hill, so the frame grows out of the rock */
+    /* the cells sit 0..DT apart; the frame stands on the mouth row, nudged out to the hill's face */const off=A.out*DT;
+    const at=(p,s,t)=>{const a=p.a+p.na*s,y=fl+p.y+p.ny*s;return[O.x+px*a+ox*(off+t),y,O.z+pz*a+oz*(off+t)];};
+    for(let q=0;q<prof.length-1;q++){const p0=prof[q],p1=prof[q+1];/* corners of the straight sides share the side's own normal so the facets stay crisp */
+      for(let e=0;e<sec.length-1;e++){const [s0,t0]=sec[e],[s1,t1]=sec[e+1];quad(at(p0,s0,t0),at(p0,s1,t1),at(p1,s1,t1),at(p1,s0,t0),e===2?alF:al);}}
+    for(const p of prof)pts.push({x:O.x+px*p.a,y:fl+p.y,z:O.z+pz*p.a,s:1});}
+  DUN.archPts=pts;if(!P.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(new Float32Array(P.length),3));g.computeBoundingSphere();
+  const fm=new THREE.Mesh(g,DUN.roofM?DUN.roofM.material:new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}));fm.renderOrder=3;fm.userData={al:AL,nr:NR};dunG.add(fm);DUN.archM=fm;encArchLight();}
+/* the frame is lit like the land, face by face */
+function encArchLight(){const m=DUN&&DUN.archM;if(!m||!DUN.light||!m.userData.al)return;const Lt=DUN.light,c=m.geometry.attributes.color,U=m.userData,dir=new THREE.Vector3(...Lt.dir).normalize();
+  for(let q=0;q<c.count;q++){const ndl=Math.max(0,U.nr[q*3]*dir.x+U.nr[q*3+1]*dir.y+U.nr[q*3+2]*dir.z),up=0.85+0.15*Math.max(0,U.nr[q*3+1]);for(let t=0;t<3;t++)c.array[q*3+t]=U.al[q*3+t]*(Lt.amb[t]*0.78*up+Lt.sun[t]*ndl*0.62);}c.needsUpdate=true;}
+encRelight=(f=>force=>{f(force);try{if(force)encArchLight();}catch(e){}})(encRelight);
+/* the style for tunnels you dig from now on, and for the tunnel you sweep the Tunnel tool over (Build 255): 1 framed arch (stones until Build 256), 2 natural rock */
+function encEdTunStyle(v){ENCED.tunStyle=v||((ENCED.tunStyle||1)===1?2:1);showBanner('Tunnel style: '+(ENCED.tunStyle===2?'Natural rock':'Framed arch')+'. Sweep the Tunnel tool over a tunnel to give it this style');encEdPanel();}
 encEdWorldUI=(f=>()=>{f();const el=$('edWorld');if(!el)return;const d=document.createElement('div');d.className='dlctl';const st=ENCED.tunStyle||1;
-  d.innerHTML='<span class="dim">Tunnel style:</span> <button data-ts="1" class="'+(st===1?'on':'')+'">Stone arch</button><button data-ts="2" class="'+(st===2?'on':'')+'">Natural rock</button>';d.querySelectorAll('[data-ts]').forEach(b=>b.addEventListener('click',()=>encEdTunStyle(+b.dataset.ts)));el.appendChild(d);})(encEdWorldUI);
+  d.innerHTML='<span class="dim">Tunnel style:</span> <button data-ts="1" class="'+(st===1?'on':'')+'">Framed arch</button><button data-ts="2" class="'+(st===2?'on':'')+'">Natural rock</button>';d.querySelectorAll('[data-ts]').forEach(b=>b.addEventListener('click',()=>encEdTunStyle(+b.dataset.ts)));el.appendChild(d);})(encEdWorldUI);
 /* ================= Two levels: walking over and under (Build 247) =================
    On a map with a roof (tunnels, arches, overhangs) every roofed tile has two levels: the floor below and the top of the roof above. Each unit
    knows which level it is on (u.lv: 0 floor, 1 roof). It changes level only where the surfaces meet: walking from the hill onto the roof, or out
