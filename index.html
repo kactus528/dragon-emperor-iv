@@ -783,7 +783,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 253';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 254';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -8787,7 +8787,7 @@ function encVaultMesh(E,mat){const R=E.roof,N=E.N,H=E.H,Hv=E.Hv,K=ENC_TUN,e=new 
   const mouthAt=k=>{const i=k%N,j=(k/N)|0;for(const q of[i>0?k-1:-1,i<N-1?k+1:-1,j>0?k-N:-1,j<N-1?k+N:-1])if(q>=0&&isNaN(R[q])&&Hv[q]<=H[k]+K.mouth)return true;return false;};
   for(let k=0;k<N*N;k++){if(isNaN(V[k])||!mouthAt(k))continue;const i=k%N,j=(k/N)|0;if(i<N-1&&!isNaN(V[k+1])&&mouthAt(k+1))face(k,k+1);if(j<N-1&&!isNaN(V[k+N])&&mouthAt(k+N))face(k,k+N);}
   if(!idx.length)return null;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setIndex(idx);g.computeBoundingSphere();E.vault=V;return new THREE.Mesh(g,mat);}
-encBuildScene=(f=>()=>{f();DUN.roofM=null;const E=DUN.enc;if(E&&E.roof){const m=encRoofMesh(E,DUN.look||{});if(m){dunG.add(m);DUN.roofM=m;encRoofLight();try{const v=encVaultMesh(E,m.material);if(v){v.renderOrder=3;dunG.add(v);DUN.vaultM=v;}}catch(x){DE4LOG.err(x,'vault');}}}})(encBuildScene);
+encBuildScene=(f=>()=>{f();DUN.roofM=null;const E=DUN.enc;if(E&&E.roof){const m=encRoofMesh(E,DUN.look||{});if(m){dunG.add(m);DUN.roofM=m;encRoofLight();try{const v=encVaultMesh(E,m.material);if(v){v.renderOrder=3;dunG.add(v);DUN.vaultM=v;}encTunnelDress(E);}catch(x){DE4LOG.err(x,'vault');}}}})(encBuildScene);
 encRelight=(f=>force=>{f(force);try{if(force)encRoofLight();}catch(e){}})(encRelight);
 /* in play: is anyone of yours under the roof? then it fades */
 function encRoofTick(dt){const m=DUN.roofM,R=DUN.enc.roof;if(!m||!R)return;/* Build 253: looking from inside (your eyes under the roof) the rock stays solid; it only fades for a view from above */const cam=new THREE.Vector3();camera.getWorldPosition(cam);dunG.worldToLocal(cam);const inside=cam.y<dYL(cam.x,cam.z,1)-0.2&&cam.y>dYL(cam.x,cam.z,0)-1;const N=DUN.enc.N,under=(x,z)=>{const i=dtx(x),j=dtz(z);return i>=0&&j>=0&&i<N&&j<N&&!isNaN(R[j*N+i]);};
@@ -8802,6 +8802,30 @@ encEdTick=(f=>(...a)=>{const r=f(...a);try{const m=DUN&&DUN.roofM;if(m&&state===
 encCrag=(f=>E=>{const CR=f(E);try{if(E.roof){const N=E.N,R=E.roof;for(let k=0;k<N*N;k++){if(isNaN(R[k]))continue;const i=k%N,j=(k/N)|0;for(let b=-2;b<=2;b++)for(let a=-2;a<=2;a++){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const q=y*N+x;CR.ox[q]=0;CR.oz[q]=0;if(CR.ax)CR.ax[q]=0;if(CR.az)CR.az[q]=0;}}}}catch(e){}return CR;})(encCrag);
 /* the roof the game uses: one gentle pass of smoothing over the roofed tiles, so its top has no steps */
 function encRoofEase(N,R0){const R=new Float32Array(R0);for(let k=0;k<N*N;k++){if(isNaN(R0[k]))continue;const i=k%N,j=(k/N)|0;let s=R0[k]*2,c=2;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const v=R0[y*N+x];if(!isNaN(v)){s+=v;c++;}}R[k]=s/c;}return R;}
+/* the way in (Build 254): the tunnel darkens from each mouth inward, floor and vault alike, so you look into a real tunnel; and every mouth gets
+   an arch of rounded stones following the vault's curve, with a little rubble at its feet */
+const ENC_ARCH={stone:0.55,gap:0.62,dark:0.72,depth:7,rubble:5};
+function encTunnelDress(E){const R=E.roof,V=E.vault,N=E.N,H=E.H,Hv=E.Hv,K=ENC_TUN,A=ENC_ARCH;if(!R||!V)return;const NN=N*N,mouth=new Uint8Array(NN),dist=new Int16Array(NN).fill(-1),Q=[];
+  for(let k=0;k<NN;k++){if(isNaN(V[k]))continue;const i=k%N,j=(k/N)|0;for(const q of[i>0?k-1:-1,i<N-1?k+1:-1,j>0?k-N:-1,j<N-1?k+N:-1])if(q>=0&&isNaN(R[q])&&Hv[q]<=H[k]+K.mouth){mouth[k]=1;dist[k]=0;Q.push(k);break;}}
+  for(let h=0;h<Q.length;h++){const k=Q[h],i=k%N,j=(k/N)|0;for(const q of[i>0?k-1:-1,i<N-1?k+1:-1,j>0?k-N:-1,j<N-1?k+N:-1])if(q>=0&&!isNaN(V[q])&&dist[q]<0){dist[q]=dist[k]+1;Q.push(q);}}
+  /* darker the further in: the floor's shading, and the vault's colours */
+  const T=DUN.encTer,dk=k=>1-A.dark*Math.min(1,(dist[k]<0?A.depth:dist[k])/A.depth);for(let k=0;k<NN;k++)if(!isNaN(V[k]))T.ao[k]*=dk(k);
+  const vm=DUN.vaultM;if(vm){const P=vm.geometry.attributes.position,C=vm.geometry.attributes.color;for(let q=0;q<P.count;q++){const i=dtx(P.getX(q)),j=dtz(P.getZ(q));if(i<0||j<0||i>=N||j>=N)continue;const k=j*N+i;if(!isNaN(V[k])){const f=dk(k);C.setXYZ(q,C.getX(q)*f,C.getY(q)*f,C.getZ(q)*f);}}C.needsUpdate=true;}
+  /* the stone arches: each mouth's cells in a row across the opening, a stone every A.gap metres up one side, over the vault and down the other */
+  const seen=new Uint8Array(NN),pts=[];
+  for(let s0=0;s0<NN;s0++){if(!mouth[s0]||seen[s0])continue;const grp=[],st=[s0];seen[s0]=1;while(st.length){const k=st.pop();grp.push(k);const i=k%N,j=(k/N)|0;for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const q=y*N+x;if(mouth[q]&&!seen[q]){seen[q]=1;st.push(q);}}}
+    if(grp.length<2)continue;let cx=0,cz=0,ox=0,oz=0;for(const k of grp){cx+=k%N;cz+=(k/N)|0;const i=k%N,j=(k/N)|0;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const q=y*N+x;if(isNaN(R[q])&&Hv[q]<=H[k]+K.mouth){ox+=a;oz+=b;}}}
+    cx/=grp.length;cz/=grp.length;const ol=Math.hypot(ox,oz)||1;ox/=ol;oz/=ol;const px=-oz,pz=ox;/* outward and across */
+    grp.sort((a,b)=>((a%N-cx)*px+(((a/N)|0)-cz)*pz)-((b%N-cx)*px+(((b/N)|0)-cz)*pz));
+    const prof=[];const first=grp[0],last=grp[grp.length-1],side=(k,t)=>{const i=k%N,j=(k/N)|0;return{x:dwx(i+px*t*0.5+ox*0.45),z:dwz(j+pz*t*0.5+oz*0.45)};};
+    {const p=side(first,-1);for(let y=H[first];y<V[first];y+=A.gap)prof.push({x:p.x,y,z:p.z});}
+    for(const k of grp){const i=k%N,j=(k/N)|0;prof.push({x:dwx(i+ox*0.45),y:V[k],z:dwz(j+oz*0.45)});}
+    {const p=side(last,1);for(let y=V[last];y>H[last];y-=A.gap)prof.push({x:p.x,y,z:p.z});}
+    /* even spacing along the curve */let acc=0;pts.push({...prof[0],s:1});for(let q=1;q<prof.length;q++){const a=prof[q-1],b=prof[q],d=Math.hypot(b.x-a.x,b.y-a.y,b.z-a.z);acc+=d;if(acc>=A.gap){acc=0;pts.push({...b,s:1});}}
+    const rng=dRng((grp[0]*2654435761)>>>0);for(let q=0;q<A.rubble;q++){const k=rng()<0.5?first:last,p=side(k,rng()<0.5?-1:1);pts.push({x:p.x+ox*(0.6+rng()*1.2)*DT+(rng()-0.5),y:H[k]+0.15,z:p.z+oz*(0.6+rng()*1.2)*DT+(rng()-0.5),s:0.5+rng()*0.4});}}
+  DUN.archPts=pts;if(!pts.length)return;const geo=new THREE.DodecahedronGeometry(1,0),mat=new THREE.MeshBasicMaterial({vertexColors:false,color:0xffffff}),im=new THREE.InstancedMesh(geo,mat,pts.length),M4=new THREE.Matrix4(),q4=new THREE.Quaternion(),e4=new THREE.Euler(),v3=new THREE.Vector3(),s3=new THREE.Vector3(),c=new THREE.Color(),rng=dRng(0x2545f491),base=E.inside?ENC_PAL.cave.rockW:(DUN.look&&DUN.look.rock)||[.6,.58,.54],Lt=DUN.light||{amb:[1,1,1],sun:[1,1,1]};
+  pts.forEach((p,q)=>{const sc=A.stone*p.s*(0.8+rng()*0.4);v3.set(p.x,p.y,p.z);q4.setFromEuler(e4.set(rng()*6,rng()*6,rng()*6));s3.set(sc*(0.9+rng()*0.3),sc*(0.8+rng()*0.25),sc*(0.9+rng()*0.3));M4.compose(v3,q4,s3);im.setMatrixAt(q,M4);const g=0.75+rng()*0.3;c.setRGB(base[0]*g*(Lt.amb[0]*0.78+Lt.sun[0]*0.4),base[1]*g*(Lt.amb[1]*0.78+Lt.sun[1]*0.4),base[2]*g*(Lt.amb[2]*0.78+Lt.sun[2]*0.4));im.setColorAt(q,c);});
+  dunG.add(im);DUN.archM=im;encRelight(true);}
 /* ================= Two levels: walking over and under (Build 247) =================
    On a map with a roof (tunnels, arches, overhangs) every roofed tile has two levels: the floor below and the top of the roof above. Each unit
    knows which level it is on (u.lv: 0 floor, 1 roof). It changes level only where the surfaces meet: walking from the hill onto the roof, or out

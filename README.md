@@ -145,6 +145,9 @@ Every nation has gold (you start with 60). The amount shows in the war-table bar
 - **Crowds slow a hunting general:** a general seeking a duel cannot dash when six or more enemy soldiers are packed around him or in his way, moves at half to 70% speed, and is now and then jostled to a crawl. With a clear road ahead he runs and dashes at full speed.
 - **Cursor on walls:** the battlefield cursor now sits on top of a castle wall when you point at it, instead of sinking through.
 - **Spell-ready cursor:** the cursor, laser and wrist hint only light up when you have enough magic for your general's spell (Dragon's Breath and Eclipse cost 2 charges).
+- **Tunnel mouths: a way in that reads as a tunnel, with a stone arch (Build 254).**
+  - **Darkening inward:** from each mouth the tunnel darkens gradually, floor and vault alike, down to about a quarter of the light 7 tiles in (`ENC_ARCH.dark`, `depth`). The opening reads as a real passage into the hill.
+  - **Stone arch:** every mouth gets an arch of rounded stones. They run up one side, follow the vault's curve over the opening and come down the other side, with a little rubble at its feet. The stones are rock-coloured (cave stone inside caves) and every tunnel gets one automatically. Size and spacing are `ENC_ARCH.stone` and `gap`.
 - **Tunnel fixes: no wall-climbing, solid rock from inside, smoother edges (Build 253).**
   - **No more walking up the tunnel wall.** A unit inside a tunnel could step sideways onto the hill beside it and end up partway up the wall, or on top. Now a unit leaving a tunnel tile can only step onto ground level with its feet (`ENC_LV.climb`).
   - Units are no longer drawn halfway up a wall or cliff they're standing next to. Their height ignores a neighbouring wall or drop more than 1.5 m away from the ground under them.
