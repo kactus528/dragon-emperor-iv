@@ -783,7 +783,7 @@ html.phone .skrrow{grid-template-columns:28px 1fr;}html.phone .skrrow select{gri
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const BUILD='Build 252';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
+const BUILD='Build 253';DE4LOG.ctx=()=>{try{return BUILD+' '+state+'/'+phase+(MOD&&MOD!=='none'?' '+MOD:'');}catch(e){return BUILD;}};DE4LOG.info('script start '+BUILD);
 const DIFFS={
   squire:{name:'Squire',blurb:'A gentle war. Rivals fight each other and Kaelen is always rescued.',eDmg:0.78,eMP:1.55,counter:0.3,chal:40,tell:0.95,aiP:0.3,aiT:3.5,bias:-0.25,rival:0.6,peace:10,recHP:0.5,recTr:0.6,turn:0.1,persuade:0.72,xp:1.5,rescue:true,seekR:1.5,duelWin:5},
   knight:{name:'Knight',blurb:'The intended war. Fair odds, and Kaelen is rescued if captured.',eDmg:0.9,eMP:1.3,counter:0.45,chal:28,tell:0.85,aiP:0.4,aiT:3,bias:0,rival:0.4,peace:6,recHP:0.4,recTr:0.5,turn:0.2,persuade:0.6,xp:1.25,rescue:true,seekR:1.25,duelWin:4},
@@ -8262,7 +8262,7 @@ function encFromCustom(C,P0){const P=Object.assign({},ENCG,P0||{},C.inside?{biom
     ok('Every cave mouth reachable',caves.every(c=>dist[idx(c.door.x,c.door.y)]>=0),caves.filter(c=>dist[idx(c.door.x,c.door.y)]>=0).length+'/'+caves.length+' (keep the ground in front open and gentle)',caves.filter(c=>dist[idx(c.door.x,c.door.y)]<0).map(c=>({x:c.x,y:c.y,t:'Cave mouth out of reach'})));
     const sound=c=>c.inside?encInsideOk(c,C).ok:!!encCaveDungeon(c.seed);ok('Every cave leads to a sound cavern',caves.every(sound),caves.map(c=>{if(c.inside)return (c.inside.name||'hand-built')+(encInsideOk(c,C).ok?'':' ('+encInsideOk(c,C).why+')');const d=encCaveDungeon(c.seed);return d?d.name:'none';}).join(', '),caves.filter(c=>!sound(c)).map(c=>({x:c.x,y:c.y,t:c.inside?'Inside: '+encInsideOk(c,C).why.replace(/^its inside fails: /,''):'No cavern behind this cave'})));}
   const A=TW?encTownAt(TW,P):null;let Ts=T;if(TW){Ts=new Uint8Array(Tb);for(let k=0;k<N*N;k++)if(T[k]!==1&&Tb[k]===1&&dist[k]<0&&!TW.plots.some(p=>p.cells.includes(k))&&!Amax.walls.some(w=>w.k===k))Ts[k]=0;build(Ts,A);const d2=flood(Ts);for(let k=0;k<N*N;k++)if(Ts[k]===1&&d2[k]<0)Ts[k]=0;}
-  const pass=C2.filter(c=>c.ok).length,E={seed,P,L:{},N,H,Hv,T:Ts,Tmax:T,BR,G:H,D,PD,ZN:E0.ZN,R,RV:null,Wg:W,springs:(C.springs||[]).map(c=>({...c})),caves,caveMask,cavesBad:(C.caves||[]).filter((c,i)=>caveBad.some(b=>b.startsWith('cave '+(i+1)+':'))),trees,rocks:[],lm,town:TW,townAt:A,stats:encTownStats(TW,P,A),wl:null,sea:0,swUsed:null,checks:C2,ok:pass===C2.length,vd,world:C.world||null,inside:C.inside?1:0,roof:C.roof&&C.roof.some(v=>!isNaN(v))?new Float32Array(C.roof):null,rock:C.ceil?(C.rockp?new Uint8Array(C.rockp):new Uint8Array(N*N)):null,/* inside a cave (Build 248): grey only where you painted rock; it's only a look */ceil:C.ceil||null,chests:(C.chests||[]).map(c=>({...c})),exits:(C.exits||[]).map(c=>({...c})),score:pass,start:st,goal:gl,custom:C,att:0};
+  const pass=C2.filter(c=>c.ok).length,E={seed,P,L:{},N,H,Hv,T:Ts,Tmax:T,BR,G:H,D,PD,ZN:E0.ZN,R,RV:null,Wg:W,springs:(C.springs||[]).map(c=>({...c})),caves,caveMask,cavesBad:(C.caves||[]).filter((c,i)=>caveBad.some(b=>b.startsWith('cave '+(i+1)+':'))),trees,rocks:[],lm,town:TW,townAt:A,stats:encTownStats(TW,P,A),wl:null,sea:0,swUsed:null,checks:C2,ok:pass===C2.length,vd,world:C.world||null,inside:C.inside?1:0,roof:C.roof&&C.roof.some(v=>!isNaN(v))?encRoofEase(N,C.roof):null,rock:C.ceil?(C.rockp?new Uint8Array(C.rockp):new Uint8Array(N*N)):null,/* inside a cave (Build 248): grey only where you painted rock; it's only a look */ceil:C.ceil||null,chests:(C.chests||[]).map(c=>({...c})),exits:(C.exits||[]).map(c=>({...c})),score:pass,start:st,goal:gl,custom:C,att:0};
   let h=2166136261;for(let k=0;k<N*N;k+=3){h^=Ts[k]+((H[k]*4)|0);h=Math.imul(h,16777619)>>>0;}E.hash=h.toString(16);return E;}
 /* saved custom maps: heights packed at 1/20 of a unit, layers run-length packed, small enough for local storage and for pasting.
    A world (Build 229) keeps its blocks and packs only the cells inside them, in canvas order */
@@ -8790,14 +8790,18 @@ function encVaultMesh(E,mat){const R=E.roof,N=E.N,H=E.H,Hv=E.Hv,K=ENC_TUN,e=new 
 encBuildScene=(f=>()=>{f();DUN.roofM=null;const E=DUN.enc;if(E&&E.roof){const m=encRoofMesh(E,DUN.look||{});if(m){dunG.add(m);DUN.roofM=m;encRoofLight();try{const v=encVaultMesh(E,m.material);if(v){v.renderOrder=3;dunG.add(v);DUN.vaultM=v;}}catch(x){DE4LOG.err(x,'vault');}}}})(encBuildScene);
 encRelight=(f=>force=>{f(force);try{if(force)encRoofLight();}catch(e){}})(encRelight);
 /* in play: is anyone of yours under the roof? then it fades */
-function encRoofTick(dt){const m=DUN.roofM,R=DUN.enc.roof;if(!m||!R)return;const N=DUN.enc.N,under=(x,z)=>{const i=dtx(x),j=dtz(z);return i>=0&&j>=0&&i<N&&j<N&&!isNaN(R[j*N+i]);};
+function encRoofTick(dt){const m=DUN.roofM,R=DUN.enc.roof;if(!m||!R)return;/* Build 253: looking from inside (your eyes under the roof) the rock stays solid; it only fades for a view from above */const cam=new THREE.Vector3();camera.getWorldPosition(cam);dunG.worldToLocal(cam);const inside=cam.y<dYL(cam.x,cam.z,1)-0.2&&cam.y>dYL(cam.x,cam.z,0)-1;const N=DUN.enc.N,under=(x,z)=>{const i=dtx(x),j=dtz(z);return i>=0&&j>=0&&i<N&&j<N&&!isNaN(R[j*N+i]);};
   let u=false;for(const g of DUN.party)if(!g.down&&!g.lv&&under(g.x,g.z)){u=true;break;}if(!u)for(const s of DUN.us)if(s.side===0&&s.st==='alive'&&!s.lv&&under(s.x,s.z)){u=true;break;}/* only troops in the tunnel, not on top of it */
-  const want=u?ENC_TUN.fade:1,o=m.material.opacity;m.material.opacity=o+(want-o)*Math.min(1,dt*ENC_TUN.rate);m.material.depthWrite=m.material.opacity>0.95;}
+  const want=u&&!inside?ENC_TUN.fade:1,o=m.material.opacity;m.material.opacity=o+(want-o)*Math.min(1,dt*ENC_TUN.rate);m.material.depthWrite=m.material.opacity>0.95;}
 dunTick=(f=>(dt,now)=>{f(dt,now);if(DUN&&DUN.enc&&DUN.roofM&&state==='dungeon')try{encRoofTick(dt);}catch(e){}})(dunTick);
 /* in the builder the roof is solid like the rest of the hill, and goes see-through only while you're working on a tunnel: the Tunnel or Fill
    tool in hand, or the pointer on ground under a roof (Build 249) */
 encEdTick=(f=>(...a)=>{const r=f(...a);try{const m=DUN&&DUN.roofM;if(m&&state==='encedit'){const E=ENCED.E,h=ENCED.hit;let under=false;if(h&&E&&E.roof){const k=encEdIdx(h);under=!isNaN(E.roof[k]);}
   const want=ENCED.tool==='tunnel'||ENCED.tool==='fill'||under?ENC_TUN.edit:1,o=m.material.opacity;m.material.opacity=o+(want-o)*0.2;m.material.depthWrite=m.material.opacity>0.95;}}catch(e){}return r;})(encEdTick);
+/* smooth tunnel edges (Build 253): no jagged rock offsets on or around a roof, and the roof's own surface eased a little */
+encCrag=(f=>E=>{const CR=f(E);try{if(E.roof){const N=E.N,R=E.roof;for(let k=0;k<N*N;k++){if(isNaN(R[k]))continue;const i=k%N,j=(k/N)|0;for(let b=-2;b<=2;b++)for(let a=-2;a<=2;a++){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const q=y*N+x;CR.ox[q]=0;CR.oz[q]=0;if(CR.ax)CR.ax[q]=0;if(CR.az)CR.az[q]=0;}}}}catch(e){}return CR;})(encCrag);
+/* the roof the game uses: one gentle pass of smoothing over the roofed tiles, so its top has no steps */
+function encRoofEase(N,R0){const R=new Float32Array(R0);for(let k=0;k<N*N;k++){if(isNaN(R0[k]))continue;const i=k%N,j=(k/N)|0;let s=R0[k]*2,c=2;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const x=i+a,y=j+b;if(x<0||y<0||x>=N||y>=N)continue;const v=R0[y*N+x];if(!isNaN(v)){s+=v;c++;}}R[k]=s/c;}return R;}
 /* ================= Two levels: walking over and under (Build 247) =================
    On a map with a roof (tunnels, arches, overhangs) every roofed tile has two levels: the floor below and the top of the roof above. Each unit
    knows which level it is on (u.lv: 0 floor, 1 roof). It changes level only where the surfaces meet: walking from the hill onto the roof, or out
@@ -8805,21 +8809,21 @@ encEdTick=(f=>(...a)=>{const r=f(...a);try{const m=DUN&&DUN.roofM;if(m&&state===
    troops find their way up onto a roof or down through a tunnel. Swords only reach the same level; archers and mages on top can shoot down.
    Maps without a roof run exactly as before. */
 const ENC_LV={climb:1.5,step:1.4};
-let DLV=0,DALT=null,DHITLV=0;
+let DLV=0,DALT=null,DHITLV=0,DCR=false;
 const encLvOn=()=>!!(ENCR&&ENCR.roof&&DUN&&DUN.enc===ENCR);
 /* the height of a level at a point: on the roof level, roofed tiles give the roof and the rest the ground (the hill that holds it up) */
 function dYL(x,z,lv){const E=ENCR;if(!E)return 0;const N=E.N,R=lv===1?E.roof:null,H=E.H;let fx=x/DT+N/2-0.5,fz=z/DT+N/2-0.5;fx=Math.max(0,Math.min(N-1.001,fx));fz=Math.max(0,Math.min(N-1.001,fz));
-  const i=Math.floor(fx),j=Math.floor(fz),u=fx-i,v=fz-j,k=j*N+i,s=q=>R&&!isNaN(R[q])?R[q]:H[q];return(s(k)*(1-u)+s(k+1)*u)*(1-v)+(s(k+N)*(1-u)+s(k+N+1)*u)*v;}
-dY=(f=>(x,z)=>DLV===1&&ENCR&&ENCR.roof?dYL(x,z,1):f(x,z))(dY);
+  const i=Math.floor(fx),j=Math.floor(fz),u=fx-i,v=fz-j,k=j*N+i,t=q=>R&&!isNaN(R[q])?R[q]:H[q],b=t(Math.round(fz)*N+Math.round(fx)),s=q=>{const h=t(q);return h>b+ENC_LV.climb||h<b-ENC_LV.climb?b:h;};/* a wall or a drop beside you doesn't lift or sink you (Build 253) */return(s(k)*(1-u)+s(k+1)*u)*(1-v)+(s(k+N)*(1-u)+s(k+N+1)*u)*v;}
+dY=(f=>(x,z)=>ENCR&&ENCR.roof&&state==='dungeon'?dYL(x,z,DLV):f(x,z))(dY);
 /* which level a point belongs to for someone standing at altitude y */
 /* by whole tiles: the height of your level on your tile, and on the tile you step to the level nearest that */
 function encLvCell(x,z,lv){const E=ENCR,N=E.N,i=Math.max(0,Math.min(N-1,dtx(x))),j=Math.max(0,Math.min(N-1,dtz(z))),k=j*N+i;return lv===1&&!isNaN(E.roof[k])?E.roof[k]:E.H[k];}
 function encLvPick(x,z,y){const E=ENCR,N=E.N,i=dtx(x),j=dtz(z);if(i<0||j<0||i>=N||j>=N)return 0;const k=j*N+i;if(isNaN(E.roof[k])||!encLvTU(E)[k])return 0;return Math.abs(E.roof[k]-y)<Math.abs(E.H[k]-y)?1:0;}
 /* passing a point: on a roof map, only onto a surface within ENC_LV.climb of your feet */
 dPass=(f=>(x,z,fly)=>{if(DALT==null||fly||!encLvOn())return f(x,z,fly);const E=ENCR,i=dtx(x),j=dtz(z);if(i<0||j<0||i>=DGW||j>=DGH)return false;const k=j*DGW+i,R=E.roof[k];
-  if(isNaN(R))return f(x,z,fly)&&(DLV===0||Math.abs(E.H[k]-DALT)<=ENC_LV.climb);/* off a roof: only onto ground level with it */
+  if(isNaN(R))return f(x,z,fly)&&(DLV===0&&!DCR||Math.abs(E.H[k]-DALT)<=ENC_LV.climb);/* off a roof, or out of a tunnel: only onto ground level with your feet (Build 253: no more walking up the tunnel wall) */
   if(f(x,z,fly)&&Math.abs(E.H[k]-DALT)<=ENC_LV.climb)return true;return !DUN.gb[k]&&!!encLvTU(E)[k]&&Math.abs(R-DALT)<=ENC_LV.climb;})(dPass);
-dMove=(f=>(o,dx,dz,r,fly)=>{if(fly||!encLvOn())return f(o,dx,dz,r,fly);const lv=o.lv|0,y=encLvCell(o.x,o.z,lv);DLV=lv;DALT=y;let m;try{m=f(o,dx,dz,r,fly);}finally{DLV=0;DALT=null;}if(m)o.lv=encLvPick(o.x,o.z,y);return m;})(dMove);
+dMove=(f=>(o,dx,dz,r,fly)=>{if(fly||!encLvOn())return f(o,dx,dz,r,fly);const lv=o.lv|0,y=encLvCell(o.x,o.z,lv),ci=dtx(o.x),cj=dtz(o.z),E=ENCR;DCR=ci>=0&&cj>=0&&ci<E.N&&cj<E.N&&!isNaN(E.roof[cj*E.N+ci]);DLV=lv;DALT=y;let m;try{m=f(o,dx,dz,r,fly);}finally{DLV=0;DALT=null;DCR=false;}if(m)o.lv=encLvPick(o.x,o.z,y);return m;})(dMove);
 dunDrawU=(f=>u=>{if(!encLvOn())return f(u);DLV=u.lv|0;try{f(u);}finally{DLV=0;}})(dunDrawU);
 /* a level's node: k for the floor, k+N² for the roof */
 /* where you can stand on top of a roof (Build 252): as on any ground, only where it isn't too steep (the land's own slope rule) */
